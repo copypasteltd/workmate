@@ -1,0 +1,696 @@
+{
+  "schema": "workmate.development-207.native-review/v1",
+  "name": "native",
+  "date": "2026-12-01",
+  "root": "D:/dev/copypaste/企业agent",
+  "source": {
+    "desktop": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+    "main": "304d309fd4d8da8b59ffa369ab2b1300d68a3782",
+    "desktop_worktree_at_start": "clean",
+    "head_source": "analysis/development-206/remote-heads-final.txt:4"
+  },
+  "method": {
+    "read_only_source_review": true,
+    "skills": [
+      "spec-to-code-compliance",
+      "security-review",
+      "audit-context-building"
+    ],
+    "tests_run": false,
+    "services_started": false,
+    "business_or_model_api": false,
+    "virtualization": false,
+    "production_data": false,
+    "source_edited": false,
+    "commit_push": false,
+    "output_exclusive": [
+      "analysis/development-207/native-review.json",
+      "analysis/development-207/native-review.md"
+    ],
+    "independent_refutation": "Requested from lead and r207-native-receipt-refuter; any still-pending result is explicitly not a confirmation. Delegation-depth restriction prevented self-spawning.",
+    "first_report": "Sent strongest then-known candidate to lead within 10 minutes; explicitly stated no confirmed bug at that point.",
+    "stop_rule": "Stopped expanding at lead request; strongest source-supported candidate is sufficient for batch triage."
+  },
+  "summary": {
+    "strongest": "N207-NATIVE-01",
+    "confirmed_runtime_failures": 0,
+    "source_supported_candidates": 3,
+    "qualification_only": 3,
+    "absent_verdicts": 0,
+    "scope_conclusion": "206 contains a real persistent ledger and fail-closed gates; it must not be reclassified as absent. Source-supported integration gaps remain. Closing 206 engineering evidence is not closing the full objective."
+  },
+  "candidates": [
+    {
+      "id": "N207-NATIVE-01",
+      "title": "Workflow-child approved-program receipts use approval/root session instead of child native session",
+      "verdict": "partial",
+      "disposition": "strongest_source_supported_candidate_independent_pending",
+      "severity": "P1 functional/receipt attribution",
+      "confidence": "high for deterministic source mismatch; no runtime execution",
+      "requirement": [
+        {
+          "file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.md",
+          "lines": [
+            38,
+            38
+          ],
+          "text": "DEV-01 all supported native tools have persistent per-call receipts, unknown not replayed, costs/partial files preserved."
+        },
+        {
+          "file": "workmate/desktop/README.md",
+          "lines": [
+            3,
+            5
+          ],
+          "text": "Native outcomes bind session/task/turn/call and permissions; do not manufacture success."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1921,
+            1933
+          ],
+          "fact": "Child local_session_id is a UUID and is explicitly required to differ from r.id."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2030,
+            2076
+          ],
+          "fact": "When r.programToolsVersion===1, workflow child gets createPrograms(child task, child local_session_id); child Codex binding and outcomePort use child local_session_id."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1883,
+            1893
+          ],
+          "fact": "Program factory receives sessionId=child and approvalSessionId=r.id."
+        },
+        {
+          "file": "workmate/desktop/src/main.ts",
+          "lines": [
+            245,
+            250
+          ],
+          "fact": "Actual factory passes only approvalSessionId as LocalPrograms.session sessionId, dropping child invocation session identity."
+        },
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "lines": [
+            162,
+            169
+          ],
+          "fact": "status is keyed to invocation task and session."
+        },
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "lines": [
+            177,
+            193
+          ],
+          "fact": "run receipt.sessionId comes from invocation.sessionId, hence root/approval r.id."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            542,
+            562
+          ],
+          "fact": "programEvidence requires receipt.sessionId===this.binding.sessionId; mismatch returns unknown even on succeeded/exitCode=0."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            634,
+            670
+          ],
+          "fact": "Unknown evidence is persisted and fatal; runtime becomes uncertain and closes."
+        }
+      ],
+      "call_path": "executeWorkflowChild -> createPrograms -> io.program -> main LocalProgramController.session({sessionId: approvalSessionId}) -> run -> receipt(sessionId=root) -> child LocalCodexSession.programEvidence(sessionId=child) -> unknown/fatal",
+      "potential_break_sequence": [
+        "User authorizes a full-access root local session and approves an executable.",
+        "A supported local workflow starts a distinct child native session with programs enabled.",
+        "Child calls copypaste_programs.run; original program actually completes successfully with exit code 0.",
+        "Real main adapter returns a receipt attributed to root approval session; child Codex expects child session and rejects it as LOCAL_PROGRAM_RECEIPT_UNCONFIRMED.",
+        "Ledger retains unknown; workflow cannot legitimately report completion. Partial files and real costs can exist; no duplicate execution is required for the failure."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/src/local-agent.ts",
+          "pattern": "createPrograms|executeWorkflowChild|programOwner",
+          "result": "read :1883–1907,1921–1933,2030–2076"
+        },
+        {
+          "path": "workmate/desktop/src/main.ts",
+          "pattern": "program:|localPrograms.session",
+          "result": "real adapter :246 uses approvalSessionId"
+        },
+        {
+          "path": "workmate/desktop/src/local-programs.ts",
+          "pattern": "session|receipt|status|key",
+          "result": "read :136–209; receipt stores invocation session"
+        },
+        {
+          "path": "workmate/desktop/src/local-codex.ts",
+          "pattern": "programEvidence|outcomeFinish|reconcileProgramReceipt",
+          "result": "read :542–574,634–670"
+        }
+      ],
+      "independent_refutation": {
+        "status": "requested_pending_at_write",
+        "agent": "r207-native-receipt-refuter",
+        "points": [
+          "Disprove child!=root: code :1926 explicitly rejects equality.",
+          "Disprove program availability: :2041 gates on existing programToolsVersion===1 and :2072 advertises them.",
+          "Disprove real adapter: main :246 is actual Electron production composition, not an injected fixture.",
+          "No authorization bypass claimed; successful execution is conservatively misclassified unknown."
+        ],
+        "counterevidence": [
+          "Ordinary root runs have matching session IDs and are not affected.",
+          "Ledger/unknown-no-replay behavior is intentionally safe; fix identity mapping rather than weakening the gate.",
+          "Existing 206 program fixture verifies a failed exit but synthesizes matching receipt.sessionId; it does not compose the actual child/main adapter."
+        ]
+      },
+      "minimal_fix": "Carry distinct approved/owner session identity and native invocation session identity through ProgramInvocation and immutable receipts. Continue looking up approvals against root, but attest receipt to exact child session/task/grant. Alternatively validate an explicit trusted root-to-child mapping; do not delete or relax the session equality check.",
+      "regression": [
+        "Compose actual main program adapter with workflow child where child ID differs from root; successful exit0 must yield one succeeded child ledger entry and no second process.",
+        "Foreign child/session/task, changed grant/epoch, forged root receipt and expired permission must still fail closed.",
+        "Nonzero exit, cancellation, missing terminal receipt and unknown must remain non-success with partial files/cost facts retained."
+      ]
+    },
+    {
+      "id": "N207-NATIVE-02",
+      "title": "Persistent session-level failures cannot be precisely repaired after a completed customer turn creates a new task",
+      "verdict": "partial",
+      "disposition": "source_supported_candidate_scope_qualification_independent_pending",
+      "severity": "P1/P2 recovery usability; confirm intended original-task continuation",
+      "confidence": "high for source behavior, medium for scope interpretation",
+      "requirement": [
+        {
+          "file": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+          "lines": [
+            5,
+            17
+          ],
+          "text": "Exact repair only within original task/permission/budget; unresolved obligations survive new native turns; no phantom obligations."
+        },
+        {
+          "file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.md",
+          "lines": [
+            38,
+            38
+          ],
+          "text": "DEV-01 exact native repair, new turn/wait/restart/log cleanup do not lose obligations."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            653,
+            668
+          ],
+          "fact": "Known pre-effect validation error becomes failed/not_performed/repairable and returns exact outcome_ref."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            878,
+            900
+          ],
+          "fact": "Turn with unresolved repairable failure ends failed but checkpoint ready."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            832,
+            866
+          ],
+          "fact": "Each send creates a new operation/createKey; not a continuation of previous task."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1452,
+            1471
+          ],
+          "fact": "New operation admits and stores a new company task_id."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1762,
+            1788
+          ],
+          "fact": "Controller invokes one runtime turn then closes and settles it."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1432,
+            1444
+          ],
+          "fact": "After finish, operation is cleared; retry requires an operation."
+        },
+        {
+          "file": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            127,
+            146
+          ],
+          "fact": "canRepair requires equal task/grant; gate checks all session entries without task filtering."
+        },
+        {
+          "file": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            172,
+            176
+          ],
+          "fact": "Correct old outcome_ref in new task is rejected."
+        }
+      ],
+      "call_path": "A send/task -> pre-effect repairable error -> completed native turn/failed report -> finish clears A operation -> B send/newtask -> exact old ref rejected by canRepair -> session-wide final gate remains failed",
+      "potential_break_sequence": [
+        "Within task A, a browser input validation error is correctly recorded as not_performed/repairable.",
+        "Native turn finishes before a correction; checkpoint is ready and task A is finished failed.",
+        "Customer follows up in same local session; controller creates task B with its own budget.",
+        "A precise correction using old outcome_ref is denied because task IDs differ. Unrelated B success also does not clear A.",
+        "Session keeps failing until a new session is created; that preserves A but is not an in-session repair."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/src/local-agent.ts",
+          "pattern": "send|retry|operation =|runtime.turn",
+          "result": "read :832–892,1378–1471,1762–1813; no original finished-task continuation found in these exposed paths"
+        },
+        {
+          "path": "workmate/desktop/src/native-tool-outcomes.ts",
+          "pattern": "canRepair|taskId|nativeOutcomeGate",
+          "result": "read :127–146,172–176"
+        },
+        {
+          "path": "workmate/desktop/renderer/src/local-agent.tsx",
+          "pattern": "retryable|send|retry",
+          "result": "read :353–360; retry only while operation exists"
+        }
+      ],
+      "independent_refutation": {
+        "status": "requested_pending_at_write",
+        "points": [
+          "Requirements deliberately require same task/permission/original budget; cross-newtask repair must not simply be allowed.",
+          "Reducer tests intentionally reject foreign-task repair and preserve pending across tasks.",
+          "NativeSession can perform multi-turn same-task in isolation, but controller exposed path closes after one .turn.",
+          "If product scope only promises same-turn repair, classify documentation/continuation limitation rather than automatic new feature."
+        ],
+        "counterevidence": [
+          "Same native-turn precise repair exists and is tested.",
+          "Input wait resumes same active turn and is not the failing boundary.",
+          "A new separately authorized session is documented in gate comments as independent-work path; not evidence old obligation is repaired."
+        ]
+      },
+      "minimal_fix": "First decide/document the original-task continuation boundary. If recovery is mandatory, expose explicit authenticated original-task repair continuation with unchanged task identity and approved budget, not arbitrary cross-task anchor acceptance. Keep old failures intact and do not auto-replay unknowns.",
+      "regression": [
+        "Use real controller flow, not only reducer: error in A, end A, customer follow-up; assert a defined repair or clear blocked guidance without extra unrelated charge.",
+        "Task B/other session/grant cannot silently resolve A; same active original-task exact repair may close only A."
+      ]
+    },
+    {
+      "id": "N207-NATIVE-03",
+      "title": "Durable unresolved native metadata is exposed by main process but not consumed by the native UI after event pruning",
+      "verdict": "partial",
+      "disposition": "source_supported_ui_candidate_independent_pending",
+      "severity": "P2 traceability/recovery",
+      "confidence": "high source wiring; no browser/visual run",
+      "requirement": [
+        {
+          "file": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+          "lines": [
+            8,
+            10
+          ],
+          "text": "Pruning does not erase pending obligations; Desktop shows per-item failures and safe support refs."
+        },
+        {
+          "file": "workmate/main/docs/requirements/204-runtime-delivery-and-lease.md",
+          "lines": [
+            9,
+            11
+          ],
+          "text": "Clear tool issues/recovery state and critical feedback must not be displaced by text events."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            479,
+            484
+          ],
+          "fact": "view exposes nativeOutcomes.pending/coverage independently of events."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1737,
+            1741
+          ],
+          "fact": "Native event list is pruned to 500."
+        },
+        {
+          "file": "workmate/desktop/renderer/src/local-agent.tsx",
+          "lines": [
+            26,
+            36
+          ],
+          "fact": "Renderer session type omits nativeOutcomes."
+        },
+        {
+          "file": "workmate/desktop/renderer/src/local-agent.tsx",
+          "lines": [
+            341,
+            343
+          ],
+          "fact": "Activity displays last40 events then filters deltas; only generic uncertain guidance persists."
+        },
+        {
+          "file": "workmate/desktop/renderer/src/local-agent.tsx",
+          "lines": [
+            361,
+            363
+          ],
+          "fact": "Results/NativeExecutionView receive events/current task, not pending ledger."
+        },
+        {
+          "file": "workmate/desktop/renderer/src/native-execution-state.ts",
+          "lines": [
+            5,
+            30
+          ],
+          "fact": "Records derive solely from supplied events/current task and known kinds; native-outcome metadata is not used."
+        }
+      ],
+      "call_path": "ledger -> main view.nativeOutcomes -> IPC list -> renderer type/UI ignores field; UI instead events.slice(-40)/NativeExecutionRecords(events) -> original reference pruned/hidden",
+      "potential_break_sequence": [
+        "Record repairable native failure with outcome_ref.",
+        "Produce >40 later events (or >500 over session lifetime) and/or restart with pruned persisted events.",
+        "Independent ledger still blocks completion, but customer cannot retrieve exact pending tool/ref/state from UI; original error may be absent from current-task views.",
+        "Generic failed/review billing guidance remains; do not claim ledger data itself was deleted."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/renderer/src",
+          "pattern": "nativeOutcomes|local.native-outcome|native-outcome",
+          "result": "0 matches across renderer source"
+        },
+        {
+          "path": "workmate/desktop/src",
+          "pattern": "events[.]|events =|clearLog|clear-log|clearHistory|clear_history",
+          "result": "event-prune writes found; no explicit ledger-clear operation found"
+        },
+        {
+          "path": "workmate/desktop/renderer/src/native-execution-state.ts",
+          "pattern": "nativeExecutionRecords",
+          "result": "read complete 40-line module; event-only source"
+        }
+      ],
+      "independent_refutation": {
+        "status": "requested_pending_at_write",
+        "points": [
+          "Main process has durable metadata; therefore absent ledger/data-loss allegation is false.",
+          "Shared DeliveryQuality shows cloud tool outcomes, but raw native outcome_ref is not submitted to backend finish and native UI consumes events only.",
+          "No explicit user log-clear UI was established. Natural bounded pruning suffices for this visibility sequence.",
+          "Potential support tooling can still inspect encrypted journal via authorized channels; no such customer read path was established."
+        ],
+        "counterevidence": [
+          "Recent native-outcome event remains readable in raw activity pre when within last40.",
+          "Overall status remains fail-closed; no fake-success defect claimed."
+        ]
+      },
+      "minimal_fix": "Type and render a bounded sanitized read-only pending-native panel from main-owned nativeOutcomes, including exact ref/tool/task/permission and known effect classification. Preserve owner checks and distinguish repairable from unknown; no new replay button for unknown.",
+      "regression": [
+        "Prune >500 events and reload; exact pending metadata remains available to authorized current account.",
+        "Grant/owner change cannot expose prior account metadata or authorize a repair; arbitrary commands/URLs/diffs not added to ledger UI."
+      ]
+    },
+    {
+      "id": "N207-NATIVE-04",
+      "title": "Unknown program receipt status reconciliation exists but original-task route is difficult to reach after fatal stop",
+      "verdict": "undecidable",
+      "disposition": "qualification_only_not_mandatory_feature",
+      "severity": "not assigned",
+      "requirement": [
+        {
+          "file": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+          "lines": [
+            7,
+            17
+          ],
+          "text": "Unknown needs original receipts, never replacement or replay."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            564,
+            574
+          ],
+          "fact": "Status can finish exact unknown run using original receipt/key within same task/session/grant."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            638,
+            670
+          ],
+          "fact": "Unknown evidence stops runtime."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            832,
+            844
+          ],
+          "fact": "uncertain session send prohibited."
+        },
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "lines": [
+            136,
+            143
+          ],
+          "fact": "Manual review changes reviewedAt only; never fabricates success."
+        },
+        {
+          "file": "workmate/desktop/renderer/src/local-programs.tsx",
+          "lines": [
+            61,
+            64
+          ],
+          "fact": "UI explicitly states reviewed original outcome remains unknown."
+        }
+      ],
+      "call_path": "unknown run -> runtime stop/uncertain -> controller no new send -> same-task status hook not reachable through ordinary composer",
+      "potential_break_sequence": [
+        "Only qualifies if immutable original receipt later genuinely proves succeeded/failed and persisted ledger is still unknown.",
+        "Manual customer acknowledgement or permanently unknown result is not such proof and requires no automatic reconciliation feature."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/src/local-programs.ts",
+          "pattern": "status|review|unknown|receipt",
+          "result": "read :136–209; separate reviewedAt not terminal evidence"
+        },
+        {
+          "path": "workmate/desktop/src/local-codex.ts",
+          "pattern": "reconcileProgramReceipt|outcomeFinish",
+          "result": "only explicit exact original receipt reconciliation :564–574"
+        }
+      ],
+      "independent_refutation": {
+        "status": "requested_pending_at_write",
+        "points": [
+          "No demonstrated late succeeded receipt sequence was executed in this review.",
+          "unknown-no-replay and manual review preserving unknown are intended, not defects.",
+          "Root/child actual-session mismatch is the concrete source-supported defect, split as N207-NATIVE-01 rather than broadening this claim."
+        ]
+      },
+      "minimal_fix": "No mandatory fix on current evidence. If a late immutable terminal receipt path is independently proven, consider a read-only exact original-receipt sync tied to owner/task/grant; never run again.",
+      "regression": [
+        "Terminal immutable receipt sync must not create invocation or infer success from present files/customer review."
+      ]
+    },
+    {
+      "id": "N207-NATIVE-05",
+      "title": "Reducer terminal duplicate comparison omits some metadata; real event path mostly binds it by result hash",
+      "verdict": "undecidable",
+      "disposition": "not_promoted_no_reachable_false_success_proof",
+      "severity": "not assigned",
+      "requirement": [
+        {
+          "file": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+          "lines": [
+            7,
+            17
+          ],
+          "text": "Immutable originals and no replay; conflicting duplicate metadata must not fabricate certainty."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            179,
+            189
+          ],
+          "fact": "Terminal duplicate compares state/effect/code/resultHash only, not partial/repairable/receiptId/key/exitCode/outputBytes; returns original unchanged."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            738,
+            755
+          ],
+          "fact": "Kernel completion resultHash covers complete item; changed output/status metadata normally changes hash and is rejected."
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            591,
+            599
+          ],
+          "fact": "Dynamic duplicates use exact entry ref and cached result or prohibit dispatch, rather than finish with arbitrary caller evidence."
+        }
+      ],
+      "call_path": "terminal reducer.finish(same core fields, differing un-compared metadata) -> original returned; production kernel hashes full item",
+      "potential_break_sequence": [
+        "Synthetic reducer caller could re-finish with equal core fields/hash but changed partial/repairable/receipt metadata; reducer silently returns original.",
+        "This review did not establish a trusted production caller can supply such contradictory metadata with equal resultHash, nor any overwritten success or repeated effect."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/src/local-codex.ts",
+          "pattern": "outcomeFinish",
+          "result": "read all seven call sites; kernel item hashes full item; dynamic result metadata derived from actual serialized result"
+        },
+        {
+          "path": "workmate/desktop/tests/native-tool-outcomes-206-v1.test.ts",
+          "pattern": "same ID|RECEIPT_CONFLICT",
+          "result": "read :52–61; tests contradict core receipt but not each metadata field"
+        }
+      ],
+      "independent_refutation": {
+        "status": "requested_pending_at_write",
+        "points": [
+          "Metadata is not overwritten, so silent mutation allegation is false.",
+          "Kernel duplicate changed metadata normally changes resultHash; actual completion path is stricter than reducer subset.",
+          "Receipt gate receives trusted main-process evidence, not model-supplied evidence object."
+        ]
+      },
+      "minimal_fix": "Optional hardening: compare canonical complete evidence for terminal idempotency; do not represent it as a confirmed exploitable bug without reachable caller proof.",
+      "regression": [
+        "Identical duplicate idempotent; each changed terminal evidence field either explicitly rejected or documented immutable-original handling; no false success or replay."
+      ]
+    },
+    {
+      "id": "N207-NATIVE-06",
+      "title": "Same call ID in different turns is rejected within one task, but ordinary product send changes task",
+      "verdict": "undecidable",
+      "disposition": "not_promoted_protocol_identity_boundary_unproven",
+      "severity": "not assigned",
+      "requirement": [
+        {
+          "file": "workmate/desktop/README.md",
+          "lines": [
+            3,
+            5
+          ],
+          "text": "Exact native identities include task/turn/call."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            102,
+            125
+          ],
+          "fact": "Validation uniqueness key excludes thread/turn; computed ref includes them."
+        },
+        {
+          "file": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            160,
+            165
+          ],
+          "fact": "Begin rejects equal task/session/kind/callId with different turn/thread."
+        },
+        {
+          "file": "workmate/desktop/tests/native-tool-outcomes-206-v1.test.ts",
+          "lines": [
+            52,
+            61
+          ],
+          "fact": "Tests intentionally require cross-turn ID conflict."
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1452,
+            1471
+          ],
+          "fact": "Ordinary next send admits a new task, so task ID prevents this particular collision."
+        }
+      ],
+      "call_path": "only if same task reuses a callId across native turns -> ref differs but uniqueness lookup collides -> conflict/coverage unknown",
+      "potential_break_sequence": [
+        "A true protocol producer would have to reuse callId in distinct turns of the same task and native session.",
+        "No real producer evidence established that case. Standard product send creates a new task and controller uses one .turn/task."
+      ],
+      "searched": [
+        {
+          "path": "workmate/desktop/contracts/codex/DynamicToolCallParams.json",
+          "pattern": "callId|turnId",
+          "result": "schema names both fields but does not establish uniqueness semantics"
+        },
+        {
+          "path": "workmate/desktop/tests/integration/local-codex.native.test.ts",
+          "pattern": "call_id|same local thread",
+          "result": "fixture generates unique request-count call IDs; raw fixture bindings omit durable v1 hook (:133–138)"
+        }
+      ],
+      "independent_refutation": {
+        "status": "qualified_by_native_qa_message",
+        "points": [
+          "r207-native-qa confirmed existing native test does not add cross-turn reused-callId cases and will not expand it.",
+          "Native QA reported a pin mismatch and did not execute the binary; no true-protocol callId uniqueness observation is available.",
+          "Do not weaken identity conflict merely based on a fabricated frame."
+        ],
+        "counterevidence": [
+          "Foreign-turn frames are ignored by observedTurn scope guard local-codex.ts:805–856.",
+          "Duplicate same exact call remains cached/no re-dispatch."
+        ]
+      },
+      "minimal_fix": "No mandatory change without real protocol uniqueness evidence. If protocol permits turn-local IDs, use one consistent composite (task/session/thread/turn/call/kind) and update handler caches and durable keys together, retaining owner/grant binding.",
+      "regression": [
+        "Captured real protocol ID semantics; distinct turns vs same-turn argument collision vs foreign frames; never replay unknown."
+      ]
+    }
+  ],
+  "reviewed_safety": {
+    "owner_grant": "main outcomePort local-agent.ts:303–344 checks epoch/generation/operation/task/session/grant before begin. Exact original receipt may persist after local revocation, but new action authority is not restored.",
+    "restart_ready": "load restores pending to unknown and persists before ready (local-agent.ts:246–283). Native checkpoint rejects non-ready (local-codex.ts:315–327). turn completion with unknown ledger saves uncertain (:878–885). No general ready-after-unknown bypass established.",
+    "cleanup": "Application removal cache clear does not delete ledger journal; ordinary event pruning is separate. No arbitrary power-loss resume feature requested or inferred.",
+    "production_test_qualification": "Original native integration tests create raw bindings without v1 durable port (:133–138); their legacy same-thread success does not establish 206 ledger end-to-end correctness. 206 protocol doubles do exercise reducer/dispatcher/authority but are not a real Codex executable test."
+  },
+  "exclusions": [
+    "External account provisioning and pending sign-off are not promoted to code defects.",
+    "Unconfirmed design suggestions, optional cloud computers, signing/SMTP decisions not expanded.",
+    "No claim all current development gaps are found; report is bounded native slice, not global goal completion."
+  ]
+}

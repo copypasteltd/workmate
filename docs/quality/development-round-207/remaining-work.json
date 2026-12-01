@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "round": 207,
+  "view_kind": "additive_current_coverage_not_full_acceptance",
+  "goal_complete": false,
+  "full_acceptance": false,
+  "coverage_statement": "仅本轮具名调用链及实际执行覆盖；不是全代码或全部mandatory已确认无缺口。",
+  "candidate_versions": {
+    "backend": "0.5.14",
+    "schema": 167,
+    "desktop": "0.7.20",
+    "production_deployment_claimed": false
+  },
+  "baseline": {
+    "path": "../development-round-206/verified-audio/current-scope.json",
+    "inherit_all_requirement_identities": true,
+    "inherit_all_group_identities": true,
+    "inherit_all_remaining_owners_and_close_criteria": true,
+    "all_records": 102,
+    "groups": 32,
+    "confirmed_mandatory": 89,
+    "confirmed_open_historical": 88,
+    "unconfirmed_design_suggestions": 12,
+    "optional": 1,
+    "original_REQ095_twelve_condition_acceptance": "accepted_retained_not_reexecuted",
+    "all_full_scope_status": "open_retained",
+    "REQ059": "optional",
+    "REQ061_072": "unconfirmed_design_suggestions",
+    "REQ079": "mandatory",
+    "absent_verdicts_added": 0
+  },
+  "implementation_fixes": [
+    {
+      "id": "TRACE01",
+      "title": "耐久公平workflow claim",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "schema167独立control-only maintenance table；以coalesce(checked_at,created_at),created_at,id排序，全池SKIP LOCKED，只更新巡检元数据，不改业务created_at/revision/state，也不是执行lease。原权限、来源、定义、child状态重验保留。",
+      "evidence": [
+        "evidence/reviews/backend-final-review.md",
+        "evidence/db-workflows/"
+      ]
+    },
+    {
+      "id": "TRACE02",
+      "title": "手动共享流程冻结",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "受理时原子冻结definition/version/role_hashes，包括assistant历史hash；旧未冻结或历史不可用明确fail closed，不伪造历史、不偷换current，当前撤权守卫保留。",
+      "evidence": [
+        "evidence/reviews/trace-review.md",
+        "evidence/reviews/backend-final-review.md",
+        "evidence/db-workflows/"
+      ]
+    },
+    {
+      "id": "MEDIA-207-01",
+      "title": "真实empty timed转写零cue交付",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "实际provider明确空text+空timed segments时保留raw/transcript及零cue SRT/VTT，不伪造时间/文字，不抹确定费用、不重放unknown；provider未识别不是独立证明音源静音，不承诺所有no-speech必成功。",
+      "evidence": [
+        "evidence/reviews/empty-audio-refutation.md",
+        "evidence/db-first/"
+      ]
+    },
+    {
+      "id": "MEDIA-207-02",
+      "title": "yue-HK验证与生产有限wiremap一致",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "验证/生产同样有限映射provider wire language=zh，semantic locale仍为yue-HK；不扩任意gateway语言，不认证粤语质量。",
+      "evidence": [
+        "evidence/reviews/yue-refutation.md",
+        "evidence/backend-protocol/"
+      ]
+    },
+    {
+      "id": "NATIVE05",
+      "aliases": [
+        "N207-NATIVE-01"
+      ],
+      "title": "root approval / child execution receipt双身份",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "root保留审批身份，child精确task/session绑定execution receipt及Codex expected key；cached receipt exact binding、root撤权及旧root=root保留。不放宽task/grant/owner/epoch。",
+      "evidence": [
+        "evidence/reviews/native-review.md",
+        "evidence/reviews/native-receipt-refutation.md",
+        "evidence/desktop-final/"
+      ]
+    },
+    {
+      "id": "NATIVE04",
+      "aliases": [
+        "N207-NATIVE-03"
+      ],
+      "title": "durable pending UI只读protocol展示",
+      "implementation_status": "implementation_done",
+      "validation_status": "validation_scoped",
+      "full_acceptance": false,
+      "scope": "真实durable protocol allowlist metadata、精确ref、failed/unknown分列、分页、显式copy；坏JSON与非标量enum strict拒绝，不提供retry/authorize/clear或假continuation。",
+      "evidence": [
+        "evidence/reviews/native-final-review.md",
+        "evidence/desktop-final/",
+        "evidence/ui/"
+      ]
+    }
+  ],
+  "newremaining": [
+    {
+      "id": "NATIVE03",
+      "field": "confirmed_native_continuation",
+      "status": "confirmed_open",
+      "priority": "P1-next-implementation-batch",
+      "implementation_status": "pending",
+      "validation_status": "pending",
+      "full_acceptance": false,
+      "owner": "Desktop/Backend runtime及预算负责人",
+      "scope": "原task跨turn精确修正仍未实现。已读设计A：finish/settle前保留原operation/task/reservation、累计预算余额和deadline，显式一次correction turn；新增checkpoint/admission与持久journal。设计不等于实现。",
+      "evidence": [
+        "evidence/reviews/native-continuation-plan.md",
+        "evidence/reviews/native-continuation-plan.json",
+        "evidence/reviews/native-receipt-refutation.md"
+      ],
+      "prohibited": [
+        "清native ledger",
+        "放宽taskId/grant/owner校验",
+        "以新task/新预算修旧ref",
+        "自动重放unknown或旧付费turn",
+        "复活finished/settled task",
+        "重置startup admission或延长过期lease/deadline"
+      ],
+      "close_criteria": [
+        "同原task/原reservation/原累计预算/原deadline受控continuation实现",
+        "exact repairOf及一次admit，取消/并发/lostACK/crash/撤权/费用/截止回归",
+        "独立反证及真实有界执行证据"
+      ]
+    },
+    {
+      "id": "TEST-LAYOUT",
+      "field": "legacy_test_path",
+      "status": "confirmed_open",
+      "priority": "P1-next-integration-batch",
+      "implementation_status": "pending",
+      "validation_status": "pending",
+      "full_acceptance": false,
+      "owner": "Backend/Desktop测试集成负责人",
+      "scope": "旧audio33及默认nativeE2E paths仍引用copypaste-desktop布局；不是外部账号问题，也不是产品没有适配器。",
+      "evidence": [
+        "evidence/reviews/trace-review.md"
+      ],
+      "close_criteria": [
+        "新增版本化当前布局helper/suite/runner",
+        "保留全部原33case身份/断言/失败，明确逐case映射，不skip最后真实内核case",
+        "保持真实kernel版本/SHA gate；路径修复不算专业音频验收"
+      ]
+    },
+    {
+      "id": "NATIVE-PIN",
+      "field": "full_native_pin_verification",
+      "status": "confirmed_open_fail_closed",
+      "priority": "P1-verification-precondition",
+      "implementation_status": "pending",
+      "validation_status": "pending",
+      "full_acceptance": false,
+      "owner": "公司runtime artifact负责人/Native QA",
+      "expected_sha256": "00c0f1e4099246fddcd67ec620ca8ed50827c7d70e113b7224f7a2933cf2d67c",
+      "authenticated_npm_and_official_sha256": "f7ab009c485749503f8c4bf848d002ed8080e4b2c9a1336e80069327e4ae951a",
+      "scope": "npm SRI完全match，取得的exe SHA与official release一致但不等于公司expected；已fail closed，不运行、不改pin。不证明恶意、签名差异或旧pin错误。native44仅静态预计，未Node枚举、未执行，不算skippedpass。",
+      "evidence": [
+        "evidence/native-blocked/pin-provenance.json",
+        "evidence/native-blocked/blocked-result.json",
+        "evidence/native-blocked/counts-correction.json"
+      ],
+      "close_criteria": [
+        "独立认证公司原固定artifact和同包依赖，或另获授权执行受审runtime资格/pin变更流程",
+        "严格gate满足后实际执行native协议/E2E，保留原失败"
+      ]
+    },
+    {
+      "id": "MANDATORY-CONVERGENCE",
+      "field": "mandatory_convergence_not_assessed",
+      "status": "not_assessed",
+      "priority": "P1-continued-inventory",
+      "implementation_status": "not_assessed",
+      "validation_status": "pending",
+      "full_acceptance": false,
+      "owner": "Lead及各mandatory范围负责人",
+      "scope": "尚未完成所有89确认mandatory的本轮开发收敛检查。当前覆盖不是全代码确认无缺口，不从open/未配置/not-run推导absent；继续有界源代码/需求/独立反证。",
+      "evidence": [
+        "../development-round-206/verified-audio/current-scope.json"
+      ]
+    },
+    {
+      "id": "INHERITED-FULL-SCOPE",
+      "status": "open",
+      "priority": "original-scope-preserved",
+      "implementation_status": "not_assessed",
+      "validation_status": "pending",
+      "full_acceptance": false,
+      "scope": "102需求/32组身份和原remaining/owner/close_criteria全部通过206当前台账继承，B01-B12与DEC01-06及全部外部/专业/生产范围仍open；不擅改optional/建议/排除身份。",
+      "evidence": [
+        "../development-round-206/verified-audio/current-scope.md",
+        "../development-round-206/verified-audio/current-scope.json"
+      ]
+    }
+  ],
+  "validation": {
+    "source": "lead本轮直接执行报告；文档作者未运行tests/build/service",
+    "full_product": false,
+    "build": {
+      "six_components_steps": 21,
+      "status": "scoped_passed",
+      "final_desktop_typecheck_build": "passed_with_same_final_runner"
+    },
+    "desktop_final": {
+      "files": 51,
+      "passed": 375,
+      "failed": 0,
+      "skipped": 0,
+      "status": "scoped_passed",
+      "receipt_raw": ".workmate-native206/runs/2026-12-01T13-19-52-882Z-d9226809-1a0a-4236-b240-84faeecf994c/receipt.json",
+      "evidence": "evidence/desktop-final/"
+    },
+    "backend_protocol": {
+      "passed": 23,
+      "failed": 0,
+      "status": "scoped_passed",
+      "evidence": "evidence/backend-protocol/"
+    },
+    "audio_first_subset": {
+      "passed": 13,
+      "composition": "audio-empty4 + audio206admission9",
+      "cleanup": "confirmed",
+      "scope": "只该实际子集，不是原27整体通过",
+      "evidence": "evidence/db-first/"
+    },
+    "workflow_v3": {
+      "passed": 15,
+      "composition": "fairness4 + upgrade1 + manual10",
+      "skipped": 0,
+      "cancelled": 0,
+      "status": "scoped_passed",
+      "raw_host_shutdown": "unknown_exit2_helper_ancestry_stop_refused_preserved",
+      "later_cleanup": "exact PG owner identity verified; pg_ctl stop exit0; three fixture directories readback confirmed per lead",
+      "evidence": "evidence/db-workflows/"
+    },
+    "unique_scoped_total": {
+      "passed": 426,
+      "formula": "375+23+13+15",
+      "excludes": [
+        "initial desktop372",
+        "overlapping final UI11",
+        "original DB27 total",
+        "v2 repeated partial passes",
+        "native44 unexecuted"
+      ]
+    },
+    "preserved_attempts": {
+      "db_first": {
+        "status": "failed",
+        "total": 27,
+        "passed": 23,
+        "failed": 4,
+        "skipped": 0,
+        "cancelled": 0,
+        "causes": "3fixturemissingCodex+1newassertquarantine410误预期",
+        "raw_preserved": true
+      },
+      "db_v2": {
+        "status": "unknown_timeout_not_passed",
+        "total_envelope_ms": 900000,
+        "tests_budget_ms": 780000,
+        "stop_ack_budget_ms": 75000,
+        "final_summary": false,
+        "printed_partial_passes": "13audio+4fairness，不加到唯一总数、不整体pass",
+        "raw_shutdown": "unknown",
+        "raw_fixture_cleanup": "unknown",
+        "later_cleanup": "原PG/launcher/test/host精确身份gone；fixture273bee18-0f64-4ae8-97f7-507c2fca5436的4项恢复清理passed/confirmed",
+        "raw_preserved": true,
+        "evidence": "evidence/db-timeout/"
+      },
+      "native_final_review": {
+        "pre_fix": "P2 non-scalar enum coercion",
+        "post_fix": "strict source patch; final full desktop375pass per lead",
+        "original_review_preserved": true,
+        "independent_reviewer_runtime_rerun_claimed": false
+      }
+    }
+  },
+  "ui": {
+    "widths": [
+      375,
+      1280
+    ],
+    "scope": "真实React component+synthetic metadata，不是真实Electron/账号E2E或全无障碍验收",
+    "page2_heading_manually_proven": false,
+    "cleanup": "lead报告bsk已stop且owned servers/daemon已终止；原交互记录termination-requested措辞保留",
+    "evidence": "evidence/ui/"
+  },
+  "portable_evidence": {
+    "status": "pending_lead_copy_actual_raw_and_bind_final_receipts",
+    "directories": [
+      "evidence/build/",
+      "evidence/desktop-final/",
+      "evidence/backend-protocol/",
+      "evidence/db-first/",
+      "evidence/db-timeout/",
+      "evidence/db-workflows/",
+      "evidence/native-blocked/",
+      "evidence/ui/",
+      "evidence/reviews/"
+    ],
+    "note": "本作者只写四份文档，不生成或复制测试回执；归档前链接是lead指定目标。"
+  },
+  "review_inputs_read": [
+    "analysis/development-207/trace-review.md/json",
+    "analysis/development-207/native-review.md/json",
+    "analysis/development-207/media-review.md/json",
+    "analysis/development-207/fairness-refutation.md/json",
+    "analysis/development-207/native-receipt-refutation.md/json",
+    "analysis/development-207/empty-audio-refutation.md/json",
+    "analysis/development-207/yue-refutation.md/json",
+    "analysis/development-207/backend-final-review.md/json",
+    "analysis/development-207/native-final-review.md/json",
+    "analysis/development-207/native-continuation-plan.md/json"
+  ],
+  "documentation_only": {
+    "files_written": 4,
+    "tests_run": false,
+    "builds_run": false,
+    "services_started": false,
+    "browser_used": false,
+    "virtualization": false,
+    "commit": false,
+    "push": false
+  }
+}

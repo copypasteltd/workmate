@@ -1,0 +1,105 @@
+{
+  "reviewer": "r207-final-backend-review",
+  "mode": "read_only_source_review",
+  "skill": "security-review",
+  "verdict": "qualified_no_confirmed_new_defect",
+  "confirmed_findings": [],
+  "tests_executed": false,
+  "builds_executed": false,
+  "services_or_business_api_calls": false,
+  "virtualization_used": false,
+  "source_modified": false,
+  "scope": [
+    "workmate/backend/migrations/167-workflow-advance-cursor.sql",
+    "workmate/backend/src/workflow-advance-cursor.ts",
+    "workmate/backend/src/business.ts:manual-run-and-advance",
+    "workmate/backend/src/cloud-workflows.ts:private-advance-and-validation",
+    "workmate/backend/src/workflow-role-snapshot.ts",
+    "workmate/backend/tests/workflow-advance-fairness-207-v1.test.ts",
+    "workmate/backend/tests/workflow-advance-upgrade-207-v1.test.ts",
+    "workmate/backend/tests/workflow-manual-snapshot-207-v1.test.ts",
+    "analysis/development-207/fairness-refutation.md"
+  ],
+  "checks": [
+    {
+      "id": "control_metadata",
+      "result": "static_supported",
+      "evidence": [
+        "167-workflow-advance-cursor.sql:3-11",
+        "workflow-advance-cursor.ts:26-47",
+        "db.ts:31-57"
+      ],
+      "limitation": "Effective role grants and all external controlOnly bootstrap filters not runtime verified"
+    },
+    {
+      "id": "fair_order_and_locked_refill",
+      "result": "static_supported",
+      "evidence": [
+        "workflow-advance-cursor.ts:29-44"
+      ],
+      "conditions": [
+        "finite older backlog",
+        "continued polling",
+        "no permanent row lock",
+        "normal creation timestamps"
+      ],
+      "hard_slo_proven": false
+    },
+    {
+      "id": "business_rows_not_touched_by_claim",
+      "result": "static_supported",
+      "evidence": [
+        "workflow-advance-cursor.ts:29-44"
+      ]
+    },
+    {
+      "id": "crash_revalidation_and_no_double_child",
+      "result": "business_guards_retained_static_only",
+      "evidence": [
+        "business.ts:922-975",
+        "business.ts:1075-1095",
+        "cloud-workflows.ts:888-938",
+        "cloud-workflows.ts:1047-1086"
+      ]
+    },
+    {
+      "id": "manual_replay_and_atomic_freeze",
+      "result": "static_supported",
+      "evidence": [
+        "business.ts:460-499",
+        "access.ts:107-135"
+      ]
+    },
+    {
+      "id": "assistant_historical_digest_and_legacy_failclosed",
+      "result": "static_supported",
+      "evidence": [
+        "workflow-role-snapshot.ts:14-30",
+        "workflow-role-snapshot.ts:41-66",
+        "catalog.ts:651-669",
+        "business.ts:1052-1089"
+      ]
+    },
+    {
+      "id": "auth_and_availability_retained",
+      "result": "static_supported",
+      "evidence": [
+        "business.ts:941-956",
+        "business.ts:1065-1073",
+        "cloud-workflows.ts:907-917"
+      ]
+    }
+  ],
+  "validation_gaps_not_findings": [
+    "No runtime evidence reviewed; new test source existence is not passed",
+    "Two workers overlapping business advance and actual post-claim process crash recovery are not directly exercised by the read fairness test",
+    "No direct duplicate reservation assertion under concurrent business advancement in the read fairness test",
+    "No concurrent workflow-definition update lock-order test in the read manual snapshot test"
+  ],
+  "limitations": [
+    "Sequential source reads, not atomic repository snapshot",
+    "Initial broad glob timed out; review subsequently bounded to named backend files and dependencies",
+    "No production or runtime security sign-off"
+  ],
+  "report": "analysis/development-207/backend-final-review.md"
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "reviewer": "r207-native-binding-refuter",
+  "mode": "independent-read-only-static",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "claim": "A legitimately approved native program invoked by an admitted workflow child can execute successfully, but production wiring labels its receipt with the root approval session; the durable child runtime requires the distinct child execution session and records unknown/fatal.",
+  "qualification": "Confirmed conditional correctness/integration defect by source tracing, not an observed runtime reproduction and not an authorization bypass or proven RCE/data-exposure vulnerability.",
+  "restrictions": {
+    "testsRun": false,
+    "servicesStarted": false,
+    "apiCalls": false,
+    "virtualizationUsed": false,
+    "sourceModified": false,
+    "reportFilesOnly": true
+  },
+  "preconditions": [
+    "A newly created root has programToolsVersion=1, valid full-access grant, valid company/workflow authority and an exact approved program.",
+    "An authorized workflow-consultant run admits a child with valid pinned runtime/device/workspace fields and child local_session_id distinct from root.",
+    "Child invokes the advertised copypaste_programs.run with valid structured arguments; program passes executable identity checks and exits zero."
+  ],
+  "proof": [
+    {
+      "file": "workmate/desktop/src/local-agent.ts",
+      "lines": "730-750,1663-1727",
+      "fact": "New root with io.program is programToolsVersion=1; authorized workflow_run reaches executeLocalWorkflow and executeWorkflowChild."
+    },
+    {
+      "file": "workmate/desktop/src/local-agent.ts",
+      "lines": "1923-1933,1961-1976,2040-2076,2087-2094",
+      "fact": "Child session equal to root is forbidden. Child gets program hook when root programToolsVersion=1, runtime sessionId=child, durable nativeOutcomesVersion and child outcomePort; authorization rechecks parent and child lease."
+    },
+    {
+      "file": "workmate/desktop/src/local-agent.ts",
+      "lines": "1883-1904",
+      "fact": "createPrograms already supplies sessionId=child and approvalSessionId=root plus exact owner/task/workspace and grant/authorization checks."
+    },
+    {
+      "file": "workmate/desktop/src/main.ts",
+      "lines": "246,248-251",
+      "fact": "Production adapter discards owner.sessionId and constructs LocalProgramController session using only owner.approvalSessionId as sessionId."
+    },
+    {
+      "file": "workmate/desktop/src/local-programs.ts",
+      "lines": "145-190,198-208,226-230,269",
+      "fact": "Invocation single sessionId drives root owner/catalog authorization and receipt.sessionId. Approved root program is found and can actually run; execution completion never rewrites receipt.sessionId."
+    },
+    {
+      "file": "workmate/desktop/src/local-codex.ts",
+      "lines": "542-557,636-640,670",
+      "fact": "programEvidence returns unknown before success classification when receipt.sessionId != child binding.sessionId; dynamicTool finishes unknown, sets fatal, marks uncertain and fails LOCAL_NATIVE_OUTCOME_UNKNOWN."
+    }
+  ],
+  "identityEquation": {
+    "approvalSession": "R",
+    "executionSession": "C",
+    "constraint": "C != R",
+    "producerReceiptSession": "R",
+    "consumerRequiredSession": "C",
+    "consequence": "R != C -> LOCAL_PROGRAM_RECEIPT_UNCONFIRMED -> unknown/fatal even for state=succeeded, exitCode=0"
+  },
+  "counterarguments": [
+    {
+      "argument": "Root success disproves mismatch",
+      "resolution": "refuted as counterexample: root has execution=approval so it does not exercise C!=R."
+    },
+    {
+      "argument": "Child program tool is gated off",
+      "resolution": "refuted for eligible new root: local-agent.ts 745 and 2040-2076 install the hook; local-codex.ts 421-429 advertises namespace and 612-625 admits full-access calls. Legacy and read-only records are separate negative controls."
+    },
+    {
+      "argument": "Root approval authority is intentional",
+      "resolution": "accepted: approval lookup must remain root; this does not justify labeling execution receipt with root. Do not switch all lookups to child or relax receipt identity checks."
+    },
+    {
+      "argument": "New fixtures refute the production mismatch",
+      "resolution": "refuted: runtime protocol fixture synthesizes receipt.sessionId from binding; other inspected tests avoid production adapter and distinct child execution."
+    }
+  ],
+  "testsInspected": [
+    {
+      "file": "workmate/desktop/tests/native-runtime-outcomes-206-v1.test.ts",
+      "lines": "14-43,155-165",
+      "coverage": "Protocol doubles exercise real dispatch but programTool receipt is synthesized, including sessionId=binding.sessionId; not production controller/adapter."
+    },
+    {
+      "file": "workmate/desktop/tests/integration/local-codex.native.test.ts",
+      "lines": "130-138,522-554",
+      "coverage": "Native program test uses real LocalProgramController but approves and executes in the same binding.sessionId. Common binding lacks nativeOutcomesVersion/taskId/epoch, so this is session-only and does not exercise durable child receipt verification."
+    },
+    {
+      "file": "workmate/desktop/tests/local-agent.test.ts",
+      "lines": "212-235",
+      "coverage": "Injected program mock and mocked runtime; checks root sessionId=approvalSessionId and full-access denial, not child receipt flow."
+    },
+    {
+      "file": "workmate/desktop/tests/local-programs.test.ts",
+      "lines": "19-30",
+      "coverage": "Single session fixture; no distinct approval/execution session."
+    },
+    {
+      "file": "workmate/desktop/tests/local-workflow.test.ts",
+      "lines": "31-34,58-60",
+      "coverage": "Workflow child is a stub; no native program controller integration."
+    }
+  ],
+  "minimalFix": {
+    "interface": "ProgramInvocation { approvalSessionId: string; executionSessionId: string; taskId: string }",
+    "productionWiring": "approvalSessionId: owner.approvalSessionId; executionSessionId: owner.sessionId; taskId: owner.taskId",
+    "authority": "Use approvalSessionId for root owner/context/grant checks, ApprovedProgram.sessionId lookup, catalog/revocation and trusted root UI authority.",
+    "execution": "Write ProgramReceipt.sessionId=executionSessionId and exact taskId. Status must match executionSessionId+taskId and exact owner. Persist explicit approvalSessionId on receipt (or equivalent unambiguous association) so root UI list/review and scoped termination remain available without lying about execution session.",
+    "retain": [
+      "actor/epoch/tenant/project/workspace/grant revision/permission and root approval exact matching",
+      "executable identity/host manifest checks, structured argv, shell:false, no credential inheritance",
+      "runtime pinned version/hash/profile/owner and startup authorization checks",
+      "receipt UUID/task/session/key/call/status exact checks",
+      "no replay of unknown outcomes, durable begin/finish and cancellation checks"
+    ],
+    "notSufficient": [
+      "Changing production sessionId to child alone makes root approved program unavailable.",
+      "Accepting either root or child receipt session weakens exact execution binding.",
+      "Removing sessionId equality or disabling nativeOutcomesVersion conceals defect."
+    ]
+  },
+  "regressionRecommendation": "Future authorized test must exercise actual production-equivalent adapter + real LocalProgramController + durable LocalCodexSession dispatch with R!=C; approve only on R, invoke list/run/status on C, require actual zero-exit receipt C and outcome succeeded, plus foreign-session/root-labeled receipt rejects, revocation and grant checks. Not run or implemented here."
+}

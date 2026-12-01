@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "reviewer": "r207-final-native-review",
+  "skill": "security-review",
+  "mode": "independent-read-only-static",
+  "verdict": "request_changes_pre_fix",
+  "closure": "pending_lead_post_fix_revalidation",
+  "qualified": true,
+  "sourceChanges": false,
+  "testsRun": false,
+  "services": false,
+  "api": false,
+  "virtualization": false,
+  "commit": false,
+  "leadReportedTests": {
+    "passed": 46,
+    "independentlyExecuted": false
+  },
+  "findings": [
+    {
+      "id": "N207-FINAL-UI-01",
+      "severity": "P2",
+      "blocker": true,
+      "qualification": "source-confirmed-runtime-unexecuted-pre-fix",
+      "locations": [
+        "renderer/src/native-outcome-view.ts:38-42",
+        "renderer/src/native-outcome-view.ts:48-56",
+        "renderer/src/native-outcome-view.ts:63-64",
+        "renderer/src/native-outcome-panel.tsx:24-25"
+      ],
+      "title": "Non-scalar state/kind accepted through String coercion",
+      "example": {
+        "protocol": 1,
+        "state": [
+          "completed"
+        ],
+        "pending": [],
+        "coverage": [],
+        "storageFault": false
+      },
+      "effect": "Invalid envelope becomes ready; array state falls into No pending items reported badge. kind array can evade invalid->unknown.",
+      "notClaimed": [
+        "native ledger completion",
+        "authorization bypass",
+        "automatic replay"
+      ],
+      "reportedToLead": true,
+      "leadAcknowledged": true,
+      "remediation": "strict string enum validation and non-scalar metadata regressions",
+      "closure": "pending lead; not independently rechecked after patch"
+    }
+  ],
+  "checks": {
+    "approvalRootExecutionChild": "qualified-pass-static",
+    "exactCachedReceipt": "qualified-pass-static",
+    "codexExpectedKey": "pass-static",
+    "allChildRootWithdrawal": "qualified-pass-static",
+    "legacyRootRoot": "pass-static",
+    "uiMetadataAllowlist": "qualified-pass-static",
+    "renderTimeScope": "qualified-pass-static",
+    "noRetryClear": "pass-static",
+    "malformedMetadataUnknown": "pre-fix-fail"
+  },
+  "screenshotsRead": [
+    "D:/dev/copypaste/企业agent/analysis/development-207/ui-evidence/outcomes-mobile-dark-fault.png",
+    "D:/dev/copypaste/企业agent/analysis/development-207/ui-evidence/outcomes-wide-expanded.png"
+  ],
+  "limitations": [
+    "46 tests passed is lead report only",
+    "No independent runtime tests",
+    "Screenshots synthetic fixture not real customer Electron E2E",
+    "No expansion to arbitrary power-loss or original-task continuation",
+    "Pre-fix source snapshot; lead authorized minimal repair after finding"
+  ]
+}

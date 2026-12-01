@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "kind": "native-continuation-design",
+  "finding": "NATIVE03",
+  "status": "design-only-unimplemented-unverified",
+  "goalRemainsActive": true,
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "sourceModified": false,
+    "testsRun": false,
+    "servicesRun": false,
+    "apiCalls": false,
+    "virtualization": false,
+    "push": false
+  },
+  "skillsLoaded": [
+    "security-review",
+    "spec-to-code-compliance"
+  ],
+  "recommendation": "A",
+  "alternatives": {
+    "A": {
+      "name": "hold original task repair_pending/needs_input before finish",
+      "reuse": [
+        "clean provider thread/resume",
+        "same task budget reservation",
+        "native ledger protocol1 exact canRepair"
+      ],
+      "new": [
+        "repair checkpoint API",
+        "once-only correction API",
+        "pending execution states",
+        "task-bound checkpoint schema3",
+        "journal schema2",
+        "fenced credential rotation",
+        "bounded pending heartbeat"
+      ],
+      "finishBeforeContinuation": false
+    },
+    "B": {
+      "name": "server-controlled original-task one-new-provider-turn permit",
+      "legalOnly": "permit and original reserved hold established before final finish/settle",
+      "settledTaskRevival": "forbidden",
+      "reuseGenericResume": false,
+      "largerThanA": true
+    }
+  },
+  "invariants": [
+    "native completed is distinct from delivery gate failed",
+    "all unresolved entries exclusively original-task failed/not_performed/repairable/not partial",
+    "no pending unknown coverage gaps storage faults",
+    "same owner epoch tenant project device session workspace grant revision mode",
+    "original reservation reserved and original cumulative budget only",
+    "original lease unexpired and absolute deadline not extended",
+    "original role model skills tools source frozen and currently authorized",
+    "one explicit correction turn per task; no automatic loop",
+    "exact repairOf only; no ledger erasure or taskId weakening",
+    "stop/send/correction serialized locally and server fenced/CAS",
+    "settled/finished/reconciling tasks cannot receive paid continuation",
+    "new work never clears historical failure"
+  ],
+  "changes": [
+    {
+      "path": "workmate/desktop/src/local-agent.ts",
+      "lines": [
+        50,
+        85,
+        129,
+        133,
+        832,
+        892,
+        1375,
+        1444,
+        1766,
+        1788
+      ],
+      "action": "preserve operation before final settling, new correction phase/actions"
+    },
+    {
+      "path": "workmate/desktop/src/local-codex.ts",
+      "lines": [
+        66,
+        87,
+        303,
+        334,
+        870,
+        900,
+        905,
+        935
+      ],
+      "action": "raw native status separate from gate; task-bound checkpoint schema3"
+    },
+    {
+      "path": "workmate/desktop/src/local-startup.ts",
+      "lines": [
+        129,
+        203
+      ],
+      "action": "retain v1 single-admission; separate thin correction coordinator"
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        368,
+        441,
+        580,
+        619,
+        1082,
+        1120,
+        1154,
+        1230,
+        1417,
+        1484
+      ],
+      "action": "pending heartbeat/finish/timeout with same authority and budget"
+    },
+    {
+      "path": "workmate/backend/src/desktop-startup-recovery.ts",
+      "lines": [
+        163,
+        181
+      ],
+      "action": "do not reset existing turn key; separate correction admission"
+    },
+    {
+      "path": "workmate/backend/migrations/133-desktop-startup-recovery.sql",
+      "lines": [
+        48,
+        76,
+        98,
+        122
+      ],
+      "action": "unchanged immutable zero-admission guard"
+    },
+    {
+      "path": "workmate/backend/src/paid-task-inputs.ts",
+      "lines": [
+        175,
+        306
+      ],
+      "action": "borrow measured hold checks only, not cloud queue/consume path"
+    },
+    {
+      "path": "workmate/backend/src/task-control.ts",
+      "lines": [
+        110,
+        151
+      ],
+      "action": "generic resume explicitly rejects desktop"
+    },
+    {
+      "path": "workmate/backend/src/schema-compatibility.ts",
+      "lines": [
+        5,
+        29
+      ],
+      "action": "167 to next migration version after verifying allocation"
+    }
+  ],
+  "proposedMigration": "workmate/backend/migrations/168-desktop-repair-continuation.sql (proposed; verify free number before implementation)",
+  "tests": {
+    "executed": false,
+    "cases": [
+      "C01 exact original-task successful correction",
+      "C02 raw failed unknown partial coverage rejects",
+      "C03 all owner/scope/ref/grant mismatches",
+      "C04 send/correction/stop races",
+      "C05 original cumulative budget/no reserve/settled denial",
+      "C06 lease deadline revocation source withdrawal",
+      "C07 one continuation no replay/loop",
+      "C08 crash and lost ACK",
+      "C09 checkpoint version/status/contract",
+      "C10 end task then independent work retains old failure",
+      "C11 SQL/RLS/immutable authority",
+      "C12 old client and unsupported orchestration fail closed"
+    ]
+  },
+  "migration": {
+    "historicalSettledBackfill": false,
+    "legacyReadyCorrection": false,
+    "featureGate": "desktop-repair-continuation-v1",
+    "journal": {
+      "from": 1,
+      "to": 2
+    },
+    "nativeCheckpoint": {
+      "from": 2,
+      "to": 3
+    },
+    "ledgerProtocol": 1,
+    "rollback": "disable new admission; drain or close pending safely; no destructive down migration"
+  },
+  "limitations": [
+    "static single finding design only",
+    "no complete spec workflow dispatched due delegated depth and narrow scope",
+    "backend has no located currentTaskTurn symbol; actual currentTurn and paid checkpoints inspected",
+    "standalone root only first release; no full UI or runtime framework extension"
+  ]
+}

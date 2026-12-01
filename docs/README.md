@@ -1,3 +1,9 @@
+<!-- development-round-207 -->
+
+207：工作流持久公平巡检与角色版本冻结、真实空识别字幕、音频语言协议一致、本机程序双身份和持久未解项核对。426项限定检查与六端构建通过；NATIVE03原任务修正接续、固定内核原件和完整需求收敛仍开放。
+
+[207 evidence / 证据](quality/development-round-207/README.md) · [Remaining work / 未闭合开发范围](quality/development-round-207/remaining-work.md) · [Implementation / 实现](development/207-development-gap-closure.md)
+
 <!-- development-round-206 -->
 
 206轮：补齐本机逐调用持久结果、音频付费前准入、可重建102条当前范围及独立目录原生构建入口。保留全部外部/专业/生产开放边界；源码候选与验证范围单独记录，不冒充205重新发版。

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "candidate": "r207-media-empty-transcription",
+  "reviewer": "r207-empty-audio-refuter",
+  "backend_revision": "ab3f59e7",
+  "review_mode": "independent_static_read_only",
+  "verdict": "qualified",
+  "disposition": "needs_decision",
+  "summary": "Current code accepts timestamps:true provider JSON {text:'',segments:[]}, marks the original job completed with confirmed positive input-duration tariff, retains raw_response/transcript, omits SRT/VTT, then company delivery checks fail. That path is statically confirmed. Neither REQ-021 nor 84/205 explicitly promises no-speech success; whether a completed empty recognition must deliver empty subtitles or be a defined business non-delivery remains a product/contract decision. Do not report a mandatory new no-speech feature as an already specified requirement.",
+  "scope": {
+    "writes": [
+      "analysis/development-207/empty-audio-refutation.json",
+      "analysis/development-207/empty-audio-refutation.md"
+    ],
+    "prohibited_actions_performed": false,
+    "tests_executed": false,
+    "services_or_apis_called": false,
+    "virtualization_used": false,
+    "browser_used": false,
+    "source_modified": false
+  },
+  "preconditions": [
+    "Authorized real WAV/MP3 source with positive validated duration, current task/lease/permissions and verified verbose_json capability",
+    "Company audio_produce timestamps:true proposal independently confirmed by original customer under original budget",
+    "Provider returns successful bounded complete application/json with text empty and segments empty; normal storage and authority checks remain available"
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "workmate/backend/src/audio-production-model.ts",
+      "lines": "33-37,85-105",
+      "fact": "Company input requires timestamps:true. Parser rejects missing segments or nonempty text without segments, but accepts actual empty text plus empty array; returns cues:[] and provider timing provenance. This is an empty provider report, not independent proof of silent audio."
+    },
+    {
+      "id": "E02",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": "743-761",
+      "fact": "Both cloud and desktop company tools use prepareTool -> execute -> assertDeliveredToolResult. No alternate no-speech return branch."
+    },
+    {
+      "id": "E03",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": "145-161,194-216,245-291,303-308",
+      "fact": "Valid source duration determines quoted units. Valid parsed response commits completed/usage_known/billable_units=quoted_units before artifact transaction. Raw JSON and normalized transcript are saved, SRT/VTT only for nonempty cues, then delivery_state becomes available."
+    },
+    {
+      "id": "E04",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": "166-180,336-347",
+      "fact": "Metadata reports confirmed_company_tariff and only current available actual bound assets; preview integrity-checks bytes and digest and JSON-parses real stored transcript. No fabricated names or prose counts as assets."
+    },
+    {
+      "id": "E05",
+      "path": "workmate/backend/src/tool-outcome-ledger.ts",
+      "lines": "48-60,73-85,97-117",
+      "fact": "Transcription success requires transcript+srt+vtt. Missing two formats throws TOOL_DELIVERY_UNCONFIRMED; feedback is unverified/not-correctable. Same-tool retry/correction cannot clear that original pending outcome."
+    },
+    {
+      "id": "E06",
+      "path": "workmate/backend/src/runtime.ts",
+      "lines": "479-515,684-685,714-723",
+      "fact": "Cloud catches delivery failure and records runtime.tool.failed with original call identity, then native-completed turn becomes failed/TOOL_DELIVERY_INCOMPLETE when an unresolved delivery exists."
+    },
+    {
+      "id": "E07",
+      "path": "workmate/backend/src/worker.ts",
+      "lines": "731-735,919-924,1057-1074",
+      "fact": "Next turns load persistent pending outcomes. Final success checks durable outcomes; immutable measured cost is still settled on task failure."
+    },
+    {
+      "id": "E08",
+      "path": "workmate/backend/migrations/166-call-scoped-tool-outcomes.sql",
+      "lines": "3-23,41-75",
+      "fact": "RLS-protected durable outcomes retain unverified operations; linked recovery only accepts explicitly not-performed correctable failures."
+    },
+    {
+      "id": "E09",
+      "path": "workmate/desktop/src/company-tool-delivery.ts",
+      "lines": "3-11",
+      "fact": "Desktop independently checks the same actual triplet and confirmed usage; it cannot rescue this result as tool completion."
+    },
+    {
+      "id": "E10",
+      "path": "workmate/backend/migrations/101-internal-audio-production.sql",
+      "lines": "21-30,38-45,53-76",
+      "fact": "Positive input milliseconds/rate give positive company tariff; original response bytes are nonzero JSON, even with empty recognized text. Artifact binding preserves exact task/job/privacy/revision."
+    },
+    {
+      "id": "E11",
+      "path": "workmate/backend/migrations/122-audio-evidence-accounting.sql",
+      "lines": "192-201",
+      "fact": "Current accounting wrapper sums known actual cost from accounted_audio_jobs into original task receipt; missing SRT/VTT is not a zero-cost exemption."
+    },
+    {
+      "id": "E12",
+      "path": "workmate/backend/src/audio-production-model.ts",
+      "lines": "107-114",
+      "fact": "Existing serializer with empty cue list deterministically yields empty-string SRT and header-only WEBVTT\\n\\n. No fake cue/timestamp is needed; normative consumer acceptance of empty SRT was not established by this static review."
+    },
+    {
+      "id": "E13",
+      "path": "workmate/backend/src/storage.ts",
+      "lines": "45-61,310-317,438-454",
+      "fact": "Internal saveAsset hashes/saves actual Buffer, including zero-length bytes, then creates version. It does not use the positive-size upload-session path."
+    },
+    {
+      "id": "E14",
+      "path": "workmate/backend/migrations/001-foundation.sql",
+      "lines": "69-73",
+      "fact": "asset_versions bytes>=0 allows a zero-byte artifact."
+    },
+    {
+      "id": "E15",
+      "path": "workmate/backend/migrations/058-enterprise-seat-and-storage-quotas.sql",
+      "lines": "100-106",
+      "fact": "Internal quota guard rejects negative/null, not zero bytes."
+    },
+    {
+      "id": "E16",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": "143",
+      "fact": "REQ-021 requires internal audio, authorized source/language/timing/result versions; it does not specify no-speech success or refund."
+    },
+    {
+      "id": "E17",
+      "path": "workmate/main/docs/technical/84-internal-audio-production.md",
+      "lines": "11,19-27,59,63,69-73",
+      "fact": "84 preserves actual original/normalized outputs and real timing, prohibits invented timestamps, prices input duration, and permits legacy text-only output. It contains no explicit no-speech completion contract."
+    },
+    {
+      "id": "E18",
+      "path": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+      "lines": "5-11,13-17",
+      "fact": "205 requires transcript and both subtitles to count as transcription success and preserves unresolved outputs/costs. It does not state every protocol-valid empty result must count as business success."
+    },
+    {
+      "id": "E19",
+      "path": "workmate/backend/tests/audio-production.test.ts",
+      "lines": "320-350",
+      "fact": "Existing empty-cue test is timestamps:false with nonempty text; legacy API success omits timed formats deliberately. It is not empty/no-speech timestamps:true coverage."
+    },
+    {
+      "id": "E20",
+      "path": "workmate/backend/tests/audio-tool-schema-206-v1.test.ts",
+      "lines": "77-84",
+      "fact": "Confirms legacy lower-level text-only behavior is separate from company tool; missing segments for nonempty text correctly throws."
+    },
+    {
+      "id": "E21",
+      "path": "workmate/backend/tests/audio-tool-admission-206-v1.test.ts",
+      "lines": "169-224",
+      "fact": "Tests independent confirmation, nonempty actual timed triplet, missing segment uncertainty, and completed paid-but-blocked delivery. Last test is a counterexample to any claim that paid-but-not-delivered is inherently prohibited."
+    }
+  ],
+  "refutations": [
+    {
+      "claim": "Admission already rejects this empty result",
+      "result": "refuted",
+      "because": "Admission sees request/capability, not provider future recognition; parser explicitly allows empty text/empty array."
+    },
+    {
+      "claim": "Zero-byte storage prevents truthful empty subtitle delivery",
+      "result": "refuted at internal storage/schema layer",
+      "because": "Actual Buffer/SHA/version path supports zero; public upload positive-size constraints are not used. Downstream empty-SRT compatibility remains unverified."
+    },
+    {
+      "claim": "Existing empty transcription tests prove timestamps:true no-speech completion",
+      "result": "refuted",
+      "because": "Read tests use nonempty text and timestamps:false, or nonempty text with missing segments. Focused test search found no empty-text + empty-segments case."
+    },
+    {
+      "claim": "Failing a paid job always violates 84/205",
+      "result": "refuted",
+      "because": "84 preserves occurred costs after dispatch and 205 forbids failed/blocked jobs counting as success. Existing 206 blocked-delivery test expects positive known charge with tool failure."
+    },
+    {
+      "claim": "No-speech success is a bounded existing promise",
+      "result": "undecidable",
+      "because": "No explicit no-speech rule in REQ-021, 84, 205 or company tool schema/description; 205 defines the success gate, not universal success for every recognized-empty input."
+    }
+  ],
+  "minimal_options": [
+    {
+      "option": "Preserve current successful-transcription triplet contract",
+      "requires": "Decision that provider-confirmed empty recognition is completed transcription",
+      "change": "For timestamps:true and a validated authoritative empty text/empty segment response, write real empty-cue SRT and header-only VTT plus normalized JSON/raw JSON, retain provenance and known fees. Narrow artifact emission change; do not globally emit empty timed files for timestamps:false. Verify empty-SRT download/consumer support and exact revision in later authorized tests. Do not change triplet gate."
+    },
+    {
+      "option": "Explicit no-speech terminal business result",
+      "requires": "Approved contract clarification/amendment",
+      "change": "Keep exact raw/normalized empty recognition and known charge. Define typed original-job no_speech result and an explicit terminal business non-delivery/decision outcome (or carefully scoped exception if contract approves), distinct from transport unknown/not-performed. Do not silently mark triplet delivery success or auto-retry/refund. Reflect meaning in company runtime/Desktop/ledger/UI and docs rather than remove success gate."
+    }
+  ],
+  "conclusion": "qualified / needs_decision: deterministic integration edge confirmed; mandatory silent-audio success, severity and chosen remedy require explicit bounded policy. Safe failure itself is allowed. Current generic unverified failure is not a defined no-speech business result. No runtime reproduction or live provider legality claim.",
+  "searches": [
+    "Backend source: parseAudioTranscription, cues.length, audio_produce, assertDeliveredToolResult, task_tool_outcomes",
+    "Audio tests: timestamps, segments, empty, no speech, no_speech, text-empty; inspected 84 original tests and 206 admission/schema tests",
+    "Central Markdown docs: 无语音, 无声, 空转写, 空转录, no.speech, empty transcript; no audio-specific no-speech contract found (unrelated silent video docs excluded)"
+  ]
+}

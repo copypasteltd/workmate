@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "reviewer": "r207-fairness-refuter",
+  "root": "D:/dev/copypaste/企业agent",
+  "completed_at": "2026-12-01T12:09:38.446Z",
+  "mode": "independent_read_only_static_refutation",
+  "skill": "spec-to-code-compliance",
+  "scope": {
+    "source_changes": false,
+    "tests_run": false,
+    "services_started": false,
+    "production_api_calls": false,
+    "browser_used": false,
+    "virtualization_used": false,
+    "exclusive_outputs": [
+      "analysis/development-207/fairness-refutation.json",
+      "analysis/development-207/fairness-refutation.md"
+    ],
+    "source_observation": "Line references are as read during this review, before any concurrent lead implementation; not an atomic repository snapshot or runtime observation."
+  },
+  "verdict": "qualified",
+  "findings": [
+    {
+      "id": "TRACE01",
+      "verdict": "qualified",
+      "summary": "Both private and shared cloud workflow scanners have a confirmed head-of-line starvation mechanism. The unconditional claim that new run21 will never start is overbroad: it depends on the first 20 remaining running and valid, and private origin expiry/revocation can remove them. No runtime reproduction was performed.",
+      "mechanism_confirmed": true,
+      "evidence": [
+        {
+          "file": "workmate/backend/src/worker.ts",
+          "lines": "217-243,405-443",
+          "fact": "start installs a 1000ms dispatch timer; dispatch has an in-instance guard; maintenance explicitly calls advanceWorkflows, awaiting it. This is the production source path, not test-only code."
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "lines": "905-925,958-973",
+          "fact": "Calls private scanner first, then separately selects global shared cloud running rows ORDER BY created_at LIMIT 20; per-ID FOR UPDATE SKIP LOCKED is applied only after the candidate set. Waiting children directly return with run still running."
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "lines": "881-896,923-939,1086-1089",
+          "fact": "Global private cloud running pool ORDER BY created_at LIMIT 20; per-ID tenant/actor transaction SKIP LOCKED; queued/running/paused/needs_input/awaiting_approval child returns without mutating run."
+        },
+        {
+          "file": "workmate/backend/migrations/001-foundation.sql",
+          "lines": "147-152",
+          "fact": "workflow_runs.created_at defaults now; no updated_at column in base run schema. Read advancement writes do not rotate created_at. State includes running/awaiting_approval, but no workflow paused state."
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "lines": "204-258,782-839,640-673,910-920,1091-1107",
+          "fact": "Private request freezes version/hashes and starts awaiting_approval. Human action sets running/authorized_at. Each scan validates succeeded, active, unexpired origin, project, fixed definition and role availability. Exceptions can fail the run. Therefore private indefinite starvation is conditional, not proved unconditionally."
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "lines": "451-491,939-955,997-1002",
+          "fact": "Shared manual API inserts independent running run without global active-run count. Scanning still requires project write and active published workflow. Workflow-level approval sets state awaiting_approval and is excluded from scanner; do not confuse it with child awaiting_approval."
+        },
+        {
+          "file": "workmate/backend/src/plans.ts",
+          "lines": "72-125",
+          "fact": "Task quota serializes tenant+user and counts their queued/paused/awaiting_approval/needs_input plus execution-slot tasks. It is not a global workflow-run cap; distinct users/tenants allow 20 waiting children."
+        },
+        {
+          "file": "workmate/backend/migrations/029-execution-capacity.sql",
+          "lines": "18-28,36-76",
+          "fact": "Default platform execution slots=10 and tenant=2 apply to admitted running task execution, not all running workflow runs or paused children."
+        },
+        {
+          "file": "workmate/backend/migrations/162-terminated-desktop-execution-capacity.sql",
+          "lines": "5-25,31-35",
+          "fact": "Current capacity predicate counts non-reconciling rows only when status running and attempt>0. Paused/needs_input children do not occupy platform execution slots."
+        },
+        {
+          "file": "workmate/backend/src/task-control.ts",
+          "lines": "56-81,110-162",
+          "fact": "Authorized cloud queued task can pause before first model turn; running task can request measured pause. No cloud-workflow child exclusion in the read control path."
+        },
+        {
+          "file": "workmate/backend/src/task-pause.ts",
+          "lines": "19-41",
+          "fact": "Valid measured cloud checkpoint writes child status paused, releases lease, and retains task."
+        },
+        {
+          "file": "workmate/backend/src/paid-task-inputs.ts",
+          "lines": "272-302",
+          "fact": "Measured request_input checkpoint writes needs_input. This is a legal wait, not a fabricated status."
+        },
+        {
+          "file": "workmate/backend/src/worker.ts",
+          "lines": "1057-1095",
+          "fact": "Finish records task terminal status, settles, emits events and saves conversation result; no workflow-run advancement in this block."
+        },
+        {
+          "file": "workmate/backend/migrations/105-private-cloud-workflows.sql",
+          "lines": "108-138",
+          "fact": "Private child binding is immutable and restricted by run/cursor/role/budget. Run failure/cancel/content stop propagates cancellation to children, not a child-done advancement callback."
+        },
+        {
+          "file": "workmate/backend/src/db.ts",
+          "lines": "24-62",
+          "fact": "db.control.query candidate scan is outside the later per-run app transaction. db.tx BEGIN establishes tenant/actor local settings, commits or rolls back and releases connection."
+        },
+        {
+          "file": "workmate/backend/src/retention.ts",
+          "lines": "92-118",
+          "fact": "Read retention list deletes expired terminal tasks, not paused/needs_input tasks and not workflow_runs directly. Private origin retention remains a separate gate."
+        },
+        {
+          "file": "workmate/docs/docs/requirements/02-nonfunctional-and-service-levels.md",
+          "lines": "21",
+          "fact": "Design calls for no permanent starvation between enterprises; this review is not NFR load acceptance."
+        },
+        {
+          "file": "workmate/docs/docs/technical/23-execution-capacity-and-fair-dispatch.md",
+          "lines": "7-9,28-36",
+          "fact": "Document distinguishes held-task quota from platform execution slots; existing outbox interleaving starts only after a child has been queued and cannot create run21 child."
+        }
+      ],
+      "reachability": [
+        "Use at least 20 distinct tenant/user quota scopes, or an explicitly authorized larger per-user plan; sufficient wallet budget; active published workflows/roles and valid authorization.",
+        "Create/approve each of first 20 runs, let its first codex child enqueue, then pause the queued child via legal control, or obtain a measured needs_input checkpoint. Sequential accumulation does not require 20 simultaneous executions.",
+        "Only after all first20 have an active waiting child, create/approve run21 with a codex step and no child; ensure it would otherwise pass gates and has quota/funds.",
+        "Each completed scan returns same earlier20; each child branch returns before enqueue. created_at is not rotated. Repeating the same valid DB state repeats the same result. This is a static fixed-point argument, not an executed trace."
+      ],
+      "refutations_considered": [
+        {
+          "claim": "LIMIT 20 is a batch size, enough by itself to prove bug",
+          "result": "rejected",
+          "reason": "Bug needs a persistent first20 eligible set, legal waits, no effective global cap or bypass, and otherwise admissible run21."
+        },
+        {
+          "claim": "Global 10 execution slots prevent 20 blockers",
+          "result": "refuted",
+          "reason": "Capacity counts execution-slot tasks, not paused children or workflow runs; task quota is tenant+user, not global."
+        },
+        {
+          "claim": "SKIP LOCKED lets other workers reach21",
+          "result": "refuted_for_current_shape",
+          "reason": "Candidates already limited to20. Each worker sees the same pool; per-ID skip does not backfill with21. Lock release preserves set order."
+        },
+        {
+          "claim": "Worker child-done hook/outbox fairness advances21",
+          "result": "not_supported_in_read_scope",
+          "reason": "backend/src searches for onChildDone/onChild/childDone returned none. Read worker finish and workflow child-binding trigger do not advance a run; outbox cannot dispatch a nonexistent child."
+        },
+        {
+          "claim": "Private run21 never starts under all futures",
+          "result": "qualified",
+          "reason": "A blocker completion, cancel, auth/definition/role change or origin expiry can remove earlier running candidates. Human approval steps also leave running set. No unconditional forever claim or fixed seconds bound."
+        }
+      ],
+      "boundaries": [
+        "Private and shared pools are separate; 20 private blockers do not by themselves occupy shared batch slots. A hung private operation could delay later shared maintenance, a different issue not asserted here.",
+        "Workflow-level awaiting_approval is not a blocker because selection filters running. The blocker here is run running + active child waiting.",
+        "Existing source scan does not promise deterministic order for equal created_at; choose strictly earlier timestamps for counterexample. A fix must add id tie-breaker and preserve DB timestamp precision.",
+        "Could not infer absence of every future trigger; query/line evidence is limited to current repository source read. No deployment/process behavior observed.",
+        "No runtime latency, billing safety, test pass, migration success or SLO guarantee is claimed."
+      ],
+      "minimal_fix_review": {
+        "preferred": "Durable control-only maintenance metadata keyed by workflow_run id with checked_at; select from each private/shared running cloud pool in a short control transaction, ORDER BY checked_at ASC NULLS FIRST, run.created_at,run.id FOR UPDATE OF run SKIP LOCKED LIMIT20; upsert checked_at and commit; then keep original tenant/actor per-run transaction and all rechecks.",
+        "verdict": "qualified_static_design_sufficient_for_finite_backlog",
+        "constraints": [
+          "Keep private/shared independent budgets. Do not mutate business created_at/revision or interpret checked_at as customer progress.",
+          "Retain all running rows including waiting children so current auth/source/definition/retention checks still happen.",
+          "Commit claim only after metadata write; failed claim rolls back both. SKIP LOCKED must be in the global limited selection to permit actual backfill.",
+          "Duplicate ID possible after claim commit before business processing is not a true execution lease. Keep original run lock, immutable cursor binding and child uniqueness/idempotency protections.",
+          "Order needs deterministic id tie-breaker; timestamp should originate from PostgreSQL and remain precise.",
+          "Null-first prioritization is enough for finite backlog, not full tenant-weighted fairness or continuous-overload SLO. An unlimited stream of never-checked new rows can postpone previously checked work; bound new admission or alternate lanes if that stronger guarantee is required.",
+          "Control-only table permissions; preserve RLS/private actor handling of business execution. New forward migration only, do not modify historical migrations.",
+          "Claim-before-processing crash delays service until another sweep; durable metadata is inspection metadata, not proof the business run advanced.",
+          "WeakMap keyset alternative fixes stable-instance finite-pool stall but loses position on restart and is not durable global progress. Durable table better fits restart evidence; neither design is runtime verified here."
+        ],
+        "required_tests_not_run": [
+          "Private and shared: 20 legal paused/needs_input children + otherwise admissible run21; child of21 queued within bounded completed sweeps; no duplicate reservation/child.",
+          "Both same created_at and microsecond-separated rows; id tie-break; >40 run sweep/wrap; concurrent run insertion/removal.",
+          "Two workers/Database instances, locked oldest rows, skip/backfill21, commit-before-business overlap; no lost scan metadata or duplicate billing.",
+          "Worker/process restart preserves metadata and reaches beyond20; crash after claim eventually rechecks; no starvation under the claimed finite-load envelope.",
+          "Waiting run auth/source/role/definition/retention revocation still fails/cancels as before; reconciling child is not replayed; user approval remains explicit.",
+          "Private/shared separation and tenant/actor RLS; app/queue roles cannot read/write maintenance table; no private data leakage.",
+          "Migration166->167 fresh and existing database; metadata schema change only; business created_at/revision and immutable historical rows unchanged.",
+          "Continuous-new-run pressure if stronger recurring fairness is claimed; null-first must not be presented as proof of overload fairness."
+        ]
+      }
+    },
+    {
+      "id": "TRACE02",
+      "verdict": "confirmed",
+      "evidence_basis": "static_conditional_execution_proof_only",
+      "summary": "Shared manual workflow run freezes JSON definition but omits workflow_version and role_hashes. Later child steps resolve current installed role when hash absent, so accepting a run does not freeze all child versions.",
+      "evidence": [
+        {
+          "file": "workmate/docs/docs/requirements/01-srs.md",
+          "lines": "154",
+          "fact": "REQ-032 requires each workflow run to freeze version, including versioned steps/tool scope."
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "lines": "451-491",
+          "fact": "Manual run insert copies only tenant/project/workflow/creator/auth/definition, not workflow_version/role_hashes."
+        },
+        {
+          "file": "workmate/backend/migrations/009-workflow-schedules.sql",
+          "lines": "38-39",
+          "fact": "workflow_version nullable; role_hashes NOT NULL DEFAULT '{}'."
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "lines": "988-1002,1050-1083",
+          "fact": "After approval step, role lookup, enabled checks, comparison and enqueue use r.role_hashes[s.role_key]. Missing map entry means undefined; mismatch branch is guarded by truthiness of hash."
+        },
+        {
+          "file": "workmate/backend/src/catalog.ts",
+          "lines": "651-675",
+          "fact": "Absent hash selects installed default assistant/current role. Supplied old hash instead selects matching historicalRoles or explicitly errors ROLE_VERSION_CHANGED."
+        },
+        {
+          "file": "workmate/backend/src/task-service.ts",
+          "lines": "193-204,267-276",
+          "fact": "enqueueTask resolves role from options hash if present, otherwise current, and freezes digest only at individual child creation."
+        },
+        {
+          "file": "workmate/backend/src/schedules.ts",
+          "lines": "98-131,823-836",
+          "fact": "Scheduled shared runs explicitly freeze role hash map and workflow version."
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "lines": "211-255",
+          "fact": "Private requests explicitly freeze version and role map; not this missing-snapshot path."
+        }
+      ],
+      "reachability": [
+        "Run definition has codex(A), approval, codex(A); create manual run and advance first child under installed role version A.",
+        "Finish first child and reach workflow-level awaiting_approval; upgrade/restart worker with same role key version B current (A may remain historical).",
+        "Human approves next step using normal decision; run keeps empty role map; later child resolves B. Fixed definition/prompt/budget do not prevent role/skill/tool version drift."
+      ],
+      "counterevidence": [
+        "Already enqueued child freezes tasks.role_hash, so that child does not drift. This does not freeze later children at workflow-run creation.",
+        "Catalog is loaded in memory; no claim that an unchanged long-lived process hot-mutates role automatically. Deployment/restart between steps suffices.",
+        "Role-disabled/availability/auth checks may stop a specific run; choose both retained versions enabled and admissible. No escalation beyond valid permissions is asserted.",
+        "A run containing no codex step has no role-hash drift consequence; definition copy itself is frozen."
+      ],
+      "minimal_fix": "At the same manual-run creation transaction/read of published workflow, parse definition, capture w.version and digest(catalog.role) for every codex role, validate exact boundSkills/enabled versions, then INSERT definition/workflow_version/role_hashes together. Preserve run execution-time auth/availability/plan checks. Do not silently backfill legacy empty-hash runs with current role and call that historical freezing; define legacy stop/review policy.",
+      "required_tests_not_run": [
+        "Manual run snapshot fields written atomically and stable on idempotent replay.",
+        "Run accepted under role A; catalog B current before first child and between approval-separated children; child uses A or fails explicitly if A unavailable, never silently B.",
+        "assistant special case, historical role retained, bound skill hash changes, missing historical package, disabled role, role permission/plan revocation.",
+        "No-codex run and duplicate role keys; source definition/version concurrency; scheduled/private behavior unchanged."
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "path": "workmate/backend/src",
+      "patterns": [
+        "advanceWorkflows|onChildDone|on.*Child.*Done",
+        "onChildDone|childDone|ChildDone",
+        "onChild|child.*done|child.*Done"
+      ],
+      "results": "Only business export plus worker invocation/imports for advance; no named child-done callback found."
+    },
+    {
+      "path": "workmate/backend/migrations",
+      "patterns": [
+        "workflow_runs|CREATE TABLE workflows",
+        "workflow_runs.*created_at|workflow_runs.*updated_at|UPDATE workflow_runs|CREATE.*TRIGGER.*workflow",
+        "task_occupies_execution_slot|claim_execution_capacity"
+      ],
+      "results": "Read relevant base, content/RLS, schedules, private child binding and current execution-slot predicate; no global run cardinality constraint in these inspected paths."
+    },
+    {
+      "path": "workmate/backend/src",
+      "patterns": [
+        "max.*(active|running)|concurrency|TASK_LIMIT|ACTIVE.*LIMIT|WORKFLOW.*LIMIT",
+        "UPDATE tasks SET status='paused'|SET status='needs_input'|status='awaiting_approval'"
+      ],
+      "results": "Located tenant+user plan quota, worker execution capacity, legal pause/checkpoint state writers."
+    }
+  ],
+  "limitations": [
+    "No test, code build, service startup, shell script, browser or production API was run.",
+    "An initial whole-workmate grep timed out because tree includes dependencies; narrowed to backend/src and migrations. File reads preceding timeout completed.",
+    "Lookup of guessed delegation.ts/task-state.ts paths failed; not used as evidence of absence. Actual task-control/task-pause/task-service/worker paths were located and read.",
+    "Rapid TRACE02 add-on scoped to manual shared insert/current-role lookup, not a whole workflow contracts audit."
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "workmate.development-review.v1",
+  "name": "trace",
+  "round": 207,
+  "root": "D:/dev/copypaste/企业agent/",
+  "method": "只读spec-to-code跟调；不运行服务、测试、业务/模型API，不用虚拟化/生产数据，不改源码、不提交推送；仅独占这两个analysis产物。",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "security-review",
+    "audit-context-building",
+    "fp-check"
+  ],
+  "heads_verified": {
+    "main": "304d309fd4d8da8b59ffa369ab2b1300d68a3782",
+    "backend": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+    "web": "3832132b26af39e81651a86022230b5369bd5456",
+    "admin": "c1f9b106a9dd4222eb9e36b6d1d3a860480e239a",
+    "desktop": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+    "extension": "adda54512a66f91bc754242cfabc27795ea9c119",
+    "delivery": "f897e6acace95343bf0567c0976bece65715c33d",
+    "docs": "304d309fd4d8da8b59ffa369ab2b1300d68a3782"
+  },
+  "heads_source": "analysis/development-206/remote-heads-final.txt",
+  "first_alert": "TRACE-01已在首个10分钟内以agent消息通知lead；当时没有动态复现证据，明确只读静态候选。",
+  "counts": {
+    "qualified_product_candidates": 2,
+    "unverified_product_candidates": 0,
+    "development_rebuild_gaps": 1,
+    "absent_verdicts": 0
+  },
+  "findings": [
+    {
+      "id": "TRACE-01",
+      "title": "全局固定最早20个running工作流可被等待子任务占满，后续合法run无推进",
+      "kind": "product-development-gap",
+      "verdict": "partial",
+      "status": "independently-qualified-static-confirmation",
+      "severity": "high-availability / bounded P1 fix candidate",
+      "mandatory_basis": "已确认REQ-008、REQ-009、REQ-032、REQ-033；不是把完整验收open推定为缺码。",
+      "requirements": [
+        {
+          "file": "workmate/main/docs/requirements/01-srs.md",
+          "start_line": 130,
+          "end_line": 131,
+          "note": "接受任务仍执行、取消/暂停与恢复边界"
+        },
+        {
+          "file": "workmate/main/docs/requirements/01-srs.md",
+          "start_line": 154,
+          "end_line": 155,
+          "note": "流程可复用及定时/事件触发执行"
+        },
+        {
+          "file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.md",
+          "start_line": 288,
+          "end_line": 320,
+          "note": "confirmed_scope=true，DEV-01仅有界工程闭合，full保留"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/backend/src/worker.ts",
+          "start_line": 231,
+          "end_line": 243,
+          "note": "每秒dispatch；进程内dispatching只防重叠，不轮转候选"
+        },
+        {
+          "file": "workmate/backend/src/worker.ts",
+          "start_line": 405,
+          "end_line": 443,
+          "note": "真实maintenance调用advanceWorkflows"
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "start_line": 451,
+          "end_line": 491,
+          "note": "shared手动run在当前授权下创建running工作流"
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "start_line": 905,
+          "end_line": 973,
+          "note": "shared池全局ORDER BY created_at LIMIT20；waiting子状态return且不改候选资格"
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "start_line": 974,
+          "end_line": 1002,
+          "note": "terminal child需finalize、approval与完成状态都在同一推进入口"
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "start_line": 881,
+          "end_line": 939,
+          "note": "private池同型全局LIMIT20，waiting子任务return"
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "start_line": 640,
+          "end_line": 673,
+          "note": "private origin须仍成功/有效/未过期/有权，故不是无条件永久"
+        },
+        {
+          "file": "workmate/backend/src/tasks.ts",
+          "start_line": 231,
+          "end_line": 282,
+          "note": "用户可经当前项目权限和版本检查暂停任务"
+        },
+        {
+          "file": "workmate/backend/src/task-control.ts",
+          "start_line": 116,
+          "end_line": 162,
+          "note": "queued可转paused，running可请求已计量完成轮次暂停"
+        },
+        {
+          "file": "workmate/backend/src/paid-task-inputs.ts",
+          "start_line": 295,
+          "end_line": 302,
+          "note": "合法needs_input状态，无需人为改库"
+        },
+        {
+          "file": "workmate/backend/src/plans.ts",
+          "start_line": 114,
+          "end_line": 125,
+          "note": "上限按tenant+user，不是全局20个workflow上限"
+        },
+        {
+          "file": "workmate/backend/src/schedules.ts",
+          "start_line": 821,
+          "end_line": 837,
+          "note": "自动触发生成shared run进入同一池"
+        },
+        {
+          "file": "workmate/backend/src/cloud-schedules.ts",
+          "start_line": 1063,
+          "end_line": 1095,
+          "note": "private自动触发生成固定run进入同一池"
+        }
+      ],
+      "call_path": [
+        "Worker.start -> 1s dispatch -> maintenance(workflows) -> advanceWorkflows -> advanceCloudWorkflows(private池)",
+        "advanceWorkflows -> shared candidates LIMIT20 -> db.tx -> run FOR UPDATE SKIP LOCKED -> projectAccess -> workflow active/published -> waiting child return",
+        "advanceCloudWorkflows -> private candidates LIMIT20 -> run FOR UPDATE SKIP LOCKED -> runInputs + validate -> waiting child return"
+      ],
+      "potential_break_sequence": [
+        "用合法多用户/多企业创建20个较早shared（或private）run，各run已有一个active child。无需越权，无需全局高并发20个模型请求。",
+        "在已计量边界暂停child，或由合法缺输入流程得到needs_input；父run仍state=running，created_at不变。",
+        "另一个有权用户创建第21个run（可由定时/事件正常生成）。",
+        "每次maintenance固定取最早20项，逐项合法return；第21项不被锁、不建首child、不finalize其terminal child，持续无推进。",
+        "shared阻塞在这些前项不退出running期间持续；private另受origin保留期限和权限有效性限制，失效后前项可被取消并让位，因此不得笼统称无条件永久饿死。"
+      ],
+      "proof": "源码状态归纳：令S为最早20项；在其所有child均waiting且权限/来源持续有效时，一轮处理不改变S中任一run的state/created_at，故下一轮候选仍为S。LIMIT外run始终没有推进机会。此为只读静态证明与可执行回归设计，未运行复现。",
+      "searched": [
+        {
+          "scope": "workmate/backend/src",
+          "pattern": "advanceWorkflows|advanceCloudWorkflows|workflow_runs.*state|requestTaskCancellation",
+          "result": "真实入口集中在worker maintenance和业务推进函数；同型shared/private两个池已读"
+        },
+        {
+          "scope": "workmate/backend/src",
+          "pattern": "UPDATE workflow_runs SET.*created_at|workflow_runs.*count[(]|count[(].*workflow_runs|workflow_runs.*deadline|workflow_runs.*expires",
+          "result": "本次grep无匹配；不以无匹配单独证明全仓absent"
+        },
+        {
+          "scope": "workmate/backend/tests / *workflow*.ts",
+          "pattern": "starv|fair|LIMIT 20|twenty|21.*workflow|workflow.*21",
+          "result": "无匹配；现有单run/并发去重源码已存在，不代表没有任何未搜同义测试"
+        },
+        {
+          "scope": "workmate/backend/migrations",
+          "pattern": "workflow_runs.*(CHECK|TRIGGER)|workflow.*(count|20)",
+          "result": "读SQL094/105/120/126等：owner/来源/版本守卫存在，未见全局run<20约束"
+        }
+      ],
+      "independent_refutation": {
+        "agent": "r207-fairness-refuter",
+        "status": "qualified",
+        "source": "2026-12-01本轮直接agent消息；最终反证报告由该agent独占写入，不假定其尚未交付路径。",
+        "points": [
+          "确认shared机制成立，private需限定origin保留期/权限有效性；报告已采纳。",
+          "plans.ts114–125为tenant+user持有任务数，不是全局run上限；跨用户/企业可合法达到20个waiting。",
+          "task-control.ts116–162和paid-task-inputs.ts295–302使paused/needs_input可达。",
+          "worker.ts231–243、405–443为实际定时入口；finish只结算任务/事件，没有onChildDone旁路推进或候选cursor。",
+          "安全修复不能仅过滤waiting，否则会跳过撤权、定义失效、过期治理。"
+        ],
+        "limits": "只读静态独立反证；没有执行服务/测试/模型API，不声称已实测。"
+      },
+      "minimal_fix": {
+        "preferred": "独立耐久maintenance扫描元数据（专用advance_checked_at或scan cursor），对整个running池做有界公平轮询；不改created_at，不touch业务updated_at/revision来假轮转。",
+        "locking": "候选claim与扫描元数据提交须有原子性/有界锁；随后保留原run FOR UPDATE SKIP LOCKED及state/权限/来源/定义/child重验。waiting也推进扫描位置；terminal child仍入选finalize。",
+        "schema": "如新增167须新迁移及requiredSchemaVersion同步；不可改166历史。schema166旧服务拒绝新schema的兼容/回退边界必须明确，未授权不得迁移生产。",
+        "error_handling": "不能因业务tx rollback把坏run永久留在扫描头；扫描元数据claim应可独立于业务失败持久化，但绝不能把异常认成业务成功。",
+        "zero_migration_alternative": "每DB每池WeakMap keyset游标(created_at精确值,id)可低侵入轮转，但重启丢游标，仅作为设计备选，不冒充耐久公平保证。"
+      },
+      "regression": [
+        "shared/private各20waiting + 第21ready，有限tick内第21前进；包括跨租户分布。",
+        "混合terminal child/无child/approval/needs_input，terminal不能漏finalize；unknown/reconciling不重放。",
+        "撤权、源失效、定义撤销、origin过期的waiting run仍在一轮有界巡检中取消或失败。",
+        "多worker同选、锁竞争、tx rollback、重启后公平与原幂等键单child/单预留。",
+        "若新migration：166->167前向与启动完整schema门；历史迁移checksum不改。"
+      ],
+      "execution": "not-run; read-only request"
+    },
+    {
+      "id": "TRACE-02",
+      "title": "shared手动run接受时未固定角色hash，后续步骤可采用部署后的current角色",
+      "kind": "bounded-product-candidate",
+      "verdict": "partial-candidate",
+      "status": "independently-confirmed-static",
+      "severity": "bounded P1",
+      "mandatory_basis": "REQ-032明确工具范围及每run冻结版本；是否共享手动入口的角色绑定属于该合同，交独立反证，不先升级必修。",
+      "requirements": [
+        {
+          "file": "workmate/main/docs/requirements/01-srs.md",
+          "start_line": 154,
+          "end_line": 154,
+          "note": "流程版本、步骤、工具范围、预算和失败处理冻结"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/backend/src/business.ts",
+          "start_line": 451,
+          "end_line": 491,
+          "note": "手动run INSERT未写workflow_version和role_hashes"
+        },
+        {
+          "file": "workmate/backend/migrations/009-workflow-schedules.sql",
+          "start_line": 35,
+          "end_line": 40,
+          "note": "workflow_version nullable，role_hashes默认{}"
+        },
+        {
+          "file": "workmate/backend/src/business.ts",
+          "start_line": 1050,
+          "end_line": 1088,
+          "note": "按r.role_hashes[role]找角色；undefined不比较旧摘要"
+        },
+        {
+          "file": "workmate/backend/src/catalog.ts",
+          "start_line": 651,
+          "end_line": 669,
+          "note": "无definitionHash返回current；仅传hash时可找historical"
+        },
+        {
+          "file": "workmate/backend/src/task-service.ts",
+          "start_line": 193,
+          "end_line": 204,
+          "note": "enqueueTask无hash/parent则固定当时current"
+        },
+        {
+          "file": "workmate/backend/src/schedules.ts",
+          "start_line": 115,
+          "end_line": 134,
+          "note": "反例：scheduled已冻结role hashes"
+        },
+        {
+          "file": "workmate/backend/src/schedules.ts",
+          "start_line": 821,
+          "end_line": 837,
+          "note": "反例：scheduled INSERT写明版本/hash"
+        },
+        {
+          "file": "workmate/backend/src/cloud-workflows.ts",
+          "start_line": 204,
+          "end_line": 258,
+          "note": "反例：private run固定版本和hash"
+        },
+        {
+          "file": "workmate/backend/migrations/150-workflow-content-history-v2.sql",
+          "start_line": 6,
+          "end_line": 59,
+          "note": "shared历史快照存在，但不补manual run role hashes"
+        }
+      ],
+      "call_path": [
+        "POST workflows/:id/run -> replay -> INSERT workflow_runs(definition only)",
+        "Worker maintenance -> advanceWorkflows -> catalog.role(s.role_key, r.role_hashes[s.role_key]) -> enqueueTask -> freezes current task role"
+      ],
+      "potential_break_sequence": [
+        "保存并发布含两个Codex步骤和中间approval的shared流程。",
+        "手动run受理，role_hashes默认{}。",
+        "第一个子步骤按当前角色v1执行；approval时部署保留v1但current换成v2（工具或Skill变更）。",
+        "批准继续；第二个子步骤因undefined hash用v2；同一run的角色/工具版本可能混用。"
+      ],
+      "searched": [
+        {
+          "scope": "workmate/backend/migrations",
+          "pattern": "NEW.role_hashes|NEW.workflow_version|workflow_runs.*role_hashes|NEW.definition",
+          "result": "SQL094/105/120/126保护private/native；SQL150保护shared definition history；未读到补manual hashes触发器"
+        },
+        {
+          "scope": "workmate/backend/src",
+          "pattern": "registerBusiness|role_hash|catalog.role|workflow_version",
+          "result": "server.ts552注册真实shared入口；catalog/task-service/current角色选择已跟调"
+        }
+      ],
+      "independent_refutation": {
+        "status": "confirmed-static-condition-proof",
+        "agent": "r207-fairness-refuter",
+        "report": "analysis/development-207/fairness-refutation.json",
+        "points": [
+          "已独立确认manual run在受理时缺少hash/version；SQL009默认值与current角色选择使各child分时冻结，可跨approval、部署或重启发生漂移。",
+          "REQ-032 SRS154涵盖该冻结合同；private/scheduled已有绑定，结论仅针对shared手动run。",
+          "未执行测试；静态条件证明，不声称生产已触发。"
+        ],
+        "author_counterevidence": [
+          "流程definition本身已经复制；不能报告全部模板未版本化。",
+          "每个已创建task自身有role_hash；不是运行中单task自动改变工具。",
+          "scheduled/private两条已冻结；不能推广为全工作流缺陷。",
+          "无实际部署/模型执行证据，故不声称已影响生产。"
+        ]
+      },
+      "minimal_fix": "如独立确认：manual run事务内锁定/核对published shared版本，冻结全部Codex角色hash与workflow_version，再沿原enqueueTask冻结绑定；保留当前撤销检查，不以旧hash绕过禁用。旧未冻结run如何处理须显式迁移/拒绝提示，不伪造历史。",
+      "regression": [
+        "受理后current切换但旧角色仍保留，同run后续步骤必须用原hash或明确安全拒绝。",
+        "scheduled/private既有冻结行为不退化；角色安全禁用仍阻断后续调用。",
+        "重复run幂等、changed definition/版本冲突、旧run无hash的明确处理。"
+      ],
+      "execution": "not-run; unverified candidate, not mandatory batch until independent review"
+    },
+    {
+      "id": "TRACE-03",
+      "title": "当前独立workmate布局下音频完整回归与默认测试入口仍引用旧copypaste-desktop目录",
+      "kind": "development-rebuild-integration-gap-not-product-bug",
+      "verdict": "contradicted-current-layout",
+      "status": "static-confirmed-path-mismatch; independent-execution-not-performed",
+      "severity": "medium-build-reproducibility",
+      "mandatory_basis": "用户指定当前根和八个独立仓；完整集成不能只归外部账号/待签收。本项不是新增产品需求。",
+      "requirements": [
+        {
+          "file": "workmate/main/AGENTS.md",
+          "start_line": 3,
+          "end_line": 5,
+          "note": "206起唯一根与独立workmate/<branch>布局；原路径只作历史"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "workmate/backend/tests/audio-production.test.ts",
+          "start_line": 545,
+          "end_line": 591,
+          "note": "33case中的真实本机Codex end-to-end case"
+        },
+        {
+          "file": "workmate/backend/tests/audio-production.test.ts",
+          "start_line": 547,
+          "end_line": 547,
+          "note": "动态import ../../copypaste-desktop/src/local-agent.ts 与当前布局不符"
+        },
+        {
+          "file": "workmate/backend/scripts/run-current-tests-owned-v17.mjs",
+          "start_line": 23,
+          "end_line": 38,
+          "note": "当前suite自动选取规则；audio-production不在superseded名单"
+        },
+        {
+          "file": "workmate/backend/scripts/run-current-tests-owned-v17.mjs",
+          "start_line": 44,
+          "end_line": 53,
+          "note": "runner固定读../copypaste-desktop/contracts及默认binary，env只能换binary不能换contract路径"
+        },
+        {
+          "file": "workmate/backend/package.json",
+          "start_line": 15,
+          "end_line": 15,
+          "note": "npm test实际指向v17入口"
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start_line": 1,
+          "end_line": 1,
+          "note": "仅glob确认当前真实文件存在，未读此源码；该行非代码内容证据"
+        },
+        {
+          "file": "workmate/desktop/contracts/local-codex-runtime.json",
+          "start_line": 1,
+          "end_line": 1,
+          "note": "仅glob确认契约文件存在，未读其内容"
+        }
+      ],
+      "call_path": [
+        "npm test -> run-current-tests-owned-v17.mjs -> fixed legacy sibling contract path before test groups",
+        "audio-production.test.ts final case -> dynamic import legacy sibling LocalAgentController"
+      ],
+      "potential_break_sequence": [
+        "按当前八独立仓克隆准备依赖和固定native binary。",
+        "从backend启动当前测试入口；固定旧contract路径不随COPYPASTE_LOCAL_CODEX_TEST_BIN改变。",
+        "即使单独选择audio-production suite并提供正确binary，最后真实本机链在547仍import旧目录，不能复建完整33case。"
+      ],
+      "searched": [
+        {
+          "scope": "workmate/backend/tests/audio-production.test.ts",
+          "pattern": "^test[(]",
+          "result": "33个top-level测试声明已枚举；不删除最后case或改断言"
+        },
+        {
+          "scope": "workmate/desktop/src and contracts",
+          "pattern": "local-agent.ts; local-codex-runtime.json",
+          "result": "glob确认当前两文件存在"
+        },
+        {
+          "scope": "workmate/copypaste-desktop/src/local-agent.ts",
+          "pattern": "exact glob",
+          "result": "无匹配；这是指向特定当前布局的缺接线判断，不外推仓外无任何兼容入口"
+        },
+        {
+          "scope": "workmate/backend/scripts / *test*.mjs",
+          "pattern": "copypaste-desktop|desktop.*COPYPASTE|COPYPASTE.*DESKTOP",
+          "result": "v17在49–50保留固定旧兄弟路径"
+        }
+      ],
+      "independent_refutation": {
+        "status": "parent-raised-and-author-inspected; no-independent-run",
+        "points": [
+          "lead先提出547，trace读取原suite并枚举全部33case。",
+          "未执行测试；可能获授权构建器另行生成兼容布局，故结论限定当前原始独立仓直接复建。",
+          "外部真实服务未配置不是此路径错误的原因；native二进制存在性/版本等本次不核。"
+        ]
+      },
+      "minimal_fix": "保留旧suite/runner及失败证据；新增当前layout helper和独立新version suite/runner，以实际../desktop为默认或显式绝对root，保持原33case名字/断言/fixture/native真实内核SHA约束不减。列逐case映射与独立可复建diff，不能skip最后case、mock LocalAgentController或把路径修复当专业音频验收。",
+      "regression": [
+        "当前root直接默认发现/单独suite均可定位真实desktop contract/source。",
+        "对原33case生成名字/断言映射，未降scope；原文本保留。",
+        "真实固定native Codex hash/version仍强制校验；错误/缺失路径明确失败不静默skip。"
+      ],
+      "execution": "not-run; no service/test/model API executed"
+    }
+  ],
+  "batch_coverage": [
+    {
+      "id": "BATCH-TRACE-01",
+      "status": "ready-for-authorized-implementation",
+      "covers": [
+        "TRACE-01"
+      ],
+      "scope": "公平推进shared/private完整running池；专用耐久扫描元数据+原授权/锁/未知不重放不变",
+      "regressions": [
+        "shared/private各20waiting + 第21ready，有限tick内第21前进；包括跨租户分布。",
+        "混合terminal child/无child/approval/needs_input，terminal不能漏finalize；unknown/reconciling不重放。",
+        "撤权、源失效、定义撤销、origin过期的waiting run仍在一轮有界巡检中取消或失败。",
+        "多worker同选、锁竞争、tx rollback、重启后公平与原幂等键单child/单预留。",
+        "若新migration：166->167前向与启动完整schema门；历史迁移checksum不改。"
+      ]
+    },
+    {
+      "id": "BATCH-TRACE-02",
+      "status": "ready-for-authorized-implementation",
+      "covers": [
+        "TRACE-02"
+      ],
+      "scope": "只验证并界定manual run角色冻结合同，不扩大到scheduled/private"
+    },
+    {
+      "id": "BATCH-TRACE-03",
+      "status": "ready-for-authorized-integration-fix",
+      "covers": [
+        "TRACE-03"
+      ],
+      "scope": "新layout helper/版本化suite/runner，保持全部原33case，独立可复建差异"
+    }
+  ],
+  "bounded_checked": [
+    {
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-049"
+      ],
+      "result": "读到agent/work context固定版本、memory范围及过期/删除重验、删除正文和回放擦除；没有强新候选，不判全量implemented。",
+      "evidence": [
+        {
+          "file": "workmate/backend/src/persistent-work.ts",
+          "start_line": 386,
+          "end_line": 448,
+          "note": "freeze上下文后resolve全部引用"
+        },
+        {
+          "file": "workmate/backend/src/persistent-work.ts",
+          "start_line": 476,
+          "end_line": 555,
+          "note": "原agent版本、品牌、memory scope重验"
+        },
+        {
+          "file": "workmate/backend/src/persistent-work.ts",
+          "start_line": 620,
+          "end_line": 673,
+          "note": "删会话阻止active task；删除正文/回放/私人衍生引用"
+        },
+        {
+          "file": "workmate/backend/src/persistent-work.ts",
+          "start_line": 1740,
+          "end_line": 1779,
+          "note": "memory删除权限/CAS和全部正文擦除"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    "REQ-011全工具错误传播、费用outcome全链仅看既有dossier，未做本轮全量核验。",
+    "REQ-014各端大文件/撤权/上传恢复；REQ-040/042原生操作及浏览器资源回收本次未跟调。",
+    "REQ-054恢复/部署脚本及schema166生产演练；REQ-049索引/备份/外部副本/期限矩阵未查。",
+    "REQ-079复制/升级和REQ-083–102管理员MFA/字段/异步/付款/权益全矩阵未独立审查，不能据文档open下结论。",
+    "不核真实外部账号、模型质量、专业签收、生产数据、签名/SMTP/macOS/商店/可选云电脑；未确认REQ061–072未升必修。",
+    "没有执行复现、编译、测试、服务、业务模型API；没有修复或部署。"
+  ],
+  "limitations": [
+    "独立反证已覆盖TRACE-01 qualified和TRACE-02 confirmed；仍均为只读静态结论，不代替执行验证。",
+    "全仓AGENTS.md初次glob超时未完成；已收到并遵守main AGENTS及全局指令；不据此声称全路径穷尽。",
+    "源码为所列206 HEAD；后续授权实现可能改变工作树，本报告固定在审查基线。",
+    "本报告不以206工程closed等同总目标完成。"
+  ]
+}

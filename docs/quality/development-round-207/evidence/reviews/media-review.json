@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "name": "media",
+  "round": 207,
+  "reviewer": "r207-media-review",
+  "mode": "read_only_static_review",
+  "root": "D:/dev/copypaste/企业agent",
+  "baseline": {
+    "backend": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+    "remote_heads": "analysis/development-206/remote-heads-final.txt",
+    "backend_git_status_start": "clean",
+    "backend_git_status_end": "clean"
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "security-review"
+  ],
+  "scope": [
+    "Backend206 AudioProduction prepareTool/prepare/confirm/execute/delivery gate",
+    "shadow capability readiness and prior job/proposal replay",
+    "input metadata/source lineage",
+    "ToolInputFailure not_performed assertions and unknown side effects",
+    "speech/transcription/generated_video failed results",
+    "206 cross-API compatibility"
+  ],
+  "constraints": {
+    "source_changed": false,
+    "tests_run": false,
+    "services_started": false,
+    "business_model_api_calls": false,
+    "production_data_used": false,
+    "virtualization_used": false,
+    "commits": false,
+    "pushes": false,
+    "browser_used": false,
+    "only_written": [
+      "analysis/development-207/media-review.json",
+      "analysis/development-207/media-review.md"
+    ]
+  },
+  "summary": {
+    "strongest_candidate": "MEDIA-207-01",
+    "confirmed_after_independent_refutation": 0,
+    "candidates": 2,
+    "absent_verdicts": 0,
+    "bounded_scope_only": true,
+    "full_goal_closed": false,
+    "first_parent_update": "Strongest candidate reported before the 2026-12-01T20:06:30+08:00 clock sample; review started at 19:55:58+08:00.",
+    "qualification": "All sequences are source-derived and unexecuted. Candidate 1 is awaiting the lead-appointed independent refuter. Candidate 2 has no independent verdict and is not elevated to mandatory remediation."
+  },
+  "candidates": [
+    {
+      "id": "MEDIA-207-01",
+      "title": "合法空timed转写完成计费后缺少双字幕，整工具固定不交付",
+      "verdict": "partial_candidate",
+      "confidence": "high_static_path_not_runtime_reproduced",
+      "priority": "P2_candidate",
+      "independent_verdict": "pending_lead_assigned_r207-empty-audio-refuter",
+      "requirement": {
+        "ids": [
+          "REQ-021",
+          "REQ-043",
+          "205-call-scoped-delivery item 5"
+        ],
+        "text": "实际转写保留原稿和真实时间来源；音频整工具完成须有原稿、SRT、VTT及确定用量；unknown不得自动重放，不伪造时间戳。",
+        "evidence": [
+          {
+            "path": "workmate/main/docs/requirements/01-srs.md",
+            "line_start": 143,
+            "line_end": 143,
+            "purpose": "REQ-021"
+          },
+          {
+            "path": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+            "line_start": 5,
+            "line_end": 9,
+            "purpose": "call-scoped output, correctable failures and three-file transcription"
+          },
+          {
+            "path": "workmate/main/docs/technical/84-internal-audio-production.md",
+            "line_start": 11,
+            "line_end": 27,
+            "purpose": "no fabricated times, versioned source and output, known/unknown cost"
+          }
+        ]
+      },
+      "source_call_path": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_start": 743,
+          "line_end": 761,
+          "purpose": "audio_produce prepareTool → execute → assertDeliveredToolResult"
+        },
+        {
+          "path": "workmate/backend/src/audio-production-model.ts",
+          "line_start": 25,
+          "line_end": 38,
+          "purpose": "tool requires timestamps=true; lower-level boolean retained"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 113,
+          "line_end": 163,
+          "purpose": "verified cap/source/authorization before prepared job"
+        },
+        {
+          "path": "workmate/backend/src/audio-production-media.ts",
+          "line_start": 10,
+          "line_end": 31,
+          "purpose": "bounded decoded positive-duration audio; no speech-content requirement"
+        },
+        {
+          "path": "workmate/backend/src/audio-authorizations.ts",
+          "line_start": 102,
+          "line_end": 130,
+          "purpose": "current original customer session separately confirms exact spec and quote"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 207,
+          "line_end": 255,
+          "purpose": "actual verbose_json request; parse provider response"
+        },
+        {
+          "path": "workmate/backend/src/audio-production-model.ts",
+          "line_start": 85,
+          "line_end": 105,
+          "purpose": "empty text and actual empty segments pass; whitespace-only text also passes"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 257,
+          "line_end": 278,
+          "purpose": "completed usage known and available delivery set after artifacts"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 303,
+          "line_end": 308,
+          "purpose": "transcript always saved; both subtitles only if cues.length"
+        },
+        {
+          "path": "workmate/backend/src/tool-outcome-ledger.ts",
+          "line_start": 97,
+          "line_end": 116,
+          "purpose": "missing SRT/VTT rejects as unverified, non-correctable"
+        },
+        {
+          "path": "workmate/backend/src/runtime.ts",
+          "line_start": 492,
+          "line_end": 514,
+          "purpose": "failed output becomes durable unresolved obligation, not success"
+        },
+        {
+          "path": "workmate/backend/src/tool-outcome-ledger.ts",
+          "line_start": 48,
+          "line_end": 85,
+          "purpose": "unknown output blocks same-tool replay; distinct success does not clear it"
+        }
+      ],
+      "potential_break_sequence": [
+        "Use an authorized valid positive-duration WAV/MP3, e.g. a silent/no-recognizable-speech recording, with a currently verified verbose_json capability and timestamps:true.",
+        "Original customer confirms exact source/hash/company quote. One upstream POST returns HTTP 200 application/json with {text:\"\",segments:[]}. This is a nonempty valid JSON response, not a transport-empty or malformed result.",
+        "parseAudioTranscription accepts the response because its nonempty-text-with-no-segments check is false. execute records completed, known quoted input-millisecond usage and original raw/transcript assets.",
+        "subtitleArtifacts skips SRT/VTT because cues.length===0, then execute marks delivery_state=available.",
+        "The company handler and runtime both apply the three-file gate. The exact same otherwise-completed charged job fails with TOOL_DELIVERY_UNCONFIRMED and unverified/non-correctable feedback. No runtime replay should be attempted."
+      ],
+      "searched": [
+        {
+          "scope": "workmate/backend/src and tests/*audio*",
+          "patterns": [
+            "parseAudioTranscription",
+            "segments",
+            "empty|silence|silent",
+            "timestamps",
+            "subtitleArtifacts"
+          ],
+          "result": "Parser explicitly accepts empty recognized text with an actual empty segments array; no alternate zero-cue export branch was found in the read producer."
+        },
+        {
+          "scope": "workmate/backend/tests/audio-production.test.ts:320–350; audio-tool-admission-206-v1.test.ts:139–225; audio-tool-schema-206-v1.test.ts:77–84",
+          "result": "Existing alleged empty-export test is timestamps:false text-only, not timestamps:true with actual empty segments. 206 missing-cue test has nonempty text and no segments; it exercises an invalid response, not the empty result."
+        },
+        {
+          "scope": "storage.ts:310–317,337–354,438–454; migrations/001-foundation.sql:71; 058-enterprise-seat-and-storage-quotas.sql:100–120",
+          "result": "saveAsset and SQL allow zero bytes; storage quota rejects negative bytes, not zero. No storage obstacle to actual zero-cue SRT identified on this path."
+        },
+        {
+          "scope": "assets.ts:246–301; audio-production.ts:336–347; extension/src/audio-production.ts:22–30,74–77; web/src/audio-production.tsx:102–117,183–185; desktop/renderer/src/audio-production.tsx:180–184",
+          "result": "API preview/download path can represent empty SRT bytes/hash; UI explicitly handles no recognized text. This is static compatibility evidence only."
+        }
+      ],
+      "independent_refutation_points": {
+        "performed_by_author_not_independent": [
+          "No claim that every provider returns an empty transcript for silence; trigger is any accepted complete response with empty text/segments.",
+          "HTTP 200 with no valid body is already rejected, and is not this case.",
+          "The old test “text-only transcription never fabricates subtitle times or empty timed exports” at tests/audio-production.test.ts:331–336 sets timestamps:false. Keep that compatibility.",
+          "Current 205 three-file gate is correct; removing it would violate the latest requirement.",
+          "Empty SRT/zero cues must not be confused with missing source timing. Only actual provider-timed empty results qualify.",
+          "Recorded input-millisecond charge and original partial files must remain; do not fix by zeroing fees, regenerating, re-POSTing, or inventing a cue."
+        ],
+        "independent_review": "Lead reports assigning r207-empty-audio-refuter; no final refutation was received before this bounded report. Do not label independently confirmed until integrated."
+      },
+      "minimal_fix": [
+        "Keep 206 timestamps:true/verified-capability admission and unchanged three-file delivery gate.",
+        "For a successfully parsed provider-timed result whose original recognized text trims empty and whose actual cues array is empty, persist real zero-cue SRT and a WEBVTT-header-only VTT alongside raw response and transcript. No fabricated timestamps/words. Preserve exact text and timing_source.",
+        "Leave lower-level timestamps:false text-only API and its historical receipt/two-file semantics unchanged. Do not convert missing/invalid timestamps for nonempty text into empty success.",
+        "Keep original quote, usage, hashes, source lineage, privacy and permissions. Consider narrowly repairing delivery of an existing validated charged empty result without another provider request; not automatic paid replay."
+      ],
+      "regression": [
+        "Actual company audio_produce path: independently confirm silent/empty timed result; require completed+available+confirmed usage and raw_response/transcript/srt/vtt; assert zero cues, zero-byte SRT hash/length and VTT header bytes.",
+        "Exercise ordinary authenticated asset downloads and audio previews with zero-byte SRT; verify SHA-256 and Content-Length=0; verify Extension Blob/hash path and shared Web/Desktop download semantics.",
+        "Retain timestamps:false lower-level API test: only raw_response+transcript; no invented timed exports.",
+        "Nonempty text plus missing/empty segments, malformed UTF-8/JSON, bad timing, corrupted speech, provider HTTP failure, cancellation/source quarantine/revocation remain non-deliverable, preserve real/unknown usage, never auto-retry.",
+        "Replay original job/call/spec and recover must not create another upstream POST or erase ledger obligation/cost."
+      ],
+      "not_claimed": [
+        "No runtime reproduction, test pass, live provider behavior, observed customer loss, production frequency, full audio quality acceptance, or overall goal completion."
+      ]
+    },
+    {
+      "id": "MEDIA-207-02",
+      "title": "已接受的yue-HK转写验证发送yue，却被公司gateway硬拒绝；生产又使用zh",
+      "verdict": "partial_candidate",
+      "confidence": "high_static_validation_mismatch_not_executed",
+      "priority": "P2_candidate",
+      "independent_verdict": "not_performed_not_mandatory_fix_yet",
+      "requirement": {
+        "ids": [
+          "REQ-021",
+          "REQ-043"
+        ],
+        "text": "既有音频能力应记录并按已验证语言/冻结协议执行；未验证语言网络前拒绝，不应接受配置后走一个不同于生产的不可达验证协议。此项不是新增“粤语转写必须上线”承诺。",
+        "evidence": [
+          {
+            "path": "workmate/main/docs/requirements/01-srs.md",
+            "line_start": 143,
+            "line_end": 143,
+            "purpose": "language/version requirement"
+          },
+          {
+            "path": "workmate/main/docs/technical/84-internal-audio-production.md",
+            "line_start": 7,
+            "line_end": 13,
+            "purpose": "separate frozen audio protocols and verified locale lists"
+          }
+        ]
+      },
+      "source_call_path": [
+        {
+          "path": "workmate/backend/src/capability-verification.ts",
+          "line_start": 30,
+          "line_end": 57,
+          "purpose": "managed transcription schema accepts en/zh-HK/yue-HK"
+        },
+        {
+          "path": "workmate/backend/src/capability-audio-plan.ts",
+          "line_start": 17,
+          "line_end": 34,
+          "purpose": "every advertised transcription locale enters WAV/MP3×timestamp plan"
+        },
+        {
+          "path": "workmate/backend/src/capability-audio-verification.ts",
+          "line_start": 196,
+          "line_end": 220,
+          "purpose": "yue-HK probe maps to multipart language=yue"
+        },
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_start": 320,
+          "line_end": 339,
+          "purpose": "transcription whitelist permits only language en or zh"
+        },
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_start": 513,
+          "line_end": 573,
+          "purpose": "validation precedes authority dispatch/fetch"
+        },
+        {
+          "path": "workmate/backend/src/capability-audio-verification.ts",
+          "line_start": 301,
+          "line_end": 321,
+          "purpose": "known undispatched failure records cancelled zero probe then failed suite"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 210,
+          "line_end": 216,
+          "purpose": "production maps all non-en locales, including yue-HK, to zh"
+        }
+      ],
+      "potential_break_sequence": [
+        "Draft an already-schema-accepted internal-transcription-v1 definition with locales:[\"yue-HK\"], valid model/rate/upstream, timestamps true or false.",
+        "Start ordinary managed audio verification with authorized internal fixture/reference and budget. Plan creates yue-HK cases.",
+        "Verification composes language=yue; internalAIRequest rejects AI_AUDIO_SPECIFICATION_CHANGED before dispatch and before fetch. Suite cannot pass this advertised locale.",
+        "A legacy explicitly configured ready production yue-HK capability would instead compose language=zh. Thus verification and production do not test the same wire request."
+      ],
+      "searched": [
+        {
+          "scope": "capability-verification.ts:30–57,66–78; capability-audio-plan.ts:17–34; capability-audio-verification.ts:196–220; internal-ai-gateway.ts:331–339; audio-production.ts:210–216",
+          "result": "Direct local wire-value contradiction; no inference from external capability availability."
+        },
+        {
+          "scope": "workmate/backend/tests/*audio*",
+          "patterns": [
+            "yue-HK",
+            "language",
+            "TRANSCRIPTION_LOCALES"
+          ],
+          "result": "Read managed tests use transcription locales en; actual company transcription fixture config en/zh-HK. yue-HK schema loop uses invalid timestamps before dispatch; speech locale matrix does not validate transcription language=yue."
+        }
+      ],
+      "independent_refutation_points": {
+        "performed_by_author_not_independent": [
+          "Capability schema accepts yue-HK for transcription, not only speech; this is a preexisting advertised input contract.",
+          "This is a deterministic local validation refusal even with a conformant upstream; no external account or real Cantonese-quality assumption is needed.",
+          "If Cantonese transcription is deliberately outside supported scope, the remedy may be consistent schema/config rejection with explicit reason, not adding a new business requirement.",
+          "The exact desired wire language for Cantonese remains a protocol decision; do not autonomously widen gateway language support without a company protocol contract.",
+          "No provider request/cost occurs on this local rejection; this is availability/consistency, not an unauthorized charge or unknown replay vulnerability."
+        ],
+        "independent_review": "Not independently refuted in this bounded review. Keep as qualified candidate for lead triage; do not silently upgrade to mandatory remediation."
+      },
+      "minimal_fix": [
+        "Use one explicitly documented locale-to-wire-language mapping for validation and production. If intended OpenAI-compatible internal contract treats yue-HK as zh, reuse production mapping in verification.",
+        "If the company contract truly supports language=yue, explicitly extend the trusted gateway allowlist and production mapping together, reverify before publication; no user/provider-selected URLs or arbitrary language bypass.",
+        "If not in scope, reject yue-HK transcription at schema/config admission with an explicit unsupported-language reason while preserving speech support."
+      ],
+      "regression": [
+        "Drive managed transcription plans for each accepted locale through actual internal gateway serialization using an explicitly synthetic fixture; assert matching validation and production language field.",
+        "Assert accepted locale never deterministically fails only at gateway; unsupported locale rejects before proposal/dispatch; keep timestamp/readiness and company-only endpoint gates.",
+        "Retain no-real-quality/no-external-config acceptance limitation."
+      ],
+      "not_claimed": [
+        "No full Cantonese service guarantee, external deployment defect, production loss, failed runtime test or absent adapter."
+      ]
+    }
+  ],
+  "implemented_or_refuted_checks": [
+    {
+      "id": "MEDIA-OK-01",
+      "claim": "206 text-only company-tool admission gap remains open",
+      "verdict": "refuted_current_source",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/audio-production-model.ts",
+          "line_start": 33,
+          "line_end": 54,
+          "purpose": "tool-only true refinement and schema description"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 80,
+          "line_end": 89,
+          "purpose": "prepareTool parser isolated from lower-level prepare"
+        }
+      ],
+      "note": "Historical timestamps:false candidate is fixed for fresh company calls; lower-level API intentionally preserved."
+    },
+    {
+      "id": "MEDIA-OK-02",
+      "claim": "shadow/unverified timed capability yields correctable not_performed over historical job/proposal",
+      "verdict": "not_established",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/capability-bindings.ts",
+          "line_start": 311,
+          "line_end": 352,
+          "purpose": "usable result omits unverified speech/transcription capability unless published"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 119,
+          "line_end": 142,
+          "purpose": "prior job/proposal prevents ToolInputFailure downgrade"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 100,
+          "line_end": 109,
+          "purpose": "pending proposal disables fresh correctable boundary and retains cancellation receipt"
+        },
+        {
+          "path": "workmate/backend/src/db.ts",
+          "line_start": 55,
+          "line_end": 60,
+          "purpose": "transaction rollback on thrown admission"
+        }
+      ],
+      "note": "Fresh refusal before source/proposal/job/reservation is correctable; prior identity and post-proposal revocation remain ordinary unverified errors. No exploitable fresh-not_performed downgrade established within reviewed chains."
+    },
+    {
+      "id": "MEDIA-OK-03",
+      "claim": "actual failed speech/transcription/video result is counted as success",
+      "verdict": "refuted_reviewed_paths",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 245,
+          "line_end": 291,
+          "purpose": "HTTP/content/parse failures become original unknown receipt"
+        },
+        {
+          "path": "workmate/backend/src/video-job-protocol.ts",
+          "line_start": 38,
+          "line_end": 65,
+          "purpose": "failed/cancelled are explicit terminal observations, no completed content"
+        },
+        {
+          "path": "workmate/backend/src/video-jobs.ts",
+          "line_start": 404,
+          "line_end": 415,
+          "purpose": "wait may return failed receipt; this alone is not delivery"
+        },
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_start": 759,
+          "line_end": 760,
+          "purpose": "audio gate"
+        },
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_start": 788,
+          "line_end": 797,
+          "purpose": "generated-video gate"
+        },
+        {
+          "path": "workmate/backend/src/runtime.ts",
+          "line_start": 495,
+          "line_end": 514,
+          "purpose": "runtime repeats gate before success feedback"
+        },
+        {
+          "path": "workmate/backend/src/tool-outcome-ledger.ts",
+          "line_start": 97,
+          "line_end": 116,
+          "purpose": "failed/unknown/blocked/nonavailable rejected"
+        }
+      ]
+    },
+    {
+      "id": "MEDIA-OK-04",
+      "claim": "unknown audio automatically replays paid POST or loses cost",
+      "verdict": "refuted_reviewed_paths",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 138,
+          "line_end": 142,
+          "purpose": "exact original job replay"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 194,
+          "line_end": 197,
+          "purpose": "only prepared may execute HTTP"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 283,
+          "line_end": 291,
+          "purpose": "owned-dispatch failure retained unknown"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 388,
+          "line_end": 399,
+          "purpose": "recovery never resubmits"
+        },
+        {
+          "path": "workmate/backend/migrations/101-internal-audio-production.sql",
+          "line_start": 36,
+          "line_end": 43,
+          "purpose": "immutable identity and usage state"
+        },
+        {
+          "path": "workmate/backend/src/tool-outcome-ledger.ts",
+          "line_start": 48,
+          "line_end": 70,
+          "purpose": "unverified call cannot be turned into correction"
+        }
+      ]
+    },
+    {
+      "id": "MEDIA-OK-05",
+      "claim": "input metadata is the only source/media validation",
+      "verdict": "refuted_reviewed_paths",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 37,
+          "line_end": 46,
+          "purpose": "tenant/project/privacy/source-version lifecycle"
+        },
+        {
+          "path": "workmate/backend/src/audio-production.ts",
+          "line_start": 146,
+          "line_end": 152,
+          "purpose": "actual bytes length/hash/decode before quote, exact read lineage"
+        },
+        {
+          "path": "workmate/backend/src/audio-production-media.ts",
+          "line_start": 10,
+          "line_end": 31,
+          "purpose": "ffprobe+full FFmpeg decode"
+        },
+        {
+          "path": "workmate/backend/migrations/101-internal-audio-production.sql",
+          "line_start": 63,
+          "line_end": 79,
+          "purpose": "artifact exact task/job/revision/privacy binding"
+        },
+        {
+          "path": "workmate/backend/src/task-content-sources.ts",
+          "line_start": 73,
+          "line_end": 95,
+          "purpose": "byte-consumed exact-version lineage"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Spec skill full slash-command runner unavailable in this delegated tool context; used one bounded media chain and asked lead for independently authored refutation, with explicit pending states.",
+    "No tests, servers, DB, business model APIs, browser, production data or virtualization were run. Existing test sources were read, never treated as observed passes.",
+    "No claim of exhaustive absence: no absent verdicts. External accounts, live audio/video quality, tariffs, supplier invoices, professional sign-off and broader 102-item/full-native scope remain outside this static code conclusion.",
+    "Review stopped at lead request after strongest candidates; did not expand into unrelated providers or all historical dossier statuses."
+  ]
+}

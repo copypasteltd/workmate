@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "reviewer": "r207-yue-refuter",
+  "scope": "Read-only static narrow refutation of yue-HK transcription capability verification language contract; no source edits, tests, services, API calls or browser use.",
+  "root": "D:/dev/copypaste/企业agent",
+  "verdict": "CONFIRMED_STATIC_CONTRACT_DIVERGENCE",
+  "security_verdict": "Not established as a security vulnerability; operational capability-publication blocker, not privilege escalation/data exposure or quality certification.",
+  "summary": "An otherwise valid internal-transcription-v1 definition can include yue-HK. Its frozen plan creates yue-HK probes, but execute emits language=yue. The gateway admits only en/zh and rejects before authorize/dispatch/provider POST. Production maps the same locale to zh. No intervening payload normalization or audioLimits locale-mapping authority exists on the inspected path.",
+  "evidence": [
+    {
+      "path": "workmate/backend/src/capability-verification.ts",
+      "lines": "30-31,55-57,66-78",
+      "fact": "Explicit locale enum includes yue-HK; transcription body is derived from frozen document via transcriptionLimits."
+    },
+    {
+      "path": "workmate/backend/src/capability-audio-plan.ts",
+      "lines": "17-34",
+      "fact": "Every advertised transcription locale is retained in WAV/MP3 x timestamp matrix; no normalization."
+    },
+    {
+      "path": "workmate/backend/src/capability-audio-verification.ts",
+      "lines": "125-143,187-209",
+      "fact": "Persisted plan spec is used directly. yue-HK -> yue at 203; immediate direct internalAIRequest at 207-209."
+    },
+    {
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": "308-339,347-349,514-518,560-573",
+      "fact": "Resolver is given task/capability/model/operation only, not payload; FormData fields are read unchanged; en/zh whitelist rejects yue with AI_AUDIO_SPECIFICATION_CHANGED before authorize and dispatch/provider POST."
+    },
+    {
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": "201-223",
+      "fact": "Production transcription maps locale=en -> en, every other admitted locale -> zh at 215, passes frozen limits to same gateway."
+    },
+    {
+      "path": "workmate/backend/src/audio-production-model.ts",
+      "lines": "5-6,13-30,62-67",
+      "fact": "Protocol openai-file-transcription-v1; locale enum accepts yue-HK. Limits contain byte/duration/MIME bounds, locales, response_formats and pricing_unit, no mapping."
+    },
+    {
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": "284-305,331-339",
+      "fact": "audioLimits is trusted server data, never a model payload. In transcription validation it affects response_formats only; it does not override language whitelist."
+    },
+    {
+      "path": "workmate/backend/src/capability-audio-verification.ts",
+      "lines": "234-261,301-323",
+      "fact": "Undispatched failure records cancelled/known zero units and suite error; finish cannot grant a passed capability. Earlier completed cases remain known and charged."
+    },
+    {
+      "path": "workmate/main/docs/technical/108-managed-audio-capabilities.md",
+      "lines": "23-26,30-39",
+      "fact": "Spec promises each configured language x WAV/MP3, plus actual segments when enabled."
+    },
+    {
+      "path": "workmate/main/docs/technical/84-internal-audio-production.md",
+      "lines": "7-13",
+      "fact": "Distinct model aliases, no silent model choice; locales are separately enabled/verified; fixtures do not prove Cantonese quality."
+    }
+  ],
+  "refutations": [
+    {
+      "claim": "Normalization runs before gateway language guard",
+      "result": "Refuted on inspected call path: literal FormData assignment at verification:203 followed by direct request; gateway only extracts fields, maps n=1 for another operation, and never rewrites language."
+    },
+    {
+      "claim": "audioLimits or configuration authorizes yue wire language",
+      "result": "Refuted: transcriptionLimits publishes locales as semantic admission set, not locale->wire mapping; gateway language guard ignores limits.locales. Model resolver is connection routing, not request normalization."
+    },
+    {
+      "claim": "Schema intentionally forbids yue-HK so guard is unreachable",
+      "result": "Refuted: capabilityDocument, production input schema and config all allow yue-HK; frozen transcription plan explicitly iterates it."
+    },
+    {
+      "claim": "This blocks all Cantonese operations or proves false quality certification",
+      "result": "Rejected overclaim: only managed transcription verification probes with yue-HK are deterministically blocked at this guard. Speech and pre-existing production capability paths differ. quality_scope remains protocol_only; no quality conclusion follows."
+    },
+    {
+      "claim": "Missing upstream/model support is sufficient explanation",
+      "result": "Not a rebuttal: even with a compatible provider, local whitelist rejects yue before provider POST. Upstream validity/quality remains untested."
+    }
+  ],
+  "impact": {
+    "trigger": "Admin-authorized immutable transcription definition includes yue-HK and prior setup/auth/budget/media checks succeed.",
+    "result": "First yue-HK probe cannot reach dispatch/provider POST. Its suite cannot finish passed or issue publication eligibility.",
+    "not_claimed": [
+      "No claim every possible setup reaches this branch; earlier guards can fail independently.",
+      "No claim all audio is broken.",
+      "No real Cantonese accuracy, voice, model capability, pricing acceptance or production readiness is certified.",
+      "No runtime reproduction was performed."
+    ]
+  },
+  "minimal_shared_mapping_proposal": {
+    "status": "Proposal only; not implemented, as requested by lead.",
+    "location": "Existing backend audio-production-model.ts (already imported by both callers) or tiny dedicated protocol module.",
+    "domain": {
+      "en": "en",
+      "zh-HK": "zh",
+      "yue-HK": "zh"
+    },
+    "output_type": "en | zh",
+    "requirements": [
+      "Share one explicit total mapping across verification and production; reject unknown input at runtime, not a blanket non-en fallback.",
+      "Retain user/plan/receipt/capability locale=yue-HK; distinguish semantic locale from provider language hint.",
+      "Keep gateway en/zh whitelist and all byte/MIME/format/timestamp/schema/auth/budget/fingerprint/frozen-plan/known-usage checks intact.",
+      "Do not edit old validation receipts or turn failed/unknown probes into passed. Verify through a new normal validation/release lifecycle.",
+      "Do not change model alias, model connection, supplier or response formats; keep quality_scope=protocol_only."
+    ]
+  },
+  "spec_decision": {
+    "observed": "Inspected primary docs 84:7-13 and 108:23-26 require separately enabled semantic locales and per-locale protocol probes; neither text explicitly mandates independent ISO wire language=yue.",
+    "limitation": "Bounded static document review, not proof no other original contract could require yue.",
+    "if_independent_yue_is_required": "Do not silently map to zh as fulfillment. Owner must decide/document protocol/profile/provider/model compatibility and Cantonese acceptance criteria, then perform explicit controlled verification. Do not broaden gateway to arbitrary ISO codes or silently switch model."
+  },
+  "tests_recommended_not_run": [
+    {
+      "name": "Shared mapping unit domain",
+      "assert": "en->en, zh-HK->zh, yue-HK->zh; unknown/localized/case variants rejected; both callers use same helper."
+    },
+    {
+      "name": "Managed transcription three-locale matrix",
+      "assert": "Authorized synthetic definition locales=[en,zh-HK,yue-HK] x WAV/MP3 x timestamps true/false; 6 cases for false, 12 for true. Actual outbound fields are en/zh while stored locale stays exact; only fully parsed/decoded successful probes verify."
+    },
+    {
+      "name": "Pre-fix boundary regression",
+      "assert": "A raw language=yue FormData is rejected AI_AUDIO_SPECIFICATION_CHANGED, before authority authorize/permit.dispatch/provider POST, even when limits.locales includes yue-HK. Preserve whitelist rejection after mapping fix."
+    },
+    {
+      "name": "Production and verification parity",
+      "assert": "With identical declared locale/mime/timestamps and valid authority, both use same language field and retain original model/limits/locale; do not fake provider segment times."
+    },
+    {
+      "name": "Safety negative regressions",
+      "assert": "Missing/malformed verbose_json segment timestamps, invalid media, revoked grant, changed frozen plan/fingerprint, unavailable locale, unknown POST and cancellation retain existing failures/accounting; mapping alone never creates verification."
+    },
+    {
+      "name": "Protocol-only labeling",
+      "assert": "Suite, probe media and final evidence remain protocol_only; tone fixture never becomes Cantonese quality proof."
+    }
+  ],
+  "existing_test_gap": [
+    {
+      "path": "workmate/backend/tests/capability-audio-verification.test.ts",
+      "lines": "29-32,152-171",
+      "fact": "Executed transcription definition fixture defaults only en; yue-HK exercise at 168 is speech schema/plan only, not transcription request path."
+    }
+  ],
+  "execution": {
+    "source_modified": false,
+    "tests_run": false,
+    "services_started": false,
+    "api_called": false,
+    "scope_expanded": false
+  },
+  "decision": "Report only; no implementation requested now."
+}

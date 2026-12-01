@@ -1,0 +1,74 @@
+{
+  "status": "blocked_unchanged_pin",
+  "observedAt": "2026-12-01T12:14:34.476Z",
+  "mandatoryExpectedSHA256": "00c0f1e4099246fddcd67ec620ca8ed50827c7d70e113b7224f7a2933cf2d67c",
+  "authenticatedNpmAndOfficialSHA256": "f7ab009c485749503f8c4bf848d002ed8080e4b2c9a1336e80069327e4ae951a",
+  "localAuthorities": [
+    {
+      "path": "workmate/backend/src/desktop-runtime.ts",
+      "lines": [
+        8,
+        12
+      ],
+      "fact": "Version 0.163.0-alpha.11 and mandatory 00c0f1... pinned in server runtime profile"
+    },
+    {
+      "path": "workmate/desktop/contracts/local-codex-runtime.json",
+      "lines": [
+        4,
+        5
+      ],
+      "fact": "Exact same version and executable pin"
+    },
+    {
+      "path": "workmate/main/docs/technical/70-desktop-native-codex-supervisor.md",
+      "lines": [
+        31,
+        59,
+        63
+      ],
+      "fact": "Historical claimed real binary SHA is 00c0f1...; linked local-codex-supervisor-checkpoint.json is absent at declared current path"
+    },
+    {
+      "path": "workmate/main/docs/technical/120-integrated-regression-and-attachment-recovery.md",
+      "lines": [
+        3,
+        78,
+        93
+      ],
+      "fact": "Historical real native test claims preserve source scope; does not identify download source or alternative hash"
+    },
+    {
+      "path": "workmate/main/docs/technical/122-codex-startup-and-turn-isolation.md",
+      "lines": [
+        33,
+        43,
+        48
+      ],
+      "fact": "Historical 25/25 native claims are bounded to original source; no download artifact authority"
+    }
+  ],
+  "publicSource": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.163.0-alpha.11",
+  "publicAsset": {
+    "name": "codex-x86_64-pc-windows-msvc.exe",
+    "id": 639095625,
+    "bytes": 342187312,
+    "sha256": "f7ab009c485749503f8c4bf848d002ed8080e4b2c9a1336e80069327e4ae951a",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.163.0-alpha.11/codex-x86_64-pc-windows-msvc.exe"
+  },
+  "publicBazelAlternative": {
+    "name": "codex-x86_64-pc-windows-msvc-bazel.exe",
+    "sha256": "87dd9041c8563142e08eb59c624e137cb73ec5284fc75b58c6a25f61878672a8"
+  },
+  "conclusion": "Current SRI-authenticated npm exact executable agrees with official non-Bazel release asset digest, but neither satisfies the company pin. Historical 00c0f1 artifact provenance is unresolved. This does not prove malicious content, a signing-only difference, or a stale/incorrect pin.",
+  "requiredPrecondition": "Company must independently provide and authenticate original 00c0f1 executable and same-package dependencies, or separately authorize a reviewed runtime qualification/pin-change process. This subtask must not alter pin or execute the mismatching artifact.",
+  "noFurtherAssetDownload": "Official metadata already names same-size same-SHA executable, so no redundant runtime download performed.",
+  "rawLogLimitations": "acquire.stdout.log and extraction.stderr.log are transcribed tool-reported outputs, not direct process redirection. No Node test/TAP log exists because execution gate failed.",
+  "receiptGenerationFailure": {
+    "tool": "ops_bash finalize-blocked.sh",
+    "exitCode": 1,
+    "effect": "All JSON receipts were successfully written; final stdout rendering raised cp1252 UnicodeEncodeError.",
+    "noReplay": true
+  },
+  "staticCountCorrection": "44 static expected cases (28 callsites, loop deltas 4+7+3+1+1); initial manual 46 corrected with counts-correction.json. Node was never enumerated."
+}

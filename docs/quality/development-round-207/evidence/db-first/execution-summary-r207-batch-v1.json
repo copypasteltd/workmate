@@ -1,0 +1,70 @@
+{
+  "schema_version": "native-qa-r207-execution-summary-v1",
+  "status": "failed",
+  "fullProduct": false,
+  "job_id": "bash-9485c6af3a2a45f0",
+  "job_collected": true,
+  "exit_code": 1,
+  "run_id": "0b9429e4-c9a6-4503-b4fd-f312636aced5",
+  "attempt": "r207-batch-v1",
+  "branch": "backend",
+  "head_before": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+  "head_after": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+  "source_baseline_files": 1064,
+  "source_readback_changed_files": [
+    "tests/workflow-manual-snapshot-207-v1.test.ts"
+  ],
+  "source_readback_caveat": "Lead announced a type-only test edit during the run; execution preserves preflight hashes and raw results. Exact worker-time file digest is not established.",
+  "counts": {
+    "tests": 27,
+    "suites": 0,
+    "pass": 23,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "raw_summary": [
+    "ℹ tests 27",
+    "ℹ suites 0",
+    "ℹ pass 23",
+    "ℹ fail 4",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 160813.2843"
+  ],
+  "elapsed_host_ms": 170639,
+  "db_shutdown": "confirmed",
+  "cleanup_readback": "confirmed",
+  "postmaster_pid": "absent",
+  "postmaster_and_launcher": "gone",
+  "fixture_cleanup": "passed",
+  "fixture_cleanup_id": "0e5f3f13-35a9-431d-8af9-8f6ee918a4eb",
+  "reclaimed_fixtures": 5,
+  "failures": [
+    {
+      "group": "fairness",
+      "count": 3,
+      "error": "CODEX_NOT_AVAILABLE",
+      "stack": "workflow-handoff-fixture-145-v1.ts:124 -> workflow-advance-fairness-207-v1.test.ts:32 -> tests:85 / :120",
+      "raw_lines": [
+        877,
+        941
+      ]
+    },
+    {
+      "group": "manual snapshot replay",
+      "count": 1,
+      "error": "410 REQUEST_RESULT_REMOVED !== 200",
+      "stack": "workflow-manual-snapshot-207-v1.test.ts:41 -> :115",
+      "raw_lines": [
+        943,
+        960
+      ]
+    }
+  ],
+  "migration_scope": "Observed migration167 in new isolated fixture databases only; not customer/production migration",
+  "retries": 0,
+  "product_or_assertion_or_host_edits_during_execute": false
+}

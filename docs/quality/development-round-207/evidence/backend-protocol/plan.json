@@ -1,0 +1,220 @@
+{
+  "schema": "workmate-native-workspace-206/v1",
+  "round": 206,
+  "mode": "execute",
+  "status": "planned",
+  "root": "D:\\dev\\copypaste\\企业agent",
+  "layout": "independent",
+  "prefix": "workmate/",
+  "runDirectory": "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-01T13-00-31-842Z-08289699-85c7-4348-935a-e1e9e66180ba",
+  "options": {
+    "root": "D:/dev/copypaste/企业agent",
+    "layout": "auto",
+    "components": [
+      "backend"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "stage": "development",
+    "requireClean": false,
+    "node": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "nodeArgs": [],
+    "npmCli": null,
+    "git": "C:/Program Files/Git/cmd/git.exe",
+    "runsDir": ".workmate-native-206/runs",
+    "timeoutMs": 1800000,
+    "execute": true,
+    "testsFile": "analysis/development-207/backend-protocol-tests.json",
+    "testFiles": [],
+    "help": false
+  },
+  "repositories": [
+    {
+      "component": "backend",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "branch": "backend",
+      "commit": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+      "statusChecked": true,
+      "clean": false,
+      "changes": [
+        " M package-lock.json",
+        " M package.json",
+        " M src/audio-production.ts",
+        " M src/business.ts",
+        " M src/capability-audio-verification.ts",
+        " M src/cloud-workflows.ts",
+        " M src/schema-compatibility.ts",
+        "?? migrations/167-workflow-advance-cursor.sql",
+        "?? src/audio-subtitle-artifacts.ts",
+        "?? src/audio-wire-language.ts",
+        "?? src/workflow-advance-cursor.ts",
+        "?? src/workflow-role-snapshot.ts",
+        "?? tests/audio-empty-transcription-207-v1.test.ts",
+        "?? tests/audio-subtitle-artifacts-207-v1.test.ts",
+        "?? tests/audio-wire-language-207-v1.test.ts",
+        "?? tests/workflow-advance-fairness-207-v1.test.ts",
+        "?? tests/workflow-advance-upgrade-207-v1.test.ts",
+        "?? tests/workflow-manual-snapshot-207-v1.test.ts"
+      ]
+    },
+    {
+      "component": "web",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "branch": "web",
+      "commit": "3832132b26af39e81651a86022230b5369bd5456",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "admin",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "branch": "admin",
+      "commit": "c1f9b106a9dd4222eb9e36b6d1d3a860480e239a",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "desktop",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "branch": "desktop",
+      "commit": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "extension",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "branch": "extension",
+      "commit": "adda54512a66f91bc754242cfabc27795ea9c119",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "delivery",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "branch": "delivery",
+      "commit": "f897e6acace95343bf0567c0976bece65715c33d",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    }
+  ],
+  "selections": {
+    "backend": [
+      "tests/audio-subtitle-artifacts-207-v1.test.ts",
+      "tests/audio-tool-schema-206-v1.test.ts",
+      "tests/audio-wire-language-207-v1.test.ts",
+      "tests/tool-outcome-ledger-205-v2.test.ts"
+    ],
+    "web": [],
+    "admin": [],
+    "desktop": [],
+    "extension": [],
+    "delivery": []
+  },
+  "scope": {
+    "components": [
+      "backend"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "tests": "selected-files",
+    "sourceBuild": true,
+    "fullProductAcceptance": false,
+    "productionDeployment": false,
+    "externalProfessionalAcceptance": "not-performed",
+    "packaging": "not-performed"
+  },
+  "constraints": [
+    "No .env loading or inherited business secrets",
+    "No dependency installation or lifecycle scripts",
+    "No database provisioning, migration, external gateways or model calls",
+    "No Docker/WSL/virtualization, network configuration, deployment or Git writes",
+    "Run-scoped temporary/home/cache/output paths remain within --root",
+    "Every repository HEAD/branch checked; development status only selected components, release/require-clean status all",
+    "Trusted source/test code is not an OS security sandbox"
+  ],
+  "blockers": [],
+  "steps": [
+    {
+      "id": "001-toolchain-node-version",
+      "component": "toolchain",
+      "task": "node-version",
+      "label": "Validate native Node >=22.14",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "node-version"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "002-backend-test",
+      "component": "backend",
+      "task": "test",
+      "label": "Selected Node test files only (not full product)",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/audio-subtitle-artifacts-207-v1.test.ts",
+        "tests/audio-tool-schema-206-v1.test.ts",
+        "tests/audio-wire-language-207-v1.test.ts",
+        "tests/tool-outcome-ledger-205-v2.test.ts"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "timeoutMs": 1800000
+    }
+  ],
+  "bindings": [
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-v1.mjs",
+      "sha256": "fb8bdc86f71229978ea999ddce81cb78a24453cb722d5485321215676e1064c1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+      "sha256": "8b44c70c1da77a034923d772118eb258e3c95fa1a97b06f5a497fb371813d8f4"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\workspace-layout-206-v1.mjs",
+      "sha256": "ae7346a0945c51a7305b03d9441e2e07a7d8147aa6d88b0061bf3d47946bd56c"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-process-v1.mjs",
+      "sha256": "9dadf1eaeb6e526c8d916652cac271fdbe043c2393441cd1d4d42e8991c16ca9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\package.json",
+      "sha256": "c11ce80f17c9b7fd70e8a46e3b0c88abcbb1c8fd85202b088309387968f1e7b6"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tsconfig.json",
+      "sha256": "e1952e665f008aa56ca7b675dda8e573d0b234f64df52f809bbd7687be3aabf1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\audio-subtitle-artifacts-207-v1.test.ts",
+      "sha256": "3706ae82a29c4c38f326f8b74257c7c03c7ce13849b8df475a86f9ed5dd0b816"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\audio-tool-schema-206-v1.test.ts",
+      "sha256": "ae7c7b79a64fbbd1e9087e9574ddf90bb3339a5d3f6dcd928436f1faf9d161b9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\audio-wire-language-207-v1.test.ts",
+      "sha256": "5c9fa45207c7864a5aa0ca0c62da9ac41a779321553c65c9fbf5511593ecb6a6"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\tool-outcome-ledger-205-v2.test.ts",
+      "sha256": "79208fc61c626474af5b7e16af2ffbd677db29b63acdf38b7b7074478f739c1f"
+    }
+  ]
+}
