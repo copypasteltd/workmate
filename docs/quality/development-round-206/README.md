@@ -14,7 +14,7 @@
 
 ## 实际通过（不重复叠加复跑数）
 
-六组件类型检查和源码构建均通过，共22个受控步骤，含Windows原生C#助手、NativeHost bundle、前端/扩展资源校验。以下测试是本轮实际运行，不沿用205数量：
+六组件类型检查和源码构建均通过，共21个受控步骤（按最终receipt.completed逐项核对，纠正首版22的文字计数），含Windows原生C#助手、NativeHost bundle、前端/扩展资源校验。以下测试是本轮实际运行，不沿用205数量：
 
 |范围|通过|失败|说明|
 |---|---:|---:|---|
@@ -27,9 +27,19 @@
 |Docs206独立单测|32|0|102/32/范围身份/14映射/095接受/070纠正/确定性/receipt约束|
 |合计|631|0|仅上述独立范围；重复161/26/32等复跑不再累加|
 
-[最终机器汇总](evidence/summary-final.json) · [较早通过范围汇总（历史）](evidence/summary.json) · [原始计划/步骤/日志清单及SHA](evidence/manifest.json) · [最终验证回执](final-verification.json)。
+[最终音频定向汇总](evidence/audio-targeted/summary.json) · [第一阶段集成汇总（历史）](evidence/summary-final.json) · [较早通过范围汇总（历史）](evidence/summary.json) · [原始计划/步骤/日志清单及SHA](evidence/manifest.json) · [最终验证回执](final-verification-audio.json) · [第一阶段验证回执（历史）](final-verification.json)。
 
-## 最后一次集成复验（覆盖旧的前置未启动状态，不删除旧证据）
+## 最终新增音频定向复验：9/9通过（不扩大到旧媒体全套件）
+
+补齐本机FFmpeg/FFprobe后，首轮新增9项为1通过/8失败。独立离线诊断确认测试宿主安全GUARD替换了Node execFile却未保留util.promisify.custom，导致原应返回{stdout,stderr}的调用变成字符串，产品严格解码门因此拒绝。仅修本机测试宿主的checked promisify兼容（禁止模型/虚拟化命令的门仍保持），不改任何产品源码、完成门或断言。
+
+同一Backend提交ab3f59e7的新增9项真实PostgreSQL＋合成媒体整工具集成现为 **9通过、0失败、0取消、0跳过**，数据库/fixture回收confirmed。覆盖错误输入零效果、原任务预算纠正、冻结能力与派发前撤销、独立客户确认、真实原稿/SRT/VTT、缺时间戳不伪造、隔离阻断和speech兼容。
+
+[新增9项实际日志](evidence/audio-targeted/tests.stdout.log) · [精确工具/SRI/SHA和清理汇总](evidence/audio-targeted/summary.json) · [首轮1/8失败原文保留](evidence/audio-targeted-first/manifest.json) · [全部四项工程/文档验证回执](final-verification-audio.json) · [验证后当前视图](verified-audio/current-scope.md)。
+
+本轮不重复累计的限定通过数为 **647＝631＋数据库持久状态7＋新增音频定向9**。旧49项的7/42原始统计和旧33项媒体完整范围没有被重写；新增9通过只取代该九项先前setup/测试宿主失败，不代表旧33项、固定Codex新协议E2E、真实提供方或专业生产矩阵完成。
+
+## 第一阶段集成复验（历史：缺FFmpeg前置，保留原证据）
 
 新独立授权的connect30-v2将本机连接预算设为30秒后，原三文件真实进入执行并完成迁移。原始统计为 **49项：7通过、42失败、0取消、0跳过**；7项属于逐调用持久状态数据库回归。42项音频用例在共用before hook构造合成媒体时因 `spawn ffmpeg ENOENT` 连锁失败，并非42个已证实的业务断言缺陷；不移除用例、不计通过、不声称音频集成验收。实例/测试目录清理passed、PG关闭confirmed。详情见[最终机器汇总](evidence/summary-final.json)及[原日志](evidence/integration/resume-connect30-v2-tests.stdout.log)。
 
@@ -54,6 +64,6 @@
 - kernel started/completed为通知后观察，不证明全部OS effect前持久授权；journal atomic rename不宣称断电fsync耐久或同权限密文防回滚。
 - 新206真实固定Codex二进制E2E/安装包/OS设备矩阵未执行；源码构建不是安装或下载发布。
 - 真实外部媒体/Google/Meta/IdP、专业角色签收、全业务权限/大文件、性能长稳/灾备/支持SLA与WorkBuddy盲评仍开放；没有改服务器网络/生产应用。
-- [初始current-scope](current-scope.md)保留实施时pending；显式通过回执只推进已验证工程/文档，DEV02集成仍pending。[验证后视图](verified-review/current-scope.md)。
+- [初始current-scope](current-scope.md)和[第一阶段验证视图](verified-review/current-scope.md)保留各自pending范围；[最终验证视图](verified-audio/current-scope.md)只推进DEV-01/DEV-02/DOC-01/DOC-02工程/文档，全部外部/专业/生产验收保持开放。
 
-English: Round206 passes631 enumerated source/unit checks plus7 database-persistence checks (638 scoped passes), with six-component type/source builds. The final49-test integration attempt records7 passed and42 failed in shared audio setup due to missing FFmpeg; no tests were removed or skipped, and audio integration remains unaccepted. Earlier connection-only failures remain as history. Owned databases were stopped and fixture cleanup passed. No production, installer/download, live-model or external/professional qualification is claimed.
+English: Round206 passes647 unique scoped checks:631 source/unit checks,7 database persistence checks and9 newly added audio admission integration assertions, plus six-component type/source builds (21 steps). Earlier49-test7/42 setup failures and the first targeted1/8 host-guard failures remain intact. Fixing only the local guard's checked Node promisify compatibility makes the same9 product assertions pass, without changing source or gates. Old33 media tests, live Codex206 E2E, installers/downloads and external/professional/production qualification remain open. All owned databases were stopped and fixture cleanup passed.
