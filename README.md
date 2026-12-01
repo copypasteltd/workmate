@@ -1,3 +1,17 @@
+<!-- development-round-207 -->
+
+## 207 · 0.7.20 · 子任务程序归属与持久未解项核对
+
+程序批准所属 root session 与实际执行 child session 分离：批准、撤权和权限版本查 root，回执与 status 精确绑定 child/task；缓存也重新核权，不放宽 Codex 严格回执检查。界面直接消费加密账本的安全 pending 摘要，显示精确 ref、原任务／回合、已知失败与未知状态，固定分页、不依赖最近活动；异常 JSON 类型、路径式身份和储存／覆盖缺口明确归未知。不新增重做、清除或授权按钮。原任务跨客户回合的精确修正接续仍是下一批确认开发缺口，不能跨新任务／新预算修旧项。
+
+[207 evidence and remaining work / 证据与未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-207/README.md)
+
+No production deployment, installer publication or full acceptance is implied. / 不隐含生产部署、安装包发布或完整验收。
+
+![207 real React panel · synthetic fixture, not a customer Electron session](assets/screenshots/207-outcomes-wide-expanded.png)
+
+[Actual disclosure-state screenshots GIF / 实际展开状态截图序列，非连续录屏](assets/screenshots/207-outcome-review-states.gif) · [375px dark fault state / 窄屏暗色故障状态](assets/screenshots/207-outcomes-mobile-dark-fault.png)
+
 <!-- development-round-206 -->
 
 ## 206 · 0.7.19 · 本机逐调用持久结果

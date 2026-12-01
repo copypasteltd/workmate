@@ -25,6 +25,7 @@ import { LocalAgentController, type LocalAgentJournal } from "./local-agent.js";
 import {LocalAttachments} from "./local-attachments.js";
 import { LocalScheduleController, type ScheduleJournal } from "./local-schedule.js";
 import { LocalProgramController, type ProgramJournal } from "./local-programs.js";
+import { createProgramSession } from "./program-session-adapter.js";
 import { localRuntimeLock } from "./local-runtime.js";
 import { NativeBrowserPool } from "./native-browser.js";
 import {
@@ -243,7 +244,7 @@ const localAgent = new LocalAgentController({
   executable: app.isPackaged ? path.join(process.resourcesPath, "local-codex", "codex.exe") : process.env.COPYPASTE_LOCAL_CODEX_BIN ?? path.join(import.meta.dirname, "../.data/runtime/windows-x64/codex.exe"),
   runtime: localRuntimeLock,
   browser: (owner, authorize) => nativeBrowsers.create(owner, authorize),
-  program: (owner, authorize) => localPrograms.session({ sessionId: owner.approvalSessionId, taskId: owner.taskId }, authorize),
+  program: (owner, authorize) => createProgramSession(localPrograms, owner, authorize),
 });
 const localPrograms = new LocalProgramController({
   read: () => load<ProgramJournal | null>("local-programs", null), write: journal => save("local-programs", journal),

@@ -1,3 +1,17 @@
+<!-- development-round-207 -->
+
+## 207 · 0.7.20 · Child program identity and durable unresolved-outcome review
+
+Approval authority remains bound to the root session; program receipts and status are bound exactly to the real child session and task. Root grants, revisions and revocation are checked again for cached results without weakening Codex receipt checks. A read-only panel consumes the durable safe pending summary: exact references, original tasks/turns, failures versus unknowns and fixed pagination remain visible after recent activity is pruned. Malformed JSON types, path-like identities and storage/coverage gaps remain unknown. No replay, clear or authorization action is added. Controlled original-task correction across customer turns is still an open development item; never repair an old task under a new task or budget.
+
+[207 evidence and remaining work / 证据与未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-207/README.md)
+
+No production deployment, installer publication or full acceptance is implied. / 不隐含生产部署、安装包发布或完整验收。
+
+![207 real React panel · synthetic fixture, not a customer Electron session](assets/screenshots/207-outcomes-wide-expanded.png)
+
+[Actual disclosure-state screenshots GIF / 实际展开状态截图序列，非连续录屏](assets/screenshots/207-outcome-review-states.gif) · [375px dark fault state / 窄屏暗色故障状态](assets/screenshots/207-outcomes-mobile-dark-fault.png)
+
 <!-- development-round-206 -->
 
 ## 206 · 0.7.19 · Durable native call outcomes

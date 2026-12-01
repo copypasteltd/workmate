@@ -15,13 +15,18 @@ export interface ApprovedProgram extends Identity {
 }
 export interface ProgramReceipt {
   id: string; key: string; digest: string; taskId: string; sessionId: string; owner: ProgramOwner;
+  /** Missing only on legacy root=root receipts. sessionId always identifies execution. */
+  approvalSessionId?: string;
   programId: string; programName: string; executableSha256: string; argv: string[]; timeoutMs: number;
   state: "prepared" | "running" | "succeeded" | "failed" | "cancelled" | "timed_out" | "unknown";
   startedAt: string; finishedAt?: string; pid?: number; hostPid?: number; exitCode?: number | null; signal?: string | null;
   stdout: string; stderr: string; stdoutBytes: number; stderrBytes: number; outputTruncated: boolean; error?: string; reviewedAt?: string;
 }
 export interface ProgramJournal { schema: 1; programs: ApprovedProgram[]; receipts: ProgramReceipt[] }
-export interface ProgramInvocation { sessionId: string; taskId: string }
+export interface ProgramInvocation { approvalSessionId: string; executionSessionId: string; taskId: string }
+/** Root-only compatibility; child contexts must use the explicit dual identity. */
+type LegacyProgramInvocation = { sessionId: string; taskId: string };
+export type VerifyProgramParentContext = (invocation: Readonly<ProgramInvocation>, owner: Readonly<ProgramOwner>) => Promise<void>;
 export interface ProgramIO {
   read(): Promise<ProgramJournal | null>; write(value: ProgramJournal): Promise<void>;
   owner(id: string): Promise<ProgramOwner>; context(id: string): Promise<ProgramOwner>;
@@ -65,7 +70,9 @@ export class LocalProgramController {
   private writes: Promise<void> = Promise.resolve();
   private closed = false;
   private generation = 0;
-  private active = new Map<string, { programId: string; sessionId: string; abort: AbortController; done: Promise<ProgramReceipt> }>();
+  private active = new Map<string, { programId: string; approvalSessionId: string; executionSessionId: string; abort: AbortController; done: Promise<ProgramReceipt> }>();
+  private withdrawalEpoch = 0;
+  private withdrawals = new Map<string, number>();
   private sessions = new Set<LocalProgramSession>();
   constructor(private io: ProgramIO) {}
   private async state() {
@@ -104,7 +111,7 @@ export class LocalProgramController {
     return { ready: owner.programToolsVersion === 1, programs: state.programs.filter(program => program.sessionId === id && program.owner.actorId === owner.actorId && program.owner.epoch === owner.epoch).map(program => ({
       id: program.id, name: program.name, path: program.path, sha256: program.sha256, approvedAt: program.approvedAt,
       active: same(program.owner, owner) && !program.revokedAt && !owner.revoked && owner.permission === "full-access" && owner.expiresAt > Date.now(), revokedAt: program.revokedAt,
-    })), receipts: state.receipts.filter(receipt => receipt.sessionId === id && receipt.owner.actorId === owner.actorId && receipt.owner.epoch === owner.epoch).map(receipt => structuredClone(receipt)) };
+    })), receipts: state.receipts.filter(receipt => (receipt.approvalSessionId ?? receipt.sessionId) === id && receipt.owner.actorId === owner.actorId && receipt.owner.epoch === owner.epoch).map(receipt => structuredClone(receipt)) };
   }
   async approve(id: string) {
     const owner = await this.owner(id, true), generation = this.generation; this.granted(owner);
@@ -135,38 +142,67 @@ export class LocalProgramController {
   }
   async review(id: string, receiptId: string) {
     const owner = await this.owner(id, true), state = await this.state(), generation = this.generation; this.granted(owner);
-    const receipt = state.receipts.find(item => item.id === receiptId && item.sessionId === id && item.owner.actorId === owner.actorId && item.owner.epoch === owner.epoch);
+    const receipt = state.receipts.find(item => item.id === receiptId && (item.approvalSessionId ?? item.sessionId) === id && same(item.owner, owner));
     if (!receipt || receipt.state !== "unknown") throw new LocalProgramError("LOCAL_PROGRAM_RECEIPT_NOT_FOUND");
     if (!this.io.review || !await this.io.review(structuredClone(receipt))) return;
     const current = await this.owner(id, true); this.granted(current);
     if (!same(owner, current) || generation !== this.generation) throw new LocalProgramError("LOCAL_PROGRAM_PERMISSION_CHANGED");
     receipt.reviewedAt ??= new Date().toISOString(); await this.persist();
   }
-  session(owner: ProgramInvocation, authorize: () => Promise<void>): LocalProgramSession {
-    const shutdown = new AbortController(); let closing: Promise<void> | undefined;
+  session(input: ProgramInvocation | LegacyProgramInvocation, authorize: () => Promise<void>, verifyParentContext?: VerifyProgramParentContext): LocalProgramSession {
+    // No identity from a tool argument is ever used as execution authority.
+    const invocation: Readonly<ProgramInvocation> = Object.freeze("sessionId" in input
+      ? { approvalSessionId: input.sessionId, executionSessionId: input.sessionId, taskId: input.taskId }
+      : { approvalSessionId: input.approvalSessionId, executionSessionId: input.executionSessionId, taskId: input.taskId });
+    if (![invocation.approvalSessionId, invocation.executionSessionId, invocation.taskId].every(id => typeof id === "string" && uuid.test(id))) throw new LocalProgramError("LOCAL_PROGRAM_INPUT_INVALID");
+    if (invocation.executionSessionId !== invocation.approvalSessionId && !verifyParentContext) throw new LocalProgramError("LOCAL_PROGRAM_PARENT_CONTEXT_REQUIRED", false);
+    const shutdown = new AbortController(); let closing: Promise<void> | undefined, boundOwner: ProgramOwner | undefined;
+    const withdrawalEpoch = this.withdrawalEpoch, withdrawal = this.withdrawals.get(invocation.approvalSessionId) ?? 0;
     const calls = new Map<string, { digest: string; result: Promise<ProgramToolResult> }>();
     const session: LocalProgramSession = {
       call: async (call, external) => {
         const signal = AbortSignal.any([external, shutdown.signal]);
-        const check = async () => { if (signal.aborted) throw new LocalProgramError("LOCAL_PROGRAM_INTERRUPTED", false); await authorize(); this.granted(await this.owner(owner.sessionId)); if (signal.aborted) throw new LocalProgramError("LOCAL_PROGRAM_INTERRUPTED", false); };
-        await check(); validateProgramCall(call);
+        const check = async () => {
+          const interrupted = () => {
+            if (signal.aborted || withdrawalEpoch !== this.withdrawalEpoch || withdrawal !== (this.withdrawals.get(invocation.approvalSessionId) ?? 0)) throw new LocalProgramError("LOCAL_PROGRAM_INTERRUPTED", false);
+          };
+          interrupted(); await authorize();
+          const current = await this.owner(invocation.approvalSessionId); this.granted(current);
+          await verifyParentContext?.(invocation, Object.freeze(structuredClone(current)));
+          const latest = await this.owner(invocation.approvalSessionId); this.granted(latest); interrupted();
+          if (!same(current, latest)) throw new LocalProgramError("LOCAL_PROGRAM_PERMISSION_CHANGED");
+          // A revoked program or changed grant must deny even an in-memory result.
+          if (call.tool === "run") {
+            const program = (await this.state()).programs.find(item => item.id === call.arguments.program_id && item.sessionId === invocation.approvalSessionId && same(item.owner, latest) && !item.revokedAt);
+            if (!program) throw new LocalProgramError("LOCAL_PROGRAM_NOT_APPROVED");
+          }
+          if (boundOwner && !same(boundOwner, latest)) throw new LocalProgramError("LOCAL_PROGRAM_PERMISSION_CHANGED");
+          boundOwner ??= structuredClone(latest);
+          return latest;
+        };
+        validateProgramCall(call); await check();
         const digest = hash(JSON.stringify(call)), previous = calls.get(call.callId);
-        if (previous) { if (previous.digest !== digest) throw new LocalProgramError("LOCAL_PROGRAM_CALL_CONFLICT", false); const result = await previous.result; await check(); return structuredClone(result); }
-        if (calls.size >= 128) throw new LocalProgramError("LOCAL_PROGRAM_CALL_LIMIT");
+        // Recompute list/status: approval visibility and receipt state are live, not snapshots.
+        if (previous && previous.digest !== digest) throw new LocalProgramError("LOCAL_PROGRAM_CALL_CONFLICT", false);
+        if (previous && call.tool === "run") { const result = await previous.result; await check(); return structuredClone(result); }
+        if (!previous && calls.size >= 128) throw new LocalProgramError("LOCAL_PROGRAM_CALL_LIMIT");
         const result = (async () => {
-          await check();
+          const current = await check();
           if (call.tool === "list") {
-            const listed = await this.list(owner.sessionId);
+            const listed = await this.list(invocation.approvalSessionId); await check();
             return output({ programs: listed.programs.filter(program => program.active).map(({ id, name, sha256 }) => ({ id, name, sha256 })) });
           }
           if (call.tool === "status") {
-            const current = await this.owner(owner.sessionId);
-            const receipt = (await this.state()).receipts.find(item => item.id === call.arguments.receipt_id && item.taskId === owner.taskId && item.sessionId === owner.sessionId
-              && item.owner.actorId === current.actorId && item.owner.epoch === current.epoch);
+            const receipt = (await this.state()).receipts.find(item => item.id === call.arguments.receipt_id && item.taskId === invocation.taskId && item.sessionId === invocation.executionSessionId
+              && (item.approvalSessionId ?? item.sessionId) === invocation.approvalSessionId && same(item.owner, current));
             if (!receipt) throw new LocalProgramError("LOCAL_PROGRAM_RECEIPT_NOT_FOUND");
-            return output(receipt, receipt.state === "succeeded");
+            const program = (await this.state()).programs.find(item => item.id === receipt.programId && item.sessionId === invocation.approvalSessionId && same(item.owner, current) && !item.revokedAt);
+            if (!program) throw new LocalProgramError("LOCAL_PROGRAM_NOT_APPROVED");
+            await check(); return output(structuredClone(receipt), receipt.state === "succeeded");
           }
-          const receipt = await this.run(owner, call, signal, check); return output(receipt, receipt.state === "succeeded");
+          const receipt = await this.run(invocation, call, signal, check);
+          if (receipt.state === "succeeded") await check();
+          return output(receipt, receipt.state === "succeeded");
         })();
         calls.set(call.callId, { digest, result }); return structuredClone(await result);
       },
@@ -174,20 +210,22 @@ export class LocalProgramController {
     };
     this.sessions.add(session); return session;
   }
-  private async run(invocation: ProgramInvocation, call: ProgramToolCall, signal: AbortSignal, check: () => Promise<void>) {
-    const owner = await this.owner(invocation.sessionId), state = await this.state(); this.granted(owner);
+  private async run(invocation: Readonly<ProgramInvocation>, call: ProgramToolCall, signal: AbortSignal, check: () => Promise<ProgramOwner>) {
+    const owner = await check(), state = await this.state(); this.granted(owner);
     const key = hash(JSON.stringify([owner.actorId, owner.epoch, invocation.taskId, call.callId])), digest = hash(JSON.stringify(call));
     const previous = state.receipts.find(receipt => receipt.key === key);
     if (previous) {
+      if (previous.taskId !== invocation.taskId || previous.sessionId !== invocation.executionSessionId || (previous.approvalSessionId ?? previous.sessionId) !== invocation.approvalSessionId) throw new LocalProgramError("LOCAL_PROGRAM_RECEIPT_NOT_FOUND");
+      if (!same(previous.owner, owner)) throw new LocalProgramError("LOCAL_PROGRAM_PERMISSION_CHANGED");
       if (previous.digest !== digest) throw new LocalProgramError("LOCAL_PROGRAM_CALL_CONFLICT", false);
-      const active = this.active.get(previous.id); return structuredClone(active ? await active.done : previous);
+      const active = this.active.get(previous.id), result = active ? await active.done : previous; await check(); return structuredClone(result);
     }
-    const program = state.programs.find(item => item.id === call.arguments.program_id && item.sessionId === invocation.sessionId && same(item.owner, owner) && !item.revokedAt);
+    const program = state.programs.find(item => item.id === call.arguments.program_id && item.sessionId === invocation.approvalSessionId && same(item.owner, owner) && !item.revokedAt);
     if (!program) throw new LocalProgramError("LOCAL_PROGRAM_NOT_APPROVED");
     if (state.receipts.some(item => item.programId === program.id && item.state === "unknown" && !item.reviewedAt)) throw new LocalProgramError("LOCAL_PROGRAM_REVIEW_REQUIRED", false);
     if (state.receipts.length >= 200) throw new LocalProgramError("LOCAL_PROGRAM_HISTORY_LIMIT");
     if (this.active.size >= 2) throw new LocalProgramError("LOCAL_PROGRAM_CONCURRENCY_LIMIT");
-    const receipt: ProgramReceipt = { id: randomUUID(), key, digest, taskId: invocation.taskId, sessionId: invocation.sessionId, owner: structuredClone(owner),
+    const receipt: ProgramReceipt = { id: randomUUID(), key, digest, taskId: invocation.taskId, sessionId: invocation.executionSessionId, approvalSessionId: invocation.approvalSessionId, owner: structuredClone(owner),
       programId: program.id, programName: program.name, executableSha256: program.sha256, argv: [...call.arguments.argv as string[]], timeoutMs: Number(call.arguments.timeout_ms ?? 30000),
       state: "prepared", startedAt: new Date().toISOString(), stdout: "", stderr: "", stdoutBytes: 0, stderrBytes: 0, outputTruncated: false };
     state.receipts.push(receipt);
@@ -206,7 +244,7 @@ export class LocalProgramController {
       receipt.error = error instanceof LocalProgramError ? error.code : "LOCAL_PROGRAM_OUTCOME_UNKNOWN";
       return receipt;
     }).then(async value => { value.finishedAt = new Date().toISOString(); await this.persist(); return structuredClone(value); }).finally(() => this.active.delete(receipt.id));
-    this.active.set(receipt.id, { programId: program.id, sessionId: invocation.sessionId, abort, done });
+    this.active.set(receipt.id, { programId: program.id, approvalSessionId: invocation.approvalSessionId, executionSessionId: invocation.executionSessionId, abort, done });
     return done;
   }
   private async execute(program: ApprovedProgram, receipt: ProgramReceipt, cwd: string, signal: AbortSignal) {
@@ -276,7 +314,8 @@ export class LocalProgramController {
   }
   async withdraw(id?: string) {
     this.generation++;
-    const active = [...this.active.values()].filter(item => !id || item.sessionId === id);
+    if (id) this.withdrawals.set(id, (this.withdrawals.get(id) ?? 0) + 1); else this.withdrawalEpoch++;
+    const active = [...this.active.values()].filter(item => !id || item.approvalSessionId === id || item.executionSessionId === id);
     active.forEach(item => item.abort.abort()); await Promise.allSettled(active.map(item => item.done));
   }
   async updateCheckpoint() {

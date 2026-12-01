@@ -1,6 +1,9 @@
 import {navigationIdentity,WorkBackLink} from "./work-navigation";
 import {workId,updateNavigation} from "./work-navigation-state";
 import {TaskWorkbench} from "./task-workbench";
+import {NativeOutcomePanel} from "./native-outcome-panel";
+import {scopedNativeOutcomes,type NativeOutcomeMetadata} from "./native-outcome-view";
+import "./native-outcome-panel.css";
 import {NativeExecutionView} from "./native-execution";
 import {WorkRoleGuide} from "./work-role-guide";
 import type {LocalFileReference} from "../../src/local-file-types";
@@ -33,6 +36,7 @@ interface LocalSession {
   messages: { role: "user" | "assistant"; text: string; status?: string }[];
   events: { kind: string; value: any }[];
   inputs: LocalPendingInput[]; programToolsVersion?: 1;
+  nativeOutcomes?: NativeOutcomeMetadata;
 }
 const roleNames: Record<string, [string, string]> = {
   assistant: ["工作助理", "Work assistant"],
@@ -116,6 +120,7 @@ export function LocalAgentWorkspace() {
   const pinnedMethod = useData<any>(installedMethod.data?.solution ? `/v1/solution-versions/${installedMethod.data.solution.id}/details` : null, 0, 0, w.tenant);
   const methodRole = pinnedMethod.data?.templates?.some((v:any)=>v.role_key === methodQuery.get("method_role")) ? methodQuery.get("method_role")! : "";
   const [sessions, setSessions] = useState<LocalSession[]>([]), [roles, setRoles] = useState<string[]>([]);
+  const [nativeMetadataScope,setNativeMetadataScope]=useState("");
   const [selected, setSelected] = useState(""), [role, setRole] = useState("fullstack"), [mode, setMode] = useState<Permission>("workspace-write");
   const [prompt, setPrompt] = useState(""), [budget, setBudget] = useState("5"), [workspaceError, setError] = useState("");
   const inFlight = useRef(new Set<string>()), [pendingActions, setPendingActions] = useState(new Set<string>());
@@ -129,12 +134,12 @@ export function LocalAgentWorkspace() {
   const refresh = useRef<() => Promise<void>>(async () => {}), end = useRef<HTMLDivElement>(null), messages = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let alive = true, timer: ReturnType<typeof setTimeout> | undefined, loading = false;
-    setSessions([]); setSelected(""); setError(""); setActionErrors({});
+    setSessions([]); setSelected(""); setError(""); setActionErrors({}); setNativeMetadataScope("");
     const load = async () => {
       if (loading || !alive) return; loading = true;
       try {
         const data = await native("list", { tenant: w.tenant, project: w.project });
-        if (alive) { setSessions(data.sessions); setRoles(data.roles); setSelected(id => {
+        if (alive) { setNativeMetadataScope(navigationScope); setSessions(data.sessions); setRoles(data.roles); setSelected(id => {
           const target=taskRequest.current;
           if(target){const found=data.sessions.find((s:LocalSession)=>s.task?.task_id===target);setMissingRequestedTask(!found);return found?.id??"";}
           const wanted = requested.current;
@@ -155,7 +160,7 @@ export function LocalAgentWorkspace() {
     void load();
     const poll = setInterval(() => void load(), 5000);
     return () => { alive = false; off(); clearInterval(poll); if (timer) clearTimeout(timer); };
-  }, [w.tenant, w.project]);
+  }, [w.tenant, w.project, navigationScope]);
   const session = sessions.find(s => s.id === selected);
   const [references,setReferences]=useState<LocalFileReference[]>([]),[attachmentBusy,setAttachmentBusy]=useState(false);
   const currentSession=useRef(selected);currentSession.current=selected;
@@ -305,6 +310,7 @@ export function LocalAgentWorkspace() {
         <div className="local-agent-navigation"><nav className="local-agent-tabs" aria-label={t("本機工作檢視", "Local work views")}><button aria-label={t("對話", "Conversation")} aria-pressed={panel === "chat"} onClick={() => setPanel("chat")}>{t("對話", "Conversation")}{!!session.inputs?.length && <span className="local-agent-question-count" aria-hidden="true">{session.inputs.length}</span>}</button><button aria-pressed={panel === "results"} onClick={()=>setPanel("results")}><Files size={14}/>{t("成果與檔案","Results and files")}</button><button aria-pressed={panel === "folders"} disabled={!!session.team || !!session.handoff} onClick={() => setPanel("folders")}><FolderOpen size={14}/>{t("目錄工作", "Folder work")}</button><button aria-pressed={panel === "programs"} disabled={!!session.handoff} onClick={() => setPanel("programs")}><Terminal size={14}/>{t("本機程式", "Local programs")}</button></nav>
           <div className="local-agent-safety">{session.permission ? <>{t("已授權：", "Granted: ")}{t(...({ "read-only": ["唯讀", "Read only"], "workspace-write": ["目錄內讀寫", "Workspace write"], "full-access": ["完整本機權限", "Full local access"] } as Record<Permission, [string, string]>)[session.permission])}</> : t("尚未授權", "Not granted")}
             <span className="local-agent-service">{t("模型服務經公司伺服器", "Model service via company server")}</span></div></div>
+        {(panel === "chat" || panel === "results") && <NativeOutcomePanel key={navigationScope+":"+selected} scopeKey={navigationScope+":"+selected} t={t} metadata={scopedNativeOutcomes(session.nativeOutcomes,navigationScope,nativeMetadataScope,selected,session.id)}/>}
         <div className="local-agent-chat" hidden={panel !== "chat"}><div ref={messages} className="local-agent-messages" tabIndex={0} role="log" aria-label={t("本機工作記錄", "Local work history")} aria-live="polite">
           <ProjectConfigurationSummary taskId={session.task?.task_id} compact />{session.messages.length === 0 && <div className="local-agent-empty"><Terminal size={30}/><h2>{t("把想法變成檔案", "Turn an idea into files")}</h2><p>{t("先設定本機權限，再描述你想完成的工作。完整本機權限需要你在系統對話框中確認。", "Set local permission, then describe the work. Full local access requires your confirmation in a native dialog.")}</p></div>}
           {session.messages.length===0&&<details className="local-role-guide"><summary>{t("角色交付與示例","Specialist deliverables and example")}</summary><WorkRoleGuide role={session.role} disabled={pending||session.busy||session.revoked} onExample={setPrompt} onExplore={()=>setError("")}/></details>}

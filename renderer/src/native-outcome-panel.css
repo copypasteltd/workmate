@@ -1,0 +1,37 @@
+/* Uses the existing workbench palette; the full ref is the visual anchor, not a shortened badge. */
+.native-outcome-panel { margin:16px 20px; padding:16px; min-width:0; border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:12px; background:var(--surface); color:var(--ink); font-size:13px; line-height:1.6; }
+.native-outcome-heading { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+.native-outcome-heading .eyebrow { color:var(--muted); font-size:10px; letter-spacing:.1em; }
+.native-outcome-heading h3 { font-size:17px; font-weight:600; line-height:1.4; margin:4px 0; }
+.native-outcome-status { padding:4px 9px; border:1px solid currentColor; border-radius:7px; font-size:12px; }
+.native-outcome-panel .failed { color:var(--red); }
+.native-outcome-panel .unknown { color:var(--ink); }
+.native-outcome-context { color:var(--muted); margin:8px 0 12px; }
+.native-outcome-warning { border-left:3px solid var(--red); padding:8px 10px; margin:10px 0; background:var(--sidebar); overflow-wrap:anywhere; }
+.native-outcome-panel summary { cursor:pointer; padding:10px 4px; min-height:44px; box-sizing:border-box; overflow-wrap:anywhere; }
+.native-outcome-items > summary { border-top:1px solid var(--line); }
+.native-outcome-items > summary strong { margin-inline:8px; }
+.native-outcome-items > summary > span { color:var(--muted); font-size:12px; }
+.native-outcome-items h4 { margin:12px 0; font-size:13px; }
+.native-outcome-panel :is(button,summary,h4):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.native-outcome-list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.native-outcome-list > li { border:1px solid var(--line); border-radius:9px; padding:12px; min-width:0; }
+.native-outcome-row-heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.native-outcome-panel code { font:12px/1.7 "Cascadia Code",Consolas,monospace; overflow-wrap:anywhere; white-space:normal; word-break:break-word; }
+.native-outcome-ref { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:12px 0; }
+.native-outcome-ref > span { grid-column:1/-1; color:var(--muted); font-size:12px; }
+.native-outcome-ref > code { user-select:text; min-width:0; padding:8px; background:var(--sidebar); border-radius:5px; }
+.native-outcome-panel .button { min-height:44px; padding:8px 12px; font:inherit; flex-shrink:0; }
+.native-outcome-panel dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:12px 0; }
+.native-outcome-panel dl > div { min-width:0; }
+.native-outcome-panel dt { color:var(--muted); font-size:12px; }
+.native-outcome-panel dd { margin:2px 0 0; overflow-wrap:anywhere; user-select:text; }
+.native-outcome-guidance { border-top:1px solid var(--line); padding-top:10px; margin:10px 0 0; }
+.native-outcome-repair { overflow-wrap:anywhere; }
+.native-outcome-coverage ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; max-height:280px; overflow:auto; }
+.native-outcome-coverage li { padding:8px; background:var(--sidebar); display:grid; gap:4px; overflow-wrap:anywhere; }
+.native-outcome-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+.native-outcome-empty { margin:0; }
+.native-outcome-copy-status { margin:4px 0 0; font-size:12px; }
+.native-outcome-copy-status:empty { margin:0; }
+@media (max-width:600px) { .native-outcome-panel { margin:12px; padding:12px; } .native-outcome-panel dl { grid-template-columns:minmax(0,1fr); } .native-outcome-ref { grid-template-columns:minmax(0,1fr); } .native-outcome-ref .button { justify-self:start; } }
