@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "phase": 211,
+  "reviewer": "r211-repair-review",
+  "mode": "static-readonly-qualified",
+  "verdict": "scope-blocked-real-same-session-B-is-sequential-child",
+  "native_e2e": false,
+  "source_refs": {
+    "backend": "9599091a1ad3d45292d87324a2deca0cea87bbb4",
+    "desktop": "a632d3b96725641176b39a638207d9a013c45ae2",
+    "status_at_read": "clean"
+  },
+  "scope": {
+    "allowed": "original standalone roots only; actual same-session sequential B is blocked at repair scope",
+    "excluded": [
+      "parent",
+      "team",
+      "workflow",
+      "GEO",
+      "solution",
+      "handoff",
+      "startup-recovery-attempt-2"
+    ],
+    "proposed": "Only explicitly authorized ordinary sequential followup with full safe ancestor chain, never child-of-special"
+  },
+  "confirmed_security_findings": [],
+  "invariants": {
+    "session_first_gate_required": false,
+    "task_attempt": 1,
+    "execution_startup_attempt": 1,
+    "task_seal_bound": true,
+    "old_A_checkpoint_not_B": true,
+    "same_original_B_reservation": true,
+    "no_attempt_or_budget_increase": true,
+    "no_token_accounting_reset": true,
+    "credential_rotation_expected": true,
+    "no_deadline_extension": true,
+    "full_session_pending_preserved": true,
+    "coverage_and_unknown_fail_closed": true,
+    "one_paid_correction_only": true
+  },
+  "strongest_candidate": {
+    "id": "UNRESOLVED-A-NEXT-TASK-ADMISSION",
+    "classification": "qualification-policy-question-not-confirmed-vulnerability",
+    "sequence": [
+      "A completed native turn with not_performed failure",
+      "A correction admitted once",
+      "A correction still fails confirmed not_performed",
+      "A failed known-cost finish settles and clears operation without setting uncertain",
+      "same-session new B send has no ledger pending admission guard",
+      "B can perform new paid work but cannot fake success or repair A"
+    ],
+    "impact": "Potential new task/reservation after unresolved A, not a B correction budget reset or cross-task seal bypass.",
+    "required_condition": "Determine whether explicit independent customer requests may continue after truthful failed settlement; not inferred from same-correction-budget contract.",
+    "evidence": [
+      "workmate/desktop/src/local-agent.ts:860-898",
+      "workmate/desktop/src/local-agent.ts:1531-1546",
+      "workmate/desktop/src/local-agent.ts:1593-1600",
+      "workmate/desktop/src/local-agent.ts:1954-1968",
+      "workmate/backend/src/desktop-executions.ts:1234-1274",
+      "workmate/desktop/src/local-repair-continuation.ts:64-68",
+      "workmate/desktop/src/native-tool-outcomes.ts:133-146"
+    ],
+    "not_claimed": [
+      "Native reproduction",
+      "A-success second-root exploit",
+      "forged B seal",
+      "same-B budget or attempt reset"
+    ]
+  },
+  "evidence": {
+    "second_root": [
+      "workmate/desktop/src/local-agent.ts:860-898",
+      "workmate/backend/src/desktop-executions.ts:880-923"
+    ],
+    "seal": [
+      "workmate/desktop/src/local-codex.ts:213-222",
+      "workmate/desktop/src/local-codex.ts:367-388",
+      "workmate/desktop/src/local-codex.ts:925-963"
+    ],
+    "owner": [
+      "workmate/backend/src/desktop-executions.ts:267-309",
+      "workmate/desktop/src/local-agent.ts:323-364"
+    ],
+    "budget": [
+      "workmate/backend/src/desktop-repair-continuation.ts:61-68",
+      "workmate/backend/src/desktop-repair-continuation.ts:109-119",
+      "workmate/backend/src/desktop-repair-continuation.ts:160-168",
+      "workmate/backend/migrations/168-desktop-repair-continuation.sql:103-128"
+    ],
+    "one_shot": [
+      "workmate/desktop/src/local-repair-continuation.ts:132-185",
+      "workmate/backend/src/desktop-repair-continuation.ts:172-187",
+      "workmate/backend/migrations/168-desktop-repair-continuation.sql:65-79"
+    ]
+  },
+  "execution": {
+    "source_tests_api_services_build_virtualization_push": false,
+    "reads_only": true,
+    "writes": [
+      "analysis/development-211/repair-boundary-review.md",
+      "analysis/development-211/repair-boundary-review.json"
+    ]
+  },
+  "limitations": [
+    "Bounded static source review; no target code executed",
+    "No claims about unlanded implementation",
+    "Qualification tests delegated by lead not reviewed or claimed here",
+    "Child effects checked at repair known-idle boundary; no widening of unsupported child scopes",
+    "Initial ancestry omission corrected; original existing-allowed verdict withdrawn",
+    "Actual elapsed review exceeded requested six-minute budget",
+    "New narrow scope helper and SQL169 require author-ready followup review; not reported absent"
+  ],
+  "correction": {
+    "supersedes": "existing-allowed-qualification-required",
+    "reason": "Actual production create assigns B.parent_id=A; SQL168 and repairStandalone reject any parent.",
+    "evidence": [
+      "workmate/backend/src/desktop-executions.ts:734-759",
+      "workmate/backend/src/desktop-executions.ts:800-818",
+      "workmate/backend/src/desktop-repair-continuation.ts:73-75",
+      "workmate/backend/migrations/168-desktop-repair-continuation.sql:49-55"
+    ],
+    "b_is_root": false,
+    "attempt_is_per_task": true,
+    "scope_exception_requires_explicit_narrow_sequential_followup": true
+  }
+}

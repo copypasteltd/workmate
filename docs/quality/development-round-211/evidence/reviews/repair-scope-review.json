@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "phase": 211,
+  "reviewer": "r211-repair-review",
+  "verdict": "qualified-fixed-static-no-current-confirmed-blocker-in-scoped-increment",
+  "mode": "static-readonly-incremental-final",
+  "native_e2e": false,
+  "tests_run": false,
+  "active_blockers": [],
+  "pre_fix_issue": {
+    "id": "ANCESTOR-DYNAMIC-SOURCE-REVALIDATION",
+    "status": "fixed-static",
+    "historical_report": "analysis/development-211/newrepair-scope-review.md",
+    "historical_json": "analysis/development-211/newrepair-scope-review.json",
+    "sequence": [
+      "A dynamically reads D; provenance belongs to A only",
+      "A succeeded/finished and settled",
+      "B actual ordinary parent=A, same native thread, own repair checkpoint waiting",
+      "D revoked/expired with A task still active",
+      "pre-fix B-only source validation missed A dynamic reads"
+    ],
+    "actual_disclosure_claimed": false,
+    "fix_evidence": [
+      "workmate/backend/src/desktop-repair-scope.ts:57-65",
+      "workmate/backend/src/desktop-repair-scope.ts:87-104",
+      "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql:29-41",
+      "workmate/backend/src/task-content-sources.ts:7-30",
+      "workmate/backend/migrations/100-reproducible-geo-observations.sql:241-249"
+    ]
+  },
+  "scope": {
+    "kind": "ordinary-sequential-followup",
+    "actual_parent_id_retained": true,
+    "not_reclassified_as_root": true,
+    "excluded": [
+      "team",
+      "workflow",
+      "GEO",
+      "solution",
+      "handoff",
+      "child-of-special",
+      "startup-recovery2"
+    ]
+  },
+  "qualified_controls": {
+    "ancestor_task_execution_share_root_to_leaf": true,
+    "ancestor_actual_source_locks_before_child": true,
+    "ancestor_source_rechecked_on_all_paid_transitions": true,
+    "sql_scope_ancestor_source_defense": true,
+    "unchanged_root_source_semantics": true,
+    "no_old_source_acl_changes": true,
+    "child_identity_and_special_ancestry_checks": true,
+    "parent_settled_not_used_as_child_hold": true,
+    "b_original_reservation_attempt_budget_tokens_deadline_preserved": true,
+    "sql168_guard_retained": true,
+    "one_permit_one_turn_and_full_session_pending_preserved": true
+  },
+  "weakmap": {
+    "not_intrinsically_transaction_local": true,
+    "all_reviewed_paid_callers_prelock_reset": true,
+    "invalid_collect_leaves_null_proof_to_reject": true,
+    "closure_only_skips_without_execution_grant": true,
+    "warning": "Future paid assert callers require fresh prelock/reset; undefined or stale PoolClient proof alone is not authority"
+  },
+  "source_snapshots": {
+    "workmate/backend/src/desktop-repair-scope.ts": {
+      "lines": 105,
+      "sha256": "9355a0a0f8802f9eb110b39a0a80c7dcd589e01da0b30079fb520b9f8be3be21"
+    },
+    "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql": {
+      "lines": 76,
+      "sha256": "1422ed0f67b9add697fc3caf9cf5fa730314eb2c8d8f4f3c5e4c22deda81985a"
+    }
+  },
+  "qualification_pending": [
+    "actual A->B sequential lifecycle without parent=null mock",
+    "ancestor-only dynamic asset/dataset revoked/expired at waiting",
+    "source deletion concurrency with resource SHARE",
+    "same PoolClient next-transaction proof reset and closure-only settlement"
+  ],
+  "not_executed": [
+    "source",
+    "tests",
+    "API",
+    "services",
+    "build",
+    "migration",
+    "Native E2E",
+    "Docker",
+    "WSL",
+    "VM",
+    "push"
+  ],
+  "limitations": [
+    "Only final source increment readback, not a second whole-system audit",
+    "Concurrent later edits not automatically reviewed",
+    "No actual source-data disclosure or dynamic test pass claimed"
+  ]
+}

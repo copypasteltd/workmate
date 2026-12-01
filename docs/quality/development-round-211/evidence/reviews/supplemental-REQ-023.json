@@ -1,0 +1,313 @@
+{
+  "id": "REQ-023",
+  "round": 211,
+  "reviewer": "r211-req023",
+  "created_at": "2026-12-01T20:42:52.242Z",
+  "mode": "independent_single_requirement_read_only_bounded_slice",
+  "verdict": "partial_static_slice",
+  "confirmed_findings": 0,
+  "candidates": 0,
+  "full_requirement_acceptance": false,
+  "tests_executed": false,
+  "runtime_reverified": false,
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 145,
+    "text": "广告导入：识别 Google/Meta 导出样本，映射字段、币种、时区与口径；重复导入不重复计数，错误行可定位。"
+  },
+  "current_scope_source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+  "preserved_identity": {
+    "requirements": 102,
+    "groups": 32,
+    "mandatory": 89,
+    "REQ095": "Original bounded twelve-condition accepted unchanged; not reassessed"
+  },
+  "preserved_requirement": {
+    "id": "REQ-023",
+    "owner": "连接器/数据负责人＋客户财务/营销",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "确定性分析、精确证据与免费三格式导出已有；真实报表核账及归因/反馈待验证",
+      "remaining": "正式Google/Meta授权/生产账户字段对照，与相关接入组协作，不在本组重复列缺API。\n全官方导出语言/数字格式、币种/时区/归因/缺失值和重复修订组合的客户原报表核对。\n正式平台creative身份核实、专业归因判断及创意修改后的真实客户结果；单个受控CSV或技术succeeded不算闭合。",
+      "close_criteria": [
+        "真实来源身份与字段可追溯；重复修订不重复计数；币种/时区/归因/缺失值与原报表同口径一致；创意映射经核实，客户接受分析及改进结果，费用与文件绑定。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "external_open_item_ids": [
+      "B03",
+      "B04",
+      "B05"
+    ]
+  },
+  "slice": [
+    "actual CSV file upload call path and selected parser options",
+    "Google/Meta mapping/account/currency/timezone/definition constraints",
+    "original source byte fingerprint and normalization-spec fingerprint",
+    "same-file repeated import, same-grain duplicate rows, explicit revision lineage SQL",
+    "backend row Problem.details -> API error -> actual web/desktop UI error-row projection"
+  ],
+  "reachability": [
+    {
+      "step": "Authorized user selects CSV up to 5MB; uploadCampaignFile hashes original bytes, allocates upload, posts parts, completes and returns asset_version_id",
+      "evidence": [
+        "workmate/web/src/marketing-import.tsx:108-147",
+        "workmate/web/src/campaign-upload.ts:14-105"
+      ]
+    },
+    {
+      "step": "File inspect and confirmed preview/import reach file-import or canonical dataset-imports; no endpoint invoked during this review",
+      "evidence": [
+        "workmate/web/src/marketing-import.tsx:181-254",
+        "workmate/backend/src/analytics-file-routes.ts:68-172",
+        "workmate/backend/src/analytics-file-routes.ts:174-287"
+      ]
+    },
+    {
+      "step": "projectAccess(write) and campaignSource authorize active shared project version, verify size/hash and original filename; then normalizeCampaignFile decodes CSV with explicit encoding/delimiter/header row",
+      "evidence": [
+        "workmate/backend/src/analytics-file-routes.ts:185-223",
+        "workmate/backend/src/analytics-sources.ts:11-53",
+        "workmate/backend/src/analytics-file.ts:54-106"
+      ]
+    },
+    {
+      "step": "normalizeMetricsCSV validates timezone/definitions, resolves explicit or unambiguous aliases, enforces daily/account/currency scope, parses declared numbers/dates, removes identical grain facts and rejects conflicts",
+      "evidence": [
+        "workmate/backend/src/analytics-import.ts:234-470",
+        "workmate/backend/src/analytics-conventions.ts:26-109"
+      ]
+    },
+    {
+      "step": "persistCampaignSnapshot retains rows, definitions and original identity; duplicate keys use ON CONFLICT; corrections require same scope, advisory lock and one child, with SQL ancestor lineage",
+      "evidence": [
+        "workmate/backend/src/analytics-file.ts:195-247",
+        "workmate/backend/src/analytics.ts:168-284",
+        "workmate/backend/migrations/032-marketing-import-provenance.sql:3-12",
+        "workmate/backend/migrations/035-file-backed-campaign-imports.sql:3-43"
+      ]
+    },
+    {
+      "step": "Report creation calls calculateAnalysis before context/task creation; selected original+direct/transitive correction yields ANALYSIS_CORRECTION_OVERLAP",
+      "evidence": [
+        "workmate/backend/src/analysis-reports.ts:475-485",
+        "workmate/backend/src/analysis-calculation.ts:149-167"
+      ]
+    },
+    {
+      "step": "CSV failures carry physical final record line + column; server preserves Problem.details; API preserves details; actual ErrorNotice prints d.path/d.message in both clients",
+      "evidence": [
+        "workmate/backend/src/analytics-import.ts:134-142",
+        "workmate/backend/src/analytics-import.ts:196-208",
+        "workmate/backend/src/analytics-import.ts:325-335",
+        "workmate/backend/src/server.ts:294-318",
+        "workmate/backend/src/server.ts:422-425",
+        "workmate/web/src/api.ts:235-243",
+        "workmate/web/src/ui.tsx:150-176",
+        "workmate/desktop/renderer/src/api.ts:171",
+        "workmate/desktop/renderer/src/marketing-import.tsx:210-253",
+        "workmate/desktop/renderer/src/ui.tsx:150-176"
+      ]
+    }
+  ],
+  "proof_count": 8,
+  "proofs": [
+    {
+      "id": "P1",
+      "claim": "实际UI预览→导入路由及错误接收",
+      "path": "workmate/web/src/marketing-import.tsx",
+      "line_range": [
+        211,
+        254
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "211:     try {\n212:       if (!preview) {\n213:         const p = await post(base + \"/analytics/file-preview\", body);\n214:         if (live.current) {\n215:           setPreview(p);\n216:           setConfirmed(false);\n217:         }\n218:       } else if (confirmed) {\n219:         const result = await api(\n220:           form.source === \"csv_upload\"\n221:             ? base + \"/analytics/file-import\"\n222:             : \"/v1/dataset-imports\",\n223:           {\n224:             method: \"POST\",\n225:             headers: {\n226:               \"Idempotency-Key\": importKey.current,\n227:               \"X-Tenant-ID\": w.tenant,\n228:             },\n229:             body: JSON.stringify({\n230:               ...body,\n231:               ...(form.source === \"csv_upload\"\n232:                 ? {}\n233:                 : { project_id: w.project }),\n234:             }),\n235:           },\n236:         );\n237:         if (live.current)\n238:           onImported({ ...result, duplicate: !!preview.existing_dataset_id });\n239:       }\n240:     } catch (e) {\n241:       if (live.current) setError(e);\n242:     } finally {\n243:       locked.current = false;\n244:       if (live.current) setBusy(false);\n245:     }\n246:   }\n247:   const definitions = form.source !== \"csv_upload\";\n248:   return (\n249:     <form\n250:       className=\"form-stack marketing-import\"\n251:       onSubmit={(e) => void submit(e)}\n252:       aria-busy={busy}\n253:     >\n254:       <ErrorNotice error={error} />"
+    },
+    {
+      "id": "P2",
+      "claim": "Google/Meta口径前置定义约束",
+      "path": "workmate/backend/src/analytics-import.ts",
+      "line_range": [
+        245,
+        257
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "245:   if (\n246:     options.source !== \"csv_upload\" &&\n247:     (!options.account_id ||\n248:       options.entity_level === \"dataset\" ||\n249:       !options.attribution_definition ||\n250:       !options.conversion_definition ||\n251:       !options.currency)\n252:   )\n253:     throw new Problem(\n254:       400,\n255:       \"IMPORT_DEFINITION_REQUIRED\",\n256:       \"Platform exports require account, entity level, currency, attribution and conversion definitions\",\n257:     );"
+    },
+    {
+      "id": "P3",
+      "claim": "同grain重复行跳过及冲突行定位",
+      "path": "workmate/backend/src/analytics-import.ts",
+      "line_range": [
+        450,
+        470
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "450:     const row = checked.data;\n451:     const identity = canonical([\n452:       row.date,\n453:       row.channel,\n454:       row.entity_id || row.campaign,\n455:     ]);\n456:     const body = canonical(row),\n457:       prior = identities.get(identity);\n458:     if (prior) {\n459:       if (prior.body !== body)\n460:         fail(\n461:           line,\n462:           \"entity_id\",\n463:           `Conflicting rows at the same grain (previous record ends at line ${prior.line}); export one entity level or map entity_id`,\n464:           \"CSV_GRAIN_CONFLICT\",\n465:         );\n466:       duplicateRows++;\n467:       continue;\n468:     }\n469:     identities.set(identity, { body, line });\n470:     rows.push(row);"
+    },
+    {
+      "id": "P4",
+      "claim": "原始字节与规格哈希组成文件身份",
+      "path": "workmate/backend/src/analytics-file.ts",
+      "line_range": [
+        231,
+        244
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "231:     const spec_hash = hash(canonical(spec)),\n232:       source_sha256 = hash(bytes);\n233:     if (file.hidden_rows) {\n234:       normalized.warnings.push(\n235:         \"Hidden worksheet rows are included in the imported facts.\",\n236:       );\n237:       normalized.warning_codes.push(\"hidden_rows_included\");\n238:     }\n239:     return {\n240:       ...normalized,\n241:       spec,\n242:       spec_hash,\n243:       source_sha256,\n244:       import_key: hash(canonical({ source_sha256, spec_hash })),"
+    },
+    {
+      "id": "P5",
+      "claim": "数据库重复身份插入冲突不新增",
+      "path": "workmate/backend/src/analytics.ts",
+      "line_range": [
+        226,
+        230
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "226:   const created = (\n227:     await tx.query(\n228:       `INSERT INTO analytics_datasets(tenant_id,project_id,name,currency,timezone,rows,source,created_by,raw_csv,source_filename,source_sha256,import_key,spec_hash,import_spec,import_metadata,metric_snapshot,source_asset_version_id,supersedes_id)\n229:     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)\n230:     ON CONFLICT(tenant_id,project_id,import_key) WHERE import_key IS NOT NULL AND content_state<>'deleted' DO NOTHING RETURNING *`,"
+    },
+    {
+      "id": "P6",
+      "claim": "真实UI逐条投影错误行/字段",
+      "path": "workmate/web/src/ui.tsx",
+      "line_range": [
+        159,
+        165
+      ],
+      "evidence_scope": "current_source_static_read_only",
+      "excerpt": "159:         {(error as any)?.details?.length > 0 && (\n160:           <ul>\n161:             {(error as any).details.map((d: any, i: number) => (\n162:               <li key={i}>\n163:                 {d.path}: {d.message}\n164:               </li>\n165:             ))}"
+    },
+    {
+      "id": "P7",
+      "claim": "已有测试断言：重复行不计数/映射身份/冲突行3",
+      "path": "workmate/backend/tests/analytics-metrics.test.ts",
+      "line_range": [
+        103,
+        121
+      ],
+      "evidence_scope": "existing_test_assertion_read_only_not_executed",
+      "excerpt": "103: test(\"CSV fact identity skips identical rows, rejects conflicts and retains source and mappings\", () => {\n104:   const row = \"2026-10-01,Google,A,100,10,20,2,40,HKD\";\n105:   const csv = \"\\ufeff\" + head + \"\\r\\n\" + row + \"\\r\\n\" + row;\n106:   const a = parseMetricsCSV(csv),\n107:     b = normalizeMetricsCSV(csv, { source_filename: \"another-name.csv\" });\n108:   assert.equal(a.row_count, 1);\n109:   assert.equal(a.duplicate_row_count, 1);\n110:   assert.equal(a.summary.spend_micros, 20000000);\n111:   assert.equal(a.import_key, b.import_key);\n112:   assert.equal(a.mapping.spend, \"spend\");\n113:   assert.notEqual(\n114:     a.import_key,\n115:     normalizeMetricsCSV(csv, { attribution_definition: \"7d click\" }).import_key,\n116:   );\n117:   assert.throws(\n118:     () =>\n119:       parseMetricsCSV(head + \"\\n\" + row + \"\\n\" + row.replace(\",100,\", \",101,\")),\n120:     (e: any) =>\n121:       e.code === \"CSV_GRAIN_CONFLICT\" && e.details[0].path.startsWith(\"row 3.\"),"
+    },
+    {
+      "id": "P8",
+      "claim": "已有测试断言：修订链/范围与重叠阻断",
+      "path": "workmate/backend/tests/analytics-file-import.test.ts",
+      "line_range": [
+        302,
+        364
+      ],
+      "evidence_scope": "existing_test_assertion_read_only_not_executed",
+      "excerpt": "302: test(\"corrections retain immutable history and prohibit direct or transitive double counting before task creation\", async () => {\n303:   const f = await fixture(),\n304:     a = await asset(f),\n305:     old = await imported(f, a),\n306:     b = await asset(f, csv(\"200\")),\n307:     next = await imported(f, b, { supersedes_id: old.id }),\n308:     c = await asset(f, csv(\"300\")),\n309:     latest = await imported(f, c, { supersedes_id: next.id });\n310:   const frozen = await ok(f.owner, \"GET\", f.base + `/analytics/${old.id}`);\n311:   assert.equal(frozen.summary.exact.spend, \"100.12500000\");\n312:   const record = await ok(f.owner, \"GET\", f.base + `/analytics/${latest.id}`);\n313:   assert.deepEqual(record.correction_ancestors, [old.id, next.id]);\n314:   const fork = await call(\n315:     f.owner,\n316:     \"POST\",\n317:     \"/v1/dataset-imports\",\n318:     body(f, c, { supersedes_id: old.id }),\n319:     f.tenant,\n320:   );\n321:   assert.equal(fork.status, 409);\n322:   assert.equal(fork.data.error.code, \"IMPORT_CORRECTION_EXISTS\");\n323:   const badScope = await call(\n324:     f.owner,\n325:     \"POST\",\n326:     \"/v1/dataset-imports\",\n327:     body(f, a, { supersedes_id: latest.id, timezone: \"UTC\" }),\n328:     f.tenant,\n329:   );\n330:   assert.equal(badScope.status, 409);\n331:   assert.equal(badScope.data.error.code, \"IMPORT_CORRECTION_SCOPE\");\n332:   await ok(f.owner, \"POST\", `/v1/tenants/${f.tenant}/demo-credit`, {});\n333:   const agent = await ok(f.owner, \"POST\", f.base + \"/analysis/assistant\", {});\n334:   const r = await call(\n335:     f.owner,\n336:     \"POST\",\n337:     \"/v1/reports\",\n338:     {\n339:       project_id: f.project,\n340:       agent_id: agent.id,\n341:       analysis: {\n342:         prompt: \"Do not combine corrected history\",\n343:         snapshot_ids: [old.id, latest.id],\n344:         date_from: \"2026-10-01\",\n345:         date_to: \"2026-10-02\",\n346:         timezone: \"Asia/Hong_Kong\",\n347:         currency_policy: \"group_by_currency\",\n348:         metrics: [\"spend\"],\n349:         dimensions: [],\n350:       },\n351:       budget: { currency: \"HKD\", amount_micros: \"1000000\" },\n352:     },\n353:     f.tenant,\n354:   );\n355:   assert.equal(r.status, 409, JSON.stringify(r.data));\n356:   assert.equal(r.data.error.code, \"ANALYSIS_CORRECTION_OVERLAP\");\n357:   assert.equal(\n358:     (\n359:       await s.db.control.query(\n360:         \"SELECT count(*)::int AS n FROM tasks WHERE project_id=$1\",\n361:         [f.project],\n362:       )\n363:     ).rows[0].n,\n364:     0,"
+    }
+  ],
+  "static_assertions_read": [
+    {
+      "path": "workmate/backend/tests/analytics-metrics.test.ts",
+      "lines": [
+        103,
+        190
+      ],
+      "assertions": [
+        "row_count=1, duplicate_row_count=1, spend=20000000",
+        "different filename preserves import_key; attribution definition changes key",
+        "conflicting same-grain record returns CSV_GRAIN_CONFLICT at row 3",
+        "Google/Meta official-style headers/entity ID; invalid account/currency/day range reject",
+        "row 2.channel detail path"
+      ],
+      "executed": false
+    },
+    {
+      "path": "workmate/backend/tests/analytics-file-import.test.ts",
+      "lines": [
+        172,
+        239
+      ],
+      "assertions": [
+        "six concurrent identical requests return one dataset ID",
+        "legacy text import and repeated pinned version return same ID",
+        "original source bytes remain exact"
+      ],
+      "executed": false
+    },
+    {
+      "path": "workmate/backend/tests/analytics-file-import.test.ts",
+      "lines": [
+        302,
+        364
+      ],
+      "assertions": [
+        "old metric snapshot unchanged; correction_ancestors retained",
+        "fork correction returns 409 IMPORT_CORRECTION_EXISTS",
+        "changed correction timezone returns 409 IMPORT_CORRECTION_SCOPE",
+        "original+transitive correction report returns 409 ANALYSIS_CORRECTION_OVERLAP with 0 tasks"
+      ],
+      "executed": false
+    },
+    {
+      "path": "workmate/backend/tests/analytics-preamble-148-v1.test.ts",
+      "lines": [
+        5,
+        26
+      ],
+      "assertions": [
+        "intro physical header row plus quoted CRLF bad value maps to row 4.clicks",
+        "valid replacement normalizes date and exact spend"
+      ],
+      "executed": false
+    },
+    {
+      "path": "workmate/backend/tests/analytics-conventions-148-v1.test.ts",
+      "lines": [
+        178,
+        224
+      ],
+      "assertions": [
+        "UTF16LE raw bytes source hash retained",
+        "semicolon/day-first/comma-decimal yields 1234.56000000",
+        "malformed group separators point to row 4.spend",
+        "selected encoding conflicting BOM rejected"
+      ],
+      "executed": false
+    }
+  ],
+  "candidate_assessment": {
+    "strongest_legal_candidate": null,
+    "result": "No spec/caller/callee/constrained-reachable-sequence contradiction established in this slice. No absent finding inferred from external/professional/configuration open scope.",
+    "refutation_status": "not_applicable_no_candidate",
+    "lead_notified": true
+  },
+  "unknowns": [
+    "No CSV imported or parser/test code executed; all described reachable paths are static reasoning, not observed runtime results.",
+    "No DB process, service, API, browser, virtualization or second nativePG started; other agent owns original21 full native verification.",
+    "No actual UI screenshot/interaction, built artifact parity, browser ErrorNotice rendering or native bridge roundtrip reverified.",
+    "Formal Google/Meta OAuth/production account source authenticity and field comparison remain external scope B03/B04/B05.",
+    "All official export languages/number formats/currency/timezone/attribution/missing-value/duplicate-revision combinations and professional reconciliation against customer original statements remain open.",
+    "No claim of semantic dedup across byte-different re-exports or unlinked overlapping imports; only exact file+spec identity, within-file grain dedup and explicitly linked revision overlap guards were assessed.",
+    "No full REQ-023 acceptance, entire requirement audit, global audit, or change to source freeze/batch decision."
+  ],
+  "constraints": {
+    "only_written": [
+      "analysis/development-211/supplemental-REQ-023.md",
+      "analysis/development-211/supplemental-REQ-023.json"
+    ],
+    "product_tests_scripts_catalog_modified": false,
+    "previous_reports_modified": false,
+    "tests_db_api_services_browser_virtualization_push_executed": false
+  }
+}

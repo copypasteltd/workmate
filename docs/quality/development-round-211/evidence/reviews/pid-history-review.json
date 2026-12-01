@@ -1,0 +1,2169 @@
+{
+  "schema_version": "r211-historical-pid-review-v1",
+  "status": "passed_historical_admission_only",
+  "scope": "Historical PID admission only. No process termination, deletion or DB authority.",
+  "skills_loaded": [
+    "security-review",
+    "audit-context-building"
+  ],
+  "historical_evidence": {
+    "path": "analysis/development-211/qa-host/recovery-r211-v1-readback.json",
+    "sha256": "12ef5e74f378bc789c0bc9f3df2478233d309822382c0b5747b7fdda752dd520",
+    "at": "2026-12-01T19:11:48.194Z",
+    "gone_pids": [
+      126908,
+      126924,
+      126740,
+      127348,
+      136824
+    ],
+    "status": "confirmed",
+    "fixture_recovery_status": "passed",
+    "workers_exited": true,
+    "actual_filesystem_checked": true
+  },
+  "current_evidence": {
+    "path": "analysis/development-211/qa-host/preflight-failure-r211-v3-readback.json",
+    "sha256": "73c1c718fb989c0cf9f038f18118a85900359cd351da395a738703a33b6bf68f",
+    "at": "2026-12-01T20:32:24.757Z",
+    "pid": 126740,
+    "created": "134406304116159727",
+    "image": "C:\\Windows\\System32\\conhost.exe",
+    "state": "running",
+    "attempt_directory_exists": false,
+    "current_postmaster_pid_absent": true
+  },
+  "math": {
+    "formula": "FILETIME = BigInt(Date.parse(strictUtcIso))*10000n + 116444736000000000n",
+    "history_floor_filetime": "134406259081940000",
+    "history_conservative_upper_filetime": "134406259081949999",
+    "current_filetime": "134406304116159727",
+    "delta_from_floor_100ns": "45034219727",
+    "delta_from_floor_seconds": "4503.4219727",
+    "boundary_rule": "Because ISO preserves milliseconds only, reject current.created <= historyFloor + 9999 ticks; next millisecond begins at historyFloor + 10000."
+  },
+  "reviewed_functions": [
+    {
+      "path": "analysis/development-211/qa-host/prepare-native-fixture-211-v3.mjs",
+      "lines": [
+        156,
+        165
+      ],
+      "name": "requireGone",
+      "assumptions": [
+        "helper returns correct count/order/PID",
+        "different created string denotes a different identity"
+      ],
+      "guarantees": [
+        "does not itself signal reused process"
+      ],
+      "scope_note": "Not redesigned or claimed fixed."
+    },
+    {
+      "path": "analysis/development-211/qa-host/prepare-native-fixture-211-v3.mjs",
+      "lines": [
+        580,
+        615
+      ],
+      "name": "historical admission gates",
+      "finding": "Line 592 requires current PID gone even after pinned historical gone; fixed history/current creation prove numeric PID reuse without ownership."
+    },
+    {
+      "path": "analysis/development-211/qa-host/historical-pid-admission-v4.mjs",
+      "sha256_first_review": "1512704366fa6f949a8d04b75e62cf6f39dde6e8c874dd38efc12f303f55814c",
+      "lines": [
+        1,
+        20
+      ],
+      "name": "admitHistoricalPid + isoToFiletime",
+      "integration": "Actual final helper plus caller lines 167-186 read; fixed manifest hash and strict history cleanup checked before current inspect.",
+      "sha256_final_review": "e67c0dda806f1ad9a2e540eef5ec281b55d9a251176d9ade51a7c91da100ef60"
+    }
+  ],
+  "findings": [
+    {
+      "id": "HIST-01",
+      "status": "resolved_final_helper_range_check_and_replayed_rejection",
+      "issue": "Pre1601 strict ISO converts to negative FILETIME and is admitted by helper initial version.",
+      "counterexample": {
+        "historical_at": "0001-01-01T00:00:00.000Z",
+        "filetime": "-504911232000000000",
+        "owner": {
+          "pid": 126740
+        },
+        "current": {
+          "pid": 126740,
+          "state": "running",
+          "created": "134406304116159727",
+          "image": "C:\\Windows\\System32\\conhost.exe"
+        },
+        "hash_and_cleanup": "synthetic valid proof",
+        "observed": "reused_not_owned",
+        "action": "none",
+        "expected": "reject"
+      },
+      "impact_scope": "Pure helper input-domain issue; actual hash-pinned 2026 evidence is unaffected and attacker control is not established."
+    },
+    {
+      "id": "HIST-02",
+      "status": "resolved_final_helper_historical_upper_H_plus_9999",
+      "issue": "Initial helper accepts one tick after millisecond floor; conservative upper 9999 tick boundary required."
+    },
+    {
+      "id": "HIST-03",
+      "status": "resolved_caller_context_contract_clarified",
+      "issue": "Initial concern about gone early-return is bounded by fresh-current semantics, not a mandatory same-PID historic row.",
+      "resolution": "Caller authenticates all fixed history hashes/time/strict cleanup before fresh inspect. Pure helper requires caller_history_validated===true for gone. Gone with no old row passes; gone without caller validation fails. Running with no same-PID historical row fails."
+    }
+  ],
+  "selftest_execution": {
+    "kind": "independent_actual_final_helper_pure_JSON_replay",
+    "imports_product": false,
+    "db": false,
+    "host_process_inspection": false,
+    "network": false,
+    "cases": 50,
+    "passed": 50,
+    "qa_cases_replayed": 21,
+    "strict_boolean_cases": 28,
+    "actual_pinned_evidence_case": 1
+  },
+  "selftest_cases": [
+    {
+      "name": "reuse_after_authenticated_gone",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "current_gone",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "gone",
+      "actual": "gone",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "same_creation_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406246000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_ORIGINAL_IDENTITY_STILL_RUNNING",
+      "passed": true
+    },
+    {
+      "name": "unknown_creation_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "image": "C:/x"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CURRENT_CREATION_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "future_creation_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406432000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CURRENT_CREATION_FUTURE_OR_INVALID",
+      "passed": true
+    },
+    {
+      "name": "inverse_creation_before_gone_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406252000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "invalid_history_time_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "invalid",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "missing_historical_gone_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "running"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "wrong_pid_proof_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 13,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "string_boolean_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": "true"
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "missing_image_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CURRENT_IMAGE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "unverified_hash_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": false,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "pre1601_history_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "0001-01-01T00:00:00.000Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "within_history_ms_tick1_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406259081940001",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "within_history_ms_tick9999_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406259081949999",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "next_history_ms_tick10000_accepted",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406259081950000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "uint64_overflow_creation_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "18446744073709551616",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CURRENT_CREATION_FUTURE_OR_INVALID",
+      "passed": true
+    },
+    {
+      "name": "current_gone_without_old_row_accepted_after_caller_validation",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "gone",
+      "actual": "gone",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "current_gone_without_caller_validation_rejected",
+      "input": {
+        "caller_history_validated": false,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "running_without_old_row_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "same_numeric_creation_leading_zero_rejected",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "0134406246000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_ORIGINAL_IDENTITY_STILL_RUNNING",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_true",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_false",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": false,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_\"true\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": "true",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_\"false\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": "false",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_1",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_0",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": 0,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_hash_verified_null",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": null,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_true",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_false",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": false,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_\"true\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": "true",
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_\"false\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": "false",
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_1",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": 1,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_0",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": 0,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_workers_exited_null",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": null,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_true",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": true
+            }
+          }
+        ]
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_false",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": false
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_\"true\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": "true"
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_\"false\"",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": "false"
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_1",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": 1
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_0",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": 0
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_filesystem_checked_null",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "running",
+          "created": "134406288000000000",
+          "image": "C:/Windows/System32/conhost.exe",
+          "parent_pid": 99
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": [
+          {
+            "hash_verified": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "fixed-evidence.json",
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 12,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "status": "passed",
+              "workers_exited": true,
+              "actual_filesystem_checked": null
+            }
+          }
+        ]
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_GONE_TIMESTAMP_CLEANUP_PROOF_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_true",
+      "input": {
+        "caller_history_validated": true,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "gone",
+      "actual": "gone",
+      "action": "none",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_false",
+      "input": {
+        "caller_history_validated": false,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_\"true\"",
+      "input": {
+        "caller_history_validated": "true",
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_\"false\"",
+      "input": {
+        "caller_history_validated": "false",
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_1",
+      "input": {
+        "caller_history_validated": 1,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_0",
+      "input": {
+        "caller_history_validated": 0,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "strict_caller_history_validated_null",
+      "input": {
+        "caller_history_validated": null,
+        "owner": {
+          "pid": 12,
+          "created": "134406246000000000"
+        },
+        "current": {
+          "pid": 12,
+          "state": "gone"
+        },
+        "now": "2026-12-01T20:40:00.000Z",
+        "proofs": []
+      },
+      "expected": "reject",
+      "actual": "reject",
+      "action": null,
+      "error": "HISTORY_CALLER_VALIDATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "actual_pinned_126740_reuse",
+      "input": {
+        "owner": {
+          "pid": 126740
+        },
+        "current": {
+          "pid": 126740,
+          "state": "running",
+          "created": "134406304116159727",
+          "image": "C:\\Windows\\System32\\conhost.exe",
+          "parent_pid": 132744
+        },
+        "now": "2026-12-01T20:32:24.757Z",
+        "proofs": [
+          {
+            "path": "analysis/development-211/qa-host/recovery-r211-v1-readback.json",
+            "sha256": "12ef5e74f378bc789c0bc9f3df2478233d309822382c0b5747b7fdda752dd520",
+            "expected_sha256": "12ef5e74f378bc789c0bc9f3df2478233d309822382c0b5747b7fdda752dd520",
+            "hash_verified": true,
+            "at": "2026-12-01T19:11:48.194Z",
+            "rows": [
+              {
+                "pid": 126908,
+                "state": "gone"
+              },
+              {
+                "pid": 126924,
+                "state": "gone"
+              },
+              {
+                "pid": 126740,
+                "state": "gone"
+              },
+              {
+                "pid": 127348,
+                "state": "gone"
+              },
+              {
+                "pid": 136824,
+                "state": "gone"
+              }
+            ],
+            "cleanup": {
+              "at": "2026-12-01T19:11:47.459Z",
+              "status": "passed",
+              "scope": "Only this launcher's newly created deferred fixture IDs; historical retained fixtures are untouched",
+              "workers_exited": true,
+              "actual_filesystem_checked": true,
+              "interrupted_owner_recovery": true,
+              "results": [
+                {
+                  "id": "4a69cd1ab1ac4ab4ac093e814736ab2c",
+                  "reclaimed": true
+                }
+              ]
+            }
+          }
+        ],
+        "caller_history_validated": true
+      },
+      "expected": "reused_not_owned",
+      "actual": "reused_not_owned",
+      "action": "none",
+      "error": null,
+      "passed": true
+    }
+  ],
+  "nonclaims": [
+    "No kill permission",
+    "No rm permission",
+    "No repaired original reclaimer PID-only claim",
+    "No live current process ownership claim",
+    "No DB/API/service started or tested",
+    "No global host audit",
+    "Current PG startup/cleanup exact stamp+port+PGDATA+current owner creation authority is not weakened"
+  ],
+  "conclusion": "No open finding in reviewed final historical admission helper/caller. Fresh current gone is a present-absence fact after caller fixed-history validation, not a replay of an unavailable historical row. Running PID reuse requires same-PID authenticated historical gone and valid ordered identity times. All accepted results action=none.",
+  "final_review": {
+    "helper_sha256": "e67c0dda806f1ad9a2e540eef5ec281b55d9a251176d9ade51a7c91da100ef60",
+    "host_sha256": "0b32a0c523187d79b54268942b796d0070f027b20d0b84251761fe3246689818",
+    "proof_manifest_sha256": "4b894eba86f307215afe3abfdecbcd3d2a81f632e548ee025746da8bcf0f6680",
+    "qa_selftest_path": "analysis/development-211/qa-host/historical-pid-admission-v4-selftest-v3.json",
+    "qa_selftest_sha256": "e6a6a46fc1b09c061b7ecc85fd4320edd795245f6b2343b4e52345f48249fcfa",
+    "qa_report_tests": 21,
+    "qa_report_pass": 21,
+    "independent_actual_helper_replay": 50,
+    "independent_actual_helper_pass": 50,
+    "open_findings": [],
+    "host_history_caller_lines": [
+      167,
+      186
+    ],
+    "current_requireGone_lines": [
+      157,
+      166
+    ],
+    "current_pg_adopt_lines": [
+      713,
+      728
+    ],
+    "current_pg_stop_lines": [
+      775,
+      782
+    ],
+    "current_requireGone_identical_to_v3": true,
+    "pg_authority": "Exact fresh current owner creation, unchanged full stamp, stamp PID/port and canonical PGDATA still required; helper does not authorize PG startup/stop.",
+    "proofs_manifest_entries_read": 11
+  },
+  "fresh_gone_contract": {
+    "same_pid_historical_row_required": false,
+    "preconditions": [
+      "safe known owner.pid",
+      "fresh current.pid === owner.pid",
+      "current.state === gone",
+      "caller_history_validated === true after caller fixed hash/time/cleanup preconditions",
+      "strict valid now"
+    ],
+    "result": "gone",
+    "action": "none",
+    "reason": "Current absence fact, not a historical replay or ownership grant; earliest initdb PID need not have an invented prior gone row."
+  },
+  "running_contract": {
+    "same_pid_historical_row_required": true,
+    "strict_hash_and_cleanup_booleans": true,
+    "valid_filetime_range": "1..18446744073709551615",
+    "creation_after_historical_millisecond_upper": true,
+    "new_image_required": true,
+    "original_created_if_present": "valid uint64 <= historical floor, numeric BigInt different from current",
+    "unknown_invalid_or_impossible_rejected": true,
+    "result": "reused_not_owned",
+    "action": "none"
+  }
+}

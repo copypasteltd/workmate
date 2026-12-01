@@ -1,0 +1,59 @@
+{
+  "round": 211,
+  "revision": 2,
+  "original": "tests/desktop-repair-second-root-211.test.ts",
+  "current": "tests/desktop-repair-second-root-211-v2.test.ts",
+  "original_sha256": "13cc636b4bc3d087097995b7dea89d56bc07ccf9cbb4a50cc115f60fad7ae76d",
+  "current_sha256": "32c630842a92fd669d68a2b1dacf765634a419de0c6aec1cee17b5b454202259",
+  "inverse_sha256": "13cc636b4bc3d087097995b7dea89d56bc07ccf9cbb4a50cc115f60fad7ae76d",
+  "all11_case_titles_identical": true,
+  "outside_exact_patches_all_bytes_identical": true,
+  "case_titles": [
+    "211 same native session A finished -> B is a fresh task-local attempt 1 with its own budget, reservation and absolute expiry",
+    "211 B completed-failure checkpoint permits exactly one same-B correction, retains original hold/deadline, charges B cumulatively and never rebudgets settled A",
+    "211 A closed checkpoint, old secret, original startup key and repair turn key cannot authorize B",
+    "211 new B never inherits A continuation; its one fresh correction receipt is owner-only and cp_app cannot mutate control proof",
+    "211 B repair_pending stays the only active same-session execution and C cannot begin through API or unique index",
+    "211 B correction requires its current actor/native family and current project permission",
+    "211 B original absolute expiry cannot be revived by heartbeat, preparation or a fresh correction key",
+    "211 B unknown provider usage from real loopback dispatch fences checkpoint and never becomes zero/known cost",
+    "211 B accepted tool operation blocks repair without pretending the side effect never occurred",
+    "211 sequential ancestry proof rejects cancelled/failed/quarantined/special ancestors and wrong device binding without borrowing A hold",
+    "211 settled A source withdrawal blocks waiting-B continuation and prepared-B turn/inference without new provider spend"
+  ],
+  "changes": [
+    {
+      "kind": "test_fixture_import",
+      "current": "import { enqueueTask } from \"../src/task-service.js\";\n",
+      "original": ""
+    },
+    {
+      "kind": "test_fixture_import",
+      "current": "import { principal as authenticatePrincipal } from \"../src/auth.js\";\n",
+      "original": ""
+    },
+    {
+      "kind": "test_fixture_import",
+      "current": "import type { FastifyRequest } from \"fastify\";\n",
+      "original": ""
+    },
+    {
+      "kind": "diagnosed_fixture_or_exact_contract",
+      "original": "  assert.equal((await inference(a.begun.credential.token)).statusCode, 409);\n  assert.equal((await inference(x.prepared.credential.token)).statusCode, 409);\n",
+      "current": "  // The original credential was rotated away; a finished correction credential\n  // still matches its owner record but cannot pass the closed repair authority.\n  const originalDenied = await inference(a.begun.credential.token);\n  assert.equal(originalDenied.statusCode, 401); assert.equal(originalDenied.json().error.code, \"DESKTOP_CREDENTIAL_REQUIRED\");\n  const correctionDenied = await inference(x.prepared.credential.token);\n  assert.equal(correctionDenied.statusCode, 409); assert.equal(correctionDenied.json().error.code, \"DESKTOP_REPAIR_TURN_NOT_ADMITTED\");\n"
+    },
+    {
+      "kind": "diagnosed_fixture_or_exact_contract",
+      "original": "  // A second minimal execution for the occupied session fails its actual unique\n  // index before FK validation, inside a rolled-back control transaction only.\n  await assert.rejects(s.db.tx(tx => tx.query(\"INSERT INTO desktop_executions(task_id,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version) SELECT $1,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version FROM desktop_executions WHERE task_id=$2\", [randomUUID(), b.created.task_id]), b.tenant, true, b.c.id), (e: any) => e.code === \"23505\" && e.constraint === \"desktop_one_active_session\");\n",
+      "current": "  // A real queued private desktop task must pass the owner trigger BEFORE this\n  // insertion can test the active-session index. Roll back its hold with the error.\n  let attemptedTask: string | undefined;\n  const existingTaskCount = (await s.db.control.query(\"SELECT count(*)::int n FROM tasks WHERE tenant_id=$1\", [b.tenant])).rows[0].n;\n  // Invoke the actual native credential/session validator, never fabricate a Principal.\n  const principal = await authenticatePrincipal(s.db, { headers: { authorization: \"Bearer \" + b.c.access_token },\n    cookies: {}, method: \"POST\" } as FastifyRequest);\n  assert.equal(principal.id, b.c.id); assert.equal(principal.audience, \"native\");\n  await assert.rejects(s.db.tx(async tx => {\n    const currentB = (await tx.query(\"SELECT * FROM tasks WHERE id=$1\", [b.created.task_id])).rows[0];\n    assert.equal(principal.authVersion, currentB.actor_auth_version);\n    const queued = await enqueueTask(tx, s.db, s.catalog, principal, b.tenant, b.project,\n      { title: \"Rollback-only C ownership fixture\", prompt: \"No native launch or paid dispatch\",\n        role_key: currentB.role_key, budget_micros: 10000, parent_id: a.created.task_id }, randomUUID(), { execution_location: \"desktop\", role_hash: currentB.role_hash });\n    attemptedTask = queued.id;\n    assert.equal(queued.status, \"queued\"); assert.equal(queued.attempt, 0); assert.equal(queued.private_owner, b.c.id);\n    assert.equal((await tx.query(\"SELECT status FROM reservations WHERE task_id=$1\", [queued.id])).rows[0].status, \"reserved\");\n    await tx.query(\"INSERT INTO desktop_executions(task_id,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version) SELECT $1,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version FROM desktop_executions WHERE task_id=$2\", [queued.id, b.created.task_id]);\n    // A regression removing the index must still never COMMIT this probe.\n    throw new Error(\"Active-session unique probe unexpectedly inserted a second execution\");\n  }, b.tenant, true, b.c.id), (e: any) => e.code === \"23505\" && e.constraint === \"desktop_one_active_session\");\n  assert.ok(attemptedTask); assert.equal(await taskRow(attemptedTask), undefined); assert.equal(await holdRow(attemptedTask), undefined);\n  assert.equal((await s.db.control.query(\"SELECT count(*)::int n FROM tasks WHERE tenant_id=$1\", [b.tenant])).rows[0].n, existingTaskCount);\n"
+    },
+    {
+      "kind": "diagnosed_fixture_or_exact_contract",
+      "original": "    const closed = await ok(b.c, \"POST\", b.url + \"/cancel\", {}); assert.ok([\"cancelled\", \"reconciling\"].includes(closed.status));\n",
+      "current": "    const cancelled = await ok(b.c, \"POST\", b.url + \"/cancel\", {});\n    assert.equal(cancelled.cancel_requested, true); assert.equal((await repairRow(b.created.task_id)).state, \"closed\");\n    if (stage === \"waiting\") {\n      assert.equal(cancelled.status, \"cancelled\"); assert.equal(cancelled.state, \"finished\");\n    } else {\n      // Running cancellation is an intent, not proof that the local process ended.\n      assert.equal(cancelled.status, \"running\"); assert.equal(cancelled.state, \"running\");\n      assert.equal((await holdRow(b.created.task_id)).status, \"reserved\");\n      const cancelledInference = await inference(prepared!.credential.token);\n      assert.equal(cancelledInference.statusCode, 409); assert.equal(cancelledInference.json().error.code, \"DESKTOP_REPAIR_SCOPE_UNSUPPORTED\");\n      const finished = await ok(b.c, \"POST\", b.url + \"/finish\", { ...complete, status: \"interrupted\",\n        thread_id: w.body.thread_id, turn_id: w.body.turn_id, output: \"\" });\n      assert.equal(finished.status, \"cancelled\"); assert.equal(finished.state, \"finished\");\n    }\n    assert.equal((await taskRow(b.created.task_id)).status, \"cancelled\");\n    assert.equal((await executionRow(b.created.task_id)).state, \"finished\");\n    assert.equal((await holdRow(b.created.task_id)).status, \"released\");\n    assert.equal((await taskRow(b.created.task_id)).charged_micros, \"0\"); assert.equal(calls(), before);\n    assert.equal((await taskRow(a.created.task_id)).charged_micros, f.aSnapshot.task.charged_micros);\n"
+    }
+  ],
+  "production_guard_changes": false,
+  "real_runtime_pass_not_implied": true,
+  "notes": "Final post-source-cancel error precedence is strict409 SCOPE_UNSUPPORTED; original sourcewithdrawal/no-new-provider/Aunchanged goals and final B interrupted closure retained."
+}

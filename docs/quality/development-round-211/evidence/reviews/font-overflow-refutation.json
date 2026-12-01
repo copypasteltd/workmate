@@ -1,0 +1,143 @@
+{
+  "schema": "development-211-font-overflow-refutation-1",
+  "candidate": "REQ-016-wrap-wide-grapheme-after-nonempty-current",
+  "verdict": "qualified_static_confirmed",
+  "security_verdict": "false_positive_no_security_impact",
+  "root_cause_static_confirmed": true,
+  "actual_runtime_confirmed": false,
+  "runtime_pass": false,
+  "measure_text_executed": false,
+  "intl_segmenter_executed": false,
+  "render_executed": false,
+  "tests_run": false,
+  "db_api_browser_virtualization_push_used": false,
+  "source_changed": false,
+  "contract": {
+    "srs_138": "overflow inspectable, not necessarily reject",
+    "source_spec": "workmate/main/docs/technical/92-editable-brand-and-presentation.md:39",
+    "source_spec_requires_overflow_rejection": true,
+    "tool_descriptions": "workmate/backend/src/task-business-tools.ts:405,416",
+    "png_review_available": true
+  },
+  "font_evidence": {
+    "path": "workmate/backend/assets/fonts/copypaste-sans-tc/CopyPasteSansTC-Regular.ttf",
+    "sha256": "f12f41d51287b45b636d9b1232e50c1ee03118c1ab65d713f8fe3468e88bf391",
+    "method": "static head/cmap12/hhea/hmtx parsing only; not canvas measureText",
+    "units_per_em": 1000,
+    "advances": [
+      {
+        "char": "i",
+        "glyph_id": 74,
+        "units": 275,
+        "derived_40px": 11
+      },
+      {
+        "char": "中",
+        "glyph_id": 2792,
+        "units": 1000,
+        "derived_40px": 40
+      },
+      {
+        "char": "W",
+        "glyph_id": 56,
+        "units": 878,
+        "derived_40px": 35.12
+      }
+    ]
+  },
+  "bounded_candidate": {
+    "tool": "vector_render",
+    "executed": false,
+    "input": {
+      "title": "Font overflow probe",
+      "locale": "zh-HK",
+      "purpose": "Static candidate only",
+      "scene": {
+        "width": 256,
+        "height": 256,
+        "background": "#ffffff",
+        "layers": [
+          {
+            "kind": "text",
+            "id": "probe",
+            "x": 32,
+            "y": 32,
+            "w": 20,
+            "h": 128,
+            "font_size": 40,
+            "weight": 400,
+            "align": "left",
+            "line_height": 1.4,
+            "text": "i中",
+            "color": "#000000"
+          }
+        ]
+      }
+    },
+    "schema_static_valid": true,
+    "expected_graphemes": [
+      "i",
+      "中"
+    ],
+    "segmentation_authority": "Unicode grapheme semantics; local Node ICU not sampled",
+    "required_height": 109.6,
+    "preconditions": [
+      "measureText(i).width<=20",
+      "measureText(中).width>20",
+      "measureText(i中).width>20",
+      "current runtime segments i中 into i and 中"
+    ],
+    "all_preconditions_runtime_proven": false
+  },
+  "mitigations_checked": [
+    {
+      "kind": "glyph too wide diagnostic",
+      "status": "only when current empty; not this branch",
+      "source": "editable-design-render.ts:164-173"
+    },
+    {
+      "kind": "height diagnostic",
+      "status": "present; two-line candidate height sufficient",
+      "source": "editable-design-render.ts:175-189"
+    },
+    {
+      "kind": "per-text-box clipping or final width/pixel check",
+      "status": "nothing found in scoped JS path; no box passed to native outliner",
+      "source": "editable-design-render.ts:223-243,501-518;brand-font.ts:220-230"
+    },
+    {
+      "kind": "PPTX validation",
+      "status": "ZIP/XML/parts only",
+      "source": "editable-design-render.ts:428-449"
+    },
+    {
+      "kind": "output completion",
+      "status": "ledger unresolved failure gate, not glyph geometry; assertDelivered only audio/video",
+      "source": "tool-outcome-ledger.ts:95-108;worker.ts:1057-1065"
+    },
+    {
+      "kind": "review PNG/PDF/HTML",
+      "status": "present and may satisfy inspectability; does not enforce automatic rejection",
+      "source": "editable-design-render.ts:272-295,525-595"
+    }
+  ],
+  "evidence": [
+    "workmate/backend/src/editable-design-render.ts:155-190",
+    "workmate/backend/src/editable-design-render.ts:223-243",
+    "workmate/backend/src/editable-design-render.ts:501-518",
+    "workmate/backend/src/editable-design-model.ts:18-21,47-59,99-158",
+    "workmate/backend/src/editable-design-tools.ts:548-702,726-755",
+    "workmate/backend/src/task-business-tools.ts:231-259,402-433",
+    "workmate/backend/src/brand-font.ts:220-230",
+    "workmate/backend/src/tool-outcome-ledger.ts:95-108",
+    "workmate/backend/src/worker.ts:1057-1065",
+    "workmate/main/docs/requirements/01-srs.md:138",
+    "workmate/main/docs/technical/92-editable-brand-and-presentation.md:36-44"
+  ],
+  "remaining_unknowns": [
+    "actual @napi-rs/canvas measureText under registered pinned face",
+    "actual local ICU segmentation result",
+    "native outliner/Resvg pixel result and complete delivered invocation"
+  ],
+  "freeze": "NativePG21 V4 preparation unchanged; no source thaw or implementation authorization"
+}

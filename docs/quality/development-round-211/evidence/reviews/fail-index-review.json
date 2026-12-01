@@ -1,0 +1,196 @@
+{
+  "review": "211V2 failure2 desktop_one_active_session",
+  "mode": "read-only static; report writes only",
+  "verdict": "TRUE_POSITIVE_TEST_FIXTURE_DEFECT_NOT_PRODUCT_INDEX_VULNERABILITY",
+  "raw": {
+    "path": "analysis/development-211/qa-host/newr211-batch-v2/resume-newr211-batch-v2-tests.stdout.log",
+    "lines": [
+      559,
+      583
+    ],
+    "observed": "Invalid local task owner",
+    "sqlstate_from_source": "23514",
+    "not_observed": "23505/desktop_one_active_session"
+  },
+  "root_cause": "randomUUID task_id has no tasks row; SQL148 BEFORE owner trigger rejects before index",
+  "proposal": {
+    "preferred": "one rollback-only control tx: production enqueueTask then prepared desktop_executions INSERT SELECT B native identity",
+    "new_task": {
+      "id": "fresh production-generated UUID",
+      "status": "queued",
+      "attempt": 0,
+      "execution_location": "desktop",
+      "created_by": "current authenticated B actor",
+      "private_owner": "same actor",
+      "role_key": "B.role_key fullstack",
+      "role_hash": "pin B.role_hash through options",
+      "parent_id": null,
+      "context": "no handoff/agent/group for current bare 211 fixture"
+    },
+    "principal": "full current authenticated native Principal; authVersion current users/session version; do not cast b.c or hardcode version",
+    "side_effects": "production authorizeTaskPlan/freeze configuration/capabilities/skills/dependencies/reserve/events/audit all in same tx; no start/admit/inference or API",
+    "execution_copy_fields": [
+      "tenant_id",
+      "project_id",
+      "actor_id",
+      "device_id",
+      "local_session_id",
+      "native_family_id",
+      "workspace_hash",
+      "runtime_sha256",
+      "method_tools_version"
+    ],
+    "execution_defaults": {
+      "state": "prepared",
+      "credential_hash": null,
+      "client_report": null,
+      "startup_protocol": null,
+      "startup_attempt": 0,
+      "startup_state": "not_started",
+      "repair_protocol": null,
+      "repair_state": "none"
+    },
+    "expected": {
+      "sqlstate": "23505",
+      "constraint": "desktop_one_active_session"
+    },
+    "rollback": "db.tx rethrows SQL error after ROLLBACK; unexpected successful INSERT must throw sentinel before callback returns; do not force deferred constraints immediate",
+    "preserve": [
+      "B repair_pending",
+      "A finished",
+      "original UNIQUE predicate",
+      "all triggers",
+      "all source and tests"
+    ],
+    "runtime_status": "not executed; static reachability only",
+    "caveat": "transactional rows and wallet changes rollback; sequences need not reset"
+  },
+  "existing_execution_answer": {
+    "owner_guard_allows": "yes if task queued/attempt0/scope matches; guard does not check prior execution existence",
+    "unsuitable_for_target_assertion": "second INSERT using existing task_id also violates desktop_executions_pkey; no reliable constraint ordering",
+    "forbidden_workarounds": [
+      "UPDATE local_session_id immutable tuple",
+      "DELETE prior execution",
+      "finish B",
+      "disable trigger",
+      "change UNIQUE"
+    ]
+  },
+  "clone_risks": [
+    "duplicate idempotency unique if only id changes",
+    "B needs_input/attempt1 fails SQL148 unless reset in new row",
+    "copied attempt/fence/lease/accounting/startup context is not fresh identity",
+    "payer/data_mode/actor mismatch triggers 23514",
+    "role hash/plan/capability authorization not supplied by generic JSON cloning",
+    "specialist/handoff/workflow/group/reviewed source INSERT bindings can reject",
+    "deferred desktop owner requires execution if committing"
+  ],
+  "evidence": [
+    {
+      "path": "workmate/backend/tests/desktop-repair-second-root-211.test.ts",
+      "lines": [
+        113,
+        122
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/148-scope-erasure-team-guards.sql",
+      "lines": [
+        17,
+        30
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/092-desktop-execution-ownership.sql",
+      "lines": [
+        65,
+        85
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": "workmate/backend/src/task-service.ts",
+      "lines": [
+        265,
+        370
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        707,
+        852
+      ]
+    },
+    {
+      "path": "workmate/backend/src/db.ts",
+      "lines": [
+        24,
+        62
+      ]
+    },
+    {
+      "path": "workmate/backend/src/auth.ts",
+      "lines": [
+        28,
+        37
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/133-desktop-startup-recovery.sql",
+      "lines": [
+        78,
+        86
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/113-native-solution-trials.sql",
+      "lines": [
+        61,
+        74
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/137-native-agent-groups.sql",
+      "lines": [
+        49,
+        72
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/141-task-local-handoffs.sql",
+      "lines": [
+        115,
+        142
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/114-preset-specialist-brand-bindings.sql",
+      "lines": [
+        33,
+        51
+      ]
+    }
+  ],
+  "performed": {
+    "source_edits": 0,
+    "test_edits": 0,
+    "test_runs": 0,
+    "db_calls": 0,
+    "services": 0,
+    "api_calls": 0,
+    "browser_calls": 0,
+    "virtualization_calls": 0,
+    "report_files_added": 2
+  },
+  "limitations": [
+    "current live DB contents not re-read; source migration reachability not a live reproduced 23505",
+    "21/18/3 settled and DBstopconfirmed accepted as provided; not reverified"
+  ]
+}

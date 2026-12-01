@@ -1,0 +1,114 @@
+{
+  "round": 211,
+  "kind": "read-only-context-map",
+  "scope": "NATIVE03 non-first independent root; no framework/parent-child expansion",
+  "skills": [
+    "audit-context-building",
+    "spec-to-code-compliance"
+  ],
+  "full_skill_workflow": false,
+  "verdict": "not-a-vulnerability-or-final-compliance-verdict",
+  "executed": {
+    "tests": false,
+    "builds": false,
+    "services": false,
+    "api": false,
+    "browser": false,
+    "virtualization": false,
+    "push": false
+  },
+  "writes": [
+    "analysis/development-211/native-context.md",
+    "analysis/development-211/native-context.json"
+  ],
+  "conclusions": [
+    {
+      "id": "STARTUP_NOT_SESSION_COUNT",
+      "classification": "source-enforced",
+      "evidence": [
+        "workmate/backend/src/desktop-executions.ts:885-922",
+        "workmate/backend/src/desktop-repair-continuation.ts:109-111",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:49-58"
+      ]
+    },
+    {
+      "id": "SAME_SESSION_SUBSEQUENT_CREATE_IS_PARENT_BOUND",
+      "classification": "caller-observed-not-independent-root",
+      "evidence": [
+        "workmate/backend/src/desktop-executions.ts:734-759",
+        "workmate/backend/src/desktop-executions.ts:800-818",
+        "workmate/backend/src/desktop-repair-continuation.ts:73-75",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:49-52"
+      ],
+      "limitation": "enqueueTask full callee not read; qualification must inspect persisted parent_id"
+    },
+    {
+      "id": "INDEPENDENT_NEW_SESSION_ROOT_B",
+      "classification": "static-minimum-allowed-runtime-unverified",
+      "conditions": [
+        "B root has no parent or orchestration context",
+        "B own task/hold and startup_attempt1",
+        "B repair stays same original B task/hold/deadline/grant",
+        "all unresolved ledger refs belong to B",
+        "not A budget/credential/seal/ref reuse"
+      ],
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:860-899",
+        "workmate/desktop/src/local-repair-continuation.ts:52-71",
+        "workmate/backend/src/desktop-repair-continuation.ts:61-75"
+      ]
+    },
+    {
+      "id": "ALL_SESSION_PENDING",
+      "classification": "source-enforced",
+      "evidence": [
+        "workmate/desktop/src/native-tool-outcomes.ts:128-146",
+        "workmate/desktop/src/local-repair-continuation.ts:64-68"
+      ],
+      "effect": "Unresolved A failure/unknown not closed or repaired using new task B authority."
+    },
+    {
+      "id": "TASK_BOUND_NATIVE_SEAL",
+      "classification": "source-enforced",
+      "evidence": [
+        "workmate/desktop/src/local-codex.ts:213-221",
+        "workmate/desktop/src/local-codex.ts:335-388"
+      ]
+    },
+    {
+      "id": "STARTUP_RECOVERY_ATTEMPT2",
+      "classification": "separate-still-rejected",
+      "evidence": [
+        "workmate/backend/src/desktop-startup-recovery.ts:148",
+        "workmate/backend/src/desktop-repair-continuation.ts:110",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:52"
+      ]
+    }
+  ],
+  "inherited": [
+    {
+      "path": "workmate/main/docs/quality/development-round-210/remaining-work.json",
+      "lines": [
+        53,
+        61
+      ],
+      "items": [
+        "NATIVE03-EXTENDED",
+        "NATIVE-PIN"
+      ],
+      "note": "Locked Codex not run is qualification limitation, not proof of source missing."
+    }
+  ],
+  "design_inference": [
+    "Prefer explicit separate local_session for truly independent new root, each task own reservation.",
+    "Same-session explicit independent root requires separate specification for provenance/parent/ledger domains; do not drop existing child parent governance.",
+    "Qualification must use real create caller and inspect persisted B.parent_id; no fixture-only root assumption."
+  ],
+  "not_checked": [
+    "Full enqueueTask/claim_desktop_capacity callee implementation",
+    "Full local-agent surface",
+    "Actual Codex artifact authentication/E2E",
+    "Actual controller+PG second-root qualification"
+  ],
+  "no_source_or_test_changes": true
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "batch": 211,
+  "status": "source-only-next-batch-map-not-full-audit",
+  "scope_limit": 4,
+  "scopes": [
+    {
+      "id": "workflowchild",
+      "child_needs_input": "non-success branch on advance; failed unless reviewableWorkflowFailure allows review; not a wait state",
+      "future": "freeze root/run/cursor/revision/contract and both original holds/deadlines; no advance while repairing",
+      "evidence": [
+        "workmate/backend/src/desktop-workflows.ts:51-68",
+        "workmate/backend/src/desktop-workflows.ts:255-289",
+        "workmate/desktop/src/local-agent.ts:2090-2157"
+      ],
+      "tests": [
+        "workmate/backend/tests/desktop-workflows.test.ts:168-184 (matched assertion lines, not run)"
+      ],
+      "additional_proof": [
+        "root task/execution",
+        "run id/revision/cursor/active_task",
+        "definition/input/contract/role hashes",
+        "root original hold/deadline and B own hold"
+      ]
+    },
+    {
+      "id": "team",
+      "child_needs_input": "run stays running; node remains active, dependencies blocked; independent siblings may proceed",
+      "future": "freeze run revision/definition/node/dependencies; preserve slot and original child budget; stop race rejects",
+      "evidence": [
+        "workmate/backend/src/native-agent-groups.ts:35-68",
+        "workmate/backend/src/native-agent-groups.ts:244-312"
+      ],
+      "tests": [
+        "workmate/desktop/tests/local-team-139-v1.test.ts:126-145 (read assertions, not run)"
+      ],
+      "additional_proof": [
+        "group/run/version/revision/definition hash",
+        "node/coordinator/dependencies",
+        "approved total and B allocated budget",
+        "native binding/owner/authVersion"
+      ]
+    },
+    {
+      "id": "geo",
+      "child_needs_input": "not a workflow state machine; no automatic parent status transition observed in selected admission slice",
+      "future": "require explicit observation equivalence/provenance contract first; current exclusion remains",
+      "evidence": [
+        "workmate/backend/src/desktop-geo.ts:49-99",
+        "workmate/backend/src/geo-observations.ts:42-82"
+      ],
+      "tests": [
+        "workmate/desktop/tests/local-geo.test.ts:63-94 (read assertions, not run)",
+        "workmate/backend/tests/desktop-geo.test.ts:156-159 (matched assertion lines, not run)"
+      ],
+      "additional_proof": [
+        "experiment sha/run config/sample/question hash",
+        "harness/model/capability/gateway/runtime",
+        "session/capture version/provenance"
+      ]
+    },
+    {
+      "id": "handoff",
+      "child_needs_input": "source needs_input, handoff working, ready_to_return false",
+      "future": "bind dependency version/source authority/handoff revision; explicit return only after success and settlement",
+      "evidence": [
+        "workmate/backend/src/task-local-handoffs.ts:41-70",
+        "workmate/backend/src/task-local-handoffs.ts:96-130",
+        "workmate/backend/src/task-local-handoffs.ts:209-247"
+      ],
+      "tests": [
+        "workmate/backend/tests/task-local-handoff-147-v1.test.ts:19-53 (read assertions, not run)"
+      ],
+      "additional_proof": [
+        "source task/authVersion",
+        "dependency id/version",
+        "handoff id/revision/definition hash",
+        "prompt hashes/native binding",
+        "output selection/version"
+      ]
+    }
+  ],
+  "excluded_fifth": "solution: desktop-trials entry located, not traced as a fifth scope",
+  "common_proof": [
+    "task/execution/attempt/reservation",
+    "owner tenant/project/actor/authVersion/native family/device/workspace/runtime",
+    "session/thread/source turn/contract sha",
+    "native completed seal/durable checkpoint/ledger hash",
+    "all pending refs B-only failed/not_performed/repairable/no partial/no coverage uncertainty",
+    "grant id/revision/mode",
+    "same original budget/cumulative tokens/deadline/startup key",
+    "one explicit correction/permit/turn",
+    "parent scope proof/revision/plan hashes",
+    "current authorization/source locks at every paid admission"
+  ],
+  "tests_run": false,
+  "db_touched": false,
+  "services_started": false,
+  "api_called": false,
+  "browser_used": false,
+  "virtualization_used": false,
+  "source_changes": false,
+  "catalog_changed": false,
+  "mandatory_complete_delta": 0,
+  "new_finding": null,
+  "source_slice_ledger": {
+    "namespace": "source25",
+    "kind": "source-only-bounded-read-slices",
+    "actual_read_slices": [
+      {
+        "id": 1,
+        "path": "workmate/backend/src/desktop-workflows.ts",
+        "start": 44,
+        "end": 77
+      },
+      {
+        "id": 2,
+        "path": "workmate/backend/src/desktop-workflows.ts",
+        "start": 254,
+        "end": 335
+      },
+      {
+        "id": 3,
+        "path": "workmate/desktop/src/local-workflow.ts",
+        "start": 125,
+        "end": 187
+      },
+      {
+        "id": 4,
+        "path": "workmate/backend/src/desktop-repair-scope.ts",
+        "start": 1,
+        "end": 105
+      },
+      {
+        "id": 5,
+        "path": "workmate/backend/src/native-agent-groups.ts",
+        "start": 35,
+        "end": 70
+      },
+      {
+        "id": 6,
+        "path": "workmate/backend/src/native-agent-groups.ts",
+        "start": 244,
+        "end": 315
+      },
+      {
+        "id": 7,
+        "path": "workmate/backend/src/desktop-executions.ts",
+        "start": 313,
+        "end": 355
+      },
+      {
+        "id": 8,
+        "path": "workmate/backend/src/task-local-handoffs.ts",
+        "start": 33,
+        "end": 130
+      },
+      {
+        "id": 9,
+        "path": "workmate/backend/src/desktop-geo.ts",
+        "start": 49,
+        "end": 103
+      },
+      {
+        "id": 10,
+        "path": "workmate/backend/src/geo-observations.ts",
+        "start": 40,
+        "end": 85
+      },
+      {
+        "id": 11,
+        "path": "workmate/desktop/src/local-agent.ts",
+        "start": 1950,
+        "end": 1989
+      },
+      {
+        "id": 12,
+        "path": "workmate/desktop/src/local-repair-continuation.ts",
+        "start": 48,
+        "end": 75
+      },
+      {
+        "id": 13,
+        "path": "workmate/desktop/src/local-agent.ts",
+        "start": 2090,
+        "end": 2164
+      },
+      {
+        "id": 14,
+        "path": "workmate/backend/src/task-local-handoffs.ts",
+        "start": 208,
+        "end": 249
+      },
+      {
+        "id": 15,
+        "path": "workmate/desktop/tests/local-geo.test.ts",
+        "start": 63,
+        "end": 96
+      },
+      {
+        "id": 16,
+        "path": "workmate/desktop/tests/local-team-139-v1.test.ts",
+        "start": 111,
+        "end": 145
+      },
+      {
+        "id": 17,
+        "path": "workmate/backend/tests/task-local-handoff-147-v1.test.ts",
+        "start": 19,
+        "end": 67
+      }
+    ],
+    "count": 17,
+    "mandatory_complete_delta": 0,
+    "not_claimed_as_25_completed": true,
+    "explicitly_recorded_subset": true
+  },
+  "next_qualification": "separate future batch after PG exclusive ownership released; no test execution in this task",
+  "limitations": [
+    "Static mapping only; not full audit",
+    "No E2E stack or executed-test claim",
+    "Workflow reviewable failure helper not expanded: needs_input follows non-success branch; failed if helper rejects",
+    "stopAgentGroupRun and task-control drain bodies not expanded; must be scoped future callee reads",
+    "Solution entry located only, neither supported nor absent claim",
+    "Concurrent source changes not frozen by this agent; no modifications authorized"
+  ],
+  "finalized": true,
+  "finalized_at": "2026-12-01T19:38:34.657Z"
+}

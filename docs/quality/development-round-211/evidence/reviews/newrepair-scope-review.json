@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "phase": 211,
+  "reviewer": "r211-repair-review",
+  "mode": "independent-static-readonly-scoped-final",
+  "verdict": "static-qualified-needs-fix-ancestor-dynamic-source-revalidation",
+  "native_e2e": false,
+  "source_snapshots": {
+    "workmate/backend/src/desktop-repair-scope.ts": {
+      "lines": 92,
+      "sha256": "ccccb93b1cafdc8a6e4b439619dbb80fb36cffc3a75fabdfc5dd14ea84de04c6"
+    },
+    "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql": {
+      "lines": 75,
+      "sha256": "8e33f39f332576c7a9d80cb6a5f3777244f798a73f93f84ea104d15456660c31"
+    }
+  },
+  "prior_verdict_correction_preserved": true,
+  "scope": {
+    "allowed": "ordinary sequential followup only; B retains actual parent_id=A",
+    "excluded": [
+      "team",
+      "workflow",
+      "GEO",
+      "solution",
+      "handoff",
+      "child-of-special",
+      "startup-recovery2"
+    ]
+  },
+  "strongest_blocker": {
+    "id": "ANCESTOR-DYNAMIC-SOURCE-REVALIDATION",
+    "classification": "static-qualified-needs-fix",
+    "security_outcome": "B repair may admit new inference using same native thread despite revoked dynamic source consumed only by ancestor A",
+    "actual_data_disclosure_claimed": false,
+    "sequence": [
+      "A dynamically consumes D and records A.task_source_reads, not task_dependencies",
+      "A succeeds/finishes and billing settles/releases",
+      "Actual ordinary same-session create yields B.parent_id=A, reusing thread",
+      "B creates own completed repair seal/checkpoint",
+      "D source revoked/expired while A task remains active/succeeded/finished",
+      "B source check does not traverse generic parent or A.task_source_reads",
+      "new scope checks ancestor task/exe/reservation only, so B repair authority/revalidation may pass"
+    ],
+    "evidence": [
+      "workmate/backend/src/desktop-repair-scope.ts:36-53",
+      "workmate/backend/src/desktop-repair-scope.ts:70-92",
+      "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql:29-40",
+      "workmate/backend/src/desktop-executions.ts:352-353",
+      "workmate/backend/migrations/082-task-content-source-lineage.sql:69-128",
+      "workmate/backend/migrations/082-task-content-source-lineage.sql:167-174",
+      "workmate/backend/src/task-service.ts:291-310",
+      "workmate/backend/src/task-dependencies.ts:77-102",
+      "workmate/backend/migrations/100-reproducible-geo-observations.sql:241-249",
+      "workmate/desktop/src/local-codex.ts:350-365"
+    ],
+    "minimal_fix": [
+      "Lock/validate actual content sources for every ordinary ancestor in each paid admission/revalidation transaction",
+      "SQL169 predicate checks ancestor source availability as read-only defense",
+      "Retain root-to-leaf ancestor row lock ordering and B own reservation/deadline/attempt",
+      "Do not change old source ACL or relax unknown/coverage/partial controls"
+    ]
+  },
+  "qualified_controls": {
+    "actual_parent_retained": true,
+    "ancestor_root_to_leaf_share_before_child_update": true,
+    "full_identity_and_special_lineage_checked": true,
+    "cycle_depth_limit": 64,
+    "invalid_collect_proof_reset_null_then_reject": true,
+    "b_own_hold_preserved": true,
+    "b_attempt_budget_deadline_unmodified": true,
+    "sql168_original_guard_retained": true,
+    "nonclosed_transitions_revalidate_scope": true,
+    "full_session_pending_preserved": true
+  },
+  "weakmap_assessment": {
+    "poolclient_not_intrinsically_transaction_local": true,
+    "paid_paths_reset_proof": [
+      "own(lock=true,closureOnly=false)",
+      "initial inference transaction",
+      "provider admission check",
+      "providerRequestPermit revalidation check",
+      "business tools authorize callback"
+    ],
+    "confirmed_missing_paid_prelock_path": false,
+    "closure_only_path_does_not_admit_execution": true,
+    "warning": "Future assert callers must prelock/reset; current helper accepts undefined proof."
+  },
+  "not_executed": [
+    "tests",
+    "API",
+    "services",
+    "build",
+    "Native E2E",
+    "migration execution",
+    "Docker",
+    "WSL",
+    "VM",
+    "push"
+  ],
+  "writes": [
+    "analysis/development-211/newrepair-scope-review.md",
+    "analysis/development-211/newrepair-scope-review.json"
+  ],
+  "limitations": [
+    "Concurrent author updates observed; evidence bounded to recorded snapshots",
+    "No claim that later unreviewed patches are absent or defective",
+    "No whole-repository audit",
+    "No actual source-data disclosure claimed"
+  ],
+  "historical": true,
+  "superseded_by": "analysis/development-211/repair-scope-review.json",
+  "current_issue_status": "fixed-static"
+}

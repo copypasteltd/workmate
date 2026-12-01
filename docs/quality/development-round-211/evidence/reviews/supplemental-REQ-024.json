@@ -1,0 +1,166 @@
+{
+  "requirement_id": "REQ-024",
+  "review": "supplemental_bounded_static_slice",
+  "verdict": "partial",
+  "coverage": "unknown_outside_read_slice",
+  "confirmed_count": 0,
+  "candidate_count": 0,
+  "findings": [],
+  "candidates": [],
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 146,
+    "text": "确定性分析：指标用计算工具处理并引用快照；零分母、多币种、缺失转化、归因重叠正确处理。"
+  },
+  "scope_identity": {
+    "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r=>r.id === \"REQ-024\")",
+    "id": "REQ-024",
+    "priority": "P0",
+    "scope_identity": "confirmed_mandatory",
+    "owner": "连接器/数据负责人＋客户财务/营销",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "确定性分析、精确证据与免费三格式导出已有；真实报表核账及归因/反馈待验证",
+      "remaining": "正式Google/Meta授权/生产账户字段对照，与相关接入组协作，不在本组重复列缺API。\n全官方导出语言/数字格式、币种/时区/归因/缺失值和重复修订组合的客户原报表核对。\n正式平台creative身份核实、专业归因判断及创意修改后的真实客户结果；单个受控CSV或技术succeeded不算闭合。",
+      "close_criteria": [
+        "真实来源身份与字段可追溯；重复修订不重复计数；币种/时区/归因/缺失值与原报表同口径一致；创意映射经核实，客户接受分析及改进结果，费用与文件绑定。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "external_open_item_ids": [
+      "B03",
+      "B04",
+      "B05"
+    ]
+  },
+  "invariants_preserved": {
+    "original_requirement_count": 102,
+    "original_group_count": 32,
+    "original_unaccepted_remaining_count": 89,
+    "REQ095_accepted_retained": true,
+    "canonical_scope_changed": false,
+    "full_acceptance_closed": false,
+    "note": "Global 102/32/89 and REQ095 accepted are preserved by no canonical mutation; not independently re-audited by this single-REQ slice."
+  },
+  "reachability": [
+    "sheet_calculate -> calculateTaskAnalysis -> taskAnalysis -> normalizeCampaignFile/analysisDatasets -> normalizedAnalysis -> calculateAnalysis -> metrics",
+    "normalizeMetricsCSV -> campaignNumber -> decimalMicros/metricRow -> metrics; frozen summary is bound to source hash/spec hash and analysis snapshot evidence"
+  ],
+  "proofs": [
+    {
+      "id": "P1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        146,
+        146
+      ],
+      "excerpt": "REQ-024 | P0 | 确定性分析：指标用计算工具处理并引用快照；零分母、多币种、缺失转化、归因重叠正确处理。",
+      "claim": "Original mandatory requirement; not an acceptance record."
+    },
+    {
+      "id": "P2",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": [
+        469,
+        475
+      ],
+      "excerpt": "name: \"sheet_calculate\"; run: readTool((tx, a) => calculateTaskAnalysis(tx, this.storage, t, a), analysisCalculateInput)",
+      "claim": "Actual tool caller uses constrained calculation input, not model-invented arithmetic."
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/analytics-conventions.ts",
+      "lines": [
+        32,
+        59
+      ],
+      "excerpt": "const s = value.trim(); if (nullable && [\"\", \"--\", \"—\", \"N/A\", \"null\"].includes(s)) return null; ... patterns[format].test(s) ...",
+      "claim": "Selected number format is validated; recognized nullable markers remain null, not zero."
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/metric-calculator.ts",
+      "lines": [
+        49,
+        138
+      ],
+      "excerpt": "BigInt(a) * SCALE + BigInt(b.padEnd(8, \"0\")); ratio: fixed((a * SCALE + b / 2n) / b); if (r.conversions === null) unknownConversions++; exact.conversions: unknownConversions ? null : fixed(conversions); if (!input.length || missing || !b) { exact[key] = null; reasons[key] = ... \"zero_denominator\"; }",
+      "claim": "Exact eight-decimal ROUND_HALF_UP rational calculation; missing conversion/value and zero denominator retained as null with reasons."
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/analysis-calculation.ts",
+      "lines": [
+        221,
+        340
+      ],
+      "excerpt": "base = { source: d.source, account_id: account, currency: d.currency, timezone: d.timezone, attribution_definition: ..., conversion_definition: ..., entity_level: ... }; ... identity = canonical({base,date:row.date,channel:row.channel,entity:row.entity_id || row.campaign}); ... prior !== body => ANALYSIS_OVERLAPPING_FACTS; ... value: summary.exact[metric_id], snapshot_id: id, null_reason: summary.null_reasons[metric_id] || null",
+      "claim": "Currency/account/source/attribution definitions remain independent; identical grain deduplicates, conflicting facts reject; evidence references exact frozen snapshot values."
+    },
+    {
+      "id": "P6",
+      "path": "workmate/backend/src/analysis-role-tools.ts",
+      "lines": [
+        291,
+        318
+      ],
+      "excerpt": "normalizeCampaignFile(bytes, v.name, file.options, file); ... currency: d.currency, rows: d.rows, import_spec: d.spec, source_sha256: d.source_sha256, metric_snapshot: {summary:d.summary}; ... normalizedAnalysis({...base,snapshot_ids:[...new Set(datasets.map(d=>d.id))]}); calculateAnalysis(id,t.project_id,spec,datasets)",
+      "claim": "Reachable callee creates source-bound dataset from an actual fixed version/hash, normalizes specification, and invokes the deterministic calculator."
+    },
+    {
+      "id": "P7",
+      "path": "workmate/backend/tests/analytics-metrics.test.ts",
+      "lines": [
+        60,
+        85
+      ],
+      "excerpt": "assert.equal(d.summary.exact.conversions,\"0.30000001\"); assert.equal(d.summary.exact.spend,\"0.30000000\"); assert.equal(d.summary.exact.roas,\"3.00000000\"); assert.equal(missing.rows[0].conversions,null); assert.equal(missing.summary.conversions,null); assert.equal(missing.summary.exact.cpa,null); assert.equal(missing.summary.null_reasons.roas,\"missing_conversion_value\");",
+      "claim": "Read-only existing assertions explicitly distinguish exact decimals from missing conversions/value. Not executed."
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/tests/analysis-calculation.test.ts",
+      "lines": [
+        54,
+        126
+      ],
+      "excerpt": "HKD + USD + Meta -> assert.equal(result.groups.length,3); every exact spend === \"100.00000000\"; ... assert.equal(r.coverage.identical_facts_skipped,1); ... assert.throws(...,/conflicting facts/)",
+      "claim": "Existing assertions check independent currencies/platforms, same-grain deduplication and conflicting totals. Not executed."
+    }
+  ],
+  "proof_count": 8,
+  "unknowns": [
+    "No tests, DB, API, service, browser or customer data execution; no nativePG process started.",
+    "Full official language/number-format x currency/timezone/attribution/missing/revision combinations not exhaustively verified.",
+    "Actual client UI rendering and all analytics consumers not fully traced; do not infer absence from unused symbol spelling or unread paths.",
+    "Professional cross-platform attribution/deduplication and real customer creative/results acceptance not verified; existing declared limits/open items remain open, not absent.",
+    "The per-metric zero-denominator guard was statically read; no new executed assertion is claimed."
+  ],
+  "operations": {
+    "only_written": [
+      "analysis/development-211/supplemental-REQ-024.md",
+      "analysis/development-211/supplemental-REQ-024.json"
+    ],
+    "product_tests_scripts_catalog_changed": false,
+    "tests_run": false,
+    "db_api_services_browser_virtualization_push": false,
+    "other_reports_touched": false
+  },
+  "completed_at": "2026-12-01T20:42:44.634Z"
+}

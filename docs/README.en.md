@@ -1,3 +1,9 @@
+<!-- development-round-211 -->
+
+211: ordinary sequential native follow-up repair preserves real parent lineage and original task budget/hold/deadline; bounded ancestor identity, settlement and source revalidation precede paid work. Protocol/preflight and actual nativePG qualification are separate from pinned Codex E2E. Original scope remains open.
+
+[211 evidence / 证据](quality/development-round-211/README.md) · [Remaining / 未闭合](quality/development-round-211/remaining-work.json)
+
 <!-- development-round-210 -->
 
 210: persisted write-ahead intent/readback prevents unknown requests from becoming new file I/O across process restart; cooperative guard locks serialize stale reclamation; shared workflow decisions bind the observed step in both real UI callers. Native23/23 passes, complete current source receipts and remaining scope are recorded separately. Not full acceptance.

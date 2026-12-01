@@ -1,0 +1,318 @@
+{
+  "schema_version": "supplemental-requirement-static-slice-v1",
+  "round": 211,
+  "requirement_id": "REQ-014",
+  "created_at": "2026-12-01T19:43:29.597Z",
+  "workspace_root": "D:/dev/copypaste/企业agent",
+  "reviewer": "r211-req014",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "verdict": "partial_coverage_no_confirmed_finding",
+  "finding_count": 0,
+  "candidate_count": 0,
+  "findings": [],
+  "candidates": [],
+  "acceptance_decision": "No acceptance decision; original open status retained. A bounded source review is not execution evidence or a complete requirement check.",
+  "scope": {
+    "focus": "Resumable upload create/part/complete replay, current per-request project write ACL, checksum and a concrete Web caller",
+    "read_only": true,
+    "products_tests_scripts_catalog_modified": false,
+    "tests_executed": false,
+    "processes_started": false,
+    "db_api_services_browser_virtualization_push_used": false,
+    "only_written": [
+      "analysis/development-211/supplemental-REQ-014.md",
+      "analysis/development-211/supplemental-REQ-014.json"
+    ],
+    "deadline": "Eight-minute closeout target missed during report authoring: started 2026-12-02T03:34:20+08:00; source expansion stopped around 03:39; reports written 03:43:29; time sampled 03:45:19. Only this timing correction followed; no further source reads or expanded-system search."
+  },
+  "preserved_identity": {
+    "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "json_pointer": "/requirements/13",
+    "requirement_id": "REQ-014",
+    "owner": "上传/客户端负责人＋QA",
+    "priority": "P0",
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "mapping": {
+      "original_group_ids": [
+        "23"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "23"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "close_criteria": [
+      "批准路径实际大小/SHA一致、续传不重复版本/预留、撤权有效、内存磁盘并发受限；例外入口明示限制/降级。"
+    ],
+    "remaining": "1GiB媒体/100MiB普通资料真实实传续传、校验/撤权/磁盘满/断线/并发/各端内存峰值/生产对象存储。\nNATIVE-DEV-02先确认扩展私聊/Host是否承诺同门槛；确认后才立分块/流式扩展。",
+    "external_open_item_ids": [
+      "B06",
+      "B09"
+    ],
+    "decision_open_item_ids": [
+      "DEC-03"
+    ],
+    "baseline_counts": {
+      "all_records": 102,
+      "groups": 32,
+      "confirmed_mandatory": 89
+    },
+    "identity_owner_close_criteria_changed": false
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "claim": "The selected material-upload caller mounts ResumableUpload and closes/refreshes after onDone. The component computes whole-file SHA in 4MiB slices, persists a create request key before POST, GETs the saved session, skips accepted same-hash parts and POSTs complete before onDone.",
+      "proof_ids": [
+        "P2",
+        "P3"
+      ],
+      "limit": "Workspace base URL construction and api helper behavior were not traced; this is one concrete caller, not all client entrypoints."
+    },
+    {
+      "id": "O2",
+      "claim": "Create checks current project write access before replay. replay binds actor/action/key and canonical input hash, serializes by advisory transaction lock, refuses revoked/conflicting cached requests and otherwise returns the saved response.",
+      "proof_ids": [
+        "P5",
+        "P6"
+      ],
+      "limit": "Sequential per-request current authorization is visible; not a proof of revocation linearizability during in-flight assembly."
+    },
+    {
+      "id": "O3",
+      "claim": "Both part and complete call session, which establishes current tenant/project write access, reads and locks the upload, rechecks current project access, checks private conversation ownership and rejects expired/cancelled sessions. projectAccess uses active membership/user/authVersion, nonarchived project and project-role SQL; tenant owner/admin are explicit privileged paths.",
+      "proof_ids": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "limit": "Task-local scope helper internals and other RLS/erasure trigger combinations are not exhaustively analyzed."
+    },
+    {
+      "id": "O4",
+      "claim": "Part decoding/hash and exact expected length/index are checked. Repeating the same part is serialized by the session lock and accepted; changed accepted-part SHA is rejected. Complete compares the accepted manifest before the completed-state branch; pending completion rechecks staged-part length/SHA, whole-file size/SHA and MIME bytes, then saves the asset and result. Already-completed result return still follows session/currentACL and asset-active checks.",
+      "proof_ids": [
+        "P4",
+        "P5",
+        "P7"
+      ],
+      "limit": "No file transmission, disk-failure, concurrent process or transaction experiment was performed."
+    },
+    {
+      "id": "O5",
+      "claim": "saveAssetFile delegates to saveAssetContent. Existing asset update locks the asset, checks expected_version, increments once, inserts asset_versions with sourceUpload and returns version data; new asset is inserted before its version.",
+      "proof_ids": [
+        "P7"
+      ],
+      "limit": "Object-store putFile and resource-capacity callees were not fully followed. Exactly-once is supported by visible locking/replay and an existing assertion, not freshly proved at runtime."
+    },
+    {
+      "id": "O6",
+      "claim": "Existing test assertions cover create replay same upload id; incomplete completion 409; invalid part checksum 422; repeat part 200 and changed bytes 409; concurrent complete same asset and one upload-tagged version; returned/download SHA; MIME and whole SHA errors; expiry/cancel 410; tenant membership removal followed by complete 404.",
+      "proof_ids": [
+        "P8"
+      ],
+      "limit": "Read only, not run. Fixture payload is 29MiB+11 bytes; 1GiB is manifest acceptance only. The revocation assertion removes tenant membership, not project_members and not every first/part/complete replay permutation."
+    }
+  ],
+  "proof": [
+    {
+      "id": "P1",
+      "kind": "actualfile",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line_ranges": [
+        [
+          136,
+          136
+        ]
+      ],
+      "excerpt": "REQ-014: 上传支持大小/类型/校验与完成确认；下载校验项目权限；过期链接、损坏文件和上传中断明确提示。"
+    },
+    {
+      "id": "P2",
+      "kind": "actualfile",
+      "path": "workmate/web/src/main.tsx",
+      "line_ranges": [
+        [
+          1801,
+          1811
+        ]
+      ],
+      "excerpt": "Upload material Modal mounts ResumableUpload; onDone increments refresh and closes upload modal."
+    },
+    {
+      "id": "P3",
+      "kind": "actualfile",
+      "path": "workmate/web/src/resumable-upload.tsx",
+      "line_ranges": [
+        [
+          58,
+          217
+        ]
+      ],
+      "excerpt": "digest.update(file.slice(...)); persist storageKey+:request before POST with Idempotency-Key; GET saved session; existing.get(index)!==partHash gates POST parts; POST complete with whole sha256/size_bytes; onDone only after complete; abort sets Paused, other errors setError."
+    },
+    {
+      "id": "P4",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/uploads.ts",
+      "line_ranges": [
+        [
+          64,
+          118
+        ]
+      ],
+      "excerpt": "projectAccess(write) / tenantAccess; upload session hint; projectAccess(write); SELECT expires_at>now() AS valid ... FOR UPDATE; projectAccess(write); private conversation/current state guards."
+    },
+    {
+      "id": "P5",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/uploads.ts",
+      "line_ranges": [
+        [
+          189,
+          260
+        ],
+        [
+          285,
+          525
+        ]
+      ],
+      "excerpt": "219 projectAccess(write) before 239 replay(upload.create); 351 session before part effects; 375 old differing SHA -> UPLOAD_PART_CONFLICT; 409 session then 410 manifest compare before 416 completed replay; 463 staged checksum; 478 whole checksum; 484 verifyType; 485 saveAssetFile; 507 completed/result update."
+    },
+    {
+      "id": "P6",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/access.ts",
+      "line_ranges": [
+        [
+          7,
+          137
+        ]
+      ],
+      "excerpt": "tenantAccess active membership/user/authVersion; projectAccess nonarchived project + current project_members/editor checks or privileged owner/admin; replay advisory lock actor/action/key + canonical hash + revoked/conflict guards."
+    },
+    {
+      "id": "P7",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/storage.ts",
+      "line_ranges": [
+        [
+          319,
+          466
+        ]
+      ],
+      "excerpt": "saveAssetFile -> saveAssetContent; 388 assets FOR UPDATE; 419 expectedVersion check; 427 current_version increment; 439 storage capacity call; 443 asset_versions INSERT including upload_session_id; 466 returns asset+version."
+    },
+    {
+      "id": "P8",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/platform.test.ts",
+      "line_ranges": [
+        [
+          1470,
+          1706
+        ]
+      ],
+      "excerpt": "1485-1486 create201/same id; 1488-1506 incomplete409/bad part422; 1518 same part200,1520-1527 changed409; 1538-1557 complete same id/SHA/count1; 1627-1628 MIME422; 1640-1647 whole SHA error;1677-1682 expiry/cancel410;1694-1705 membership removal then complete404.",
+      "executed": false
+    }
+  ],
+  "proof_record_limit": 8,
+  "proof_record_count": 8,
+  "additional_context_reads_not_acceptance": [
+    {
+      "path": "workmate/backend/migrations/016-resumable-uploads.sql",
+      "line_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "note": "Observed owner/tenant upload RLS and part primary key; not a complete migration-stack evaluation."
+    },
+    {
+      "path": "workmate/backend/src/db.ts",
+      "line_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "note": "Observed transaction BEGIN/COMMIT/ROLLBACK and transaction-local tenant/actor config; no DB contacted."
+    },
+    {
+      "path": "workmate/web/src/resumable-upload.tsx",
+      "line_ranges": [
+        [
+          249,
+          309
+        ]
+      ],
+      "note": "Observed ErrorNotice, progress, pause/resume instructions and cancel controls."
+    },
+    {
+      "path": "workmate/desktop/renderer/src/resumable-upload.tsx",
+      "note": "Read bytes only to compare SHA; differs from Web, so no Desktop behavioral equivalence claimed."
+    }
+  ],
+  "search_scope": {
+    "exact_branch_roots": [
+      "workmate/main/docs/requirements",
+      "workmate/backend/src",
+      "workmate/backend/migrations",
+      "workmate/backend/tests",
+      "workmate/web/src",
+      "workmate/desktop/renderer/src"
+    ],
+    "bounded_patterns": [
+      "upload filename under backend/src",
+      "resumable filename under web/src and desktop/renderer/src",
+      "resumable / upload_session / uploadSession",
+      "projectAccess / replay / upload_parts",
+      "ResumableUpload concrete callers",
+      "platform.test.ts upload assertions"
+    ],
+    "limitations": [
+      "Initial glob at backend branch root timed out after 30s; no result used. Subsequent discovery narrowed to src/tests. No all-root glob was performed.",
+      "Other test-name matches and assets.ts download symbol matches were only locators, not enforcement/absence evidence."
+    ]
+  },
+  "not_checked": [
+    "Full download/link-expiry authorization and corruption caller/callee chain",
+    "Project-member revocation/downgrade at create replay, part retransmission and already-completed result replay; all alias permutations",
+    "In-flight revocation ordering/race or transaction linearizability",
+    "Authenticated prehandler and API helper full internals",
+    "Task/conversation/helper and all migration/erasure trigger permutations",
+    "Desktop-specific differences/native transfer path; all other Web callers",
+    "Extension threshold/Host/private-chat commitment decision (DEC-03/NATIVE-DEV-02)",
+    "1GiB media / 100MiB ordinary real transfer + resume; all OS peak memory matrix; disk full/disconnect/concurrency and production object store",
+    "Complete REQ-014 acceptance or changes to any original 102/32/89 identity/owner/close criteria"
+  ],
+  "unknowns": [
+    "Whether scoped sequential project-membership replay/part/complete revocation permutations have dedicated assertions elsewhere; the bounded read does not establish absence.",
+    "Whether Desktop differences alter the exact resumption/error behavior; not reviewed.",
+    "Current runtime results belong to the other agent’s exclusive nativePG verification; this record contains no such evidence."
+  ]
+}

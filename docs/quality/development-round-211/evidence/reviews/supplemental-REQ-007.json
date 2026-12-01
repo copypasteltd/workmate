@@ -1,0 +1,170 @@
+{
+  "schema_version": "supplemental-requirement-static-slice-v1",
+  "round": 211,
+  "requirement_id": "REQ-007",
+  "reviewer": "r211-req007",
+  "root": "D:/dev/copypaste/企业agent",
+  "started_at": "2026-12-02T03:34:29+08:00",
+  "completed_at": "2026-12-01T19:39:38.029Z",
+  "timebox_minutes": 8,
+  "timebox_exceeded": false,
+  "mode": "read_only_static_partial_slice",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "verdict": "partial",
+  "finding_count": 0,
+  "candidate_count": 0,
+  "absence_claim": false,
+  "full_requirement_acceptance": false,
+  "authority": {
+    "spec_path": "workmate/main/docs/requirements/01-srs.md",
+    "spec_line": 129,
+    "scope_path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selector": "requirements[id=REQ-007]",
+    "source_scope": "selected JSON entry only; no full JSON dump",
+    "owner": "Runtime/Worker/Desktop＋故障QA；工作区负责人＋产品研究/QA",
+    "close_criteria": [
+      "每类native工具稳定持久身份/结果分类；仅确认未执行可修正原项可精确解除，unknown只核对原回执；权限/重启/日志清理不丢项不重复副作用。",
+      "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。"
+    ],
+    "original_group_ids": [
+      "18",
+      "30"
+    ],
+    "scope_identity": "confirmed_mandatory",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "external_open_item_ids": [
+      "B05",
+      "B06",
+      "B09"
+    ],
+    "original_102_32_89_identity_owner_closecriteria_changed": false
+  },
+  "summary": "0 finding / partial。仅静态追踪需输入question工具→完成计量checkpoint→query/body绑定和两个answer入口→原task SQL/hold/线程接续及现存断言；未发现可提交独立反证的合法反例sequence，不宣安全漏洞或absence。",
+  "proof": [
+    {
+      "id": "S1",
+      "kind": "actualfile",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "start_line": 129,
+      "end_line": 129,
+      "excerpt": "自然语言委派：用户输入目标、附件、渠道、预算与交付要求；缺少必要信息时只收集阻塞执行的字段。",
+      "supports": "原文权威，不是验收证据。"
+    },
+    {
+      "id": "A1",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "start_line": 501,
+      "end_line": 519,
+      "excerpt": "request_input -> lockTaskTools -> authority.authorize -> assertTaskToolNotPausing -> parseToolArguments(paidInputRequest,args) -> replay(...body...) -> requestPaidInputs",
+      "supports": "模型工具caller；只询问实际阻塞业务信息、自由回答及答案不授予访问/预算写入工具描述。语义正确性未验。"
+    },
+    {
+      "id": "A2",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/canonical-tasks.ts",
+      "start_line": 605,
+      "end_line": 705,
+      "excerpt": "validate(\"TaskInput\",req.body); inputAnswer.parse; authorizedTask(...,\"write\",true); replay(...,{tenant,task_id:id,...b},...); expected_version; only pending step_key; exact attachment-set match; resolveInputSelections",
+      "supports": "canonical答案body与tenant/task identity绑定，任务锁、版本、批次附件一致性校验。"
+    },
+    {
+      "id": "A3",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/task-dependencies.ts",
+      "start_line": 291,
+      "end_line": 566,
+      "excerpt": "SELECT task_dependencies WHERE task_id=$1 FOR UPDATE; version/content equality replay; UPDATE original dependency; note ON CONFLICT DO NOTHING; same task queued + dedup outbox; direct answer parses req.body then authorizedTask(write); GET resources validates q/cursor/limit; questions return items:[]",
+      "supports": "共享callee/SQL、直接answer入口与资源query边界；先校验整批再更新，待全部ready后原task接续；不创建新task/hold。候选目录的RLS/全部资源可见性不在本结论内。"
+    },
+    {
+      "id": "A4",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/paid-task-inputs.ts",
+      "start_line": 170,
+      "end_line": 325,
+      "excerpt": "checkpoint state/thread/turn/tokens/accrued must match; reservation reserved + amount==budget; uncertain operations or measured violation reject; consume queued once with attempt+1; native completed turn writes waiting + needs_input on same task",
+      "supports": "付费checkpoint与原hold/已计量成本/原线程绑定、一次consume；不等于完整财务或多worker/崩溃矩阵验收。"
+    },
+    {
+      "id": "A5",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/worker.ts",
+      "start_line": 495,
+      "end_line": 555,
+      "excerpt": "projectAccess(write), execution plan and frozen context recheck; checkInputDependencies; queuedPaidContinuation; claimCapacity; consumePaidContinuation; started.resume_thread=continuation.runtime_thread",
+      "supports": "Worker caller实际接上原付费checkpoint并设置原线程接续；不把函数名当恢复正确性证明。"
+    },
+    {
+      "id": "A6",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/access.ts",
+      "start_line": 99,
+      "end_line": 137,
+      "excerpt": "pg_advisory_xact_lock(actor:action:key); digest=hash(canonical(input)); revoked replay rejected; different digest -> IDEMPOTENCY_CONFLICT; otherwise retained response; new effect then INSERT request_replays",
+      "supports": "被canonical/tool调用的body绑定和同键防重callee已读。"
+    },
+    {
+      "id": "T1",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/business-inputs-136-v3.test.ts",
+      "start_line": 193,
+      "end_line": 268,
+      "excerpt": "193-210: repeated answer + concurrent worker.run -> attempt=2, charge=300, runtime.calls=2, one reservation, one ledger charge total=-300, two user notes; 211-241: wrong answer kinds/stale/edit reject, mixed invalid batch leaves all pending, same-key replay one note, outsider/viewer reject; 258-268: pinned Codex path asserts same runtime_thread, new runtime_turn, provider request count=4, charged=600, one charge",
+      "supports": "只确认现存测试断言，未执行；真实模型专业理解并未由fixture脚本断言证明。"
+    }
+  ],
+  "proof_count": 8,
+  "test_execution": "not_run",
+  "covered": [
+    "request_input caller及严格body解析/同键回放调用",
+    "GET dependency resources的q/cursor/limit解析；question返回空资源候选，不是问题/模型缺失",
+    "canonical批次answer的tenant/task/body/version/pending field和附件集合绑定",
+    "direct dependency answer到相同resolveInputSelections；权限与任务锁调用",
+    "共享callee整批验证、重复内容/版本判定、一次用户note、原task更新与outbox去重",
+    "paid checkpoint原hold/预算/线程/turn/计量/unknown guard，Worker claim前复核与一次consume",
+    "现存测试中一task相关hold/charge、同thread、重复answer、并发worker、批次原子、权限失败断言"
+  ],
+  "not_checked": [
+    "测试未运行；不消费或宣称另agent本轮nativePG复验结果",
+    "专业理解质量、真实业务字段是否必要/是否只问阻塞字段未验；开放不是absent",
+    "完整REQ-007（所有目标/附件/渠道/预算/交付、全部角色及端）未验",
+    "Web/Desktop/Extension界面caller、真实用户输入/展示和附件交互未验",
+    "provider预算SQL实现、billing.settle内部和全部迁移/RLS约束未重审；仅读checkpoint SQL及测试断言",
+    "全部工具副作用重放、长期运行、断电/网络分区/多worker/取消竞争矩阵未验",
+    "resource候选列表的全部可见性/分页/保留期/RLS矩阵未验",
+    "query/bodybinding不扩展为全API输入验证审计"
+  ],
+  "candidate_handoff": {
+    "required_if_candidate": true,
+    "sent": false,
+    "reason": "没有形成合法反例sequence；不虚构missing guard。模型是否正确判断阻塞字段保留为质量未验，非具名代码漏洞。"
+  },
+  "restrictions": {
+    "product_test_script_catalog_writes": false,
+    "test_runs": false,
+    "db_api_service_browser_virtualization_push": false,
+    "started_processes": false,
+    "only_writes": [
+      "analysis/development-211/supplemental-REQ-007.md",
+      "analysis/development-211/supplemental-REQ-007.json"
+    ]
+  }
+}

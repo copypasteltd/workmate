@@ -1,0 +1,39 @@
+{
+  "round": 211,
+  "originalsPreserved": true,
+  "schema": {
+    "original": "tests/desktop-repair-schema-208.test.ts",
+    "current": "tests/desktop-repair-schema-208-v2.test.ts",
+    "original_sha256": "0064cb4f7d01db428e6d58da2b518090b692d8dda1cacb91b4206af82dfe07b1",
+    "current_sha256": "6b1b7c96ce19d809914807670b4570bbb4c0057839ddebe3ae7600351198e071",
+    "inverse_patches": [
+      [
+        "208 native PG upgrades immutable 167 history to repair 168 without assigning legacy authority",
+        "211 native PG upgrades immutable 167/168 history to scoped repair 169 without assigning legacy authority"
+      ],
+      [
+        "assert.equal(requiredSchemaVersion,168)",
+        "assert.equal(requiredSchemaVersion,169)"
+      ],
+      [
+        "Synthetic native repair 167-to-168 fixture",
+        "Synthetic native repair 167-to-169 fixture"
+      ]
+    ],
+    "normalized_inverse_sha256": "0064cb4f7d01db428e6d58da2b518090b692d8dda1cacb91b4206af82dfe07b1",
+    "all_other_case_body_assertions_identical": true
+  },
+  "discovery": {
+    "original": "tests/current-test-discovery-208-v1.test.ts",
+    "current": "tests/current-test-discovery-208-v2.test.ts",
+    "original_sha256": "042804d2af8d465e91a4a57d1ae6c169cb067569279f744a7f81832e027d4254",
+    "current_sha256": "1184ec3526a029348a28a2229047eb9585573680770e2b95559ee92f5ea892c9",
+    "inverse_replacements": [
+      "v19->v18",
+      "208-v2 selection->208-v1 selection"
+    ],
+    "normalized_inverse_sha256": "042804d2af8d465e91a4a57d1ae6c169cb067569279f744a7f81832e027d4254",
+    "all_other_case_body_assertions_identical": true
+  },
+  "native_pin_and_audio_assertions_relaxed": false
+}

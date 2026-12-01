@@ -1,0 +1,171 @@
+{
+  "schema_version": "supplemental-req-static-slice-v1",
+  "round": 211,
+  "requirement_id": "REQ-011",
+  "reviewer": "r211-req011",
+  "started_at": "2026-12-02T03:34:29+08:00",
+  "finished_at": "2026-12-01T19:40:06.968Z",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "verdict": "partial",
+  "finding_count": 0,
+  "new_candidate_count": 0,
+  "confirmed_security_findings": 0,
+  "full_requirement_acceptance": false,
+  "scope": "仅授权普通用户读取任务工作区/activity/outcome/cost及安全诊断projection的静态局部slice；不是完整REQ验收。",
+  "authoritative_spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 133,
+    "text": "可追踪执行：任务关联工具调用、执行身份、输入版本、产物与费用；日志脱敏，用户能够查明失败步骤。"
+  },
+  "baseline": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "json_selector": "requirements[id=REQ-011]",
+    "read_method": "readFile + JSON.parse，仅输出选中REQ-011，未dump完整JSON",
+    "id": "REQ-011",
+    "priority": "P0",
+    "original_group_ids": [
+      "18",
+      "32"
+    ],
+    "owner": "Runtime/Worker/Desktop＋故障QA；SRE＋支持运营",
+    "original_bounded_status": "open",
+    "full_scope_status": "open",
+    "status": "已有实现/证据；原完整验收未全部闭合",
+    "close_criteria": [
+      "每类native工具稳定持久身份/结果分类；仅确认未执行可修正原项可精确解除，unknown只核对原回执；权限/重启/日志清理不丢项不重复副作用。",
+      "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+      "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+      "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+    ],
+    "identity_owner_and_close_criteria_changed": false,
+    "original_102_32_89_identity_changed": false,
+    "req095_original_12_accepted": "retained_without_reassessment_or_expansion"
+  },
+  "chain": [
+    "TaskWorkbench Workspace useData(base+/tasks/:task/workspace) + useTaskEvents",
+    "registerTaskWorkspace requireUser; Cache-Control private,no-store; deliveryTaskAccess",
+    "deliveryTaskAccess: tenantAccess -> tenant/task SELECT FOR UPDATE -> projectAccess(read) -> assertReportSources(false) -> assertTaskContentSources",
+    "workspace SQL joins immutable asset_versions; returns selected task fee/token fields + publicToolOutcomeSummary",
+    "publicToolOutcomeSummary: tenant/task unresolved rows; count + max64 selected diagnostics; as_of_event_id",
+    "canonicalEvent runtime.tool.*: bounded field projection; web safeFailure uses opaque 16hex refs; existing tests assert private fields excluded"
+  ],
+  "proof": [
+    {
+      "id": "P01",
+      "kind": "actualfile",
+      "path": "workmate/web/src/task-workbench.tsx",
+      "line_start": 24,
+      "line_end": 52,
+      "claim": "真实UI调用workspace与activity，并使用摘要以及charged/accrued/budget/tokens。",
+      "excerpt": "const result=useData(w.base+\"/tasks/\"+taskId+\"/workspace\",refresh+revision,5000,\"\",{retainOnRefresh:true}); ownedActivity=useTaskEvents(...); TaskToolFeedback(...summary={task?.tool_outcomes}); usage shows budget_micros, charged_micros, accrued_micros, input_tokens/output_tokens."
+    },
+    {
+      "id": "P02",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/task-workspace.ts",
+      "line_start": 14,
+      "line_end": 27,
+      "claim": "实际授权工作区入口no-store；按产物版本join；费用、tokens及outcome显式字段投影。",
+      "excerpt": "app.get(base,{preHandler:requireUser(db)},...); reply.header(\"Cache-Control\",\"private, no-store\"); task=await deliveryTaskAccess(...); SELECT a.id,a.name,v.id AS version_id,v.version,v.mime_type,v.bytes,v.sha256 ...; tool_outcomes:await publicToolOutcomeSummary(tx,p.tenant,p.task)."
+    },
+    {
+      "id": "P03",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/business-quality.ts",
+      "line_start": 28,
+      "line_end": 44,
+      "claim": "workspace实际callee对租户、任务、project和source执行校验；deliverySnapshot调用DB函数。",
+      "excerpt": "await tenantAccess(tx,p,tenant); SELECT * FROM tasks WHERE tenant_id=$1 AND id=$2 FOR UPDATE; projectAccess(...,\"read\"); assertReportSources(tx,t,false); assertTaskContentSources(tx,t); SELECT business_delivery_snapshot($1) AS snapshot; export { taskAccess as deliveryTaskAccess, snapshot as deliverySnapshot };"
+    },
+    {
+      "id": "P04",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/tool-outcome-ledger.ts",
+      "line_start": 120,
+      "line_end": 128,
+      "claim": "用户outcome摘要只选择工具、failure_ref、call_ref、code、category；不选择arguments/result/provider prose；上限64并保留总数及水位。",
+      "excerpt": "SELECT tool,failure_ref,call_ref,code,category,created_at FROM task_tool_outcomes WHERE tenant_id=$1 AND task_id=$2 AND resolved_by IS NULL; jsonb_agg(to_jsonb(p)-'created_at') ... LIMIT 64; max(id)::text FROM task_events WHERE tenant_id=$1 AND task_id=$2."
+    },
+    {
+      "id": "P05",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/task-events.ts",
+      "line_start": 83,
+      "line_end": 93,
+      "claim": "canonical runtime.tool.*仅白名单tool/call_ref/code/category/outcome_version/failure_ref/repair_of，不透传任意事件body。",
+      "excerpt": "payload={}; tool matches ^[a-z][a-z0-9_]{0,63}$; call_ref/failure_ref/repair_of match ^[a-f0-9]{16}$; code matches ^[A-Z][A-Z0-9_]{2,79}$; category uses validation/source/permission/execution."
+    },
+    {
+      "id": "P06",
+      "kind": "actualfile",
+      "path": "workmate/web/src/task-tool-state.ts",
+      "line_start": 23,
+      "line_end": 32,
+      "claim": "用户诊断支持引用只取16hex失败/调用reference；不展示任意body为reference；摘要也限定工具名和failure_ref。",
+      "excerpt": "safeFailure: {tool:String(body.tool),category:enum-or-execution,code:bounded-uppercase-or-TOOL_EXECUTION_FAILED,reference:validRef(body.failure_ref)?body.failure_ref:validRef(body.call_ref)?body.call_ref:\"\"}; summary.items.slice(0,64) checks tool and failure_ref."
+    },
+    {
+      "id": "P07",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/runtime-tool-feedback-204-v1.test.ts",
+      "line_start": 44,
+      "line_end": 47,
+      "execution": "not_run_read_only",
+      "claim": "存在canonical投影排除private body的精确断言。",
+      "excerpt": "canonicalEvent({kind:\"runtime.tool.failed\",seq:7,...body:{tool:\"chart_render\",call_ref:\"a\".repeat(16),code:\"TOOL_INPUT_INVALID\",category:\"validation\",guidance:\"private prose\",arguments:{secret:\"never\"}}}); assert.deepEqual(value.payload,{tool:\"chart_render\",call_ref:\"a\".repeat(16),code:\"TOOL_INPUT_INVALID\",category:\"validation\"});"
+    },
+    {
+      "id": "P08",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/tool-outcome-persistence-205-v2.test.ts",
+      "line_start": 42,
+      "line_end": 47,
+      "execution": "not_run_read_only",
+      "claim": "存在逐调用纠正、pruning后摘要、不暴露arguments_sha256、跨tenant拒绝及失败仍保留partial产物/tokens/budget断言；不等同此次执行通过。",
+      "excerpt": "independent failures remain two until exact repair_of; pruning retains pending & summary.total=1 and !summary.includes(\"arguments_sha256\"); other-tenant pending=[] and task GET denied 403/404; worker status=\"failed\", error_code=\"TOOL_DELIVERY_INCOMPLETE\", input_tokens=100, output_tokens=50, budget_micros=1000000 and asset_versions count=1."
+    }
+  ],
+  "findings": [],
+  "candidates": [],
+  "observed_limits": [
+    "工作区与outcome摘要有字段边界及private/no-store；本slice不是所有日志writer、tool receipt/cache或所有支线的保密证明。",
+    "SSE canonicalEvent与native JSON历史events不是同一projection；已只读看到差异，但未建立合法输入至secret泄露的完整sequence，故不是finding、不是absence。",
+    "已读useData同scope刷新/失败清理逻辑与task-tool-reuse入口，但未形成跨身份缓存、所有复用caller和所有结果类型的完整审查，不作cache全安全结论。"
+  ],
+  "not_checked": [
+    "native shell/file/browser/program统一协议及Windows真实执行",
+    "执行身份与输入版本在全部业务的写入、RLS/trigger/迁移全链",
+    "business_delivery_snapshot SQL函数体及task_tool_outcomes所有trigger约束",
+    "所有task_events写入点、原生轮询payload全清单、服务日志输出和全量cache复用",
+    "费用未知/取消/多worker/崩溃网络分区对账全矩阵",
+    "客服限时支持会话REQ095原12条件重验",
+    "生产监控告警触达、值班升级、SLA长期观察"
+  ],
+  "compliance": {
+    "only_writes": [
+      "analysis/development-211/supplemental-REQ-011.md",
+      "analysis/development-211/supplemental-REQ-011.json"
+    ],
+    "product_test_script_catalog_writes": false,
+    "tests_run": false,
+    "db_or_api_access": false,
+    "service_or_process_launch": false,
+    "browser_or_virtualization": false,
+    "push": false,
+    "native_pg_reverification": "not_touched_owned_by_other_agent"
+  },
+  "search_scope": {
+    "directories": [
+      "workmate/backend/src",
+      "workmate/backend/tests",
+      "workmate/web/src"
+    ],
+    "root_glob": false,
+    "grep_recovery": "两次带括号正则被拒绝；改用不带括号窄pattern后成功；未将零匹配当absence。"
+  },
+  "conclusion": "0 finding；partial静态局部覆盖；保持原102/32/89身份、owner、closecriteria及REQ095十二条件accepted不变，不关闭REQ-011完整验收。"
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "round": 211,
+  "requirement_id": "REQ-005",
+  "status": "partial_static_slice",
+  "confirmed_findings": 0,
+  "new_candidates": 0,
+  "proof": [
+    {
+      "id": "P1",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/persistent-work.ts",
+      "ranges": [[93,231]],
+      "claim": "Server constructs name/instructions/role hash/tool subset/brand/runtime refs and persists agents+agent_versions."
+    },
+    {
+      "id": "P2",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/canonical-tasks.ts",
+      "ranges": [
+        [
+          428,
+          495
+        ]
+      ],
+      "claim": "Owns conversation, rejects agent mismatch, reads conversation.agent_version, freezes context and enqueues."
+    },
+    {
+      "id": "P3",
+      "kind": "actualfile",
+      "path": "workmate/backend/src/task-service.ts",
+      "ranges": [
+        [
+          265,
+          311
+        ]
+      ],
+      "claim": "Parameterized tasks INSERT stores conversation/private owner/input_context including options.context."
+    },
+    {
+      "id": "P4",
+      "kind": "actualfile",
+      "path": "workmate/web/src/persistent-work.tsx",
+      "ranges": [[90,108]],
+      "claim": "Reads saved agent/version list and starts conversation by agent ID."
+    },
+    {
+      "id": "P5",
+      "kind": "actualfile",
+      "path": "workmate/extension/src/conversation.ts",
+      "ranges": [[292,325]],
+      "claim": "Persists receipt before mutation and delegates via /v1/tasks with boundAgentId and conversation_id."
+    },
+    {
+      "id": "P6",
+      "kind": "actualfile",
+      "path": "workmate/desktop/renderer/src/main.tsx",
+      "ranges": [
+        [
+          830,
+          842
+        ]
+      ],
+      "claim": "Actual specialists route is Specialists; conversations is LocalAgentWorkspace; cloud conversation IDs route to CloudWorkspaceLink."
+    },
+    {
+      "id": "P7",
+      "kind": "actualfile",
+      "path": "workmate/desktop/renderer/src/local-agent.tsx",
+      "ranges": [
+        [
+          304,
+          312
+        ]
+      ],
+      "claim": "Native create sends tenant/project/role; saved session UI displays optional specialist name/version. Native binding chain not fully followed."
+    },
+    {
+      "id": "P8",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/persistent-work.test.ts",
+      "ranges": [
+        [
+          346,
+          433
+        ]
+      ],
+      "claim": "Existing assertions: append v2/history old instructions; CAS409; non-owner403; tool escalation400; other kernel400; old conversation v1; deduplicated task; persisted input_context.agent_version=1.",
+      "executed": false
+    }
+  ],
+  "authority": {
+    "spec_path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 127,
+    "text": "持续 Agent：保存名称、职责、品牌范围、工具范围及配置版本；后续任务能够复用，不依赖单一浏览器页面。",
+    "scope_path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selector": "requirements[id=REQ-005]"
+  },
+  "original_identity_preserved": {
+    "global_original_counts": "102/32/89 unchanged; no source ledger edited",
+    "owner": "隐私/数据负责人＋DBA/QA",
+    "mapping": {
+      "original_group_ids": [
+        "22"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "22"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "close_criteria": [
+      "每类资料从创建/版本/撤回/永久删除/过期到恢复都有期限及不可读/不存在证据",
+      "备份恢复先重放较新删除事实，备份独有内容不能复活；隔离环境无业务执行，保留例外有用途和到期规定",
+      "客户本机副本及财务审计合法保留范围清楚，外部可控副本有供应商删除/到期回执"
+    ],
+    "external_open_item_ids": [
+      "B09"
+    ],
+    "decision_open_item_ids": [],
+    "full_acceptance_changed": false
+  },
+  "caller_chain": {
+    "web": "saved agents -> conversations(agent_id) -> conversation messages delegate -> fixed agent version -> freezeWorkContext -> enqueueTask -> tasks.input_context",
+    "extension": "restore receipt/server conversation -> /v1/tasks(boundAgentId,conversation_id) -> canonical ownConversation and agent match -> getAgentVersion(conversation.agent_version) -> freezeWorkContext -> enqueueTask",
+    "desktop": "Actual native route identified; optional stored specialist shown. Full bridge/native binding chain unknown."
+  },
+  "context_invariants": [
+    "Server-built version JSON retains name, instructions, role hash, tool subset and brand references.",
+    "Fixed conversation version, not caller definition, supplies subsequent task context in selected paths.",
+    "Task context is persisted as parameterized tasks.input_context independently of renderer page."
+  ],
+  "finding_sequence": null,
+  "missing_guard": null,
+  "limitations": [
+    "No safety/vulnerability/absence verdict; 0 confirmed findings is not complete coverage.",
+    "Desktop LocalAgentWorkspace -> bridge/native session -> desktop-executions saved specialist binding not fully audited; role-only create payload is not absence proof.",
+    "No dynamic page close/restart/cross-client/version-adoption acceptance.",
+    "All alternate copy/template/adoption/group/default assistant paths and later SQL migrations not exhaustively checked.",
+    "Role/brand/runtime/skill callees beyond selected snippets not exhaustively checked.",
+    "Existing tests read only; none run. Native PG owned by another agent and untouched.",
+    "Historical deletion/backup/lifecycle open acceptance is retained metadata, not REQ005 code absence.",
+    "No original close criteria or B09 closed."
+  ],
+  "operations": {
+    "tests_run": 0,
+    "db_api_service_browser_virtualization_push": false,
+    "product_test_script_catalog_writes": false,
+    "only_writes": [
+      "analysis/development-211/supplemental-REQ-005.md",
+      "analysis/development-211/supplemental-REQ-005.json"
+    ]
+  },
+  "search_scope": "Exact named files plus bounded backend/src and desktop renderer/src grep; branch-only persistent filename glob timed out and was not retried; rejected grep simplified. No whole-root glob.",
+  "timing": {
+    "started_at": "2026-12-02T03:34:29+08:00",
+    "closed_at": "2026-12-01T19:46:09.559Z",
+    "timebox_exceeded": true,
+    "note": "Exceeded requested 8 minutes during report preparation and one failed run_code parse; no additional audit expansion after lead closure request. No claim of on-time closure."
+  }
+}

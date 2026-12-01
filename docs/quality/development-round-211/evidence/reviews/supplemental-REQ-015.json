@@ -1,0 +1,181 @@
+{
+  "id": "REQ-015",
+  "round": 211,
+  "verdict": "partial",
+  "confirmed": 0,
+  "candidate": 0,
+  "findings": [],
+  "candidates": [],
+  "scope": "bounded static slice, not full requirement acceptance",
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "lines": [
+      137,
+      137
+    ],
+    "text": "生图与限定编辑：通过内部媒体能力交付真实图片，支持选定编辑类型、参考素材及失败重试；只有提示词不算完成。"
+  },
+  "scope_identity": {
+    "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selector": "requirements.find(r=>r.id===\"REQ-015\")",
+    "owner": "设计业务负责人＋客户",
+    "remaining": "按真实客户brief完成成套设计、品牌一致性、至少一次真实修改及可恢复源工程的客户签收。\n明确‘全部生产格式/全部专业输入’的承诺清单后进行跨机器恢复、字体、Office编辑器与导出质量验收；不能从宽泛remaining倒推出某一格式必然缺实现。",
+    "close_criteria": [
+      "真实configured_services任务绑定固定角色/Skills/runtime及不可变交付hash；客户接受成套文件与修改，工程在约定目标机器可恢复重导出，按角色验收记录签收。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "external_open_item_ids": [
+      "B05"
+    ]
+  },
+  "baseline_preserved": "102/32/89 and REQ095 accepted unchanged; no identity/owner/remaining/closecriteria modifications",
+  "proof": [
+    {
+      "id": "P1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        137,
+        137
+      ],
+      "actual": "生图与限定编辑：通过内部媒体能力交付真实图片，支持选定编辑类型、参考素材及失败重试；只有提示词不算完成。"
+    },
+    {
+      "id": "P2",
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "selector": "REQ-015 only",
+      "actual": "owner=设计业务负责人＋客户; original bounded/full open; professional brief/brand/revision/recoverable source/client acceptance remain open"
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": [
+        2057,
+        2163
+      ],
+      "actual": "Reject unapproved workflow version/hash; authorized tenant/project/private scope; task_asset_version_sources_available; matching byte length/hash; recordTaskContentRead exact source.version/source.sha256."
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": [
+        2169,
+        2264
+      ],
+      "actual": "Input hash includes source version/hash; same task/call lookup; changed input conflict; succeeded output must remain active/unexpired; accepted/reconciling not automatically replayed."
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": [
+        2267,
+        2384
+      ],
+      "actual": "internalAIRequest images.edit/images.generate, operationId op.id, frozen capabilityVersionId/fencing; exactly one bounded canonical base64 PNG; normalizeGeneratedImagePNG; saveAsset records operation_id/capability_version_id and yields version; only then tool_operations succeeded,result=a."
+    },
+    {
+      "id": "P6",
+      "path": "workmate/backend/src/task-content-sources.ts",
+      "lines": [
+        7,
+        30
+      ],
+      "actual": "lock_task_content_sources(task.id) false -> TASK_SOURCE_REVOKED; lock conflict -> TASK_SOURCE_BUSY. Worker authority read separately calls this before inference and save."
+    },
+    {
+      "id": "P7",
+      "path": "workmate/backend/tests/workflow-file-access-147-v2.test.ts",
+      "lines": [
+        93,
+        120
+      ],
+      "actual": "Unapproved newer version, wrong hash, unrelated reference rejected before dispatch; exactly one multipart sends original bytes not latest; source_reads records only approved version. Simulated assertions READ ONLY, not executed."
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/tests/desktop-executions.test.ts",
+      "lines": [
+        405,
+        453
+      ],
+      "actual": "Same call returns same asset/no additional imageCalls; exact version bytes assertion; edit new private output; cross-session source rejected without provider call; unknown image fences further calls and finish remains reconciling. Assertions READ ONLY, not executed."
+    }
+  ],
+  "supporting_context": [
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "lines": [
+        1131,
+        1257
+      ],
+      "read": "caller authority checks current task, content, capability, project, role, skills, dependencies, lease/fencing"
+    },
+    {
+      "path": "workmate/backend/src/generated-image-normalization.ts",
+      "lines": [
+        1,
+        39
+      ],
+      "read": "callee decodes bounded complete PNG, permits square 1024..2048, normalizes to1024; malformed throws"
+    },
+    {
+      "path": "workmate/backend/tests/capability-bindings.test.ts",
+      "lines": [
+        836,
+        889
+      ],
+      "read": "malformed/noncanonical/wrong-size/multiple response assertions: reconciling, one call, zero assets; not executed"
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "lines": [
+        995,
+        1084
+      ],
+      "read": "final task completion reads unresolved attempted delivery tool outcomes; not proof that never-attempted image operation is mandatory"
+    }
+  ],
+  "reachable_sequence": [
+    "Authorized designer with fixed image capability -> TaskBusinessTools.imageTool.",
+    "Edit selects approved exact source version/hash, consumes matching bytes and records source.",
+    "Same-call/input reuses succeeded operation; accepted unknown cannot auto-replay.",
+    "Internal media request uses op.id and frozen capability; validates returned real PNG bytes -> immutable asset/version -> operation succeeded."
+  ],
+  "unknowns": [
+    "CompanyImagePipeline symbol not located by narrow grep in backend/src, web/src, desktop/src or desktop/renderer/src; NOT absence claim.",
+    "Selected edit-type UI, user failed-before-dispatch retry, exact result-selector operation/version binding not fully traced.",
+    "Prompt-only without any image operation: tool-level PNG gate established, but full task-level mandatory image-call/success sequence unknown.",
+    "lock_task_content_sources SQL body/concurrency and revocation races not fully reverified.",
+    "No real configured provider or professional client brief/brand/revision/portable-source acceptance; external scope remains open."
+  ],
+  "execution": {
+    "tests": false,
+    "provider": false,
+    "DB": false,
+    "API": false,
+    "services": false,
+    "browser": false,
+    "virtualization": false,
+    "push": false
+  },
+  "refutation": {
+    "requested": false,
+    "reason": "No lawful candidate; cannot manufacture finding; zero candidate and unknown boundaries sent to lead."
+  },
+  "only_writes": [
+    "analysis/development-211/supplemental-REQ-015.md",
+    "analysis/development-211/supplemental-REQ-015.json"
+  ]
+}

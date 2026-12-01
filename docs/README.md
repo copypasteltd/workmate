@@ -1,3 +1,9 @@
+<!-- development-round-211 -->
+
+211：普通连续本机会话修正保留真实父链及原任务预算／预留／截止，付费准入前核祖先身份、结算与实际来源；合成协议preflight、真实nativePG和固定Codex E2E分开，原始范围不缩减。
+
+[211 evidence / 证据](quality/development-round-211/README.md) · [Remaining / 未闭合](quality/development-round-211/remaining-work.json)
+
 <!-- development-round-210 -->
 
 210：写前意图与读回防止进程重启后未知请求变成新文件效果，协作guard串行过期锁回收；共享工作流审批在两个实际调用端绑定观察到的步骤。原生23/23通过；完整当前回归与未闭合范围分列，不等于全量验收。

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "review": "211V2 failure3 case11 cancellation",
+  "method": "read-only source/log verification; no DB/API/test/service execution",
+  "verdict": "FALSE_POSITIVE as product cancellation/security bug; TRUE_POSITIVE test oracle/lifecycle mismatch",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "writes": [
+      "analysis/development-211/fail-cancel-review.md",
+      "analysis/development-211/fail-cancel-review.json"
+    ],
+    "source_changed": false
+  },
+  "failure": {
+    "file": "analysis/development-211/qa-host/newr211-batch-v2/resume-newr211-batch-v2-tests.stdout.log",
+    "lines": [
+      585,
+      601
+    ],
+    "assertion": "test line 238 accepts only cancelled/reconciling for both waiting and prepared",
+    "actual_payload_logged": false,
+    "inference": "prepared iteration returns task running with cancel_requested=true; not HTTP status confusion"
+  },
+  "public_contract": {
+    "http_status": "call().status is HTTP; ok() asserts 200 and returns response body",
+    "state": "desktop_executions.state",
+    "status": "tasks.status",
+    "task_status_field": "not present; task_status below is a descriptive alias of public.status",
+    "cancel_requested": "tasks.cancel_requested",
+    "repair_projection_caution": "cancel publicExecution reads fresh d without reattaching repair_public, so body.repair can be null; verify durable closed proof separately"
+  },
+  "fixture": {
+    "b_budget_micros": "2000000",
+    "b_provider_calls": 0,
+    "b_known_charge_micros": "0",
+    "a_paid": false,
+    "a_charge_micros": "0",
+    "a_hold": "released",
+    "initial_b_hold": "reserved"
+  },
+  "stages": [
+    {
+      "name": "waiting before withdrawal",
+      "public_dstate": "repair_pending",
+      "task_status": "needs_input",
+      "cancel_requested": false,
+      "repair": "waiting",
+      "credential_fence": "original B credential replaced by undisclosed secret at checkpoint",
+      "hold": "reserved"
+    },
+    {
+      "name": "waiting source withdrawn + continuation denied",
+      "public_dstate": "repair_pending",
+      "task_status": "needs_input",
+      "cancel_requested": false,
+      "repair": "waiting",
+      "credential_fence": "original token unusable; ancestor source check blocks continuation",
+      "hold": "reserved",
+      "provider_delta": 0
+    },
+    {
+      "name": "waiting cancel response",
+      "http_status": 200,
+      "public_dstate": "finished",
+      "task_status": "cancelled",
+      "cancel_requested": true,
+      "repair": "closed durable",
+      "credential_fence": "credential cipher/hash/expiry NULL",
+      "hold": "released",
+      "known_charge_micros": "0",
+      "conditional": "exact fixture known idle; not generic unknown branch"
+    },
+    {
+      "name": "prepared before withdrawal",
+      "public_dstate": "running",
+      "task_status": "running",
+      "cancel_requested": false,
+      "repair": "preparing",
+      "credential_fence": "rotated new epoch/token; repair turn not admitted",
+      "hold": "reserved"
+    },
+    {
+      "name": "prepared source withdrawn + turn/inference denied",
+      "public_dstate": "running",
+      "task_status": "running",
+      "cancel_requested": false,
+      "repair": "preparing",
+      "credential_fence": "ancestor source prelock rejects first; repair turn-not-admitted guard is later and not reached by this request; no provider dispatch",
+      "hold": "reserved",
+      "provider_delta": 0
+    },
+    {
+      "name": "prepared cancel response: intent only, not terminal",
+      "http_status": 200,
+      "public_dstate": "running",
+      "task_status": "running",
+      "cancel_requested": true,
+      "repair": "closed durable",
+      "credential_fence": "hash need not be NULL; withdrawn ancestor source rejects first; closed repair authority and cancel_requested remain independent later fences; gateway/company calls closed",
+      "post_cancel_inference": {
+        "http_status": 409,
+        "error_code": "DESKTOP_REPAIR_SCOPE_UNSUPPORTED",
+        "preconditions": "A source remains deleted; prepared token still matches stored credential_hash",
+        "first_guard": "desktop-executions.ts:1345 ancestor prelock -> desktop-repair-scope.ts:94 source assert / :95 error mapping",
+        "not_reached": "desktop-executions.ts:1363 repair authority; do not expect DESKTOP_REPAIR_TURN_NOT_ADMITTED here",
+        "independent_assertions": ["durable repair closed", "d/task running/running", "cancel_requested true", "original B hold reserved unchanged", "provider delta 0"],
+        "finish_oracle_changed": false
+      },
+      "hold": "reserved",
+      "known_charge_micros": "0"
+    },
+    {
+      "name": "prepared finish interrupted while lease live and receipt known",
+      "http_status": 200,
+      "public_dstate": "finished",
+      "task_status": "cancelled",
+      "cancel_requested": true,
+      "repair": "closed durable",
+      "credential_fence": "state finished + repair closed + cancel_requested; no promise hash is NULL",
+      "hold": "released",
+      "known_charge_micros": "0",
+      "provider_delta": 0
+    }
+  ],
+  "finish_contract": {
+    "path": "/finish",
+    "body": {
+      "status": "interrupted",
+      "output": "",
+      "thread_id": "synthetic-native-thread",
+      "turn_id": "first-native-turn"
+    },
+    "notes": [
+      "Do not send completed: repair closed/preparing cannot certify completion; completed fails DESKTOP_REPAIR_NOT_COMPLETED.",
+      "Use original observed ids, no invented correction turn. interrupted is closure report, not native/E2E success evidence.",
+      "own(...closureOnly=true) retains current native session/family, project/tenant/actor/private-owner checks while skipping ancestor source reauthorization; erasure has restricted membership/output rules.",
+      "Unknown cost, violation, report unknown, prior task reconciling or elapsed lease prevent terminal cancelled claim.",
+      "desktopUnstartedSettlementProof is unavailable: startup turn was already admitted; zero provider ledger alone is not unstarted proof."
+    ]
+  },
+  "unknown_cost_boundary": {
+    "waiting": "desktopRepairKnownIdle failure => d reconciling/task reconciling/cancel_requested true/hold reconciling, not release",
+    "prepared_finish": "cost.uncertain || cost.violation || report unknown || task reconciling || lease<=now => d/task reconciling, hold reconciling; known accrued retained, prior charged unchanged; no invented zero cost",
+    "money": "settle uncertain preserves reservation and does not post final charge. Known cumulative amount C yields settled if C>0, released if C=0; charges belong only to B, never rebudget settled A.",
+    "lease": "Finish interrupted before stored lease deadline. The absolute startup credential/deadline remains unchanged; do not extend it or assume wall time proves eligibility.",
+    "not_covered": "No DB dump or new execution examined; actual failed response is not printed. Accepted external operations are not asserted free; this fixture has none; broader full receipt SQL/view coverage not re-audited."
+  },
+  "minimal_proposal": [
+    "Split exact stage oracles, never accept all statuses.",
+    "waiting: cancelled/finished/true/closed/cleared credentials/released.",
+    "prepared cancel: running/running/true/closed/unchanged reserved hold, then legal finish interrupted.",
+    "prepared finish: cancelled/finished/true/closed/released only when known receipt and live lease; separately assert uncertainty branch reconciling with hold retained.",
+    "With A source still withdrawn, post-cancel prepared-token inference must be HTTP 409 / DESKTOP_REPAIR_SCOPE_UNSUPPORTED from ancestor-source prelock, not DESKTOP_REPAIR_TURN_NOT_ADMITTED; assert durable repair closed/cancel intent/hold reserved independently.",
+    "Assert provider delta zero around denied continuation/turn/inference/cancel/finish and no new provider requests/envelopes.",
+    "Assert A charged/accrued/hold/ledger unchanged and B original budget, reservation identity and cumulative known cost retained, final settlement idempotent."
+  ],
+  "evidence": [
+    {
+      "path": "workmate/backend/tests/desktop-repair-second-root-211.test.ts",
+      "lines": [
+        213,
+        240
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/desktop-repair-second-root-211.fixture.ts",
+      "lines": [
+        47,
+        57
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/desktop-repair-second-root-211.fixture.ts",
+      "lines": [
+        101,
+        105
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        565,
+        584
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        1149,
+        1196
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        1200,
+        1279
+      ]
+    },
+    {
+      "path": "workmate/backend/src/task-control.ts",
+      "lines": [
+        16,
+        49
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": [
+        54,
+        80
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": [
+        158,
+        188
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+      "lines": [
+        105,
+        128
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-scope.ts",
+      "lines": [
+        57,
+        66
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        268,
+        314
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        1323,
+        1364
+      ]
+    },
+    {
+      "path": "workmate/backend/src/desktop-unstarted-settlement.ts",
+      "lines": [
+        4,
+        20
+      ]
+    },
+    {
+      "path": "workmate/backend/src/billing.ts",
+      "lines": [
+        173,
+        205
+      ]
+    },
+    {
+      "path": "workmate/backend/src/billing.ts",
+      "lines": [
+        287,
+        293
+      ]
+    }
+  ]
+}
