@@ -1,3 +1,9 @@
+<!-- development-round-206 -->
+
+206: native per-call outcome persistence, pre-paid audio admission, reproducible current102-scope and native independent-workspace builds. Preserve all external/professional/production boundaries; source candidate validation is separate from the deployed205 release.
+
+[206 source validation / 验证](quality/development-round-206/README.md) · [Current scope / 当前范围](quality/development-round-206/current-scope.md) · [Implementation / 实现](development/206-development-gap-closure.md)
+
 <!-- integrated-round-205 -->
 
 205: exact per-call delivery, durable correction state and actual media confirmation. Read-only server networking, measured release evidence and complete original scope.

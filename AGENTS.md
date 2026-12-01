@@ -1,8 +1,8 @@
 # 项目执行约束
 
-- 唯一开发、构建和执行根目录为 `D:\dev\copypasted\自有agent\`；所有命令显式使用此工作目录，后续代码、配置及产物都在此根目录内维护。
-- 实际产品代码、开发脚本、依赖、构建产物统一位于 `dev/`；各端是独立 Git 仓库。仓库随附的中英双语 README、截图及运行说明保存在各仓库内，以满足独立交付；项目主文档仍以 `docs/` 为准。
-- 所有项目文档、文档工具与核查报告统一存放在 `D:\dev\copypasted\自有agent\docs\`。路径维护规则见 [工作区规范](docs/governance/03-workspace-and-path-policy.md)。
+- 206轮起按用户2026-12-01指令，唯一开发、构建和执行根目录为 `D:\dev\copypaste\企业agent\`；每个远端分支独立克隆于 `workmate/<branch>/`，不在同一工作区切分支。所有命令显式使用当前根目录或其对应独立仓库；旧 `D:\dev\copypasted\自有agent\` 仅为历史记录，不得回退。
+- 实际产品代码、开发脚本与依赖位于当前根内 `workmate/backend`、`web`、`admin`、`desktop`、`extension`、`delivery` 的独立 Git 仓库；受控206源码构建输出在当前根 `.workmate-native-206/runs/`，不修改旧运行/发行配置。仓库随附的中英双语 README、截图及运行说明保存在各仓库内，以满足独立交付；项目主文档仍以 `docs/` 为准。
+- 中央项目文档、文档工具与发布核查证据在 `workmate/main/docs/` 维护，`docs` 分支同步同一提交；本轮本机原始验证日志在当前根 `analysis/development-206/` 和受控run目录，筛选后的无敏感发布证据进入中央文档。路径维护规则见 [工作区规范](docs/governance/03-workspace-and-path-policy.md)。
 - 旧的 C 盘入口仅用于兼容当前会话；不得在旧入口或 `.migration-source-backup` 中建立第二套开发工作区。迁移备份只用于恢复。
 - Agent 内核唯一使用 Codex；全部 AI 请求经公司内部服务器，遵守当前开发文档的版本、权限与模型约束。
 - CLIENT01：Desktop 必须在客户本机运行 Codex Agent，并提供客户可主动授予的完整本机权限；不得以云端 Agent 加文件桥接替代。Extension 使用 ChatGPT 式对话和附件结构，承担获准文件获取、读取及上传，Agent 在云端运行；保留原生右侧 Side Panel。权威补充见 docs/requirements/03-client-execution-amendment.md。

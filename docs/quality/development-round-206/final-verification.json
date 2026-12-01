@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "round": 206,
+  "verification_scope": "engineering_and_documentation_only",
+  "full_acceptance_closed": false,
+  "items": [
+    {
+      "id": "DEV-01",
+      "status": "verified",
+      "source_bindings": [
+        {
+          "branch": "desktop",
+          "revision": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+          "version": "0.7.19"
+        }
+      ],
+      "checks": [
+        {
+          "name": "356 current desktop source/native-helper regression checks",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/clients/logs/004-desktop-test.log",
+          "sha256": "e6530a3748f2c3196229502f1d41dfb325f1cd288dcf5cae28150a4880d8965e"
+        },
+        {
+          "name": "six-component typecheck/source-build scoped run",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/build/receipt.json",
+          "sha256": "57d42bf6a0357b605ed2cc6d0f850cdab2862b25c46872c77eeb6bddabb454ae"
+        }
+      ]
+    },
+    {
+      "id": "DOC-01",
+      "status": "verified",
+      "source_bindings": [
+        {
+          "branch": "main",
+          "mode": "generated_prepublication",
+          "baseline_revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "version": "206",
+          "files": [
+            {
+              "path": "docs/tools/current_scope_206.py",
+              "sha256": "77a7297a7dee37f6e7c1ceb28fe11569ea443580e56be4152ef0171aa4fc405b",
+              "bytes": 44687
+            },
+            {
+              "path": "docs/tools/tests/test_current_scope_206.py",
+              "sha256": "e587315d295374f96fced272f8f1021e480a0f9b5c8950280bd4850200f8e2d7",
+              "bytes": 18973
+            },
+            {
+              "path": "docs/requirements/206-development-gap-closure.md",
+              "sha256": "6b9ff862d245c9d515408510d23bd406b0dd23e7379b38adb76a1be3755ec6db",
+              "bytes": 12190
+            },
+            {
+              "path": "docs/quality/development-round-206/inputs/source-manifest.json",
+              "sha256": "82a84d50c2be868144695f3c431774ac16112bb4ada9f032cae42c639dbef3dd",
+              "bytes": 1465
+            },
+            {
+              "path": "docs/quality/development-round-206/inputs/scope-input.json",
+              "sha256": "9659c55d640eba27cc1c10f0e635cf27ae91d61114a4104318d2e0878ff489d9",
+              "bytes": 496655
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "32 current-scope invariants and deterministic generation tests",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/docs/tests.log",
+          "sha256": "23cb66c023e8b36a38ef752b944ef5d9fc3016034427faf46b95b74ace0bf6a8"
+        }
+      ]
+    },
+    {
+      "id": "DOC-02",
+      "status": "verified",
+      "source_bindings": [
+        {
+          "branch": "main",
+          "mode": "generated_prepublication",
+          "baseline_revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "version": "206",
+          "files": [
+            {
+              "path": "docs/tools/current_scope_206.py",
+              "sha256": "77a7297a7dee37f6e7c1ceb28fe11569ea443580e56be4152ef0171aa4fc405b",
+              "bytes": 44687
+            },
+            {
+              "path": "docs/tools/tests/test_current_scope_206.py",
+              "sha256": "e587315d295374f96fced272f8f1021e480a0f9b5c8950280bd4850200f8e2d7",
+              "bytes": 18973
+            },
+            {
+              "path": "docs/requirements/206-development-gap-closure.md",
+              "sha256": "6b9ff862d245c9d515408510d23bd406b0dd23e7379b38adb76a1be3755ec6db",
+              "bytes": 12190
+            },
+            {
+              "path": "docs/quality/development-round-206/inputs/source-manifest.json",
+              "sha256": "82a84d50c2be868144695f3c431774ac16112bb4ada9f032cae42c639dbef3dd",
+              "bytes": 1465
+            },
+            {
+              "path": "docs/quality/development-round-206/inputs/scope-input.json",
+              "sha256": "9659c55d640eba27cc1c10f0e635cf27ae91d61114a4104318d2e0878ff489d9",
+              "bytes": 496655
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "scope correction and original-history preservation tests",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/docs/tests.log",
+          "sha256": "23cb66c023e8b36a38ef752b944ef5d9fc3016034427faf46b95b74ace0bf6a8"
+        }
+      ]
+    }
+  ],
+  "pending_items": [
+    {
+      "id": "DEV-02",
+      "implementation": "completed",
+      "typecheck": "passed",
+      "schema_and_contract_tests": 20,
+      "status": "pending_database_integration",
+      "reason": "Latest native fixture integration status recorded separately; no full DB assertion pass claimed"
+    }
+  ],
+  "component_commits": [
+    {
+      "branch": "backend",
+      "before": "c607a71a0dce904c231948b9e72b4eb302ff0492",
+      "after": "ab3f59e7be6eeae07b648f13f053e6815eff1a8c",
+      "tree": "c3468bad2057baa7cbe54e57af5d90dbde3fca93",
+      "version": "0.5.13"
+    },
+    {
+      "branch": "desktop",
+      "before": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+      "after": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+      "tree": "2d404eb7b28f8bbd515281b2afe94fffd452c6d9",
+      "version": "0.7.19"
+    },
+    {
+      "branch": "delivery",
+      "before": "ed47f091cd21eaec1fd9df64340aafa15b50682f",
+      "after": "f897e6acace95343bf0567c0976bece65715c33d",
+      "tree": "4a087a4b7e8ffa0fed72f53d94c1936b2d2c87a7",
+      "version": "0.5.13"
+    }
+  ]
+}

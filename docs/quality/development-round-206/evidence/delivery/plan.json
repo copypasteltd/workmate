@@ -1,0 +1,217 @@
+{
+  "schema": "workmate-native-workspace-206/v1",
+  "round": 206,
+  "mode": "execute",
+  "status": "planned",
+  "root": "D:\\dev\\copypaste\\企业agent",
+  "layout": "independent",
+  "prefix": "workmate/",
+  "runDirectory": "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-01T10-37-32-096Z-692559c7-d355-4007-805d-639f65c845d9",
+  "options": {
+    "root": "D:/dev/copypaste/企业agent",
+    "layout": "auto",
+    "components": [
+      "delivery"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "stage": "development",
+    "requireClean": false,
+    "node": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "nodeArgs": [],
+    "npmCli": null,
+    "git": "C:/Program Files/Git/cmd/git.exe",
+    "runsDir": ".workmate-native-206/runs",
+    "timeoutMs": 1800000,
+    "execute": true,
+    "testFiles": [
+      [
+        "delivery",
+        "tests/native-workspace-206-v1.test.mjs"
+      ],
+      [
+        "delivery",
+        "tests/workspace-layout-206-v1.test.mjs"
+      ],
+      [
+        "delivery",
+        "tests/native-workspace-206-process-v1.test.mjs"
+      ]
+    ],
+    "help": false
+  },
+  "repositories": [
+    {
+      "component": "backend",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "branch": "backend",
+      "commit": "c607a71a0dce904c231948b9e72b4eb302ff0492",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "web",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "branch": "web",
+      "commit": "3832132b26af39e81651a86022230b5369bd5456",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "admin",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "branch": "admin",
+      "commit": "c1f9b106a9dd4222eb9e36b6d1d3a860480e239a",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "desktop",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "branch": "desktop",
+      "commit": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "extension",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "branch": "extension",
+      "commit": "adda54512a66f91bc754242cfabc27795ea9c119",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "delivery",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "branch": "delivery",
+      "commit": "ed47f091cd21eaec1fd9df64340aafa15b50682f",
+      "statusChecked": true,
+      "clean": false,
+      "changes": [
+        " M README.en.md",
+        " M README.md",
+        " M package-lock.json",
+        " M package.json",
+        "?? scripts/native-workspace-206-process-v1.mjs",
+        "?? scripts/native-workspace-206-v1.mjs",
+        "?? scripts/native-workspace-206-worker-v1.mjs",
+        "?? scripts/workspace-layout-206-v1.mjs",
+        "?? tests/native-workspace-206-process-v1.test.mjs",
+        "?? tests/native-workspace-206-v1.test.mjs",
+        "?? tests/workspace-layout-206-v1.test.mjs"
+      ]
+    }
+  ],
+  "selections": {
+    "backend": [],
+    "web": [],
+    "admin": [],
+    "desktop": [],
+    "extension": [],
+    "delivery": [
+      "tests/native-workspace-206-process-v1.test.mjs",
+      "tests/native-workspace-206-v1.test.mjs",
+      "tests/workspace-layout-206-v1.test.mjs"
+    ]
+  },
+  "scope": {
+    "components": [
+      "delivery"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "tests": "selected-files",
+    "sourceBuild": true,
+    "fullProductAcceptance": false,
+    "productionDeployment": false,
+    "externalProfessionalAcceptance": "not-performed",
+    "packaging": "not-performed"
+  },
+  "constraints": [
+    "No .env loading or inherited business secrets",
+    "No dependency installation or lifecycle scripts",
+    "No database provisioning, migration, external gateways or model calls",
+    "No Docker/WSL/virtualization, network configuration, deployment or Git writes",
+    "Run-scoped temporary/home/cache/output paths remain within --root",
+    "Every repository HEAD/branch checked; development status only selected components, release/require-clean status all",
+    "Trusted source/test code is not an OS security sandbox"
+  ],
+  "blockers": [],
+  "steps": [
+    {
+      "id": "001-toolchain-node-version",
+      "component": "toolchain",
+      "task": "node-version",
+      "label": "Validate native Node >=22.14",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "node-version"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "002-delivery-test",
+      "component": "delivery",
+      "task": "test",
+      "label": "Selected Node test files only (not full product)",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "tests/native-workspace-206-process-v1.test.mjs",
+        "tests/native-workspace-206-v1.test.mjs",
+        "tests/workspace-layout-206-v1.test.mjs"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "timeoutMs": 1800000
+    }
+  ],
+  "bindings": [
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-v1.mjs",
+      "sha256": "fb8bdc86f71229978ea999ddce81cb78a24453cb722d5485321215676e1064c1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+      "sha256": "8b44c70c1da77a034923d772118eb258e3c95fa1a97b06f5a497fb371813d8f4"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\workspace-layout-206-v1.mjs",
+      "sha256": "ae7346a0945c51a7305b03d9441e2e07a7d8147aa6d88b0061bf3d47946bd56c"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-process-v1.mjs",
+      "sha256": "9dadf1eaeb6e526c8d916652cac271fdbe043c2393441cd1d4d42e8991c16ca9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\package.json",
+      "sha256": "8498e7df4d104bea9717f0abe65a488924e1a46c8afb8d33f2435f1219783421"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\tsconfig.json",
+      "sha256": "0132ca96e12ef0b7fab38a56fad35988fe1b102e8910e1eda16e9c0d981d3b20"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\tests\\native-workspace-206-process-v1.test.mjs",
+      "sha256": "64f12554dd1bd9097d72a61a71111d0727208e212d2e1dd7122b0775b7d4a21e"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\tests\\native-workspace-206-v1.test.mjs",
+      "sha256": "552122234597aefee37695a6e653a9dbb635f6b8c6af0dadf75bbf388ec14589"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\tests\\workspace-layout-206-v1.test.mjs",
+      "sha256": "aa8dc66c154d4a94a9dd1a5021916610c7fea98b4915c714a8f509630e92daf0"
+    }
+  ]
+}

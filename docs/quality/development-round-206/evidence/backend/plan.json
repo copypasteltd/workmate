@@ -1,0 +1,205 @@
+{
+  "schema": "workmate-native-workspace-206/v1",
+  "round": 206,
+  "mode": "execute",
+  "status": "planned",
+  "root": "D:\\dev\\copypaste\\企业agent",
+  "layout": "independent",
+  "prefix": "workmate/",
+  "runDirectory": "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-01T10-37-32-063Z-28ece9ce-842d-4b45-b58d-fc666d35160b",
+  "options": {
+    "root": "D:/dev/copypaste/企业agent",
+    "layout": "auto",
+    "components": [
+      "backend"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "stage": "development",
+    "requireClean": false,
+    "node": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "nodeArgs": [],
+    "npmCli": null,
+    "git": "C:/Program Files/Git/cmd/git.exe",
+    "runsDir": ".workmate-native-206/runs",
+    "timeoutMs": 1800000,
+    "execute": true,
+    "testsFile": "analysis/development-206/backend-unit-tests-v2.json",
+    "testFiles": [],
+    "help": false
+  },
+  "repositories": [
+    {
+      "component": "backend",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "branch": "backend",
+      "commit": "c607a71a0dce904c231948b9e72b4eb302ff0492",
+      "statusChecked": true,
+      "clean": false,
+      "changes": [
+        " M README.en.md",
+        " M README.md",
+        " M package-lock.json",
+        " M package.json",
+        " M src/audio-production-model.ts",
+        " M src/audio-production.ts",
+        " M src/task-business-tools.ts",
+        "?? tests/audio-tool-admission-206-v1.test.ts",
+        "?? tests/audio-tool-schema-206-v1.test.ts"
+      ]
+    },
+    {
+      "component": "web",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "branch": "web",
+      "commit": "3832132b26af39e81651a86022230b5369bd5456",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "admin",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "branch": "admin",
+      "commit": "c1f9b106a9dd4222eb9e36b6d1d3a860480e239a",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "desktop",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "branch": "desktop",
+      "commit": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "extension",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "branch": "extension",
+      "commit": "adda54512a66f91bc754242cfabc27795ea9c119",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    },
+    {
+      "component": "delivery",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "branch": "delivery",
+      "commit": "ed47f091cd21eaec1fd9df64340aafa15b50682f",
+      "statusChecked": false,
+      "clean": null,
+      "changes": []
+    }
+  ],
+  "selections": {
+    "backend": [
+      "tests/audio-tool-schema-206-v1.test.ts",
+      "tests/runtime-tool-schemas-189-v1.test.ts",
+      "tests/tool-outcome-ledger-205-v2.test.ts"
+    ],
+    "web": [],
+    "admin": [],
+    "desktop": [],
+    "extension": [],
+    "delivery": []
+  },
+  "scope": {
+    "components": [
+      "backend"
+    ],
+    "tasks": [
+      "test"
+    ],
+    "tests": "selected-files",
+    "sourceBuild": true,
+    "fullProductAcceptance": false,
+    "productionDeployment": false,
+    "externalProfessionalAcceptance": "not-performed",
+    "packaging": "not-performed"
+  },
+  "constraints": [
+    "No .env loading or inherited business secrets",
+    "No dependency installation or lifecycle scripts",
+    "No database provisioning, migration, external gateways or model calls",
+    "No Docker/WSL/virtualization, network configuration, deployment or Git writes",
+    "Run-scoped temporary/home/cache/output paths remain within --root",
+    "Every repository HEAD/branch checked; development status only selected components, release/require-clean status all",
+    "Trusted source/test code is not an OS security sandbox"
+  ],
+  "blockers": [],
+  "steps": [
+    {
+      "id": "001-toolchain-node-version",
+      "component": "toolchain",
+      "task": "node-version",
+      "label": "Validate native Node >=22.14",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "node-version"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "002-backend-test",
+      "component": "backend",
+      "task": "test",
+      "label": "Selected Node test files only (not full product)",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/audio-tool-schema-206-v1.test.ts",
+        "tests/runtime-tool-schemas-189-v1.test.ts",
+        "tests/tool-outcome-ledger-205-v2.test.ts"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "timeoutMs": 1800000
+    }
+  ],
+  "bindings": [
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-v1.mjs",
+      "sha256": "fb8bdc86f71229978ea999ddce81cb78a24453cb722d5485321215676e1064c1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+      "sha256": "8b44c70c1da77a034923d772118eb258e3c95fa1a97b06f5a497fb371813d8f4"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\workspace-layout-206-v1.mjs",
+      "sha256": "ae7346a0945c51a7305b03d9441e2e07a7d8147aa6d88b0061bf3d47946bd56c"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-process-v1.mjs",
+      "sha256": "9dadf1eaeb6e526c8d916652cac271fdbe043c2393441cd1d4d42e8991c16ca9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\package.json",
+      "sha256": "cf19e997c477e27ddf4bfce413d2fa48883a29a87a2086da7e741e7fd5c2bbf6"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tsconfig.json",
+      "sha256": "e1952e665f008aa56ca7b675dda8e573d0b234f64df52f809bbd7687be3aabf1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\audio-tool-schema-206-v1.test.ts",
+      "sha256": "ae7c7b79a64fbbd1e9087e9574ddf90bb3339a5d3f6dcd928436f1faf9d161b9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\runtime-tool-schemas-189-v1.test.ts",
+      "sha256": "059efc58a90d07245587488a2bf118f15bd863acf125f5827feae4eece505e4f"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\tool-outcome-ledger-205-v2.test.ts",
+      "sha256": "79208fc61c626474af5b7e16af2ffbd677db29b63acdf38b7b7074478f739c1f"
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+<!-- development-round-206 -->
+
+206轮：补齐本机逐调用持久结果、音频付费前准入、可重建102条当前范围及独立目录原生构建入口。保留全部外部/专业/生产开放边界；源码候选与验证范围单独记录，不冒充205重新发版。
+
+[206 source validation / 验证](quality/development-round-206/README.md) · [Current scope / 当前范围](quality/development-round-206/current-scope.md) · [Implementation / 实现](development/206-development-gap-closure.md)
+
 <!-- integrated-round-205 -->
 
 205轮：逐项交付、持久修正状态和真实音视频完成判定；服务器网络只读，保留实际发版证据及完整原始范围。
