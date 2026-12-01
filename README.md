@@ -1,3 +1,11 @@
+<!-- development-round-211 -->
+
+## 211 · 0.7.24 · 连续任务检查点与修正隔离资格
+
+新增真实控制器／账本／持久检查点协议回归，区分 A 已结束后 B 的新请求与 B 原任务的一次修正。B 保持真实连续会话子任务身份，旧 A 的 seal／grant／continuation／turn key 不能冒 B；全部未解失败引用仍保留，不能由新任务成功洗掉。新增 preflight 在真实 spawn 之前硬停止，明显无效 sentinel 不冒固定内核认证；本轮没有运行公司 Codex 原件，不宣称 native E2E 或新视觉验收。
+
+[211 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-211/README.md)
+
 <!-- development-round-210 -->
 
 ## 210 · 0.7.23 · 写前意图、协作锁与步骤审批

@@ -1,3 +1,11 @@
+<!-- development-round-211 -->
+
+## 211 · 0.7.24 · Sequential task checkpoint and correction isolation qualification
+
+Adds real controller/ledger/persistent-checkpoint protocol qualification separating a new sequential task B after A has settled from one correction of original B. Real follow-up child identity is retained. Old A seals/grants/continuations/turn keys cannot impersonate B; unresolved references remain and cannot be cleared by unrelated success. Preflight tests stop before any actual spawn and use an explicitly invalid sentinel, not a counterfeit pinned runtime. The company Codex artifact is not executed or authenticated and this release does not claim native E2E or new visual acceptance.
+
+[211 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-211/README.md)
+
 <!-- development-round-210 -->
 
 ## 210 · 0.7.23 · Write-ahead intents, cooperative locks and step approval
