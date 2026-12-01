@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "review_id": "r209-memory-review",
+  "generated_at": "2026-12-01T16:00:00.691Z",
+  "mode": "read-only-independent-static",
+  "root": "D:/dev/copypaste/企业agent",
+  "source_head": "1c4c145bbaed57ff463b8eac01e33b5f27964dfa",
+  "worktree_dirty": true,
+  "verdict": "qualified_range",
+  "complete_audit": false,
+  "open_confirmed_findings": 0,
+  "prior_candidate": {
+    "id": "M208-MEM-01",
+    "security": "not_confirmed_authorization_bypass",
+    "correctness": "cross-project-idempotency-response-scope",
+    "qualified_reason": "manage admission is tenant owner/admin only; project-limited manage attacker is not reachable"
+  },
+  "final_snapshot": {
+    "helper": "workmate/backend/src/memory-create-replay.ts",
+    "lines": [
+      1,
+      115
+    ],
+    "post": "workmate/backend/src/persistent-work.ts",
+    "post_lines": [
+      1628,
+      1676
+    ],
+    "observed_guards": [
+      "same legacy actor/action/key/body hash",
+      "strict saved create result schema",
+      "URL project conflict for project-scoped replay",
+      "tenant and personal project_id=null retained",
+      "saved private_owner and creator bindings",
+      "brand/conversation parent SHARE before memory SHARE",
+      "actual current tenant/id/project/scope/brand/conversation/owner/creator bindings",
+      "accepted version 1 creator/content bound to saved snapshot",
+      "actual current active and nonexpired",
+      "current and accepted content nonempty",
+      "current moderation_version equals saved",
+      "fresh and cached response validated in same transaction"
+    ]
+  },
+  "repair_feedback": [
+    {
+      "id": "R209-MEM-R1",
+      "kind": "bounded_concurrency_correctness",
+      "pre_fix_status": "concrete_static_wait_cycle",
+      "final_status": "fixed_static",
+      "runtime_reproduced": false,
+      "sequence": [
+        "POST passes nonlocking ownConversation admission and gets legacy K advisory",
+        "POST initial helper takes SHARE(M), pauses before SHARE(C)",
+        "DELETE ownConversation(lock=true) takes conversation advisory and UPDATE(C)",
+        "DELETE eraseConversation updates replay R without blocking, scrubs versions, waits UPDATE(M)",
+        "POST waits SHARE(C): POST->C->DELETE->M->POST; PostgreSQL expected 40P01, db.tx has no retry"
+      ],
+      "evidence": [
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            369,
+            385
+          ]
+        },
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            1146,
+            1167
+          ]
+        },
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            617,
+            675
+          ]
+        },
+        {
+          "path": "workmate/backend/src/conversation-mutation.ts",
+          "lines": [
+            8,
+            12
+          ]
+        },
+        {
+          "path": "workmate/backend/src/memory-create-replay.ts",
+          "lines": [
+            82,
+            99
+          ]
+        }
+      ],
+      "fix": "Parent C/B SHARE precedes M SHARE; replay table remains nonlocking SELECT",
+      "impact_bound": "one concurrent request/deletion may abort; no demonstrated authorization or unknown-content disclosure"
+    },
+    {
+      "id": "R209-MEM-R2",
+      "kind": "moderation_generation_contract",
+      "pre_fix_status": "concrete_static_stale_moderated_snapshot",
+      "final_status": "fixed_static",
+      "runtime_reproduced": false,
+      "sequence": [
+        "A creates M v1/mod1/content X with replay K",
+        "authorized admin apply creates v2/mod2/sanitized Y while v1 X remains immutable",
+        "A retries same K/body X",
+        "initial helper current nonempty check alone could return accepted X"
+      ],
+      "evidence": [
+        {
+          "path": "workmate/backend/src/admin-content-revisions.ts",
+          "lines": [
+            712,
+            784
+          ]
+        },
+        {
+          "path": "workmate/backend/src/admin-profile-content.ts",
+          "lines": [
+            370,
+            379
+          ]
+        },
+        {
+          "path": "workmate/backend/migrations/131-admin-profile-revisions.sql",
+          "lines": [
+            47,
+            57
+          ]
+        },
+        {
+          "path": "workmate/backend/src/memory-create-replay.ts",
+          "lines": [
+            102,
+            105
+          ]
+        }
+      ],
+      "fix": "Reject changed moderation generation with 410; ordinary PATCH may advance version but retain accepted-v1 snapshot",
+      "impact_bound": "governance contract; X must already be known/submitted by A, not a confirmed new-data disclosure"
+    }
+  ],
+  "range_checks": [
+    {
+      "surface": "legacy namespace and tombstones",
+      "status": "qualified_static",
+      "evidence": [
+        "workmate/backend/src/access.ts:99-150",
+        "workmate/backend/src/persistent-work.ts:1634-1676"
+      ]
+    },
+    {
+      "surface": "actual RLS and rowlock versus erasure",
+      "status": "qualified_static_native_pg_required",
+      "evidence": [
+        "workmate/backend/migrations/005-persistent-work.sql:73-93",
+        "workmate/backend/migrations/006-private-context-guards.sql:1-11",
+        "workmate/backend/src/memory-create-replay.ts:82-114"
+      ]
+    },
+    {
+      "surface": "current/moderated version",
+      "status": "qualified_static_fixed",
+      "evidence": [
+        "workmate/backend/src/memory-create-replay.ts:102-112"
+      ]
+    },
+    {
+      "surface": "global versus project key semantics",
+      "status": "qualified_static",
+      "evidence": [
+        "workmate/backend/src/memory-create-replay.ts:54-65"
+      ]
+    },
+    {
+      "surface": "private owner cross-scope",
+      "status": "qualified_static",
+      "evidence": [
+        "workmate/backend/src/memory-create-replay.ts:60-65",
+        "workmate/backend/src/memory-create-replay.ts:106-112"
+      ]
+    }
+  ],
+  "limits": [
+    "No target code/tests/API/service/database/virtualization/push executed",
+    "No claim of runtime RLS/EPQ/deadlock validation; parent owns unified native PG regression",
+    "No all-cache authorization generalization; original project-manage negative control retained",
+    "Scope erasure request is a committed root fence followed by asynchronous cleanup, not instant physical erasure",
+    "M SHARE does not lock memberships/projects; in-flight request versus later revocation linearization is not a complete-audit claim",
+    "Existing expires_at prevalidation may return 400 before revoked replay; valid-admission tombstone hit remains410 and never recreates",
+    "Brand/conversation wrong-URL may fail prior parent checks before helper409",
+    "Parallel intermediate implementation findings are fixed_static, not open final blockers"
+  ],
+  "requirements_scope": [
+    "REQ-002 partial chain only",
+    "REQ-006 partial chain only",
+    "REQ-091 partial chain only",
+    "REQ-100 partial chain only"
+  ],
+  "writes_only": [
+    "analysis/development-209/memory-review.md",
+    "analysis/development-209/memory-review.json"
+  ]
+}

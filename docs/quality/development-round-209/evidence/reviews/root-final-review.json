@@ -1,0 +1,130 @@
+{
+  "schema": 2,
+  "finding_id": "M209-FILE-ROOT01",
+  "reviewer": "r209-root-final-review",
+  "review_kind": "read-only static final review after fault-specific final freeze",
+  "verdict": "qualified",
+  "bounded_code_status": "fixed-static-bounded",
+  "active_blocker": false,
+  "active_blocker_scope": "reviewed same LocalFiles instance SAVEFAULT stale-success/replay sequence only; not cross-instance/restart or total-persistence-failure guarantee",
+  "open_static_blockers_within_reviewed_same_instance_sequence": [],
+  "history": [
+    {
+      "id": "M209-FILE-ROOT01-SAVEFAULT",
+      "initial_status": "confirmed-code-gap-impact-qualified",
+      "initial_files_blob": "7f4e123f5f5848c8d1e63fd2e29b3d661b0a95f7",
+      "current_status": "fixed-static-bounded",
+      "active_blocker": false,
+      "repair_observed": true,
+      "notified": [
+        "lead",
+        "r209-root-implementation"
+      ],
+      "scope": "same LocalFiles instance stale-success and replay sequence after unknown persistence fault",
+      "evidence": [
+        "workmate/desktop/src/files.ts:106-110",
+        "workmate/desktop/src/files.ts:182-219",
+        "workmate/desktop/src/files.ts:305-308",
+        "workmate/desktop/tests/file-grant-root-209-v1.test.ts:207-249"
+      ]
+    }
+  ],
+  "snapshot": {
+    "workmate/desktop/src/files.ts": {
+      "git_blob": "a79d75070fa06e1c890dd9ecb71e7027a38a261c"
+    },
+    "workmate/desktop/src/file-grant-root.ts": {
+      "git_blob": "640cb9b6b6f7deb4703373e2d45b834dce809d3c"
+    },
+    "workmate/desktop/tests/file-grant-root-209-v1.test.ts": {
+      "git_blob": "ab3fae9ac72ed14e030c165c274b214e2f6d50da"
+    }
+  },
+  "fixed_static": [
+    "private protocol1 canonical bigint dev/ino pin",
+    "public root and identity omitted",
+    "synchronous newGrant fresh real capture; legacy loaded no auto-upgrade",
+    "permission expiry root identity before cachedreturn",
+    "root postIO and postsave checks",
+    "unknown Map synchronous fence before await; checked before stale cache or fresh IO",
+    "unknown persistence failure latches fresh writes for same instance; regrant/revokeAll do not clear it",
+    "actual-write success-save failure also maps to unknownWrite",
+    "unknown count and memory keys union; no count/byte pruning deletion",
+    "relative ADS childlink nofollow create-only retained"
+  ],
+  "tests": {
+    "new_instances": 14,
+    "original_instances": 12,
+    "fault_instances": 2,
+    "status": "read-only-not-run",
+    "fault_fixture": "real filesystem with save-callback fault injection; not actual disk ENOSPC/crash experiment",
+    "fixture_cleanup": "owned mkdtemp home only; links and targets within same owned home; no base deletion; no unrelated cleanup path seen",
+    "byte_pruning": "static branch verified; no >16MB case seen",
+    "old_sync_native_removal": "static interface compatibility verified; not executed by reviewer",
+    "lead_reported_but_not_log_verified": "before-fault rootfocused44 including original12 passed; cannot credit new2 as passed",
+    "owner_reported_but_not_log_verified": "after-fault node--check exit0; no tests/build by owner"
+  },
+  "qualified_remaining": [
+    {
+      "id": "same-user-permission-scope",
+      "detail": "Requires modifier able to replace canonical root entry/parent, valid capability caller, and desktop token access; not remote anonymous/OS privilege escalation"
+    },
+    {
+      "id": "strong-active-same-user-TOCTOU",
+      "detail": "Repeated swap/restore may evade bounded checks; no kernel-handle proof; not new mandatory scope"
+    },
+    {
+      "id": "total-persistence-failure-cross-instance-restart",
+      "detail": "Map/latch instance-local; if unknown never reaches storage, another LocalFiles instance/process/restart may load stale success or no tombstone. Not durable noreplay proof. No undisclosed sidecar root added."
+    }
+  ],
+  "post_fix_readback": {
+    "status": "fixed-static-bounded",
+    "active_blocker": false,
+    "scope": "same LocalFiles instance SAVEFAULT sequence only",
+    "readback_performed": true,
+    "reviewer_executed_tests": false,
+    "evidence": {
+      "final_files_git_blob": "a79d75070fa06e1c890dd9ecb71e7027a38a261c",
+      "final_helper_git_blob": "640cb9b6b6f7deb4703373e2d45b834dce809d3c",
+      "final_test_git_blob": "ab3fae9ac72ed14e030c165c274b214e2f6d50da",
+      "owner_and_lead_reported_files_sha256": "29e19fbd9dab6f8ece32b6c3f548736bbfb9148e31ce4966dd96952fb1f6665d"
+    },
+    "verified_static": [
+      "uncertainWrites request/digest Map set synchronously before await save",
+      "Map gate rejects stale cached success and fresh IO before same request can run",
+      "writesFaulted latches new writes after unknown persistence failure",
+      "successful-write result persistence failure enters same unknownWrite fence",
+      "revokeAll and grant do not clear instance-local fences",
+      "unknown bound is union of journal unknown IDs and Map keys"
+    ],
+    "remaining": [
+      "all persistence failure across process restart not durable",
+      "other LocalFiles instances/processes do not share in-memory Map/latch",
+      "strong active same-user swap/restore TOCTOU not fully prevented"
+    ],
+    "lead_evidence_only": {
+      "report": "postfix rootfocused-v2 46/46 including new14 filesystem instances with2 storagefault cases",
+      "reviewer_read_raw_log": false,
+      "reviewer_independent_pass": false
+    },
+    "historical_snapshot_preserved": {
+      "files_git_blob": "7f4e123f5f5848c8d1e63fd2e29b3d661b0a95f7",
+      "helper_git_blob": "640cb9b6b6f7deb4703373e2d45b834dce809d3c",
+      "test_git_blob": "db3eacf0bdf24e62928651d9a390e3315a63e0f4",
+      "finding_status_at_that_snapshot": "confirmed-code-gap-impact-qualified; historical not current active status"
+    }
+  },
+  "actions": {
+    "source_or_test_modified": false,
+    "tests_run": false,
+    "build_or_typecheck_run": false,
+    "services_or_api_run": false,
+    "virtualization": false,
+    "push": false,
+    "reports_written": [
+      "analysis/development-209/root-final-review.md",
+      "analysis/development-209/root-final-review.json"
+    ]
+  }
+}

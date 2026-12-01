@@ -1,0 +1,153 @@
+{
+  "finding_id": "M209-FILE-ROOT01",
+  "verdict": "qualified",
+  "static_root_rebinding": "confirmed_by_source",
+  "dynamic_validation": "not_performed_per_instruction",
+  "scope": "REQ-037 selected-directory LocalFiles capability",
+  "root": "D:/dev/copypaste/企业agent",
+  "actual_source_root": "D:/dev/copypaste/企业agent/workmate/desktop",
+  "claim_correction": "grant does canonicalize once (files.ts:127), but stores a pathname rather than pinned object identity",
+  "evidence": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        159,
+        159
+      ],
+      "fact": "user-selected file/directory authorization and revocation"
+    },
+    {
+      "path": "workmate/desktop/src/files.ts",
+      "lines": [
+        14,
+        20
+      ],
+      "fact": "Grant only persists root string, no object identity"
+    },
+    {
+      "path": "workmate/desktop/src/files.ts",
+      "lines": [
+        121,
+        130
+      ],
+      "fact": "grant canonicalizes pathname once"
+    },
+    {
+      "path": "workmate/desktop/src/files.ts",
+      "lines": [
+        70,
+        96
+      ],
+      "fact": "resolve re-realpaths root and checks only descendants relative to new canonical base"
+    },
+    {
+      "path": "workmate/desktop/src/files.ts",
+      "lines": [
+        158,
+        202
+      ],
+      "fact": "valid grant reaches read; base64 bytes returned"
+    },
+    {
+      "path": "workmate/desktop/src/main.ts",
+      "lines": [
+        538,
+        555
+      ],
+      "fact": "actual folder selection and scoped consent"
+    },
+    {
+      "path": "workmate/desktop/src/main.ts",
+      "lines": [
+        585,
+        648
+      ],
+      "fact": "signed paired device payload reaches LocalFiles and result is posted"
+    },
+    {
+      "path": "workmate/desktop/src/main.ts",
+      "lines": [
+        826,
+        837
+      ],
+      "fact": "token/reset-gated independent files IPC"
+    },
+    {
+      "path": "workmate/desktop/src/local-agent.ts",
+      "lines": [
+        831,
+        855
+      ],
+      "fact": "local-agent mode grant is a distinct authorization object"
+    },
+    {
+      "path": "workmate/desktop/src/local-schedule-files.ts",
+      "lines": [
+        22,
+        40
+      ],
+      "fact": "neighbor identity checks exist but this LocalFiles path does not invoke them"
+    }
+  ],
+  "preconditions": [
+    "valid unexpired unrevoked R grant and allowed file.read operation",
+    "same-OS-user local actor can replace canonical R directory entry with junction/symlink targeting S",
+    "desktop OS token can read S/p; ordinary relative p; fresh valid request id",
+    "authorized bridge recipient requests p after replacement"
+  ],
+  "not_proven": [
+    "remote attacker can replace R",
+    "specific Windows ACL/reparse capability and installed-runtime feasibility",
+    "anonymous request or signature/pairing bypass",
+    "OS privilege escalation",
+    "dynamic end-to-end exploit"
+  ],
+  "boundary": "selected-folder capability scope and data disclosure recipient, not OS account/admin boundary",
+  "refutations": [
+    {
+      "claim": "grant already canonicalizes",
+      "outcome": "partial: protects original alias retarget, not replacement of saved canonical pathname"
+    },
+    {
+      "claim": "child-link traversal protection and O_NOFOLLOW",
+      "outcome": "does not reject root rebound before resolution; S/p can be plain file"
+    },
+    {
+      "claim": "revocation/expiry/account reset",
+      "outcome": "effective if triggered, not auto-triggered by filesystem root replacement"
+    },
+    {
+      "claim": "local-agent full-access",
+      "outcome": "separate authorization, not blanket enlargement of independent LocalFiles grant"
+    },
+    {
+      "claim": "same user already has all rights",
+      "outcome": "limits OS-privesc impact, does not establish S was selected for bridge disclosure"
+    }
+  ],
+  "fix_plan": [
+    "capture versioned canonical root identity at selection; reject root links/instability",
+    "verify same directory object and canonical path before execution and cached results",
+    "deny legacy identity-less grants until new explicit selection; no silent repin",
+    "preserve all child containment, expiry, revoke and create-only checks and separate full-access semantics",
+    "use pinned root handle/platform-relative IO for stronger protection against concurrent replacement"
+  ],
+  "new_test_plan": [
+    "root junction/symlink replacement read/list/write refusal",
+    "ordinary directory replacement refusal",
+    "original alias retarget negative control",
+    "cached request after identity change refusal",
+    "legacy identity-less grant requires reselect",
+    "unchanged root and existing child traversal/revocation/create-only regressions"
+  ],
+  "actions": {
+    "source_modified": false,
+    "poc_run": false,
+    "tests_run": false,
+    "api_called": false,
+    "service_started": false,
+    "virtualization_used": false,
+    "committed": false
+  },
+  "absent_claims": []
+}

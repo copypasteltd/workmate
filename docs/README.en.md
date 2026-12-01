@@ -1,3 +1,9 @@
+<!-- development-round-209 -->
+
+209: memory replay scope and legacy tombstones, selected-root object identity, bounded same-instance storage-fault fences and terminal-only correction receipts.491 unique scoped checks pass; complete mandatory convergence, visual/native qualification and remaining guarantees stay open.
+
+[209 evidence / 證據](quality/development-round-209/README.md) · [Remaining / 未閉合](quality/development-round-209/remaining-work.json)
+
 <!-- development-round-208 -->
 
 208: one explicit correction within the original first standalone native task, reservation, grant and deadline; immutable checkpoint/one-shot turn authority, current independent test layout with all33 original audio cases preserved.463 scoped checks and six-component source builds passed; no visual or locked native E2E acceptance. The complete objective remains open.

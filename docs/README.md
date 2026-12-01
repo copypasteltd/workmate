@@ -1,3 +1,9 @@
+<!-- development-round-209 -->
+
+209：記憶幂等範圍與舊墓碑、已選目錄根物件身分、同實例保存故障圍欄及只讀修正終態契約。491項不重複限定檢查通過，完整mandatory收斂、視覺／原生資格和未閉合保證繼續保留。
+
+[209 evidence / 證據](quality/development-round-209/README.md) · [Remaining / 未閉合](quality/development-round-209/remaining-work.json)
+
 <!-- development-round-208 -->
 
 208：首次独立本机原任务／原保留额／原授权／原截止内的一次显式修正、持久检查点与独立turn准入，以及保留原33项音频断言的当前目录测试接线。463项限定检查及六端源码构建通过；不冒充画面签收或真实锁定内核E2E，总目标仍开放。
