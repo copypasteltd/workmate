@@ -1,3 +1,4 @@
+import { validateMemoryCreateResult } from "./memory-create-replay.js";
 import {conversationMutation} from "./conversation-mutation.js";
 import {conversationDirectory} from "./conversation-directory.js";
 import { assertTaskContentSources } from "./task-content-sources.js";
@@ -1630,7 +1631,7 @@ function registerMemories(app: FastifyInstance, db: Database) {
     return db.tx(async (tx) => {
       await projectAccess(tx, req.principal, tenant, project);
       await memoryWriteAccess(tx, req.principal, tenant, project, b);
-      return replay(
+      const result = await replay(
         tx,
         req.principal.id,
         `memory.create:${tenant}`,
@@ -1671,6 +1672,7 @@ function registerMemories(app: FastifyInstance, db: Database) {
           return { ...m, content: b.content };
         },
       );
+      return validateMemoryCreateResult(tx, req.principal, tenant, project, b, result);
     }, tenant);
   });
   app.patch(base + "/:id", { preHandler: requireUser(db) }, async (req) => {

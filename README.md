@@ -1,3 +1,13 @@
+<!-- development-round-209 -->
+
+## 209 · 0.5.16 · 兼容舊墓碑的記憶幂等範圍
+
+記憶建立維持原 actor／tenant／key／body 幂等身份，合法同項目重送仍回原接受快照，跨項目錯配明確409且不建立第二份資料；不更換 namespace 使已刪鍵漏過墓碑。回傳 fresh／cached 結果前，在同交易重新核對目前可見記憶、私有身分、accepted v1 與目前版本來源、到期及 moderation revision。父 brand／conversation 先鎖再鎖 memory，版本於取得記憶鎖後另取目前快照，避免與刪除反序。原 revoked／scrubbed 墓碑、權限及輸入檢查優先級保留。此為範圍正確性修復，不把原已反證的撤權洩漏主張包裝成安全漏洞。
+
+[209 evidence and remaining scope / 證據與剩餘範圍](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-209/README.md)
+
+491 scoped checks passed; no production deployment, installer, actual209 screenshots, locked Codex or full acceptance is implied. / 491項限定檢查通過；不隱含生產部署、安裝包發布、本輪實圖、固定Codex或完整驗收。
+
 <!-- development-round-208 -->
 
 ## 208 · 0.5.15 · 原任务精确修正接续

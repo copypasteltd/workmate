@@ -1,3 +1,13 @@
+<!-- development-round-209 -->
+
+## 209 · 0.5.16 · Memory replay scope with legacy tombstone preservation
+
+Preserves the original actor/tenant/key/body idempotency identity: valid same-project retries return the original accepted snapshot; cross-project mismatches return409 without creating another object. No namespace change bypasses historical deletion tombstones. Before returning fresh or cached results, the same transaction revalidates visible memory identity/private scope, accepted v1 and current source content, expiry and moderation revision. Parent brand/conversation locks precede memory locks; versions are read after the memory lock in a fresh snapshot. Revoked/scrubbed tombstones and existing authorization/input precedence remain intact. This is a replay-scope correctness repair, not the disproved revoked-manager disclosure claim.
+
+[209 evidence and remaining scope / 證據與剩餘範圍](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-209/README.md)
+
+491 scoped checks passed; no production deployment, installer, actual209 screenshots, locked Codex or full acceptance is implied. / 491項限定檢查通過；不隱含生產部署、安裝包發布、本輪實圖、固定Codex或完整驗收。
+
 <!-- development-round-208 -->
 
 ## 208 · 0.5.15 · Original-task exact correction continuation
