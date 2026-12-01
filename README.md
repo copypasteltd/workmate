@@ -1,3 +1,13 @@
+<!-- development-round-208 -->
+
+## 208 · 0.5.15 · 原任务精确修正接续
+
+新增 desktop-repair-continuation-v1 与 schema168。受信主进程报告原生 completed、最小持久账本仅含原任务明确未执行且可修正失败时，在 finish／settle 前保存等待检查点，保留同一任务、原 reservation、累计费用与原截止。原凭据先围栏，再关闭公司／上游调用；一次显式修正经过独立准入、凭据／fence轮换和原权限／来源／费用／容量复核，不新增任务、预算或 attempt，不自动重放未知结果。等待心跳与取消使用服务端实际账务，结算 ACK 丢失可继续同一已接受报告。仅首次独立 root 任务具资格；旧终态、team／workflow／GEO 等不冒升级。当前测试入口 v18 兼容独立目录，完整保留原33条音频断言与固定内核 SHA 门。
+
+[208 source evidence and remaining scope / 源码证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-208/README.md)
+
+This is source delivery, not production migration, installer publication, visual sign-off or full acceptance. / 此为源码交付，不隐含生产迁移、安装包发布、画面签收或完整验收。
+
 <!-- development-round-207 -->
 
 ## 207 · 0.5.14 · 工作流公平推进、冻结与真实字幕

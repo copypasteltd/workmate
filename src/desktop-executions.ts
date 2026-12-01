@@ -1,5 +1,6 @@
 import { desktopClientError, isDesktopClientErrorCode } from "./desktop-errors.js";
 import { desktopUnstartedSettlementProof } from "./desktop-unstarted-settlement.js";
+import { desktopRepairProtocol, desktopPublicRepair, desktopRepairRecord, registerDesktopRepairContinuation, assertDesktopRepairAuthority, assertDesktopRepairLive, desktopRepairKnownIdle, closeDesktopRepair } from "./desktop-repair-continuation.js";
 import { lockCurrentScopeSession } from "./scope-closure-authority.js";
 import { lockMemberships } from "./membership.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";
@@ -307,6 +308,7 @@ export async function registerDesktopExecutions(
     if (!d || d.tenant_id !== p.tenant || d.project_id !== p.project || t.created_by !== req.principal.id || t.private_owner !== req.principal.id || d.actor_id !== req.principal.id || d.native_family_id !== family)
       throw new Problem(404, "NOT_FOUND", "Local execution not found");
     if (erased) t.output = null;
+    d.repair_public = desktopPublicRepair(await desktopRepairRecord(tx, t.id));
     return { d, t, erased };
   }
 
@@ -407,6 +409,7 @@ export async function registerDesktopExecutions(
       if (!current || !execution || current.fencing_token !== t.fencing_token)
         throw denied();
       assertDesktopStartupAuthority(execution, current, request.fencingToken);
+      assertDesktopRepairAuthority(execution);
       const { capabilities } = await authorize(tx, execution, current);
       const operation =
         request.operation === "responses.input_tokens"
@@ -517,6 +520,7 @@ export async function registerDesktopExecutions(
           current.created_by !== actor.id
         )
           throw denied();
+        assertDesktopRepairAuthority(execution);
         await authorize(tx, execution, current);
       },
       inference: (request) => inferenceAuthority(null, t, request),
@@ -571,6 +575,7 @@ export async function registerDesktopExecutions(
     error_code: t.error_code,
     client_error_code: desktopClientError(d.client_report),
     startup: desktopStartupState(d, t),
+    repair: d.repair_public ?? null,
   });
 
   async function startReceipt(tx: Tx, actor: Principal, live: any, task: any) {
@@ -614,6 +619,8 @@ export async function registerDesktopExecutions(
     }
     return {
       ...publicExecution(live, task), ...contract,
+      repair_protocol: desktopRepairProtocol,
+      repair: desktopPublicRepair(await desktopRepairRecord(tx, task.id)) ?? null,
       credential: {
         token: unseal(db.config.MASTER_KEY!, live.credential_cipher),
         expires_at: live.credential_expires_at,
@@ -624,6 +631,16 @@ export async function registerDesktopExecutions(
   registerDesktopStartupRecovery(app, db, {
     base, own, authorize, receipt: startReceipt,
     close: async taskId => { await closeCompanyCalls(taskId); await closeGateway(taskId); },
+  });
+
+  registerDesktopRepairContinuation(app, db, {
+    base, own, authorize, receipt: startReceipt,
+    close: async taskId => { await closeCompanyCalls(taskId); await closeGateway(taskId); },
+    capacity: async (tx, t, nonce) => {
+      const plan = await authorizeExecutionPlan(tx, t.tenant_id, t.created_by, catalog.forTask(t), t.mode);
+      const reason = (await tx.query("SELECT claim_desktop_repair_capacity($1,$2,$3) AS reason", [t.id, plan.body.max_active_tasks, nonce])).rows[0].reason;
+      if (reason) throw new Problem(429, "DESKTOP_CAPACITY_WAIT", "Execution capacity is occupied; retry this original request");
+    },
   });
 
   workflows.register(app, base, (tx, req) => own(tx, req, true, true));
@@ -893,7 +910,7 @@ export async function registerDesktopExecutions(
             const secret = token(),
               expiresAt = new Date(Date.now() + db.config.AI_SCOPE_TTL_MS);
             await tx.query(
-              "UPDATE desktop_executions SET state='running',credential_cipher=$2,credential_hash=$3,credential_expires_at=$4,started_at=now(),startup_protocol=$5,startup_attempt=$6,startup_state=$7,startup_deadline_at=$8 WHERE task_id=$1",
+              "UPDATE desktop_executions SET state='running',credential_cipher=$2,credential_hash=$3,credential_expires_at=$4,started_at=now(),startup_protocol=$5,startup_attempt=$6,startup_state=$7,startup_deadline_at=$8,repair_protocol=CASE WHEN $5::text IS NOT NULL THEN 'desktop-repair-continuation-v1' ELSE NULL END WHERE task_id=$1",
               [
                 t.id,
                 seal(db.config.MASTER_KEY!, secret),
@@ -941,6 +958,7 @@ export async function registerDesktopExecutions(
         const { d, t } = await own(tx, req, true, true);
         const { capabilities } = await authorize(tx, d, t);
         assertDesktopStartupAuthority(d, t, body.startup_fencing_token);
+        assertDesktopRepairAuthority(d);
         if (
           !businessTools(
             t,
@@ -1099,7 +1117,14 @@ export async function registerDesktopExecutions(
       try {
         return await db.tx(async (tx) => {
           const { d, t } = await own(tx, req, true, true);
-          if (d.state === "running" && t.status === "running" && !t.cancel_requested) {
+          if (d.state === "repair_pending" && d.repair_state === "waiting") {
+            await authorize(tx, d, t, false);
+            assertDesktopRepairLive(d, t, true);
+            const cost = await desktopRepairKnownIdle(tx, t);
+            await tx.query("UPDATE tasks SET lease_until=least(clock_timestamp()+interval '45 seconds', $3::timestamptz),accrued_micros=$2 WHERE id=$1",
+              [t.id, cost.knownChargeMicros, d.startup_deadline_at]);
+          } else if (d.state === "running" && t.status === "running" && !t.cancel_requested) {
+            if (d.repair_state === "preparing") assertDesktopRepairLive(d, t);
             await authorize(tx, d, t, true, liveRenewal(t, observed) ? observed.at : undefined);
             const cost = await taskProviderBudgetReceipt(tx, t.id);
             await tx.query(
@@ -1108,7 +1133,7 @@ export async function registerDesktopExecutions(
             );
           }
           return publicExecution(d, (await tx.query("SELECT * FROM tasks WHERE id=$1", [t.id])).rows[0]);
-        }, p.tenant);
+        }, p.tenant, true, req.principal.id);
       } finally {
         waiting.delete(observed);
         if (!waiting.size && pendingRenewals.get(p.execution) === waiting) pendingRenewals.delete(p.execution);
@@ -1125,7 +1150,23 @@ export async function registerDesktopExecutions(
       key(req);
       const result = await db.tx(async (tx) => {
         const { d, t, erased } = await own(tx, req, false, true, true);
-        const cancelled = await requestTaskCancellation(tx, t);
+        let cancelled;
+        if (d.state === "repair_pending" && d.repair_state === "waiting" && t.status === "needs_input" && !t.cancel_requested) {
+          // A sealed waiting turn is known idle, not an uncheckpointed paid crash.
+          const cost = await taskProviderBudgetReceipt(tx, t.id);
+          let knownIdle = false;
+          try { await desktopRepairKnownIdle(tx, t); knownIdle = true; } catch {}
+          await closeDesktopRepair(tx, t.id);
+          await settle(tx, t.tenant_id, t.id, cost.knownChargeMicros, t.created_by, !knownIdle);
+          await tx.query("UPDATE tasks SET status=$2,cancel_requested=true,lease_until=NULL,accrued_micros=$3,error_code=$4,version=version+1,updated_at=now() WHERE id=$1",
+            [t.id, knownIdle ? "cancelled" : "reconciling", cost.knownChargeMicros, knownIdle ? null : "USAGE_RECONCILIATION_REQUIRED"]);
+          await tx.query("UPDATE desktop_executions SET state=$2,finished_at=now(),credential_cipher=NULL,credential_hash=NULL,credential_expires_at=NULL WHERE task_id=$1", [t.id, knownIdle ? "finished" : "reconciling"]);
+          cancelled = (await tx.query("SELECT * FROM tasks WHERE id=$1", [t.id])).rows[0];
+          await event(tx,t.tenant_id,t.id,"desktop.repair.cancelled",{usage_known:knownIdle});
+        } else {
+          if (!["finished", "reconciling"].includes(d.state)) await closeDesktopRepair(tx, t.id);
+          cancelled = await requestTaskCancellation(tx, t);
+        }
         if (erased) cancelled.output = null;
         if (
           d.state === "prepared" &&
@@ -1165,7 +1206,10 @@ export async function registerDesktopExecutions(
         if (d.client_report && d.client_report.hash !== hash(canonical(report)))
           throw denied("DESKTOP_RESULT_CONFLICT");
         if (["finished", "reconciling"].includes(d.state)) return;
-        if (!["running", "recovering", "stopping"].includes(d.state)) throw denied();
+        if (!["running", "recovering", "repair_suspending", "repair_pending", "stopping"].includes(d.state)) throw denied();
+        if (!d.client_report && report.status === "completed" && d.repair_state !== "none" && d.repair_state !== "turn_admitted")
+          throw denied("DESKTOP_REPAIR_NOT_COMPLETED");
+        await closeDesktopRepair(tx, t.id);
         await tx.query(
           "UPDATE desktop_executions SET state='stopping',client_report=$2 WHERE task_id=$1",
           [
@@ -1310,6 +1354,7 @@ export async function registerDesktopExecutions(
           if (!t || !execution || execution.credential_hash !== hash(secret!))
             throw denied();
           assertDesktopStartupAuthority(execution, t, t.fencing_token);
+          assertDesktopRepairAuthority(execution);
           const { capabilities, actor } = await authorize(tx, execution, t);
           return {
             t,
@@ -1417,7 +1462,7 @@ export async function registerDesktopExecutions(
         `SELECT d.task_id,d.state,t.status,t.cancel_requested,d.credential_expires_at,t.fencing_token,t.lease_until
        FROM desktop_executions d JOIN tasks t ON t.id=d.task_id WHERE
        (d.state='prepared' AND (d.created_at<now()-interval '5 minutes' OR t.cancel_requested OR t.status IN ('cancelled','failed','reconciling')))
-       OR (d.state IN ('running','recovering','stopping') AND (t.status='reconciling' OR t.lease_until<=now() OR coalesce(d.credential_expires_at,d.startup_deadline_at)<=now())) LIMIT 100`,
+       OR (d.state IN ('running','recovering','repair_suspending','repair_pending','stopping') AND (t.cancel_requested OR t.status IN ('cancelled','failed','reconciling') OR t.lease_until IS NULL OR t.lease_until<=now() OR coalesce(d.credential_expires_at,d.startup_deadline_at)<=now())) LIMIT 100`,
       )
     ).rows;
     for (const row of rows) {
@@ -1454,14 +1499,19 @@ export async function registerDesktopExecutions(
           const unclaimed = d.state === "prepared" && t.attempt === 0;
           if (
             !unclaimed &&
-            t.status !== "reconciling" &&
+            !t.cancel_requested && !["cancelled","failed","reconciling"].includes(t.status) &&
             new Date(t.lease_until).getTime() > Date.now() &&
             new Date(d.credential_expires_at).getTime() > Date.now()
           )
             return;
-          const cost = await taskProviderBudgetReceipt(tx, t.id),
-            unstartedProof = await desktopUnstartedSettlementProof(tx, t, d, cost),
-            uncertain = (!unclaimed && !unstartedProof) || cost.uncertain || cost.violation;
+          const cost = await taskProviderBudgetReceipt(tx, t.id);
+          const unstartedProof = await desktopUnstartedSettlementProof(tx, t, d, cost);
+          let repairIdle = false;
+          if (d.repair_state === "waiting" || d.repair_state === "preparing") {
+            try { await desktopRepairKnownIdle(tx, t); repairIdle = true; } catch {}
+          }
+          const uncertain = (!unclaimed && !unstartedProof && !repairIdle) || cost.uncertain || cost.violation;
+          await closeDesktopRepair(tx, t.id);
           await tx.query(
             "UPDATE tasks SET status=$2,error_code=$3,lease_until=NULL,accrued_micros=$4,version=version+1 WHERE id=$1",
             [

@@ -1,3 +1,13 @@
+<!-- development-round-208 -->
+
+## 208 · 0.5.15 · Original-task exact correction continuation
+
+Adds desktop-repair-continuation-v1 and schema168. A trusted main-process completed-native attestation plus only exact correctable not-performed obligations can suspend before final finish/settlement, preserving the same task, reservation, cumulative charges and absolute deadline. Fence old credentials before closing upstream/company calls. One explicit correction uses separate turn admission, rotated credential/fence and current authority/source/cost/capacity checks: no new task, budget, attempt or automatic unknown replay. Waiting renewal and cancellation use server accounting, and an accepted final report remains retryable after lost settlement acknowledgement. Qualification is limited to first standalone root executions; old terminal, team/workflow/GEO scopes are not upgraded. The v18 test entry uses independent repositories while preserving all33 original audio assertions and the exact native SHA gate.
+
+[208 source evidence and remaining scope / 源码证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-208/README.md)
+
+This is source delivery, not production migration, installer publication, visual sign-off or full acceptance. / 此为源码交付，不隐含生产迁移、安装包发布、画面签收或完整验收。
+
 <!-- development-round-207 -->
 
 ## 207 · 0.5.14 · Fair workflow checking, pinned run roles and real empty subtitles

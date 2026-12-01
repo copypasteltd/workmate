@@ -328,6 +328,19 @@ export async function completePaidInputCheckpoint(
 /** Close an idle task using its measured cumulative cost. No paid checkpoint
  * means uncertainty, rather than a zero-cost cancellation of previously paid work. */
 export async function settleIdleTask(tx: Tx, task: any) {
+  // A desktop repair checkpoint is distinct from cloud input/retry authority.
+  // The terminal-only SQL boundary locks task -> execution -> repair -> hold and
+  // independently rejects unknown or retained in-flight effects before settling.
+  if (task.execution_location === "desktop" && task.status === "needs_input") {
+    const proof = (await tx.query("SELECT cancel_desktop_repair_boundary($1) AS known", [task.id])).rows[0].known;
+    if (typeof proof === "boolean") {
+      const actual = await measuredTaskUsage(tx, task.id);
+      const known = proof && !actual.uncertain && !actual.violation;
+      await settle(tx, task.tenant_id, task.id, actual.knownChargeMicros, task.created_by, !known);
+      await tx.query("UPDATE tasks SET lease_until=NULL,accrued_micros=$2 WHERE id=$1", [task.id, actual.knownChargeMicros]);
+      return known;
+    }
+  }
   const checkpoint =
     task.attempt > 0 ? await paidInputCheckpoint(tx, task) : null;
   const touched =
