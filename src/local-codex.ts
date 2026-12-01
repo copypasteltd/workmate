@@ -48,6 +48,18 @@ export interface LocalSessionBinding {
   nativeOutcomesVersion?: 1;
   taskId?: string;
   epoch?: string;
+  /** Negotiated main-process continuation authority; never model or renderer input. */
+  repairProtocol?: "desktop-repair-continuation-v1";
+  contractSha256?: string;
+  repairContinuation?: LocalRepairContinuation;
+}
+export interface LocalRepairContinuation {
+  protocol: "desktop-repair-continuation-v1"; id: string; taskId: string;
+  sourceThreadId: string; sourceTurnId: string; ledgerSha256: string; contractSha256: string;
+}
+export interface LocalNativeSeal {
+  protocol: 1; taskId: string; sessionId: string; threadId: string; turnId: string;
+  ledgerSha256: string; contractSha256: string;
 }
 export interface LocalCompanyTool { name: string; description: string; inputSchema: Record<string, unknown> }
 export interface LocalCompanyToolCall { namespace: "copypaste"; tool: string; arguments: Record<string, unknown>; callId: string; threadId: string; turnId: string }
@@ -74,9 +86,17 @@ export interface LocalTurnResult {
   nativeTokenUsage: { input: number; output: number } | null;
   /** Explicitly unknown when a caller lacks main-process task/epoch persistence. */
   outcomeCoverage?: "durable" | "session-only";
+  /** The actual native event status, before the independent delivery gate. */
+  nativeStatus?: "completed" | "interrupted" | "failed";
+  /** Produced only after both durable ledger seal and task-bound checkpoint save. */
+  nativeSeal?: LocalNativeSeal;
 }
 interface Checkpoint {
-  schema: 2;
+  schema: 2 | 3;
+  taskId?: string;
+  contractSha256?: string;
+  completedSeal?: LocalNativeSeal;
+  consumedContinuationId?: string;
   binding: string;
   threadId: string;
   phase: "ready" | "running" | "uncertain" | "revoked";
@@ -133,6 +153,7 @@ export class LocalCodexSession {
   private bindingHash = "";
   private threadId = "";
   private hasTurns = false;
+  private continuationTurnStarted = false;
   private checkpoint?: Checkpoint;
   private legacyBindingHash = "";
   private grant: LocalPermissionGrant;
@@ -190,8 +211,14 @@ export class LocalCodexSession {
   }
 
   private async save(phase: Checkpoint["phase"]) {
-    this.checkpoint = { schema: 2, binding: this.bindingHash, threadId: this.threadId, phase, hasTurns: this.hasTurns,
-      grantRevision: this.grant.revision, grantId: this.grant.id, permissionMode: this.grant.mode };
+    const taskBound = this.binding.repairProtocol === "desktop-repair-continuation-v1";
+    const priorSeal = this.checkpoint?.completedSeal;
+    const consumedId = this.checkpoint?.taskId === this.binding.taskId ? this.checkpoint?.consumedContinuationId : undefined;
+    this.checkpoint = { schema: taskBound ? 3 : 2, binding: this.bindingHash, threadId: this.threadId, phase, hasTurns: this.hasTurns,
+      grantRevision: this.grant.revision, grantId: this.grant.id, permissionMode: this.grant.mode,
+      ...(taskBound ? { taskId: this.binding.taskId!, contractSha256: this.binding.contractSha256!,
+        ...(priorSeal && priorSeal.taskId === this.binding.taskId && priorSeal.contractSha256 === this.binding.contractSha256 ? { completedSeal: priorSeal } : {}),
+        ...(consumedId ? { consumedContinuationId: consumedId } : {}) } : {}) };
     await atomicFile(this.receiptFile, Buffer.from(JSON.stringify(this.checkpoint)));
   }
 
@@ -260,6 +287,11 @@ export class LocalCodexSession {
       if (this.binding.nativeOutcomesVersion !== undefined && (this.binding.nativeOutcomesVersion !== nativeOutcomeProtocol
         || !uuid.test(this.binding.taskId ?? "") || !this.binding.epoch || !this.hooks.nativeOutcomes))
         throw new LocalCodexError("LOCAL_OUTCOME_AUTHORITY_REQUIRED");
+      if (this.binding.repairProtocol !== undefined && (this.binding.repairProtocol !== "desktop-repair-continuation-v1"
+        || this.binding.nativeOutcomesVersion !== 1 || !uuid.test(this.binding.taskId ?? "") || !/^[a-f0-9]{64}$/.test(this.binding.contractSha256 ?? "")))
+        throw new LocalCodexError("LOCAL_REPAIR_AUTHORITY_INVALID");
+      if (this.binding.repairContinuation && this.binding.repairProtocol !== "desktop-repair-continuation-v1")
+        throw new LocalCodexError("LOCAL_REPAIR_AUTHORITY_INVALID");
       if (this.binding.nativeOutcomesVersion === 1) { await this.hooks.nativeOutcomes!.read(); this.outcomesReady = true; }
       if (!/^[\w.-]{20,4096}$/.test(credential.token) || !Number.isSafeInteger(credential.expiresAt) || credential.expiresAt <= Date.now())
         throw new LocalCodexError("LOCAL_INFERENCE_CREDENTIAL_REQUIRED");
@@ -313,7 +345,7 @@ export class LocalCodexSession {
       this.legacyBindingHash = hash(JSON.stringify(legacyBinding));
       try {
         const checkpoint: Checkpoint = JSON.parse(await readFile(this.receiptFile, "utf8"));
-        if (checkpoint?.schema !== 2 || ![this.bindingHash, this.legacyBindingHash].includes(checkpoint.binding)) throw new LocalCodexError("LOCAL_CHECKPOINT_BINDING_MISMATCH");
+        if (![2, 3].includes(checkpoint?.schema) || ![this.bindingHash, this.legacyBindingHash].includes(checkpoint.binding)) throw new LocalCodexError("LOCAL_CHECKPOINT_BINDING_MISMATCH");
         // A legacy ready checkpoint may be resumed, but its historical native
         // calls lack durable evidence. It cannot silently become proven success.
         if (checkpoint.binding === this.legacyBindingHash && this.binding.nativeOutcomesVersion === 1 && checkpoint.hasTurns)
@@ -332,6 +364,29 @@ export class LocalCodexSession {
         // never-used thread; running/uncertain checkpoints were rejected above.
         this.threadId = checkpoint.hasTurns ? checkpoint.threadId : "";
       } catch (error: any) { if (error.code !== "ENOENT") throw error; }
+      if (this.binding.repairContinuation) {
+        const continuation = this.binding.repairContinuation, checkpoint = this.checkpoint, seal = checkpoint?.completedSeal;
+        const ledger = await this.hooks.nativeOutcomes!.read();
+        if (continuation.protocol !== "desktop-repair-continuation-v1" || !uuid.test(continuation.id)
+          || checkpoint?.schema !== 3 || checkpoint.phase !== "ready" || !seal
+          || checkpoint.consumedContinuationId || checkpoint.taskId !== this.binding.taskId
+          || checkpoint.contractSha256 !== this.binding.contractSha256 || continuation.taskId !== this.binding.taskId
+          || continuation.contractSha256 !== this.binding.contractSha256 || seal.protocol !== 1
+          || seal.taskId !== this.binding.taskId || seal.sessionId !== this.binding.sessionId
+          || seal.threadId !== continuation.sourceThreadId || seal.turnId !== continuation.sourceTurnId
+          || checkpoint.threadId !== continuation.sourceThreadId || seal.contractSha256 !== continuation.contractSha256
+          || seal.ledgerSha256 !== continuation.ledgerSha256 || nativeHash(JSON.stringify(ledger)) !== continuation.ledgerSha256
+          || checkpoint.grantId !== this.grant.id || checkpoint.grantRevision !== this.grant.revision || checkpoint.permissionMode !== this.grant.mode
+          || ledger.storageFault || ledger.coverage.length || !nativeOutcomePending(ledger).length
+          || nativeOutcomePending(ledger).some(item => item.binding.taskId !== this.binding.taskId || item.binding.sessionId !== this.binding.sessionId
+            || item.binding.grantId !== this.grant.id || item.binding.grantRevision !== this.grant.revision || item.binding.permissionMode !== this.grant.mode
+            || item.state !== "failed" || item.effect !== "not_performed" || !item.repairable || item.partial))
+          throw new LocalCodexError("LOCAL_REPAIR_CHECKPOINT_MISMATCH");
+        // Consume before process startup. A lost acknowledgement or startup failure
+        // may require reconciliation, never an automatic second paid turn.
+        checkpoint.consumedContinuationId = continuation.id;
+        await this.save("ready");
+      }
       // Validate ownership and pinned content before touching an existing home.
       // A rejected account/project must not replace another session's Skills.
       for (const skill of this.binding.skills) {
@@ -870,7 +925,9 @@ export class LocalCodexSession {
       if (method === "turn/completed" && this.active) {
         this.cancelInputs();
         const active = this.active;
-        let status = params.turn?.status;
+        const nativeStatus = params.turn?.status as LocalTurnResult["status"];
+        let status = nativeStatus;
+        let nativeSeal: LocalNativeSeal | undefined;
         if (!["completed", "interrupted", "failed"].includes(status) || (active.id && params.turn.id !== active.id))
           throw new LocalCodexError("LOCAL_CODEX_TURN_MISMATCH");
         clearTimeout(active.timer);
@@ -878,6 +935,12 @@ export class LocalCodexSession {
         if (this.binding.nativeOutcomesVersion === 1) {
           const ledger = await this.outcomeChange({ type: "seal", taskId: this.binding.taskId!, turnId: params.turn.id });
           const gate = nativeOutcomeGate(ledger, this.binding.taskId);
+          if (nativeStatus === "completed" && this.binding.repairProtocol === "desktop-repair-continuation-v1"
+            && !ledger.storageFault && !ledger.coverage.length && gate !== "unknown") {
+            nativeSeal = { protocol: 1, taskId: this.binding.taskId!, sessionId: this.binding.sessionId,
+              threadId: this.threadId, turnId: params.turn.id, ledgerSha256: nativeHash(JSON.stringify(ledger)), contractSha256: this.binding.contractSha256! };
+            this.checkpoint!.completedSeal = nativeSeal;
+          } else if (this.checkpoint) delete this.checkpoint.completedSeal;
           if (gate !== "completed") { status = "failed"; outcomeCode = gate === "unknown" ? "LOCAL_NATIVE_OUTCOME_UNKNOWN" : "LOCAL_NATIVE_OUTCOME_PENDING"; }
           await this.emit("local.native-outcome.summary", { outcome_version: 1, task_id: this.binding.taskId!, turnId: params.turn.id,
             state: gate, pending: nativeOutcomePending(ledger).length, coverage_gaps: ledger.coverage.length });
@@ -897,13 +960,14 @@ export class LocalCodexSession {
             ? "LOCAL_CODEX_STREAM_DISCONNECTED" : "LOCAL_CODEX_TURN_FAILED"
           : undefined);
         if (errorCode) await this.emit("local.runtime.turn_failed", { code: errorCode });
-        active.resolve({ threadId: this.threadId, turnId: params.turn.id, status, text: active.text, nativeTokenUsage: this.nativeUsage, outcomeCoverage: this.binding.nativeOutcomesVersion === 1 ? "durable" : "session-only", ...(errorCode ? {errorCode} : {}) });
+        active.resolve({ threadId: this.threadId, turnId: params.turn.id, status, nativeStatus, ...(nativeSeal ? { nativeSeal } : {}), text: active.text, nativeTokenUsage: this.nativeUsage, outcomeCoverage: this.binding.nativeOutcomesVersion === 1 ? "durable" : "session-only", ...(errorCode ? {errorCode} : {}) });
       }
     }).catch((error) => { this.fail(error instanceof LocalCodexError ? error : new LocalCodexError("LOCAL_EVENT_PERSISTENCE_FAILED")); this.stopInBackground(); });
   }
 
   async turn(prompt: string, signal?: AbortSignal): Promise<LocalTurnResult> {
     if (this.binding.observationProtocol && this.hasTurns) throw new LocalCodexError("LOCAL_OBSERVATION_REPLAY_FORBIDDEN");
+    if (this.binding.repairContinuation && this.continuationTurnStarted) throw new LocalCodexError("LOCAL_REPAIR_TURN_ALREADY_STARTED");
     if (this.closed || this.revoked || this.operation || this.active || !this.threadId || this.checkpoint?.phase !== "ready") throw new LocalCodexError("LOCAL_SESSION_NOT_READY");
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 100000) throw new LocalCodexError("LOCAL_PROMPT_INVALID");
     if (signal?.aborted) throw new LocalCodexError("LOCAL_TURN_ABORTED");
@@ -921,6 +985,7 @@ export class LocalCodexSession {
       const skills = this.binding.skills.map((skill) => ({ type: "skill", name: skill.key,
         path: path.join(this.home, "skills", skill.key, "SKILL.md") }));
       this.hasTurns = true;
+      if (this.binding.repairContinuation) this.continuationTurnStarted = true;
       await this.save("running");
       const completion = new Promise<LocalTurnResult>((resolve, reject) => {
         const timer = setTimeout(() => { this.fail(new LocalCodexError("LOCAL_TURN_TIMEOUT")); this.stopInBackground(); }, 15 * 60000);
@@ -1005,7 +1070,14 @@ export class LocalCodexSession {
         if (!this.hasExited) throw new LocalCodexError("LOCAL_PROCESS_SHUTDOWN_FAILED");
       }
       await this.eventTail;
-      if (this.outcomesReady && !this.outcomeFault) await this.outcomeChange({ type: "seal", taskId: this.binding.taskId! });
+      if (this.outcomesReady && !this.outcomeFault) {
+        const ledger = await this.hooks.nativeOutcomes!.read();
+        // A completed turn was already sealed. A second no-op seal would change
+        // its revision/hash and invalidate the original-task continuation proof.
+        // Unfinished calls on interrupted/abandoned sessions still become unknown.
+        if (ledger.entries.some(item => item.binding.taskId === this.binding.taskId && item.state === "pending"))
+          await this.outcomeChange({ type: "seal", taskId: this.binding.taskId! });
+      }
       this.dynamicReplies.clear(); this.dynamicReplyBytes = 0;
       if (this.checkpoint?.phase === "running") await this.save("uncertain");
       if (this.revoked && this.receiptFile && this.threadId) await this.save("revoked");

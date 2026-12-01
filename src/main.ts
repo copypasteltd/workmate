@@ -754,6 +754,7 @@ async function createWindow() {
       keys["geo.prepare"] = ["tenant", "project", "experiment", "expected_sha256", "name", "budget"];
       keys["geo.list"] = ["tenant", "project"];
       keys["revision"] = ["id", "requestId", "prompt", "budget", "selection"];
+      keys["correct"] = ["id", "checkpointId", "expectedRevision", "correction"];
       keys["attachment.choose"]=["id"];keys["attachment.paste-image"]=["id"];
       keys["attachment.references"]=["id","paths"];
       keys["result.preview"]=["id","path"];
@@ -789,6 +790,7 @@ async function createWindow() {
         case "specialist.create": value = await localAgent.create(payload, payload.role, { id: payload.agent_id, version: payload.agent_version }); break;
         case "permission": await localSchedules.withdraw(payload.id); await localPrograms.withdraw(payload.id); value = await localAgent.permission(payload.id, payload.mode); break;
         case "send": value = await localAgent.send(payload.id, payload.prompt, payload.budget); break;
+        case "correct": value = await localAgent.correct(payload.id, { checkpointId: payload.checkpointId, expectedRevision: payload.expectedRevision, correction: payload.correction }); break;
         case "revision": value = await localAgent.revise(payload.id, payload.requestId, payload.prompt, payload.budget, payload.selection); break;
         case "answer": value = await localAgent.answer(payload.id, payload.requestId, payload.answers); break;
         case "retry": value = await localAgent.retry(payload.id); break;

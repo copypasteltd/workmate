@@ -1,0 +1,173 @@
+import { randomUUID } from "node:crypto";
+import type { LocalAgentRuntime } from "./local-agent.js";
+import type { LocalNativeSeal, LocalPermissionGrant, LocalTurnResult, LocalRepairContinuation } from "./local-codex.js";
+import { nativeHash, nativeOutcomePending, validateNativeOutcomeLedger, type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomeKind } from "./native-tool-outcomes.js";
+
+export const localRepairProtocol = "desktop-repair-continuation-v1" as const;
+const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const sha = /^[a-f0-9]{64}$/;
+const atom = /^[A-Za-z0-9_.:-]{1,200}$/;
+export interface LocalRepairFailure {
+  ref: string; tool: string; kind: NativeOutcomeKind; code: string;
+  state: "failed"; effect: "not_performed"; repairable: true; partial: false;
+}
+export interface LocalRepairGrant { id: string; revision: number; mode: LocalPermissionGrant["mode"] }
+export interface LocalRepairPublic {
+  protocol: typeof localRepairProtocol; id: string; state: "waiting" | "preparing" | "turn_admitted" | "closed";
+  revision: number; task_id: string; thread_id: string; turn_id: string; ledger_sha256: string;
+  failures: LocalRepairFailure[]; grant: LocalRepairGrant; deadline_at: string; remaining_budget_micros: string;
+}
+export interface LocalRepairCandidate {
+  seal: LocalNativeSeal; grant: LocalRepairGrant; failures: LocalRepairFailure[]; refsHash: string;
+}
+/** No credentials or provider output. All network identities are committed before use. */
+export interface LocalRepairJournal extends LocalRepairCandidate {
+  protocol: typeof localRepairProtocol; checkpointKey: string; admitKey: string; turnAdmitKey: string;
+  contractSha256: string; contractSnapshot: string; deadlineAt: number; originalBudget: number;
+  sourceFencingToken: string; checkpoint?: LocalRepairPublic; correction?: string;
+  admittedRevision?: number; rotatedFencingToken?: string; continuationKey?: string;
+  admissionRequested?: boolean; launchConsumed?: boolean; turnConsumed?: boolean; recovered?: boolean;
+}
+export class LocalRepairError extends Error {
+  constructor(public readonly code: string) { super(code); }
+}
+export const repairGrant = (grant: LocalPermissionGrant): LocalRepairGrant => ({ id: grant.id, revision: grant.revision, mode: grant.mode });
+export const sameRepairGrant = (a: LocalRepairGrant, b: LocalRepairGrant) => !!a && !!b && !Array.isArray(a) && !Array.isArray(b) && a.id === b.id && a.revision === b.revision && a.mode === b.mode;
+export function repairRefsHash(failures: LocalRepairFailure[]): string {
+  if (!Array.isArray(failures) || failures.length < 1 || failures.length > 1024) throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
+  const refs = new Set<string>();
+  const normalized = failures.map(e => {
+    if (!e || typeof e !== "object" || Array.isArray(e) || Object.keys(e).length !== 8
+      || Object.keys(e).some(key => !["ref","tool","kind","code","state","effect","repairable","partial"].includes(key))
+      || typeof e.ref !== "string" || !sha.test(e.ref) || refs.has(e.ref) || typeof e.tool !== "string" || !atom.test(e.tool)
+      || !["browser","program","company","command","file"].includes(e.kind) || typeof e.code !== "string" || !/^[A-Z][A-Z0-9_]{2,79}$/.test(e.code)
+      || e.state !== "failed" || e.effect !== "not_performed" || e.repairable !== true || e.partial !== false)
+      throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
+    refs.add(e.ref);
+    return { ref: e.ref, tool: e.tool, kind: e.kind, code: e.code, state: e.state, effect: e.effect, repairable: e.repairable, partial: e.partial };
+  }).sort((a,b) => a.ref.localeCompare(b.ref));
+  return nativeHash(JSON.stringify(normalized));
+}
+/** Intentionally pure: ready/status text, test factories and old checkpoints confer no authority. */
+export function localRepairCandidate(input: {
+  protocol: unknown; taskId: string; sessionId: string; contractSha256: string; owner: NativeOutcomeOwner;
+  grant: LocalPermissionGrant; ledger: NativeOutcomeLedger; result: LocalTurnResult; standalone: boolean; stopped: boolean;
+}): LocalRepairCandidate | null {
+  const { result, grant } = input, seal = result.nativeSeal;
+  if (!input.standalone || input.stopped || input.protocol !== localRepairProtocol || result.nativeStatus !== "completed"
+    || result.outcomeCoverage !== "durable" || !seal || seal.protocol !== 1 || !sha.test(input.contractSha256)
+    || seal.taskId !== input.taskId || seal.sessionId !== input.sessionId || seal.threadId !== result.threadId
+    || seal.turnId !== result.turnId || seal.contractSha256 !== input.contractSha256 || !sha.test(seal.ledgerSha256)
+    || !atom.test(seal.threadId) || !atom.test(seal.turnId) || grant.expiresAt <= Date.now()) return null;
+  let ledger: NativeOutcomeLedger;
+  try { ledger = validateNativeOutcomeLedger(input.ledger, input.owner); } catch { return null; }
+  if (ledger.storageFault || ledger.coverage.length || nativeHash(JSON.stringify(ledger)) !== seal.ledgerSha256) return null;
+  const pending = nativeOutcomePending(ledger);
+  if (!pending.length || pending.some(e => e.state !== "failed" || e.effect !== "not_performed" || !e.repairable || e.partial
+    || e.binding.taskId !== input.taskId || e.binding.sessionId !== input.sessionId || e.binding.threadId !== seal.threadId
+    || e.binding.grantId !== grant.id || e.binding.grantRevision !== grant.revision || e.binding.permissionMode !== grant.mode)) return null;
+  const failures = pending.map<LocalRepairFailure>(e => ({ ref: e.ref, tool: e.tool, kind: e.kind, code: e.code,
+    state: "failed", effect: "not_performed", repairable: true, partial: false })).sort((a,b) => a.ref.localeCompare(b.ref));
+  return { seal: structuredClone(seal), grant: repairGrant(grant), failures, refsHash: repairRefsHash(failures) };
+}
+/** Snapshot excludes credential/startup/lease. These are the original frozen runtime inputs, not a new prompt. */
+export function repairContractSnapshot(receipt: any): string {
+  return JSON.stringify([receipt.runtime, receipt.inference_path, receipt.model, receipt.effort, receipt.role_instructions,
+    receipt.prompt, receipt.skills, receipt.company_tools ?? [], receipt.project_configuration ?? null, receipt.observation_protocol ?? null]);
+}
+export function parseRepairPublic(value: any, saved: LocalRepairJournal, taskId: string): LocalRepairPublic {
+  if (!value || typeof value !== "object" || Array.isArray(value) || value.protocol !== localRepairProtocol || typeof value.id !== "string" || !uuid.test(value.id) || value.task_id !== taskId
+    || !["waiting", "preparing", "turn_admitted", "closed"].includes(value.state)
+    || value.revision !== ({ waiting: 1, preparing: 2, turn_admitted: 3, closed: 4 } as Record<string, number>)[value.state]
+    || value.thread_id !== saved.seal.threadId || value.turn_id !== saved.seal.turnId || value.ledger_sha256 !== saved.seal.ledgerSha256
+    || !value.grant || !sameRepairGrant(value.grant, saved.grant) || !Array.isArray(value.failures)
+    || value.failures.length !== saved.failures.length || value.failures.some((e: any) => !e || typeof e !== "object" || Array.isArray(e)
+      || Object.keys(e).some(key => !["ref","tool","kind","code","state","effect","repairable","partial"].includes(key))
+      || typeof e.ref !== "string" || !sha.test(e.ref) || typeof e.tool !== "string" || !atom.test(e.tool)
+      || !["browser","program","company","command","file"].includes(e.kind) || typeof e.code !== "string" || !/^[A-Z][A-Z0-9_]{2,79}$/.test(e.code)
+      || e.state !== "failed" || e.effect !== "not_performed" || e.repairable !== true || e.partial !== false)
+    || repairRefsHash(value.failures.map((e: LocalRepairFailure) => ({ ref: e.ref, tool: e.tool, kind: e.kind, code: e.code, state: e.state, effect: e.effect, repairable: e.repairable, partial: e.partial })).sort((a: LocalRepairFailure,b: LocalRepairFailure) => a.ref.localeCompare(b.ref))) !== saved.refsHash
+    || typeof value.remaining_budget_micros !== "string" || !/^(0|[1-9]\d{0,10})$/.test(value.remaining_budget_micros)
+    || BigInt(value.remaining_budget_micros) > BigInt(saved.originalBudget)
+    || typeof value.deadline_at !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(value.deadline_at)
+    || Date.parse(value.deadline_at) !== saved.deadlineAt || saved.checkpoint && value.id !== saved.checkpoint.id)
+    throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
+  // Never copy arbitrary server fields or a credential into the journal/public view.
+  return { protocol: localRepairProtocol, id: value.id, state: value.state, revision: value.revision, task_id: taskId,
+    thread_id: value.thread_id, turn_id: value.turn_id, ledger_sha256: value.ledger_sha256,
+    failures: structuredClone(saved.failures), grant: { ...saved.grant }, deadline_at: value.deadline_at,
+    remaining_budget_micros: value.remaining_budget_micros };
+}
+export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, owner: NativeOutcomeOwner, ledger: NativeOutcomeLedger) {
+  if (!saved || typeof saved !== "object" || Array.isArray(saved) || !saved.seal || !saved.grant
+    || saved.protocol !== localRepairProtocol || ![saved.checkpointKey,saved.admitKey,saved.turnAdmitKey].every(key => typeof key === "string" && uuid.test(key))
+    || !uuid.test(saved.sourceFencingToken) || !sha.test(saved.contractSha256) || saved.contractSha256 !== saved.seal.contractSha256
+    || !Number.isSafeInteger(saved.deadlineAt) || !Number.isSafeInteger(saved.originalBudget) || saved.originalBudget < 10000
+    || typeof saved.contractSnapshot !== "string" || !saved.contractSnapshot || saved.contractSnapshot.length > 4_000_000
+    || !Array.isArray(saved.failures) || repairRefsHash(saved.failures) !== saved.refsHash || saved.seal.taskId !== taskId
+    || saved.seal.sessionId !== owner.rootSessionId) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+  validateNativeOutcomeLedger(ledger, owner);
+  if (saved.checkpoint) parseRepairPublic(saved.checkpoint, saved, taskId);
+  if (saved.correction !== undefined && (typeof saved.correction !== "string" || !saved.correction.trim() || saved.correction.length > 8000)) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+}
+export function repairPrompt(correction: string, saved: LocalRepairJournal): string {
+  return "Corrective request (same original task; do not repeat the original customer request):\n" + correction
+    + "\n\nOnly these exact confirmed not-performed outcomes may be corrected. Use _workmate_repair_of set to the exact ref on the matching tool call. Do not replay unknown/partial work; unrelated success never resolves a failure. No new budget or permission is granted.\n"
+    + JSON.stringify(saved.failures.map(({ ref, tool, kind, code }) => ({ ref, tool, kind, code })));
+}
+interface RepairTurnHooks {
+  saved: LocalRepairJournal; taskId: string; fields: Record<string, unknown>;
+  persist(): Promise<void>; active(): Promise<void>;
+  request(suffix: string, body: unknown, key: string): Promise<{ status: number; body: any }>;
+}
+/** Separate from startup: original startup attempt/turn key are never changed. */
+export class LocalRepairTurnCoordinator {
+  constructor(private readonly hooks: RepairTurnHooks) {}
+  accept(receipt: any): any {
+    const s = this.hooks.saved, r = parseRepairPublic(receipt?.repair, s, this.hooks.taskId), startup = receipt?.startup;
+    if (r.state !== "preparing" || receipt.task_id !== this.hooks.taskId || receipt.state !== "running" || receipt.status !== "running"
+      || receipt.cancel_requested || receipt.repair_protocol !== localRepairProtocol
+      || startup?.contract_sha256 !== s.contractSha256 || !uuid.test(startup?.fencing_token ?? "")
+      || startup.fencing_token === s.sourceFencingToken || Date.parse(startup.deadline_at) !== s.deadlineAt
+      || Date.parse(receipt?.credential?.expires_at) !== s.deadlineAt || typeof receipt?.credential?.token !== "string"
+      || !uuid.test(receipt?.repair?.continuation_key ?? "") || repairContractSnapshot(receipt) !== s.contractSnapshot)
+      throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_INVALID");
+    s.checkpoint = r; s.admittedRevision = r.revision; s.rotatedFencingToken = startup.fencing_token;
+    s.continuationKey = receipt.repair.continuation_key;
+    return receipt;
+  }
+  binding(): LocalRepairContinuation {
+    const s = this.hooks.saved;
+    if (!s.checkpoint || !s.continuationKey) throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_INVALID");
+    return { protocol: localRepairProtocol, id: s.checkpoint.id, taskId: this.hooks.taskId, sourceThreadId: s.seal.threadId,
+      sourceTurnId: s.seal.turnId, ledgerSha256: s.seal.ledgerSha256, contractSha256: s.contractSha256 };
+  }
+  async start(receipt: any, factory: () => { runtime: LocalAgentRuntime; closeResources(): Promise<void> }) {
+    await this.hooks.active();
+    const s = this.hooks.saved;
+    if (s.launchConsumed || s.recovered || !s.rotatedFencingToken || s.deadlineAt <= Date.now())
+      throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
+    s.launchConsumed = true; await this.hooks.persist(); await this.hooks.active();
+    const owned = factory();
+    await owned.runtime.start({ token: receipt.credential.token, expiresAt: Date.parse(receipt.credential.expires_at) });
+    await this.hooks.active(); return owned;
+  }
+  async admitTurn() {
+    const s = this.hooks.saved;
+    await this.hooks.active();
+    if (!s.launchConsumed || s.turnConsumed || !s.admittedRevision || !s.checkpoint || !s.rotatedFencingToken)
+      throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
+    // Persist the consumed turn BEFORE the only request. Lost ACK never calls runtime.turn.
+    s.turnConsumed = true; await this.hooks.persist(); await this.hooks.active();
+    const result = await this.hooks.request("/repair-turn-admission", { protocol: localRepairProtocol, ...this.hooks.fields,
+      checkpoint_id: s.checkpoint.id, expected_revision: s.admittedRevision,
+      startup_fencing_token: s.rotatedFencingToken, contract_sha256: s.contractSha256 }, s.turnAdmitKey);
+    if (result.status !== 200 || result.body?.admitted !== true || result.body?.task_id !== this.hooks.taskId
+      || result.body?.startup_fencing_token !== s.rotatedFencingToken)
+      throw new LocalRepairError("LOCAL_REPAIR_TURN_UNCONFIRMED");
+    const repair = parseRepairPublic(result.body.repair, s, this.hooks.taskId);
+    if (repair.state !== "turn_admitted") throw new LocalRepairError("LOCAL_REPAIR_TURN_UNCONFIRMED");
+    s.checkpoint = repair; await this.hooks.persist(); await this.hooks.active();
+  }
+}
+export const newRepairKeys = () => ({ checkpointKey: randomUUID(), admitKey: randomUUID(), turnAdmitKey: randomUUID() });

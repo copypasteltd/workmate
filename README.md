@@ -1,3 +1,13 @@
+<!-- development-round-208 -->
+
+## 208 · 0.7.21 · 原任务持久等待与显式修正
+
+将原生回合状态与交付闸门分开；协商后的 schema3 检查点绑定 task／thread／turn／合同／ledger hash 和原授权。一旦主进程确认原生 completed 且全部待修项明确未执行，保留原 operation 与预算等待用户显式修正，不将 failed 先结算再开新工作。检查点、启动和 turn 准入均先持久登记一次身份；丢 ACK、未知启动、过期或撤权均不自动重做。界面新增原任务修正卡，显示原任务、精确 ref、原保留额内余额与截止，禁用另开预算／改权限／附件；只提交一次修正或结束。关闭／登出同步围栏待修操作。真实固定 Codex 原件仍受锁定 SHA 检查；未宣称真实内核、全部场景或设备验收。
+
+[208 source evidence and remaining scope / 源码证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-208/README.md)
+
+This is source delivery, not production migration, installer publication, visual sign-off or full acceptance. / 此为源码交付，不隐含生产迁移、安装包发布、画面签收或完整验收。
+
 <!-- development-round-207 -->
 
 ## 207 · 0.7.20 · 子任务程序归属与持久未解项核对

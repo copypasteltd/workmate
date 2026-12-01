@@ -1,3 +1,13 @@
+<!-- development-round-208 -->
+
+## 208 · 0.7.21 · Durable original-task waiting and explicit correction
+
+Separates authoritative native turn status from the delivery gate. Negotiated schema3 checkpoints bind task/thread/turn/contract/ledger hash and the original grant. A completed native turn with only known not-performed correctable obligations retains the original operation and budget while awaiting explicit correction, rather than settling failure and creating new work. Checkpoint, launch and turn admission each persist one identity before effects; lost acknowledgements, unknown starts, expiry and withdrawal never automatically replay. A dedicated card shows original task, exact refs, remaining original hold and deadline; no new budget, permission or attachment is accepted. Submit one correction or end the task. Shutdown/logout synchronously fence pending repair. Exact native SHA checks remain mandatory; real-kernel/full-scope/device qualification is not implied.
+
+[208 source evidence and remaining scope / 源码证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-208/README.md)
+
+This is source delivery, not production migration, installer publication, visual sign-off or full acceptance. / 此为源码交付，不隐含生产迁移、安装包发布、画面签收或完整验收。
+
 <!-- development-round-207 -->
 
 ## 207 · 0.7.20 · Child program identity and durable unresolved-outcome review

@@ -42,6 +42,7 @@ import {
   LocalStartupRecoveryPending,
   type LocalStartupJournal,
 } from "./local-startup.js";
+import { localRepairProtocol, localRepairCandidate, repairContractSnapshot, parseRepairPublic, assertRepairJournal, repairGrant, sameRepairGrant, repairPrompt, LocalRepairError, LocalRepairTurnCoordinator, newRepairKeys, type LocalRepairJournal } from "./local-repair-continuation.js";
 
 export interface LocalAgentScope {
   tenant: string;
@@ -64,9 +65,10 @@ interface Operation {
     trialId?: string;
   };
   geo?: { experimentId: string; request: Record<string, any> };
-  phase: "accepting" | "starting" | "native_running" | "settling" | "uncertain";
+  phase: "accepting" | "starting" | "native_running" | "settling" | "uncertain" | "repair_suspending" | "repair_pending" | "repair_starting";
   stopped?: boolean;
   startup?: LocalStartupJournal;
+  repair?: LocalRepairJournal;
   workflowRunId?: string;
   workflow?: {
     runId: string;
@@ -127,7 +129,8 @@ export interface LocalDispatchReceipt {
   taskId?: string;
 }
 export interface LocalAgentJournal {
-  schema: 1;
+  /** Schema 1 is read-only migration input; every subsequent write is schema 2. */
+  schema: 1 | 2;
   deviceId: string;
   sessions: LocalRecord[];
 }
@@ -198,6 +201,8 @@ export class LocalAgentController {
   private outcomeTail: Promise<void> = Promise.resolve();
   private busy = new Set<string>();
   private permissions = new Set<string>();
+  private admissions = new Set<string>();
+  private repairLeases = new Map<string, { abort: AbortController; timer: ReturnType<typeof setInterval>; run?: Promise<void>; stopped: boolean }>();
   private running = new Map<string, ActiveLocalOperation>();
   private teamRuns = new Map<string, { abort: AbortController; done: Promise<void> }>();
   private teamAdmissions = new Set<string>();
@@ -233,17 +238,21 @@ export class LocalAgentController {
     if (this.journal) return this.journal;
     this.loading ??= (async () => {
       const j = (await this.io.read()) ?? {
-        schema: 1 as const,
+        schema: 2 as const,
         deviceId: randomUUID(),
         sessions: [],
       };
       if (
-        j.schema !== 1 ||
+        ![1, 2].includes(j.schema) ||
         !uuid.test(j.deviceId) ||
         !Array.isArray(j.sessions)
       )
         throw new LocalAgentError("LOCAL_STATE_INVALID");
       const beforeRecovery = JSON.stringify(j);
+      const legacyJournal = j.schema === 1;
+      if (legacyJournal && j.sessions.some(r => r.operation?.repair || r.operation?.phase.startsWith("repair_")))
+        throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
+      j.schema = 2;
       // 205 -> 206 migration does not infer that missing historical calls succeeded.
       // New records carry both marker and ledger: deleting either fails closed.
       for (const r of j.sessions) {
@@ -256,6 +265,17 @@ export class LocalAgentController {
         } else if (r.nativeOutcomesVersion !== nativeOutcomeProtocol || !r.nativeOutcomes)
           throw new LocalAgentError("LOCAL_OUTCOME_STATE_INVALID");
         r.nativeOutcomes = restoreNativeOutcomeLedger(validateNativeOutcomeLedger(r.nativeOutcomes, owner));
+        if (r.operation?.repair) {
+          const op = r.operation;
+          assertRepairJournal(op.repair!, op.taskId!, owner, r.nativeOutcomes);
+          if (op.repair!.originalBudget !== op.budget) throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
+          op.repair!.recovered = true;
+          if (op.phase === "repair_pending") r.error = "LOCAL_REPAIR_OWNER_REVIEW_REQUIRED";
+          else if (op.phase === "repair_suspending" || op.phase === "repair_starting") {
+            op.report = { status: "unknown", output: "", thread_id: op.repair!.seal.threadId, turn_id: op.repair!.seal.turnId, error_code: "LOCAL_REPAIR_RECONCILIATION_REQUIRED" };
+            op.phase = "settling"; r.uncertain = true; r.error = "LOCAL_REPAIR_RECONCILIATION_REQUIRED";
+          }
+        }
       }
       // A saved running phase is evidence of an uncertain local action, not a
       // reason to start it again after an application/process crash.
@@ -479,7 +499,13 @@ export class LocalAgentController {
       nativeOutcomes: { protocol: 1, state: nativeOutcomeGate(this.outcomeLedger(r), r.operation?.taskId),
         pending: nativeOutcomePending(this.outcomeLedger(r)), coverage: this.outcomeLedger(r).coverage,
         storageFault: this.outcomeLedger(r).storageFault },
-      task: r.lastTask,
+      repairPending: r.operation?.repair?.checkpoint && r.operation.phase.startsWith("repair_") ? {
+        protocol: localRepairProtocol, id: r.operation.repair.checkpoint.id, task_id: r.operation.taskId,
+        state: r.operation.repair.checkpoint.state, phase: r.operation.phase, revision: r.operation.repair.checkpoint.revision,
+        deadline_at: r.operation.repair.checkpoint.deadline_at, remaining_budget_micros: r.operation.repair.checkpoint.remaining_budget_micros,
+        count: r.operation.repair.failures.length, failures: r.operation.repair.failures.map(({ ref, tool, kind, code }) => ({ ref, tool, kind, code })),
+      } : undefined,
+      task: r.lastTask ? { ...r.lastTask, repair: undefined } : undefined,
       messages: r.messages,
       events: r.events,
       solution: r.operation?.solution
@@ -504,7 +530,7 @@ export class LocalAgentController {
   /** Periodic renewal uses the local account epoch plus the server's complete
    * authenticated heartbeat checks. Unrelated remote identity reads must not
    * delay a still-live execution's lease. Native tool authorization is unchanged. */
-  private async renewDesktopLease(r: LocalRecord, taskURL: string, generation: number, signal: AbortSignal, confirmedLease?: string) {
+  private async renewDesktopLease(r: LocalRecord, taskURL: string, generation: number, signal: AbortSignal, confirmedLease?: string, repairPending = false) {
     const localOwner = async () => {
       const epoch = await this.io.localEpoch();
       if (this.closed || generation !== this.generation || epoch !== r.epoch)
@@ -524,7 +550,7 @@ export class LocalAgentController {
       try {
         const live = await this.api(r, taskURL + "/heartbeat", "POST", {}, undefined, bounded);
         await this.live(signal, localOwner);
-        if (signal.aborted || live.cancel_requested || live.state !== "running" || live.status !== "running")
+        if (signal.aborted || live.cancel_requested || (repairPending ? live.state !== "repair_pending" || live.status !== "needs_input" : live.state !== "running" || live.status !== "running"))
           throw new LocalAgentError("LOCAL_EXECUTION_CANCELLED");
         return live;
       } catch (error) {
@@ -806,6 +832,8 @@ export class LocalAgentController {
     if (!modes.has(mode)) throw new LocalAgentError("LOCAL_PERMISSION_INVALID");
     const r = await this.record(id),
       generation = this.generation;
+    if (this.admissions.has(id)) throw new LocalAgentError("LOCAL_STOP_BEFORE_PERMISSION_CHANGE");
+    if (r.operation?.repair) { await this.stopSingle(id); if (r.operation) throw new LocalAgentError("LOCAL_STOPPED_COMPANY_RECEIPT_PENDING"); }
     if (r.geo) throw new LocalAgentError("LOCAL_OBSERVATION_PERMISSION_FIXED");
     if (r.revoked) throw new LocalAgentError("LOCAL_PERMISSION_REVOKED");
     if (r.team || r.teamMember || this.teamRuns.has(id) || this.teamAdmissions.has(id) || this.busy.has(id) || this.permissions.has(id))
@@ -830,7 +858,11 @@ export class LocalAgentController {
     }
   }
   async send(id: string, prompt: string, budget: number) {
+    if (this.admissions.has(id)) throw new LocalAgentError("LOCAL_OPERATION_PENDING");
+    this.admissions.add(id);
+    try {
     const r = await this.record(id);
+    if (r.operation?.phase.startsWith("repair_")) throw new LocalAgentError("LOCAL_REPAIR_PENDING");
     if (r.handoff) throw new LocalAgentError("LOCAL_HANDOFF_APPROVED_INPUT_REQUIRED");
     if (r.team || r.teamMember) throw new LocalAgentError("LOCAL_TEAM_APPROVED_PLAN_REQUIRED");
     if (r.geo) throw new LocalAgentError("GEO_NEW_RUN_REQUIRED");
@@ -863,7 +895,8 @@ export class LocalAgentController {
     r.messages.push({ role: "user", text: prompt.trim() });
     r.error = undefined;
     await this.persist();
-    return this.execute(r);
+    return await this.execute(r);
+    } finally { this.admissions.delete(id); }
   }
   async attachmentContext(id:string){
     const r=await this.record(id);this.grant(r);
@@ -1269,6 +1302,128 @@ export class LocalAgentController {
     if (!this.busy.has(id)) await this.execute(r, beforeNative);
     return structuredClone(receipt);
   }
+  private repairFields(r: LocalRecord) {
+    return { device_id: this.journal!.deviceId, local_session_id: r.id, workspace_hash: r.workspaceHash,
+      runtime_version: this.io.runtime.version, runtime_sha256: this.io.runtime.sha256 };
+  }
+  private async prepareRepairCheckpoint(r: LocalRecord, op: Operation, fields: Record<string, unknown>, signal: AbortSignal) {
+    const generation = this.generation;
+    const s = op.repair!, taskURL = this.base(r) + "/" + op.taskId;
+    const active = async () => {
+      await this.live(signal, () => this.assertReceiptOwner(r, generation)); this.grant(r);
+      if (this.closed || signal.aborted || r.operation !== op || op.stopped || !sameRepairGrant(repairGrant(this.grant(r)), s.grant)
+        || s.deadlineAt <= Date.now() || hash(JSON.stringify(this.outcomeLedger(r))) !== s.seal.ledgerSha256)
+        throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+    };
+    await active();
+    const body = { protocol: localRepairProtocol, ...fields, startup_fencing_token: s.sourceFencingToken,
+      contract_sha256: s.contractSha256, thread_id: s.seal.threadId, turn_id: s.seal.turnId, native_status: "completed",
+      ledger_sha256: s.seal.ledgerSha256, grant: s.grant, failures: s.failures };
+    let receipt: any;
+    try { receipt = await this.api(r, taskURL + "/repair-checkpoint", "POST", body, s.checkpointKey, signal); }
+    catch (error) {
+      // Recover only this persisted checkpoint identity. No new task, keys or budget.
+      await active();
+      try {
+        const readback = await this.api(r, taskURL + "/repair", "GET", undefined, undefined, signal);
+        receipt = readback?.repair ?? readback;
+      } catch {
+        r.error = "LOCAL_REPAIR_CHECKPOINT_UNCONFIRMED"; await this.persist(); throw error;
+      }
+    }
+    await active();
+    const repair = parseRepairPublic(receipt?.repair ?? receipt, s, op.taskId!);
+    if (repair.state !== "waiting") throw new LocalRepairError("LOCAL_REPAIR_CHECKPOINT_UNCONFIRMED");
+    s.checkpoint = repair; op.phase = "repair_pending"; r.error = "LOCAL_REPAIR_PENDING";
+    // Never retain a full start receipt (scoped credentials/skills/tool output).
+    r.lastTask = { task_id: op.taskId, state: "repair_pending", status: "needs_input", lease_until: receipt?.lease_until ?? r.lastTask?.lease_until };
+    await this.persist();
+  }
+  private async repairAdmission(r: LocalRecord, op: Operation, fields: Record<string, unknown>, signal: AbortSignal) {
+    const s = op.repair!;
+    if (!s.checkpoint || s.checkpoint.state !== "waiting" || !s.admissionRequested || !s.correction || s.launchConsumed)
+      throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
+    try {
+      return await this.api(r, this.base(r) + "/" + op.taskId + "/repair-continuation", "POST", {
+        protocol: localRepairProtocol, ...fields, checkpoint_id: s.checkpoint.id, expected_revision: s.checkpoint.revision,
+        correction: s.correction, grant: s.grant,
+      }, s.admitKey, signal);
+    } catch (error) {
+      // A readback can establish ownership/state but cannot supply new authority.
+      // Even a committed permit never leads to a launch following a lost ACK.
+      try { await this.api(r, this.base(r) + "/" + op.taskId + "/repair", "GET", undefined, undefined, signal); } catch {}
+      throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_UNCONFIRMED");
+    }
+  }
+  private async stopRepairLease(id: string) {
+    const lease = this.repairLeases.get(id);
+    if (!lease) return;
+    lease.stopped = true; clearInterval(lease.timer); lease.abort.abort(); this.repairLeases.delete(id);
+    await lease.run;
+  }
+  private startRepairLease(r: LocalRecord, op: Operation, generation: number) {
+    if (this.repairLeases.has(r.id) || op.stopped || r.revoked || this.closed) return;
+    const lease = { abort: new AbortController(), timer: undefined as unknown as ReturnType<typeof setInterval>, run: undefined as Promise<void> | undefined, stopped: false };
+    lease.timer = setInterval(() => {
+      if (lease.run || lease.stopped) return;
+      lease.run = (async () => {
+        const s = op.repair!;
+        if (r.operation !== op || op.phase !== "repair_pending" || s.deadlineAt <= Date.now()
+          || !sameRepairGrant(repairGrant(this.grant(r)), s.grant)) throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        const live = await this.renewDesktopLease(r, this.base(r) + "/" + op.taskId, generation, lease.abort.signal, undefined, true);
+        if (!lease.stopped && r.operation === op && op.phase === "repair_pending") {
+          const repair = parseRepairPublic(live.repair, s, op.taskId!);
+          if (repair.state !== "waiting") throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+          s.checkpoint = repair; r.lastTask = { task_id: op.taskId, state: live.state, status: live.status, lease_until: live.lease_until };
+        }
+      })().catch(async error => {
+        if (lease.stopped) return;
+        lease.stopped = true; clearInterval(lease.timer); lease.abort.abort(); this.repairLeases.delete(r.id);
+        // The pending lease owns no runtime. Expiry/withdrawal can only terminate.
+        if (r.operation === op && op.phase === "repair_pending") {
+          op.stopped = true; r.error = error instanceof LocalRepairError || error instanceof LocalAgentError ? error.code : "LOCAL_REPAIR_LEASE_UNCONFIRMED";
+          try { await this.persist(); await this.stopSingle(r.id); } catch { r.error = "LOCAL_STOPPED_COMPANY_RECEIPT_PENDING"; await this.persist().catch(() => {}); }
+        }
+      }).finally(() => { lease.run = undefined; this.io.changed(); });
+    }, 10000);
+    lease.timer.unref?.(); this.repairLeases.set(r.id, lease);
+  }
+  /** Explicit same-task correction. Neither renderer budget nor an old ready checkpoint is authority. */
+  async correct(id: string, input: { checkpointId: string; expectedRevision: number; correction: string }) {
+    if (!uuid.test(id) || !input || Object.keys(input).some(key => !["checkpointId","expectedRevision","correction"].includes(key))
+      || !uuid.test(input.checkpointId) || !Number.isSafeInteger(input.expectedRevision) || input.expectedRevision < 1
+      || typeof input.correction !== "string" || !input.correction.trim() || input.correction.trim().length > 8000)
+      throw new LocalAgentError("LOCAL_REPAIR_INPUT_INVALID");
+    if (this.admissions.has(id)) throw new LocalAgentError("LOCAL_OPERATION_PENDING");
+    this.admissions.add(id);
+    try {
+      const r = await this.record(id), op = r.operation, generation = this.generation;
+      if (!op?.repair || op.phase !== "repair_pending" || this.busy.has(id) || this.permissions.has(id)
+        || op.stopped || r.uncertain || r.team || r.teamMember || r.geo || r.handoff || op.solution || op.geo || op.dispatchId || op.workflow || op.workflowRunId)
+        throw new LocalAgentError("LOCAL_REPAIR_NOT_AVAILABLE");
+      const s = op.repair, grant = this.grant(r);
+      if (!s.checkpoint || s.checkpoint.id !== input.checkpointId || s.checkpoint.revision !== input.expectedRevision
+        || s.checkpoint.state !== "waiting" || s.admissionRequested || s.launchConsumed || s.turnConsumed
+        || !sameRepairGrant(repairGrant(grant), s.grant) || s.deadlineAt <= Date.now()
+        || BigInt(s.checkpoint.remaining_budget_micros) <= 0n || hash(JSON.stringify(this.outcomeLedger(r))) !== s.seal.ledgerSha256)
+        throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+      await this.stopRepairLease(id);
+      await this.assertReceiptOwner(r, generation);
+      const live = await this.api(r, this.base(r) + "/" + op.taskId + "/heartbeat", "POST", {});
+      const repair = parseRepairPublic(live.repair, s, op.taskId!);
+      await this.assertReceiptOwner(r, generation);
+      if (r.operation !== op || op.stopped || repair.state !== "waiting" || live.cancel_requested || live.state !== "repair_pending"
+        || live.status !== "needs_input" || !Number.isFinite(Date.parse(live.lease_until)) || Date.parse(live.lease_until) <= Date.now()
+        || s.deadlineAt <= Date.now() || !sameRepairGrant(repairGrant(this.grant(r)), s.grant))
+        throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+      s.checkpoint = repair; s.correction = input.correction.trim(); s.admissionRequested = true; s.recovered = false;
+      op.phase = "repair_starting"; r.error = undefined;
+      r.messages.push({ role: "user", text: s.correction });
+      // Single-session mutex remains held through native turn; consumed request is durable before any await/network.
+      await this.persist();
+      return await this.execute(r);
+    } finally { this.admissions.delete(id); }
+  }
   private dispatchFinished(r: LocalRecord, op: Operation) {
     if (!op.dispatchId) return;
     const receipt = r.dispatches?.find((row) => row.id === op.dispatchId);
@@ -1316,6 +1471,7 @@ export class LocalAgentController {
     if (this.busy.has(r.id))
       throw new LocalAgentError("LOCAL_OPERATION_PENDING");
     const op = r.operation!;
+    const repairing = op.phase === "repair_starting";
     this.busy.add(r.id);
     this.io.changed();
     const generation = this.generation,
@@ -1535,7 +1691,16 @@ export class LocalAgentController {
           r, op, op.taskId!, taskURL, fields, abort.signal,
           assertOwner, authorize, stopHeartbeat, startHeartbeat,
         );
-        let started = await startup.admission(op.startKey);
+        const repairTurn = repairing ? new LocalRepairTurnCoordinator({ saved: op.repair!, taskId: op.taskId!, fields,
+          persist: () => this.persist(), active: async () => {
+            await this.live(abort.signal, assertOwner);
+            if (r.operation !== op || op.stopped || !sameRepairGrant(repairGrant(this.grant(r)), op.repair!.grant) || op.repair!.deadlineAt <= Date.now())
+              throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+          },
+          request: (suffix, body, key) => this.live(abort.signal, () => this.io.request(taskURL + suffix, { method: "POST", tenantId: r.tenant, body, idempotencyKey: key, signal: abort.signal })),
+        }) : undefined;
+        let started = repairTurn ? repairTurn.accept(await this.repairAdmission(r, op, fields, abort.signal)) : await startup.admission(op.startKey);
+        if (repairTurn) await this.persist();
         admitted = true;
         await assertOwner();
         if (
@@ -1553,6 +1718,7 @@ export class LocalAgentController {
           skills: undefined,
           prompt: undefined,
           company_tools: undefined,
+          repair: undefined,
         };
         // The company lease already runs while the customer-local process is
         // validating its binary, initializing and opening its native thread.
@@ -1568,7 +1734,7 @@ export class LocalAgentController {
           model: started.model,
           effort: started.effort,
         };
-        const native = await startup.start(started, started => {
+        const makeRuntime = (started: any) => {
         const browser =
           r.browserToolsVersion === 1
             ? this.createBrowser(r, active, op.taskId!, r.id, authorize)
@@ -1589,6 +1755,8 @@ export class LocalAgentController {
             stateRoot: this.io.stateRoot,
             grant: { ...this.grant(r) },
             skills: started.skills,
+            ...(started.repair_protocol === localRepairProtocol ? { repairProtocol: localRepairProtocol, contractSha256: started.startup.contract_sha256 } : {}),
+            ...(repairTurn ? { repairContinuation: repairTurn.binding() } : {}),
             ...(r.geo ? { observationProtocol: "codex-desktop-geo-v1" as const } : {}),
             ...(r.companyToolsVersion === 1
               ? { companyTools: started.company_tools ?? [] }
@@ -1753,7 +1921,8 @@ export class LocalAgentController {
             if (programs) active.programs.delete(programs);
           },
         };
-        });
+        };
+        const native = repairTurn ? { ...await repairTurn.start(started, () => makeRuntime(started)), receipt: started } : await startup.start(started, makeRuntime);
         runtime = native.runtime;
         started = native.receipt;
         await authorize();
@@ -1762,9 +1931,9 @@ export class LocalAgentController {
         op.phase = "native_running";
         await this.persist();
         nativeAccepted = true;
-        await startup.admitTurn();
+        if (repairTurn) await repairTurn.admitTurn(); else await startup.admitTurn();
         const result: LocalTurnResult = await runtime.turn(
-          started.role_instructions +
+          repairTurn ? repairPrompt(op.repair!.correction!, op.repair!) : started.role_instructions +
             "\n\nCustomer request:\n" +
             started.prompt,
           abort.signal,
@@ -1782,6 +1951,17 @@ export class LocalAgentController {
         };
         if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { op.report.status = "unknown"; op.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
         this.gateNativeReport(r, op.report, op.taskId!);
+        const candidate = !op.repair && localRepairCandidate({ protocol: started.repair_protocol, taskId: op.taskId!, sessionId: r.id,
+          contractSha256: op.startup!.contractSha256, owner: this.outcomeOwner(r), grant: this.grant(r), ledger: this.outcomeLedger(r), result,
+          standalone: !r.team && !r.teamMember && !r.geo && !r.handoff && !op.localHandoff && !op.solution && !op.geo && !op.dispatchId && !op.workflow && !op.workflowRunId,
+          stopped: !!op.stopped || abort.signal.aborted || !!r.uncertain });
+        if (candidate) {
+          op.repair = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, contractSha256: op.startup!.contractSha256,
+            sourceFencingToken: started.startup.fencing_token, contractSnapshot: repairContractSnapshot(started), deadlineAt: op.startup!.deadlineAt, originalBudget: op.budget };
+          op.phase = "repair_suspending"; await this.persist();
+          await this.prepareRepairCheckpoint(r, op, fields, abort.signal);
+          return this.view(r);
+        }
         op.phase = "settling";
         await this.persist();
       }
@@ -1789,18 +1969,18 @@ export class LocalAgentController {
       return this.view(r);
     } catch (error) {
       r.error =
-        error instanceof LocalAgentError || error instanceof LocalCodexError
+        error instanceof LocalAgentError || error instanceof LocalCodexError || error instanceof LocalRepairError
           ? error.code
           : error instanceof Error
             ? error.message
             : "LOCAL_EXECUTION_FAILED";
       if (!(error instanceof LocalStartupRecoveryPending && op.phase === "starting") && (
         op.phase === "native_running" ||
-        (admitted && op.phase === "starting")
+        (admitted && (op.phase === "starting" || op.phase === "repair_starting"))
       )) {
-        r.uncertain ||= nativeAccepted;
+        r.uncertain ||= nativeAccepted || repairing;
         op.report = {
-          status: nativeAccepted ? "unknown" : "failed",
+          status: nativeAccepted || repairing ? "unknown" : "failed",
           output: "",
           thread_id: "unknown",
           turn_id: "unknown",
@@ -1825,6 +2005,7 @@ export class LocalAgentController {
         ]);
         this.running.delete(r.id);
         this.busy.delete(r.id);
+        if (r.operation === op && op.phase === "repair_pending" && !op.stopped && !this.closed) this.startRepairLease(r, op, generation);
       } catch (error) {
         r.error = "LOCAL_PROCESS_SHUTDOWN_FAILED";
         r.uncertain = true;
@@ -2460,6 +2641,7 @@ export class LocalAgentController {
       active = this.running.get(id),
       op = r.operation;
     if (op) op.stopped = true;
+    await this.stopRepairLease(id);
     active?.abort.abort();
     // Interrupt immediately, independently of the company's network health.
     const localStop = (async () => {
@@ -2525,7 +2707,7 @@ export class LocalAgentController {
       cancelled &&
       r.operation === op &&
       op &&
-      ["accepting", "starting"].includes(op.phase)
+      ["accepting", "starting", "repair_pending", "repair_suspending", "repair_starting"].includes(op.phase)
     ) {
       r.lastTask = cancelled;
       if (["finished", "reconciling"].includes(cancelled.state)) {
@@ -2567,6 +2749,7 @@ export class LocalAgentController {
       return this.cancelTeam(r.id);
     }
     r.revoked = true;
+    if (r.operation?.repair) return this.stopSingle(id);
     const active = this.running.get(id);
     active?.abort.abort();
     await Promise.all([
@@ -2577,6 +2760,11 @@ export class LocalAgentController {
     return this.view(await this.withdrawalRecord(id));
   }
   async invalidate() {
+    // Fence an explicit correction synchronously, before any timer cleanup await.
+    for (const r of this.journal?.sessions ?? []) if (r.operation?.repair) { r.operation.stopped = true; r.revoked = true; }
+    const pending = [...this.repairLeases.keys()];
+    for (const id of pending) await this.stopRepairLease(id);
+    for (const r of this.journal?.sessions ?? []) if (r.operation?.repair && !this.running.has(r.id)) await this.stopSingle(r.id).catch(() => {});
     ++this.generation;
     for (const entry of this.teamRuns.values()) entry.abort.abort();
     const journal = await this.state();
@@ -2605,6 +2793,10 @@ export class LocalAgentController {
     await this.writeTail;
   }
   async close() {
+    // No pending correction may enter between shutdown and asynchronous cleanup.
+    for (const r of this.journal?.sessions ?? []) if (r.operation?.repair) r.operation.stopped = true;
+    for (const id of [...this.repairLeases.keys()]) await this.stopRepairLease(id);
+    for (const r of this.journal?.sessions ?? []) if (r.operation?.repair && !this.running.has(r.id)) await this.stopSingle(r.id).catch(() => {});
     this.closed = true;
     for (const entry of this.teamRuns.values()) entry.abort.abort();
     for (const item of this.running.values()) item.abort.abort();

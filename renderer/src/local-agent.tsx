@@ -4,6 +4,9 @@ import {TaskWorkbench} from "./task-workbench";
 import {NativeOutcomePanel} from "./native-outcome-panel";
 import {scopedNativeOutcomes,type NativeOutcomeMetadata} from "./native-outcome-view";
 import "./native-outcome-panel.css";
+import {LocalRepairCard} from "./local-repair-card.tsx";
+import {repairScopeMatches,scopedRepairPending,type LocalRepairMetadata} from "./local-repair-card.ts";
+import "./local-repair-card.css";
 import {NativeExecutionView} from "./native-execution";
 import {WorkRoleGuide} from "./work-role-guide";
 import type {LocalFileReference} from "../../src/local-file-types";
@@ -37,6 +40,7 @@ interface LocalSession {
   events: { kind: string; value: any }[];
   inputs: LocalPendingInput[]; programToolsVersion?: 1;
   nativeOutcomes?: NativeOutcomeMetadata;
+  repairPending?: LocalRepairMetadata;
 }
 const roleNames: Record<string, [string, string]> = {
   assistant: ["工作助理", "Work assistant"],
@@ -127,6 +131,7 @@ export function LocalAgentWorkspace() {
   const [actionErrors, setActionErrors] = useState<Record<string, string>>({});
   const workspaceKey = w.tenant + "/" + w.project, activeWorkspace = useRef(workspaceKey);
   activeWorkspace.current = workspaceKey;
+  const activeOwner=useRef(navigationScope);activeOwner.current=navigationScope;
   const createKey = workspaceKey + ":create", selectedKey = workspaceKey + ":" + selected;
   const creating = pendingActions.has(createKey), pending = creating || pendingActions.has(selectedKey);
   const error = workspaceError || actionErrors[createKey] || actionErrors[selectedKey] || sessions.find(s => s.id === selected)?.error;
@@ -139,7 +144,7 @@ export function LocalAgentWorkspace() {
       if (loading || !alive) return; loading = true;
       try {
         const data = await native("list", { tenant: w.tenant, project: w.project });
-        if (alive) { setNativeMetadataScope(navigationScope); setSessions(data.sessions); setRoles(data.roles); setSelected(id => {
+        if (alive && activeOwner.current===navigationScope) { setNativeMetadataScope(navigationScope); setSessions(data.sessions); setRoles(data.roles); setSelected(id => {
           const target=taskRequest.current;
           if(target){const found=data.sessions.find((s:LocalSession)=>s.task?.task_id===target);setMissingRequestedTask(!found);return found?.id??"";}
           const wanted = requested.current;
@@ -161,13 +166,16 @@ export function LocalAgentWorkspace() {
     const poll = setInterval(() => void load(), 5000);
     return () => { alive = false; off(); clearInterval(poll); if (timer) clearTimeout(timer); };
   }, [w.tenant, w.project, navigationScope]);
-  const session = sessions.find(s => s.id === selected);
+  // Synchronous owner fence: an old list reply can never flash a previous owner's repair card.
+  const session = navigationScope===nativeMetadataScope ? sessions.find(s => s.id === selected) : undefined;
+  const repairMetadata=session?scopedRepairPending(session.repairPending!==undefined?session.repairPending:(session.phase.startsWith("repair_")?{}:undefined),navigationScope,nativeMetadataScope,selected,session.id):undefined;
+  const repairBlocked=repairMetadata!==undefined;
   const [references,setReferences]=useState<LocalFileReference[]>([]),[attachmentBusy,setAttachmentBusy]=useState(false);
   const currentSession=useRef(selected);currentSession.current=selected;
   const attachmentGeneration=useRef(0);
-  useEffect(()=>{++attachmentGeneration.current;setReferences([]);setAttachmentBusy(false);setPrompt("");return()=>{++attachmentGeneration.current;};},[workspaceKey,selected]);
+  useEffect(()=>{++attachmentGeneration.current;setReferences([]);setAttachmentBusy(false);setPrompt("");return()=>{++attachmentGeneration.current;};},[workspaceKey,selected,navigationScope]);
   async function attachLocal(action:string,paths?:string[]){
-    if(!session||attachmentBusy||pending||session.busy||session.revoked||session.uncertain)return;
+    if(!session||repairBlocked||attachmentBusy||pending||session.busy||session.revoked||session.uncertain)return;
     const scope=workspaceKey,id=session.id,revision=attachmentGeneration.current;
     setAttachmentBusy(true);setError("");
     try{const items=await native(action,{id,...(paths?{paths}:{})});
@@ -245,7 +253,7 @@ export function LocalAgentWorkspace() {
   };
   const send = (form: FormData) => {
     const amount = Number(budget), micros = Math.round(amount * 1_000_000);
-    if (!session || !prompt.trim() || !Number.isFinite(amount) || micros < 10000 || micros > 10000000000) return;
+    if (!session || repairBlocked || !prompt.trim() || !Number.isFinite(amount) || micros < 10000 || micros > 10000000000) return;
     try {
       const text = session.role === "video-motion" ? videoGenerationBrief(prompt.trim(), form) : prompt.trim();
       const brief=text+(references.length?"\n\nCustomer-selected local file references (read only within the current granted permissions; references do not grant additional access):\n"+JSON.stringify(references.map(item=>({path:item.path,name:item.name}))) : "");
@@ -265,7 +273,7 @@ export function LocalAgentWorkspace() {
     }}/>
     <ErrorNotice error={installedMethod.error || pinnedMethod.error}/>
     {installedMethod.data?.solution && pinnedMethod.data && (!methodRole || !roles.includes(methodRole)) && <p role="status" className="notice">{t("此方法所選的角色尚未支援本機工作。請選擇方法內另一個已支援的專業角色，或到 Web 執行；預設雲端助手不會替代本機 Codex。", "This method's selected role is not available for local work. Choose another supported pinned specialist or run it on Web. The cloud default assistant does not replace local Codex.")}</p>}
-    {methodInstallation && installedMethod.data?.solution && <section className="local-agent-method" aria-label={t("已選方法", "Selected method")}><BookOpen size={20}/><div><strong>{installedMethod.data.name} · v{installedMethod.data.solution.version}</strong><p>{t("套用方法後，請選取相同角色的本機會話，核對目錄、權限與預算後再發送。", "Apply this method, select a local session with the same role, then review its folder, permissions and budget before sending.")}</p></div><button className="button secondary" disabled={!roles.includes(methodRole) || pending || (!!session && session.role !== methodRole)} onClick={()=>{
+    {methodInstallation && installedMethod.data?.solution && <section className="local-agent-method" aria-label={t("已選方法", "Selected method")}><BookOpen size={20}/><div><strong>{installedMethod.data.name} · v{installedMethod.data.solution.version}</strong><p>{t("套用方法後，請選取相同角色的本機會話，核對目錄、權限與預算後再發送。", "Apply this method, select a local session with the same role, then review its folder, permissions and budget before sending.")}</p></div><button className="button secondary" disabled={repairBlocked || !roles.includes(methodRole) || pending || (!!session && session.role !== methodRole)} onClick={()=>{
       setRole(methodRole);
       setPrompt(`Read the exact installed method using the company solution_read tool with installation_id ${methodInstallation}. Apply its pinned method only within this task's current local permissions, approved files and budget. Ask me for missing required target inputs or reporting accounts before proceeding; this instruction does not grant local access or external-write approval.\n\nMy request:\n`);
       setMethodQuery({});
@@ -295,25 +303,28 @@ export function LocalAgentWorkspace() {
         : t("未能完成操作。請檢查工作記錄、目前授權及費用狀態，再決定下一步。", "This action could not be completed. Review the activity log, current permission and billing status before continuing.")}</div>}
     <div className="local-agent-grid"><aside className="local-agent-sessions" tabIndex={0} aria-label={t("本機工作目錄與會話", "Local workspaces and sessions")}>
       <ProjectConfigurationSummary compact />
-      <label>{t("專業角色", "Specialist")}<select aria-label={t("本機角色", "Local specialist")} value={role} onChange={e => setRole(e.target.value)}>
+      <label>{t("專業角色", "Specialist")}<select aria-label={t("本機角色", "Local specialist")} disabled={repairBlocked} value={role} onChange={e => setRole(e.target.value)}>
         {roles.map(key => <option key={key} value={key}>{roleNames[key] ? t(...roleNames[key]) : key}</option>)}</select></label>
-      <button className="button primary" disabled={creating || !roles.includes(role)} onClick={() => void act("create", { tenant: w.tenant, project: w.project, role })}><Plus size={16}/>{t("選擇目錄開始", "Choose folder to start")}</button>
+      <button className="button primary" disabled={repairBlocked || creating || !roles.includes(role)} onClick={() => void act("create", { tenant: w.tenant, project: w.project, role })}><Plus size={16}/>{t("選擇目錄開始", "Choose folder to start")}</button>
       <p className="muted">{t("檔案與終端在此電腦處理；圖片、影片與專案工具使用公司服務。", "Files and terminal run on this computer; image, video and project tools use company services.")}</p>
       <nav aria-label={t("本機會話", "Local sessions")}>{sessions.map(s => <button key={s.id} title={s.workspace} aria-pressed={s.id === selected} className={s.id === selected ? "selected" : ""} onClick={() => {taskRequest.current="";setMissingRequestedTask(false);const q=new URLSearchParams(methodQuery);q.delete("native_task");q.delete("native_session");setMethodQuery(q,{replace:true});setSelected(s.id);setError("");}}>
         <FolderOpen size={16}/><span>{s.workspace.split(/[\\/]/).filter(Boolean).at(-1)}<small>{s.specialist ? s.specialist.name + " · v" + s.specialist.version : roleNames[s.role] ? t(...roleNames[s.role]) : s.role}{s.revoked ? t(" · 已撤權", " · Revoked") : ""}</small></span></button>)}</nav>
     </aside><section className="local-agent-conversation" aria-label={t("本機工作對話", "Local work conversation")}>
       {session ? <><div className="local-agent-toolbar"><div className="local-agent-folder"><FolderOpen size={17}/><span title={session.workspace}>{session.workspace}</span></div>
-        <div className="local-agent-permission"><ShieldCheck size={16}/><select aria-label={t("本機權限", "Local permission")} value={mode} onChange={e => setMode(e.target.value as Permission)} disabled={!!session.team || session.busy || session.revoked || pending}>
+        <div className="local-agent-permission"><ShieldCheck size={16}/><select aria-label={t("本機權限", "Local permission")} value={mode} onChange={e => setMode(e.target.value as Permission)} disabled={repairBlocked || !!session.team || session.busy || session.revoked || pending}>
           <option value="read-only">{t("唯讀", "Read only")}</option><option value="workspace-write">{t("目錄內讀寫", "Workspace write")}</option><option value="full-access">{t("完整本機權限", "Full local access")}</option></select>
-          <button className="button" disabled={!!session.team || pending || session.busy || session.revoked} onClick={() => void act("permission", { id: session.id, mode })}>{t("設定授權", "Set permission")}</button>
+          <button className="button" disabled={repairBlocked || !!session.team || pending || session.busy || session.revoked} onClick={() => void act("permission", { id: session.id, mode })}>{t("設定授權", "Set permission")}</button>
           <button className="icon-button" aria-label={t("撤銷本機權限", "Revoke local permission")} disabled={session.revoked} onClick={() => void native("revoke", { id: session.id }).then(() => refresh.current()).catch(e => setError(e.message))}><X size={17}/></button></div></div>
         <div className="local-agent-navigation"><nav className="local-agent-tabs" aria-label={t("本機工作檢視", "Local work views")}><button aria-label={t("對話", "Conversation")} aria-pressed={panel === "chat"} onClick={() => setPanel("chat")}>{t("對話", "Conversation")}{!!session.inputs?.length && <span className="local-agent-question-count" aria-hidden="true">{session.inputs.length}</span>}</button><button aria-pressed={panel === "results"} onClick={()=>setPanel("results")}><Files size={14}/>{t("成果與檔案","Results and files")}</button><button aria-pressed={panel === "folders"} disabled={!!session.team || !!session.handoff} onClick={() => setPanel("folders")}><FolderOpen size={14}/>{t("目錄工作", "Folder work")}</button><button aria-pressed={panel === "programs"} disabled={!!session.handoff} onClick={() => setPanel("programs")}><Terminal size={14}/>{t("本機程式", "Local programs")}</button></nav>
           <div className="local-agent-safety">{session.permission ? <>{t("已授權：", "Granted: ")}{t(...({ "read-only": ["唯讀", "Read only"], "workspace-write": ["目錄內讀寫", "Workspace write"], "full-access": ["完整本機權限", "Full local access"] } as Record<Permission, [string, string]>)[session.permission])}</> : t("尚未授權", "Not granted")}
             <span className="local-agent-service">{t("模型服務經公司伺服器", "Model service via company server")}</span></div></div>
         {(panel === "chat" || panel === "results") && <NativeOutcomePanel key={navigationScope+":"+selected} scopeKey={navigationScope+":"+selected} t={t} metadata={scopedNativeOutcomes(session.nativeOutcomes,navigationScope,nativeMetadataScope,selected,session.id)}/>}
+        {repairBlocked && <LocalRepairCard metadata={repairMetadata} scopeKey={navigationScope+":"+selected} sessionId={session.id} t={t} busy={session.busy} revoked={session.revoked} permission={!!session.permission} uncertain={session.uncertain} receiptPending={session.receiptPending} taskId={session.task?.task_id??""} pending={pending} needsReview={session.error==="LOCAL_REPAIR_RECONCILIATION_REQUIRED"}
+          onCorrect={async payload=>{const scope=navigationScope,id=session.id;if(!repairScopeMatches(activeOwner.current,scope,currentSession.current,id))throw Error("LOCAL_ACCOUNT_CHANGED");try{await native("correct",payload);}finally{if(repairScopeMatches(activeOwner.current,scope,currentSession.current,id))await refresh.current();}}}
+          onStop={async()=>{const scope=navigationScope,id=session.id;if(!repairScopeMatches(activeOwner.current,scope,currentSession.current,id))throw Error("LOCAL_ACCOUNT_CHANGED");try{await native("stop",{id});}finally{if(repairScopeMatches(activeOwner.current,scope,currentSession.current,id))await refresh.current();}}} onReview={()=>setPanel("results")}/>}
         <div className="local-agent-chat" hidden={panel !== "chat"}><div ref={messages} className="local-agent-messages" tabIndex={0} role="log" aria-label={t("本機工作記錄", "Local work history")} aria-live="polite">
           <ProjectConfigurationSummary taskId={session.task?.task_id} compact />{session.messages.length === 0 && <div className="local-agent-empty"><Terminal size={30}/><h2>{t("把想法變成檔案", "Turn an idea into files")}</h2><p>{t("先設定本機權限，再描述你想完成的工作。完整本機權限需要你在系統對話框中確認。", "Set local permission, then describe the work. Full local access requires your confirmation in a native dialog.")}</p></div>}
-          {session.messages.length===0&&<details className="local-role-guide"><summary>{t("角色交付與示例","Specialist deliverables and example")}</summary><WorkRoleGuide role={session.role} disabled={pending||session.busy||session.revoked} onExample={setPrompt} onExplore={()=>setError("")}/></details>}
+          {session.messages.length===0&&<details className="local-role-guide"><summary>{t("角色交付與示例","Specialist deliverables and example")}</summary><WorkRoleGuide role={session.role} disabled={repairBlocked||pending||session.busy||session.revoked} onExample={setPrompt} onExplore={()=>setError("")}/></details>}
           {session.messages.map((m, i) => <article key={i} className={`local-agent-message ${m.role}`}><small>{m.role === "user" ? t("你", "You") : "COPYPASTE"}{m.status ? " · " + m.status : ""}</small><p>{m.text || t("本次未返回文字。請檢查工作記錄。", "No text was returned. Review the activity log.")}</p></article>)}
           {session.busy && !finalMessageReady && <article className="local-agent-message assistant"><small>COPYPASTE · {startupRecovery ? t("正在重連", "Reconnecting") : session.inputs?.length ? t("等待你的回答", "Waiting for your answer") : t("執行中", "Working")}</small><p>{startupRecovery ? t("本機連線中斷，正在嘗試恢復。仍使用原工作與預算，最多恢復一次。", "The local connection was interrupted. Reconnecting with the original task and budget, at most once.") : stream || (session.inputs?.length ? t("回答以下問題後，工作便可繼續。", "Answer below to continue the work.") : t("正在處理本機工作…", "Working on your computer…"))}</p></article>}
           {session.busy && finalMessageReady && <p className="muted" role="status">{t("正在同步工作與費用記錄…", "Updating task and billing records…")}</p>}
@@ -356,14 +367,14 @@ export function LocalAgentWorkspace() {
            {session.task?.status === "succeeded" && <p role="status">{t("本機完成資訊已回報。請在上方請求中選擇「選擇交回檔案」，審閱檔案並繼續原工作。", "Local completion has been reported. Choose Files to return in the request above, review the files, then continue the original task.")}</p>}
          </section>}
         {session.team && <div className="local-agent-alert" role="status">{t("此會話按已批准的團隊分工執行。新增工作請回到團隊審閱；你可在此回答問題或停止整個團隊。", "This session follows its approved team assignment. Review new work in Teams; answer questions here or stop the whole team.")} <Link to="/app/teams">{t("返回本機團隊","Back to local teams")}</Link></div>}
-        {!session.team && !session.handoff && <form className="local-agent-composer" onDragOver={e=>{if(e.dataTransfer.types.includes("Files"))e.preventDefault();}} onDrop={e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();const paths=[...e.dataTransfer.files].map(file=>window.copyPasteBridge!.localFilePath(file)).filter(Boolean);void attachLocal("attachment.references",paths);}} onSubmit={e => { e.preventDefault(); send(new FormData(e.currentTarget)); }}><textarea aria-label={t("本機工作要求", "Local task")} placeholder={t("描述你想完成的工作…", "What would you like to get done?")} maxLength={30000} value={prompt} onChange={e => setPrompt(e.target.value)} onPaste={e=>{if([...e.clipboardData.items].some(item=>item.kind==="file"&&item.type.startsWith("image/"))){e.preventDefault();void attachLocal("attachment.paste-image");}}} disabled={session.revoked || session.uncertain || session.busy || pending||attachmentBusy}/>
-          {!!references.length&&<ul className="local-input-references" aria-label={t("本次本機附件","Local references for this turn")}>{references.map(file=><li key={file.path}><span title={file.path}>{file.name}</span><button type="button" disabled={pending||session.busy} aria-label={t("移除 ","Remove ")+file.name} onClick={()=>setReferences(old=>old.filter(item=>item.path!==file.path))}><X size={14}/></button></li>)}</ul>}
-          <div className="local-input-tools"><button type="button" className="button" disabled={pending||session.busy||session.revoked||session.uncertain||attachmentBusy||!session.permission} onClick={()=>void attachLocal("attachment.choose")}><Paperclip size={14}/>{t("本機附件","Local references")}</button><button type="button" className="button" disabled={pending||session.busy||session.revoked||session.uncertain||attachmentBusy||!session.permission||session.permission==="read-only"} onClick={()=>void attachLocal("attachment.paste-image")}><ClipboardPaste size={14}/>{t("貼上圖片","Paste image")}</button><small>{attachmentBusy?t("正在準備附件…","Preparing references…"):t("可拖入檔案；原檔留在本機。貼圖副本存於工作目錄。","Drop files; originals remain local. Pasted images save a copy in the workspace.")}</small></div>
-          {session.role === "video-motion" && <VideoBriefFields compact disabled={session.revoked || session.uncertain || session.busy || pending} />}
-          <div><label>{t("本次預算上限 HK$", "Turn budget HK$")}<input type="number" aria-label="Turn budget HK$" min="0.01" max="10000" step="0.01" value={budget} onChange={e => setBudget(e.target.value)}/></label>
+        {!session.team && !session.handoff && <form className="local-agent-composer" onDragOver={e=>{if(e.dataTransfer.types.includes("Files"))e.preventDefault();}} onDrop={e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();const paths=[...e.dataTransfer.files].map(file=>window.copyPasteBridge!.localFilePath(file)).filter(Boolean);void attachLocal("attachment.references",paths);}} onSubmit={e => { e.preventDefault(); send(new FormData(e.currentTarget)); }}><textarea aria-label={t("本機工作要求", "Local task")} placeholder={t("描述你想完成的工作…", "What would you like to get done?")} maxLength={30000} value={prompt} onChange={e => setPrompt(e.target.value)} onPaste={e=>{if([...e.clipboardData.items].some(item=>item.kind==="file"&&item.type.startsWith("image/"))){e.preventDefault();void attachLocal("attachment.paste-image");}}} disabled={repairBlocked || session.revoked || session.uncertain || session.busy || pending||attachmentBusy}/>
+          {!!references.length&&<ul className="local-input-references" aria-label={t("本次本機附件","Local references for this turn")}>{references.map(file=><li key={file.path}><span title={file.path}>{file.name}</span><button type="button" disabled={repairBlocked||pending||session.busy} aria-label={t("移除 ","Remove ")+file.name} onClick={()=>setReferences(old=>old.filter(item=>item.path!==file.path))}><X size={14}/></button></li>)}</ul>}
+          <div className="local-input-tools"><button type="button" className="button" disabled={repairBlocked||pending||session.busy||session.revoked||session.uncertain||attachmentBusy||!session.permission} onClick={()=>void attachLocal("attachment.choose")}><Paperclip size={14}/>{t("本機附件","Local references")}</button><button type="button" className="button" disabled={repairBlocked||pending||session.busy||session.revoked||session.uncertain||attachmentBusy||!session.permission||session.permission==="read-only"} onClick={()=>void attachLocal("attachment.paste-image")}><ClipboardPaste size={14}/>{t("貼上圖片","Paste image")}</button><small>{attachmentBusy?t("正在準備附件…","Preparing references…"):t("可拖入檔案；原檔留在本機。貼圖副本存於工作目錄。","Drop files; originals remain local. Pasted images save a copy in the workspace.")}</small></div>
+          {session.role === "video-motion" && <VideoBriefFields compact disabled={repairBlocked || session.revoked || session.uncertain || session.busy || pending} />}
+          <div><label>{t("本次預算上限 HK$", "Turn budget HK$")}<input type="number" disabled={repairBlocked} aria-label="Turn budget HK$" min="0.01" max="10000" step="0.01" value={budget} onChange={e => setBudget(e.target.value)}/></label>
             {session.busy ? <button type="button" className="button" onClick={() => void native("stop", { id: session.id }).then(() => refresh.current()).catch(e => setError(e.message))}><Square size={14}/>{t("停止", "Stop")}</button>
-              : session.retryable ? <><button type="button" className="button" disabled={pending} onClick={() => void act("retry", { id: session.id })}>{session.receiptPending ? t("同步已儲存的回執", "Sync saved receipts") : session.phase === "settling" ? t("同步執行結果", "Sync result") : t("重試連線", "Retry connection")}</button>{session.phase !== "settling" && <button type="button" className="button" disabled={pending} onClick={() => void act("stop", { id: session.id })}>{t("取消待處理工作", "Cancel pending work")}</button>}</>
-                : <button className="button primary" type="submit" disabled={pending || attachmentBusy||!session.permission || session.revoked || session.uncertain || !prompt.trim()}><ArrowUp size={18}/>{t("開始工作", "Start work")}</button>}</div></form>}
+              : session.retryable && !repairBlocked ? <><button type="button" className="button" disabled={pending} onClick={() => void act("retry", { id: session.id })}>{session.receiptPending ? t("同步已儲存的回執", "Sync saved receipts") : session.phase === "settling" ? t("同步執行結果", "Sync result") : t("重試連線", "Retry connection")}</button>{session.phase !== "settling" && <button type="button" className="button" disabled={pending} onClick={() => void act("stop", { id: session.id })}>{t("取消待處理工作", "Cancel pending work")}</button>}</>
+                : <button className="button primary" type="submit" disabled={repairBlocked || pending || attachmentBusy||!session.permission || session.revoked || session.uncertain || !prompt.trim()}><ArrowUp size={18}/>{t("開始工作", "Start work")}</button>}</div></form>}
         {session.task && <div className="local-agent-receipt"><span>{t("公司費用記錄", "Company billing record")} · {session.task.status}</span><span>{t("已結算", "Charged")} <Money value={session.task.charged_micros}/> · {t("已觀測", "Observed")} <Money value={session.task.accrued_micros}/></span></div>}
         </div>{panel === "results"&&<div className="local-agent-results"><TaskWorkbench taskId={session.task?.task_id} native={session.task?{changes:<NativeExecutionView sessionId={session.id} taskId={session.task.task_id} events={session.events} view="changes"/>,terminal:<NativeExecutionView sessionId={session.id} taskId={session.task.task_id} events={session.events} view="terminal"/>,browser:<NativeExecutionView sessionId={session.id} taskId={session.task.task_id} events={session.events} view="browser"/>}:undefined} review={session.task?<DeliveryQuality key={w.base+session.task.task_id} base={w.base} taskId={session.task.task_id} nativeRevision={async(selection,instructions,budget,requestId)=>{if(activeWorkspace.current!==workspaceKey)throw new Error("LOCAL_ACCOUNT_CHANGED");try{return await native("revision",{id:session.id,requestId,prompt:instructions,budget,selection});}finally{await refresh.current();}}}/>:null}/></div>}{panel === "folders" && <LocalFolderSchedules key={session.id} sessionId={session.id} writable={!session.revoked && ["workspace-write", "full-access"].includes(session.permission ?? "")} pendingQuestions={session.inputs?.length ?? 0} onAnswer={() => setPanel("chat")}/>}
         {panel === "programs" && <LocalPrograms key={session.id} sessionId={session.id} fullAccess={!session.revoked && session.permission === "full-access"}/>}

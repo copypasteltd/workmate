@@ -1,0 +1,24 @@
+/* The original-task receipt is the visual anchor; matches the read-only outcome panel. */
+.local-repair-card { margin:16px 20px; padding:16px; min-width:0; border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:12px; background:var(--surface); color:var(--ink); font-size:13px; line-height:1.6; }
+.local-repair-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.local-repair-heading h3 { margin:4px 0; font-size:17px; line-height:1.4; font-weight:600; }
+.local-repair-heading .eyebrow,.local-repair-context,.local-repair-card dt { color:var(--muted); }
+.local-repair-state { padding:4px 9px; border:1px solid currentColor; border-radius:7px; font-size:12px; }
+.local-repair-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:12px 0; }
+.local-repair-card dl > div { min-width:0; }
+.local-repair-card dd { margin:2px 0 0; overflow-wrap:anywhere; user-select:text; }
+.local-repair-card code { font:12px/1.7 "Cascadia Code",Consolas,monospace; white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+.local-repair-warning { border-left:3px solid var(--red); padding:8px 10px; background:var(--sidebar); overflow-wrap:anywhere; }
+.local-repair-failures { padding:0; list-style:none; display:grid; gap:8px; }
+.local-repair-failures li { padding:10px; border:1px solid var(--line); border-radius:7px; min-width:0; display:grid; gap:4px; }
+.local-repair-failures li > span { color:var(--muted); overflow-wrap:anywhere; }
+.local-repair-card summary { cursor:pointer; min-height:44px; padding:10px 0; box-sizing:border-box; }
+.local-repair-field { display:grid; gap:6px; margin-top:12px; }
+.local-repair-field textarea { width:100%; min-height:112px; box-sizing:border-box; resize:vertical; padding:12px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:16px; line-height:1.5; color:var(--ink); background:var(--surface); }
+.local-repair-field textarea:disabled { opacity:.65; }
+.local-repair-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:12px; }
+.local-repair-card .button { min-height:44px; padding:8px 12px; font:inherit; }
+.local-repair-card :is(button,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.local-repair-feedback { margin:8px 0 0; overflow-wrap:anywhere; }
+.local-repair-feedback:empty { margin:0; }
+@media (max-width:600px) { .local-repair-card { margin:12px; padding:12px; } .local-repair-card dl { grid-template-columns:minmax(0,1fr); } .local-repair-actions { flex-direction:column-reverse; align-items:stretch; } }
