@@ -1,3 +1,9 @@
+<!-- development-round-208 -->
+
+208：首次独立本机原任务／原保留额／原授权／原截止内的一次显式修正、持久检查点与独立turn准入，以及保留原33项音频断言的当前目录测试接线。463项限定检查及六端源码构建通过；不冒充画面签收或真实锁定内核E2E，总目标仍开放。
+
+[208 evidence / 证据](quality/development-round-208/README.md) · [Remaining / 未闭合范围](quality/development-round-208/remaining-work.json)
+
 <!-- development-round-207 -->
 
 207：工作流持久公平巡检与角色版本冻结、真实空识别字幕、音频语言协议一致、本机程序双身份和持久未解项核对。426项限定检查与六端构建通过；NATIVE03原任务修正接续、固定内核原件和完整需求收敛仍开放。

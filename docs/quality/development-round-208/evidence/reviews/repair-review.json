@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "reviewer": "r208-repair-review",
+  "phase": "final-static-readback-all-three-fixes",
+  "implementationFrozen": false,
+  "fullSpecFanoutExecuted": false,
+  "globalNative03Closed": false,
+  "scope": {
+    "sourceRoots": [
+      "workmate/backend",
+      "workmate/desktop"
+    ],
+    "exclusiveOutputs": [
+      "analysis/development-208/repair-review.md",
+      "analysis/development-208/repair-review.json"
+    ],
+    "sourceOrTestEdits": false,
+    "testsExecuted": false,
+    "buildsExecuted": false,
+    "apiOrServicesExecuted": false,
+    "virtualization": false,
+    "push": false
+  },
+  "findings": [
+    {
+      "id": "R208-R1",
+      "status": "fixed-static-readback",
+      "severity": "high",
+      "title": "Normal close invalidated completed seal through no-op revision increment",
+      "originalEvidence": [
+        {
+          "path": "workmate/desktop/src/local-codex.ts",
+          "lines": [
+            923,
+            946
+          ]
+        },
+        {
+          "path": "workmate/desktop/src/native-tool-outcomes.ts",
+          "lines": [
+            190,
+            195
+          ]
+        }
+      ],
+      "fixEvidence": {
+        "path": "workmate/desktop/src/local-codex.ts",
+        "lines": [
+          1070,
+          1081
+        ],
+        "fact": "Only real pending entries of this task trigger close seal; unknown remains fail closed"
+      },
+      "runtimeVerified": false
+    },
+    {
+      "id": "R208-R2",
+      "status": "fixed-static-readback",
+      "severity": "high",
+      "title": "JSONB key order made semantic failures ref hash mismatch",
+      "originalEvidence": [
+        {
+          "path": "workmate/desktop/src/local-repair-continuation.ts",
+          "lines": [
+            36,
+            57
+          ]
+        },
+        {
+          "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+          "lines": [
+            16,
+            28
+          ]
+        },
+        {
+          "path": "workmate/backend/src/desktop-repair-continuation.ts",
+          "lines": [
+            44,
+            48
+          ]
+        }
+      ],
+      "fixEvidence": {
+        "path": "workmate/desktop/src/local-repair-continuation.ts",
+        "lines": [
+          36,
+          50
+        ],
+        "fact": "Shared exact8field/refunique/fixed projection/refsort hash; parser78-99 uses it and rejects altered semantics"
+      },
+      "runtimeVerified": false
+    },
+    {
+      "id": "R208-R3",
+      "status": "fixed-static-readback",
+      "severity": "high",
+      "title": "Completed repair finalization cannot retry after committed first finish phase",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/desktop-executions.ts",
+          "lines": [
+            1204,
+            1225
+          ],
+          "fact": "turn_admitted initially passes completed gate; same transaction closes repair and commits stopping/client_report"
+        },
+        {
+          "path": "workmate/backend/src/desktop-repair-continuation.ts",
+          "lines": [
+            77,
+            80
+          ],
+          "fact": "closeDesktopRepair sets execution repair_state=closed"
+        },
+        {
+          "path": "workmate/backend/src/desktop-executions.ts",
+          "lines": [
+            1226,
+            1275
+          ],
+          "fact": "Actual close and settlement run after first transaction"
+        },
+        {
+          "path": "workmate/backend/src/desktop-executions.ts",
+          "lines": [
+            1206,
+            1212
+          ],
+          "fact": "Retry same completed report hash in stopping/closed fails DESKTOP_REPAIR_NOT_COMPLETED"
+        }
+      ],
+      "consequence": "Final receipt/settlement retry dead-end after interrupted cleanup; no unauthorized spend claim",
+      "recommendedFix": "For exact persisted client_report hash in stopping only, resume receipt-only close/settle without rechecking first acceptance gate; reject modified report or first completed on waiting/preparing/closed",
+      "notified": [
+        "lead",
+        "r208-backend-repair"
+      ],
+      "runtimeVerified": false,
+      "fixEvidence": {
+        "path": "workmate/backend/src/desktop-executions.ts",
+        "lines": [
+          1204,
+          1214
+        ],
+        "fact": "Different report hash rejected first; !d.client_report limits completed admission gate to first acceptance, preserving exact accepted report retry in stopping/closed"
+      }
+    }
+  ],
+  "staticChecks": [
+    {
+      "requirement": "same original task/reservation cumulative server costs, no new budget",
+      "verdict": "implemented-bounded-static",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:61-68",
+        "workmate/backend/src/desktop-repair-continuation.ts:146-170",
+        "workmate/backend/src/desktop-executions.ts:1233-1275"
+      ]
+    },
+    {
+      "requirement": "prepare credential fence committed before actual close and known idle",
+      "verdict": "implemented-bounded-static",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:98-144",
+        "workmate/backend/src/desktop-executions.ts:635-643"
+      ]
+    },
+    {
+      "requirement": "independent one-shot turn admission and immutable startup",
+      "verdict": "implemented-bounded-static",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:172-187",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:60-80",
+        "workmate/backend/migrations/133-desktop-startup-recovery.sql:99-122"
+      ]
+    },
+    {
+      "requirement": "strict native completed and schema3 same-task/thread/turn/contract/ledger/grant one-use",
+      "verdict": "implemented-bounded-static",
+      "evidence": [
+        "workmate/desktop/src/local-codex.ts:365-386",
+        "workmate/desktop/src/local-codex.ts:892-946",
+        "workmate/desktop/src/local-codex.ts:966-1007"
+      ]
+    },
+    {
+      "requirement": "lost ACK no implicit turn replay",
+      "verdict": "implemented-bounded-static-including-R3-finish-retry",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:1309-1354",
+        "workmate/desktop/src/local-repair-continuation.ts:145-170",
+        "workmate/backend/src/desktop-executions.ts:1204-1214"
+      ]
+    },
+    {
+      "requirement": "owner/family/path/permission/grant boundaries",
+      "verdict": "implemented-bounded-static-client-attestation-not-OS-proof",
+      "evidence": [
+        "workmate/backend/src/desktop-executions.ts:267-389",
+        "workmate/desktop/src/local-agent.ts:1391-1423"
+      ]
+    },
+    {
+      "requirement": "expiry/pending heartbeat/cancel/reaper",
+      "verdict": "implemented-bounded-static-not-race-tested",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:57-59",
+        "workmate/backend/src/desktop-executions.ts:1119-1190",
+        "workmate/backend/src/desktop-executions.ts:1459-1524"
+      ]
+    },
+    {
+      "requirement": "ordinary callID/repairRef unbranched chain unchanged",
+      "verdict": "implemented-bounded-static",
+      "evidence": [
+        "workmate/desktop/src/native-tool-outcomes.ts:123-189"
+      ]
+    }
+  ],
+  "notChecked": [
+    "Real PostgreSQL migration execution, trigger/RLS/capacity authority validation",
+    "End-to-end native paid completion and total original budget",
+    "Concurrent cancel/admit/permission/source expiry",
+    "Process restart and ACK-loss lifecycle runtime"
+  ],
+  "claimsDisallowed": [
+    "server independently verified OS proof",
+    "pending implementation file absent means missing feature",
+    "standalone-root phase closes global NATIVE03",
+    "runtime or integration tests passed"
+  ],
+  "openConfirmedFindings": 0,
+  "staticTestsInspected": {
+    "path": "workmate/desktop/tests/local-repair-continuation-208-v1.test.ts",
+    "lines": [
+      12,
+      214
+    ],
+    "executed": false,
+    "coverage": [
+      "synthetic company/native controller original task/budget/create1/finish1",
+      "native failed/interrupted/unknown and old protocol deny",
+      "unrelated results no extra repair allowance",
+      "cancel/permission/grant/expiry/concurrent send/correct/stop",
+      "passive restart and lost checkpoint/admission/turn ACK",
+      "JSONB key order and array row permutations; reject semantic mutations"
+    ],
+    "limits": "No real provider/SQL/original-reservation cost verification"
+  },
+  "backendImplementationFreezeReported": true,
+  "backendSourceFreezeReadback": {
+    "guards": [
+      "workmate/backend/src/desktop-executions.ts:505-525",
+      "workmate/backend/src/desktop-executions.ts:1344-1358"
+    ],
+    "schema": "workmate/backend/src/schema-compatibility.ts:1-34",
+    "genericCancel": [
+      "workmate/backend/migrations/168-desktop-repair-continuation.sql:146-180",
+      "workmate/backend/src/paid-task-inputs.ts:328-342"
+    ],
+    "tests": [
+      {
+        "path": "workmate/backend/tests/desktop-repair-continuation-208.test.ts",
+        "lines": [
+          104,
+          230
+        ],
+        "cases": 9
+      },
+      {
+        "path": "workmate/backend/tests/desktop-repair-schema-208.test.ts",
+        "lines": [
+          10,
+          24
+        ],
+        "cases": 1
+      }
+    ],
+    "r3Test": "workmate/backend/tests/desktop-repair-continuation-208.test.ts:199-215",
+    "executed": false
+  }
+}

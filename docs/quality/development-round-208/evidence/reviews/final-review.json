@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "reviewer": "r208-final-proof-review",
+  "mode": "independent-readonly-bounded-finalcheck",
+  "verdict": "no-new-confirmed-release-blocker-in-reviewed-scope",
+  "globalSecurityProof": false,
+  "globalNative03Closed": false,
+  "sourceRoot": "D:/dev/copypaste/企业agent/workmate",
+  "skill": "security-review",
+  "sourceEdits": false,
+  "testsExecuted": false,
+  "typechecksExecuted": false,
+  "buildsExecuted": false,
+  "apiOrServiceExecuted": false,
+  "sqlExecuted": false,
+  "virtualization": false,
+  "push": false,
+  "backgroundJobsStarted": [],
+  "reportedByLeadOnly": {
+    "focusedPassed": 148,
+    "layoutPassed": 14,
+    "mainTypecheckExitCode": 0,
+    "sqlNativeJob": "lead-owned; not independently collected",
+    "nativePgLatest": "lead reports 19 cases / 18 pass / 1 failure: waiting heartbeat app-role reading control-only provider view returns 42501; minimum transaction control-role fix in progress, not independently reviewed here"
+  },
+  "confirmedReleaseBlockers": [],
+  "existingFixed": [
+    "R208-R1",
+    "R208-R2",
+    "R208-R3"
+  ],
+  "observations": [
+    {
+      "id": "R208-FINAL-O1",
+      "severity": "low",
+      "classification": "terminal-receipt-contract-inconsistency-not-confirmed-blocker",
+      "title": "closed parser fixes revision to 4 although early cancellation produces closed at 2 or 3",
+      "facts": [
+        "Parser closed revision=4",
+        "Backend close and SQL guard require old revision+1",
+        "waiting@1 -> closed@2; preparing@2 -> closed@3; admitted@3 -> closed@4"
+      ],
+      "evidence": [
+        {
+          "path": "workmate/desktop/src/local-repair-continuation.ts",
+          "lines": [
+            79,
+            81
+          ]
+        },
+        {
+          "path": "workmate/backend/src/desktop-repair-continuation.ts",
+          "lines": [
+            77,
+            79
+          ]
+        },
+        {
+          "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+          "lines": [
+            70,
+            81
+          ]
+        },
+        {
+          "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+          "lines": [
+            173,
+            176
+          ]
+        }
+      ],
+      "blockerRefutation": [
+        "stopSingle consumes execution finished/reconciling without parseRepairPublic",
+        "waiting heartbeat/correct must reject every closed state",
+        "No current re-launch, success misreport, or cancel failure chain established"
+      ],
+      "callerEvidence": [
+        {
+          "path": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2704,
+            2729
+          ]
+        },
+        {
+          "path": "workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1371,
+            1387
+          ]
+        }
+      ],
+      "runtimeVerified": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "proof-schema3",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/desktop/src/local-codex.ts:367-388"
+      ]
+    },
+    {
+      "id": "close-pending-only-seal",
+      "verdict": "R1-fixed-static",
+      "evidence": [
+        "workmate/desktop/src/local-codex.ts:1073-1083"
+      ]
+    },
+    {
+      "id": "jsonb-canonical-refs-sorted",
+      "verdict": "R2-fixed-static",
+      "evidence": [
+        "workmate/desktop/src/local-repair-continuation.ts:36-50",
+        "workmate/desktop/src/local-repair-continuation.ts:78-99"
+      ]
+    },
+    {
+      "id": "finish-retry-and-no-early-completed",
+      "verdict": "R3-fixed-static",
+      "evidence": [
+        "workmate/backend/src/desktop-executions.ts:1204-1226"
+      ]
+    },
+    {
+      "id": "samekey-admitted-no-client-relaunch",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:153-169",
+        "workmate/desktop/src/local-repair-continuation.ts:126-170"
+      ]
+    },
+    {
+      "id": "new-task-consumed-inheritance",
+      "verdict": "not-inherited-across-taskIds-static",
+      "evidence": [
+        "workmate/desktop/src/local-codex.ts:213-222"
+      ]
+    },
+    {
+      "id": "checkpoint-lost-ack",
+      "verdict": "bound-readback-only-static",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:1309-1355"
+      ]
+    },
+    {
+      "id": "waiting-heartbeat-original-deadline-and-budget",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/backend/src/desktop-executions.ts:1119-1125",
+        "workmate/backend/src/desktop-repair-continuation.ts:57-68"
+      ]
+    },
+    {
+      "id": "sync-stop-before-await",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:2762-2779",
+        "workmate/desktop/src/local-agent.ts:2795-2809"
+      ]
+    },
+    {
+      "id": "rls-and-parameter-auth",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:90-96",
+        "workmate/backend/src/desktop-executions.ts:267-311",
+        "workmate/backend/src/access.ts:7-18",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:33-41"
+      ]
+    },
+    {
+      "id": "unknown-budget-actual-admission-cancel",
+      "verdict": "bounded-static-control-present",
+      "evidence": [
+        "workmate/backend/src/desktop-repair-continuation.ts:62-68",
+        "workmate/backend/migrations/168-desktop-repair-continuation.sql:105-180",
+        "workmate/backend/src/paid-task-inputs.ts:330-342"
+      ]
+    }
+  ],
+  "limitations": [
+    "No independent tests or runtime verification",
+    "No independent native SQL job collection",
+    "No comprehensive audit or global security proof",
+    "Working sources not content-digest-frozen in this report"
+  ]
+}

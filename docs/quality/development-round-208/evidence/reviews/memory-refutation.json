@@ -1,0 +1,180 @@
+{
+  "schema": "workmate.development-208.memory-refutation/v1",
+  "candidate": "M208-MEM-01",
+  "author": "r208-memory-refuter",
+  "verdict": "qualified",
+  "security_claim_verdict": "refuted",
+  "confirmed_subfinding": "Same actor, tenant, key and parsed body on P2 returns cached P1 creation response while actor is still tenant owner/admin; P2 memory is not created.",
+  "summary": "Namespace collision is statically established; claimed project-limited-member post-P1-revocation disclosure is unreachable under current projectAccess manage semantics. No real PostgreSQL regression executed under read-only/no-test constraint.",
+  "constraints": {
+    "source_read_only": true,
+    "tests_run": false,
+    "services_started": false,
+    "api_called": false,
+    "virtualization": false,
+    "browser_used": false,
+    "committed": false,
+    "only_written": [
+      "analysis/development-208/memory-refutation.md",
+      "analysis/development-208/memory-refutation.json"
+    ],
+    "full_coverage": false
+  },
+  "proof": {
+    "create_order": "requireUser -> schema parse -> db.tx(tenant) -> projectAccess(read) -> memoryWriteAccess -> replay(actor,memory.create:tenant,key,b) -> response",
+    "manage_invariant": "memory scope project requires manage; projectAccess grants manage only to current tenant owner/admin. Any non-owner/admin always throws on action=manage, including project member/editor.",
+    "case_split": [
+      "Still tenant owner/admin: has P1 and P2 project rights regardless of project_members changes, so returned P1 response is wrong-scope but not unauthorized P1 access.",
+      "Downgraded to member with P2 editor only: P2 read succeeds, P2 manage fails 403 before replay. P1 grant removal cannot create project-only manage.",
+      "Membership removed, user frozen, session revoked, or auth_version stale: requireUser/tenantAccess rejects before replay.",
+      "Different actor or tenant or input: actor/action partition or hash mismatch stops use; key alone cannot reveal another actor response.",
+      "Brand/conversation cannot rescue exact project claim: brand requires manage plus matching brand project; conversation includes ID bound to current URL project by ownConversation. Personal memory has project_id null and is same actor rather than P1 object."
+    ],
+    "cross_project_integrity": "Current owner/admin can trigger wrong P1 object response on P2 with exact K/body, and effect does not create P2 record. Treat as bounded idempotency correctness/REQ-006 scope bug, not confirmed security leak."
+  },
+  "maximum_data": {
+    "security_increment_under_claim": "none established; no reachable projectlimitedmember with manage",
+    "cached_data": "One original create snapshot: memories row fields plus original input content (max 8000 JS string code units) and name (max160), IDs/scope/private_owner/created_by/versions/state/timestamps; not later edits, unrelated rows, arbitrary history or another actor cache.",
+    "important_limit": "The returned content is the exact original body caller must resubmit for matching hash; not newly learned later P1 body."
+  },
+  "revocation_and_erasure": {
+    "membership_change": "membership patch rewrites project grants; no replay invalidation call observed in this read path. This does not bypass preceding current manage check.",
+    "delete": "DELETE memory calls eraseReplayContent(id) before nulling memory_versions and deleting visibility. Cached create contains id, so response is scrubbed and revoked_at set.",
+    "worker_erasure": "ErasureService.scrub universally calls eraseReplayContent(target_id) before memory-specific scrub; finishScopeErasure includes memories and target ID.",
+    "tombstone": "replay tests revoked_at first ->410 REQUEST_RESULT_REMOVED and never executes effect. Retention scrubs cache older than 7 days but leaves uniqueness.",
+    "json_guard": "No object-level project reauthorization of previous.response in replay; no response schema on this POST route. server onSend only HTML cache-transform guard; db.tx returns callback result. RLS on memories does not evaluate cached request_replays JSON."
+  },
+  "requirements": [
+    {
+      "id": "REQ-002",
+      "source": "workmate/main/docs/requirements/01-srs.md:124",
+      "verdict": "candidate security contradiction refuted; no whole-requirement acceptance"
+    },
+    {
+      "id": "REQ-006",
+      "source": "workmate/main/docs/requirements/01-srs.md:128",
+      "verdict": "qualified wrong-project creation response/scope integrity divergence; no demonstrated post-delete replay disclosure"
+    },
+    {
+      "id": "REQ-100",
+      "source": "workmate/main/docs/requirements/01-srs.md:222",
+      "verdict": "candidate revocation bypass refuted by current pre-replay manage checks; replay itself lacks original-object reauth but reachability absent"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "workmate/backend/src/persistent-work.ts",
+      "lines": "1556-1610",
+      "observation": "strict memoryInput has no project; scope project/brand requires manage; ownConversation validates project"
+    },
+    {
+      "path": "workmate/backend/src/persistent-work.ts",
+      "lines": "1627-1674",
+      "observation": "current checks before replay, tenant-only namespace, b digest, row+original content response"
+    },
+    {
+      "path": "workmate/backend/src/access.ts",
+      "lines": "7-78",
+      "observation": "tenant status/authVersion and tenant owner/admin global project override; manage always denied otherwise"
+    },
+    {
+      "path": "workmate/backend/src/access.ts",
+      "lines": "89-150",
+      "observation": "key constraints, actor/action/key lock/lookup, revoked410, input conflict409, raw cache return, erasure scrub"
+    },
+    {
+      "path": "workmate/backend/src/auth.ts",
+      "lines": "68-136",
+      "observation": "session/status/authVersion/audience/federation/CSRF validation before principal"
+    },
+    {
+      "path": "workmate/backend/src/federation-session.ts",
+      "lines": "3-12",
+      "observation": "non-federated session does not add project authority"
+    },
+    {
+      "path": "workmate/backend/src/membership.ts",
+      "lines": "105-130,188-251",
+      "observation": "only owner can change memberships and project grants; member maps to editor, no project manage role"
+    },
+    {
+      "path": "workmate/backend/src/persistent-work.ts",
+      "lines": "1730-1780",
+      "observation": "delete invalidates replay and erases content"
+    },
+    {
+      "path": "workmate/backend/src/erasure.ts",
+      "lines": "256-259,431-439",
+      "observation": "scrub invalidates target replay then memory content"
+    },
+    {
+      "path": "workmate/backend/src/scope-erasure-cleanup.ts",
+      "lines": "7-10,155-159",
+      "observation": "scope cleanup includes memory IDs and target IDs"
+    },
+    {
+      "path": "workmate/backend/src/retention.ts",
+      "lines": "139-147",
+      "observation": "7-day scrub retains uniqueness"
+    },
+    {
+      "path": "workmate/backend/src/server.ts",
+      "lines": "283-293",
+      "observation": "onSend is HTML header preservation, not JSON object guard"
+    },
+    {
+      "path": "workmate/backend/src/db.ts",
+      "lines": "24-60",
+      "observation": "transaction result is returned without JSON object-level authorization"
+    },
+    {
+      "path": "workmate/backend/migrations/001-foundation.sql",
+      "lines": "222-232",
+      "observation": "request_replays PK actor/action/key and no project JSON policy there"
+    },
+    {
+      "path": "workmate/backend/migrations/005-persistent-work.sql",
+      "lines": "42-62,73-93",
+      "observation": "memory shape, visibility/private/version RLS; cached response does not select parent"
+    },
+    {
+      "path": "workmate/backend/migrations/006-private-context-guards.sql",
+      "lines": "4-11",
+      "observation": "content deletion and conversation parent RLS"
+    },
+    {
+      "path": "workmate/backend/migrations/007-erasure-replay-tombstones.sql",
+      "lines": "1-3",
+      "observation": "revoked_at schema"
+    },
+    {
+      "path": "workmate/backend/src/lib.ts",
+      "lines": "21-26,53-60",
+      "observation": "name bound, SHA256, canonical sorted body hash"
+    }
+  ],
+  "minimal_fix": [
+    "Bind project in replay namespace (memory.create:tenant:project) or digest input {tenant,project,body:b}; personal/tenant scopes need deliberate scope semantics rather than blindly changing global semantics.",
+    "On all legacy hits validate cached response shape/tenant/scope/project/id then perform current original-object read authorization and active/not-erased checks; never trust responseJSON as authority. Refuse wrong-project same-key replay explicitly (409) rather than returning unrelated object.",
+    "Do not simply switch to new namespace or delete old entries: first consult matching legacy actor/memory.create:tenant/key including revoked tombstones, preserve410 and uniqueness, migrate/backfill only with unambiguous project proof. Old deleted responses {} cannot be project-inferred; retain conservative deny, never rerun create."
+  ],
+  "real_pg_regression": {
+    "status": "specified_not_run",
+    "harness": "Existing native-test-environment + buildApp/Fastify inject with real PostgreSQL cp_app/control roles, complete migrations and RLS; no mocks or owner-only negative proof.",
+    "cases": [
+      "O owner creates P1/P2; A tenant admin creates project memory M1 at P1 with fixed K and b. A repeats at P2 K,b: current code returns M1/P1 and database P2 count stays0. After repair choose/document scoped-new operation or409, never P1 response at P2.",
+      "O changes A via real membership PATCH to active member, project_ids=[P2]. Assert actual DB membership role member/P2 role editor/noP1. Fresh valid login if necessary. P1 GET404; P2 POST sameK,b scope project403 (before replay), database no P2 memory. This is the critical negative control.",
+      "Repeat with active owner/admin but remove only project_members P1; explicitly expect P1 access200 (global authority), so it cannot serve as revocation proof.",
+      "Same actor P1 sameK,b duplicate is same M1 and single version/audit; body change409; other actor must not hit A replay; other tenant not same action.",
+      "Delete M1 through route then check request_replays.response={} and revoked_at notnull; original/legacy K must return410 and never insert. Repeat after namespace migration and revoked legacy row whose JSON is {}.",
+      "Scope erasure worker and7-day replay retention retain revoked uniqueness/no recreation; member removal/freeze/session revoke deny before replay.",
+      "Original object read reauth/JSON shape guard regression: malformed legacy response and mismatched tenant/project/id fail closed; no updated P1 content in old replay."
+    ]
+  },
+  "limitations": [
+    "No actual PG run or API calls permitted; static reasoning only.",
+    "No new child agent permitted at depth1; this agent is the independent refuter delegated by lead.",
+    "Only candidate route and named policy/erasure callees inspected, not other requirements or full authorization matrix.",
+    "Five-minute target missed during evidence collection; report does not claim timely completion."
+  ]
+}

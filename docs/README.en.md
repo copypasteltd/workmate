@@ -1,3 +1,9 @@
+<!-- development-round-208 -->
+
+208: one explicit correction within the original first standalone native task, reservation, grant and deadline; immutable checkpoint/one-shot turn authority, current independent test layout with all33 original audio cases preserved.463 scoped checks and six-component source builds passed; no visual or locked native E2E acceptance. The complete objective remains open.
+
+[208 evidence / 证据](quality/development-round-208/README.md) · [Remaining / 未闭合范围](quality/development-round-208/remaining-work.json)
+
 <!-- development-round-207 -->
 
 207: durable fair workflow checking, frozen manual-run role versions, actual zero-cue subtitles, aligned audio wire language, exact native child program receipts and read-only durable outcome review.426 scoped checks and six-component source builds passed. Original-task correction continuation, locked native artifact provenance and full mandatory requirement convergence remain open.
