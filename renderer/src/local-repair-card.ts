@@ -25,7 +25,7 @@ export function localRepairView(value:unknown,now:number=Date.now()):RepairView{
  if(value===undefined)return {availability:"absent",checkpoint:null,expired:false};
  if(!record(value)||value.protocol!=="desktop-repair-continuation-v1"||!scalar(value.id,uuid)||!scalar(value.task_id,uuid)
   ||typeof value.state!=="string"||!["waiting","preparing","turn_admitted","closed"].includes(value.state)
-  ||!Number.isSafeInteger(value.revision)||value.revision!==({waiting:1,preparing:2,turn_admitted:3,closed:4} as Record<string,number>)[value.state]
+  ||!Number.isSafeInteger(value.revision)||(value.state==="closed"?Number(value.revision)<1||Number(value.revision)>4:value.revision!==({waiting:1,preparing:2,turn_admitted:3} as Record<string,number>)[value.state])
   ||!scalar(value.remaining_budget_micros,/^(0|[1-9]\d{0,10})$/)||Number(value.remaining_budget_micros)>10_000_000_000
   ||typeof value.phase!=="string"||!["repair_suspending","repair_pending","repair_starting"].includes(value.phase)
   ||!Array.isArray(value.failures)||!value.failures.length||value.failures.length>1024||!Number.isSafeInteger(value.count)||value.count!==value.failures.length||!Number.isSafeInteger(now)||now<0)return unknown;

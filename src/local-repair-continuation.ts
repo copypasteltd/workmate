@@ -75,10 +75,19 @@ export function repairContractSnapshot(receipt: any): string {
   return JSON.stringify([receipt.runtime, receipt.inference_path, receipt.model, receipt.effort, receipt.role_instructions,
     receipt.prompt, receipt.skills, receipt.company_tools ?? [], receipt.project_configuration ?? null, receipt.observation_protocol ?? null]);
 }
+/** Closed advances the prior server revision once; it is never continuation authority. */
+export function repairPublicStateRevision(state: unknown, revision: unknown): boolean {
+  if (!Number.isSafeInteger(revision)) return false;
+  if (state === "closed") return (revision as number) >= 1 && (revision as number) <= 4;
+  return state === "waiting" && revision === 1 || state === "preparing" && revision === 2 || state === "turn_admitted" && revision === 3;
+}
 export function parseRepairPublic(value: any, saved: LocalRepairJournal, taskId: string): LocalRepairPublic {
   if (!value || typeof value !== "object" || Array.isArray(value) || value.protocol !== localRepairProtocol || typeof value.id !== "string" || !uuid.test(value.id) || value.task_id !== taskId
-    || !["waiting", "preparing", "turn_admitted", "closed"].includes(value.state)
-    || value.revision !== ({ waiting: 1, preparing: 2, turn_admitted: 3, closed: 4 } as Record<string, number>)[value.state]
+    || !repairPublicStateRevision(value.state, value.revision)
+    || saved.checkpoint && (!repairPublicStateRevision(saved.checkpoint.state, saved.checkpoint.revision)
+      || value.revision < saved.checkpoint.revision
+      || saved.checkpoint.state === "closed" && (value.state !== "closed" || value.revision !== saved.checkpoint.revision)
+      || saved.checkpoint.state !== "closed" && value.state === "closed" && value.revision <= saved.checkpoint.revision)
     || value.thread_id !== saved.seal.threadId || value.turn_id !== saved.seal.turnId || value.ledger_sha256 !== saved.seal.ledgerSha256
     || !value.grant || !sameRepairGrant(value.grant, saved.grant) || !Array.isArray(value.failures)
     || value.failures.length !== saved.failures.length || value.failures.some((e: any) => !e || typeof e !== "object" || Array.isArray(e)
@@ -138,16 +147,20 @@ export class LocalRepairTurnCoordinator {
   }
   binding(): LocalRepairContinuation {
     const s = this.hooks.saved;
-    if (!s.checkpoint || !s.continuationKey) throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_INVALID");
+    if (!s.checkpoint || !s.continuationKey || !repairPublicStateRevision(s.checkpoint.state, s.checkpoint.revision)
+      || !["preparing", "turn_admitted"].includes(s.checkpoint.state)) throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_INVALID");
     return { protocol: localRepairProtocol, id: s.checkpoint.id, taskId: this.hooks.taskId, sourceThreadId: s.seal.threadId,
       sourceTurnId: s.seal.turnId, ledgerSha256: s.seal.ledgerSha256, contractSha256: s.contractSha256 };
   }
   async start(receipt: any, factory: () => { runtime: LocalAgentRuntime; closeResources(): Promise<void> }) {
     await this.hooks.active();
     const s = this.hooks.saved;
-    if (s.launchConsumed || s.recovered || !s.rotatedFencingToken || s.deadlineAt <= Date.now())
+    if (s.checkpoint?.state !== "preparing" || s.checkpoint.revision !== 2
+      || parseRepairPublic(receipt?.repair, s, this.hooks.taskId).state !== "preparing"
+      || s.launchConsumed || s.recovered || !s.rotatedFencingToken || s.deadlineAt <= Date.now())
       throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
     s.launchConsumed = true; await this.hooks.persist(); await this.hooks.active();
+    if (s.checkpoint?.state !== "preparing" || s.checkpoint.revision !== 2) throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
     const owned = factory();
     await owned.runtime.start({ token: receipt.credential.token, expiresAt: Date.parse(receipt.credential.expires_at) });
     await this.hooks.active(); return owned;
@@ -155,10 +168,12 @@ export class LocalRepairTurnCoordinator {
   async admitTurn() {
     const s = this.hooks.saved;
     await this.hooks.active();
-    if (!s.launchConsumed || s.turnConsumed || !s.admittedRevision || !s.checkpoint || !s.rotatedFencingToken)
+    if (!s.launchConsumed || s.turnConsumed || s.admittedRevision !== 2 || s.checkpoint?.state !== "preparing"
+      || s.checkpoint.revision !== 2 || !s.rotatedFencingToken)
       throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
     // Persist the consumed turn BEFORE the only request. Lost ACK never calls runtime.turn.
     s.turnConsumed = true; await this.hooks.persist(); await this.hooks.active();
+    if (s.checkpoint?.state !== "preparing" || s.checkpoint.revision !== 2) throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
     const result = await this.hooks.request("/repair-turn-admission", { protocol: localRepairProtocol, ...this.hooks.fields,
       checkpoint_id: s.checkpoint.id, expected_revision: s.admittedRevision,
       startup_fencing_token: s.rotatedFencingToken, contract_sha256: s.contractSha256 }, s.turnAdmitKey);

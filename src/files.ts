@@ -10,10 +10,12 @@ import {
   mkdir,
 } from "node:fs/promises";
 import { randomUUID, createHash } from "node:crypto";
+import { assertRootIdentity, captureRootIdentity, captureRootIdentitySync, type FileGrantRootIdentity } from "./file-grant-root.js";
 
 export interface Grant {
   id: string;
   root: string;
+  root_identity?: FileGrantRootIdentity;
   label: string;
   operations: FileCommand["operation"][];
   expires_at: string;
@@ -28,15 +30,19 @@ export interface FileCommand {
 }
 export interface Journal {
   grants: Grant[];
-  completed: Record<string, { digest: string; result: unknown }>;
+  completed: Record<string, { digest: string; result: unknown; outcome?: "unknown" }>;
 }
 const digest = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
-export const publicGrant = ({ root, ...g }: Grant) => g;
-export function newGrant(root: string, write = false): Grant {
+export const publicGrant = ({ root, root_identity, ...g }: Grant) => g;
+// Preserve synchronous issuance callers; loaded legacy grants are never repinned.
+export function newGrant(root: string, write = false, rootIdentity?: FileGrantRootIdentity): Grant {
+  const identity = rootIdentity ?? captureRootIdentitySync(root);
+  root = identity.canonical;
   return {
     id: randomUUID(),
     root,
+    root_identity: { ...identity },
     label: path.basename(root),
     operations: write
       ? ["file.list", "file.read", "file.write"]
@@ -97,6 +103,11 @@ export async function resolveInGrant(
 }
 export class LocalFiles {
   private pending = Promise.resolve();
+  // Never clear this instance-local fence on reselection/revokeAll: a failed
+  // journal write must not reveal an older success or permit the request again.
+  // Storage faults across process restart are NOT a durability/crash guarantee.
+  private uncertainWrites = new Map<string, string>();
+  private writesFaulted = false;
   constructor(
     private load: () => Promise<Journal>,
     private save: (j: Journal) => Promise<void>,
@@ -114,9 +125,14 @@ export class LocalFiles {
     }
   }
   async grants() {
-    return (await this.load()).grants
-      .filter((g) => Date.parse(g.expires_at) > Date.now())
-      .map(publicGrant);
+    const active = [];
+    for (const g of (await this.load()).grants) {
+      if (Date.parse(g.expires_at) <= Date.now() || !Number.isFinite(Date.parse(g.expires_at))) continue;
+      try { await assertRootIdentity(g.root, g.root_identity); } catch { continue; }
+      active.push(publicGrant(g));
+    }
+    // Legacy or changed roots require explicit reselection, never silent repinning.
+    return active;
   }
   async grant(root: string, write = false) {
     return this.serial(async () => {
@@ -124,7 +140,8 @@ export class LocalFiles {
       j.grants = j.grants.filter((g) => Date.parse(g.expires_at) > Date.now());
       if (j.grants.length >= 20)
         throw new Error("Revoke an existing folder first");
-      const g = newGrant(await realpath(root), write);
+      const identity = await captureRootIdentity(root);
+      const g = newGrant(identity.canonical, write, identity);
       j.grants.push(g);
       await this.save(j);
       return publicGrant(g);
@@ -162,19 +179,64 @@ export class LocalFiles {
         );
       if (!g || !g.operations.includes(command.operation))
         throw new Error("Folder permission expired, revoked or denied");
-      const d = digest(command),
-        previous = j.completed[command.request_id];
+      const d = digest(command);
+      const uncertainDigest = this.uncertainWrites.get(command.request_id);
+      if (uncertainDigest !== undefined)
+        throw new Error(uncertainDigest === d
+          ? "Folder write outcome unknown; inspect the folder before retrying"
+          : "Folder write outcome unknown; request identifier reused with different input");
+      await assertRootIdentity(g.root, g.root_identity);
+      const previous = j.completed[command.request_id];
       if (previous) {
         if (previous.digest !== d)
           throw new Error("Request identifier reused with different input");
+        if (previous.outcome === "unknown")
+          throw new Error("Folder write outcome unknown; inspect the folder before retrying");
         return previous.result;
       }
+      if (command.operation === "file.write" && this.writesFaulted)
+        throw new Error("Folder write outcome unknown; journal persistence fault blocks new writes");
+      const uncertainIds = new Set(this.uncertainWrites.keys());
+      for (const [id, entry] of Object.entries(j.completed))
+        if (entry.outcome === "unknown") uncertainIds.add(id);
+      if (command.operation === "file.write" && uncertainIds.size >= 2000)
+        throw new Error("Folder write uncertainty limit reached; inspect previous writes before continuing");
+      let writeMayHaveEffects = false;
+      const unknownWrite = async (message: string): Promise<never> => {
+        // Fence synchronously BEFORE awaiting storage, including when an older
+        // success is already durable and replacing it with unknown might fail.
+        this.uncertainWrites.set(command.request_id, d);
+        j.completed[command.request_id] = { digest: d, result: null, outcome: "unknown" };
+        const alreadyFaulted = this.writesFaulted;
+        this.writesFaulted = true;
+        try {
+          await this.save(j);
+          this.writesFaulted = alreadyFaulted;
+        } catch {
+          // No new writes after a failed uncertainty record. Reads/lists remain
+          // available; neither revokeAll nor new grants clears this fault latch.
+        }
+        throw new Error(message);
+      };
+      const checkRoot = async () => {
+        try { await assertRootIdentity(g.root, g.root_identity); } catch (error) {
+          if (writeMayHaveEffects) {
+            await unknownWrite("Folder changed; write outcome unknown; inspect the folder before retrying");
+          }
+          if (j.completed[command.request_id]) {
+            delete j.completed[command.request_id];
+            await this.save(j);
+          }
+          throw error;
+        }
+      };
+      let result: unknown;
+      try {
       const target = await resolveInGrant(
         g.root,
         command.path,
         command.operation === "file.write",
       );
-      let result: unknown;
       if (command.operation === "file.list") {
         const entries = await readdir(target, { withFileTypes: true });
         result = {
@@ -211,6 +273,7 @@ export class LocalFiles {
           throw new Error("Text output must be smaller than 2 MB");
         // Create only. Existing user files are never overwritten by a cloud command.
         const f = await open(target, "wx", 0o600);
+        writeMayHaveEffects = true;
         try {
           await f.writeFile(command.content);
           await f.sync();
@@ -223,16 +286,28 @@ export class LocalFiles {
           bytes: Buffer.byteLength(command.content),
         };
       } else throw new Error("Unsupported local operation");
+      } catch (error) {
+        await checkRoot();
+        throw error;
+      }
+      // Reject bytes/results if the selected directory changed during actual I/O.
+      await checkRoot();
       j.completed[command.request_id] = { digest: d, result };
       const ids = Object.keys(j.completed);
-      for (const id of ids.slice(0, Math.max(0, ids.length - 2000)))
+      const removable = ids.filter((id) => j.completed[id].outcome !== "unknown");
+      for (const id of removable.slice(0, Math.max(0, ids.length - 2000)))
         delete j.completed[id];
       // Bound retained read payloads as well as record count.
       for (const id of Object.keys(j.completed)) {
         if (Buffer.byteLength(JSON.stringify(j.completed)) <= 16_000_000) break;
-        delete j.completed[id];
+        if (j.completed[id].outcome !== "unknown") delete j.completed[id];
       }
-      await this.save(j);
+      try { await this.save(j); } catch (error) {
+        if (writeMayHaveEffects)
+          await unknownWrite("Folder write outcome unknown; journal persistence failed; inspect the folder before retrying");
+        throw error;
+      }
+      await checkRoot();
       return result;
     });
   }

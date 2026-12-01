@@ -1,3 +1,13 @@
+<!-- development-round-209 -->
+
+## 209 · 0.7.22 · Selected-root object identity and terminal receipt review
+
+Folder grants privately retain protocol1 canonical root and bigint device/inode identity. Fresh and cached operations verify the root object before execution and after I/O, rejecting completed junction or ordinary-directory replacement of the original canonical root. Public metadata omits root and identity. Synchronous new issuance remains compatible and captures actual identity; loaded legacy unpinned grants require explicit reselection. Late write uncertainty retains tombstones; persistence faults synchronously fence request IDs and new writes, without clearing unknown IDs on reselection or cache pruning. This is bounded to one instance, not a cross-process all-storage-failure or strong same-user TOCTOU guarantee. Closed receipts accept valid revisions1–4 for review only; nonterminal1/2/3 and all original task/budget/grant gates remain strict.
+
+[209 evidence and remaining scope / 證據與剩餘範圍](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-209/README.md)
+
+491 scoped checks passed; no production deployment, installer, actual209 screenshots, locked Codex or full acceptance is implied. / 491項限定檢查通過；不隱含生產部署、安裝包發布、本輪實圖、固定Codex或完整驗收。
+
 <!-- development-round-208 -->
 
 ## 208 · 0.7.21 · Durable original-task waiting and explicit correction

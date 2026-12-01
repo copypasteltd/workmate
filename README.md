@@ -1,3 +1,13 @@
+<!-- development-round-209 -->
+
+## 209 · 0.7.22 · 目錄根身分與終態回執核對
+
+檔案目錄授權私下保存 protocol1 canonical／bigint device／inode，fresh 和 cached 執行前及I/O後重新核對根本身，拒絕原canonical目錄被junction或另一普通目錄替換；public metadata不含root或identity。新同步授權保留兼容並真實捕捉身分，舊loaded無pin要求重選、不自動升級。晚期寫入未知保留墓碑；保存故障先同步封鎖同request並阻止新write，不因重選或清理快取釋放未知ID。這是同一實例有界修復，非跨進程全持久化故障保證或強同用戶TOCTOU完整防禦。closed回執接受合法revision1–4且僅供核對，非terminal仍嚴格1/2/3；舊closed同ID不能取得任何續接/新turn權。
+
+[209 evidence and remaining scope / 證據與剩餘範圍](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-209/README.md)
+
+491 scoped checks passed; no production deployment, installer, actual209 screenshots, locked Codex or full acceptance is implied. / 491項限定檢查通過；不隱含生產部署、安裝包發布、本輪實圖、固定Codex或完整驗收。
+
 <!-- development-round-208 -->
 
 ## 208 · 0.7.21 · 原任务持久等待与显式修正
