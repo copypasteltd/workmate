@@ -1,3 +1,13 @@
+<!-- development-round-207 -->
+
+## 207 · 0.5.14 · Fair workflow checking, pinned run roles and real empty subtitles
+
+A control-only durable check order uses coalesce(checked_at,created_at), stable tie breaks and pool-level SKIP LOCKED replacement. Waiting runs still receive the original authority/source/definition checks; no business timestamps or revisions are rewritten. Manual acceptance atomically freezes definition, workflow version and every Codex role digest including assistant. Incomplete legacy snapshots and missing historical roles fail explicitly, never falling back to current. Actual empty provider-timed recognition exports real zero-cue SRT/VTT without inventing times, changing charges or relaxing the delivery gate. Verification and production share a finite wire-language mapping; retained yue-HK locale and protocol-only evidence do not certify Cantonese recognition quality. Source requires schema167, not an automatic production migration.
+
+[207 evidence and remaining work / 证据与未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-207/README.md)
+
+No production deployment, installer publication or full acceptance is implied. / 不隐含生产部署、安装包发布或完整验收。
+
 <!-- development-round-206 -->
 
 ## 206 · 0.5.13 · Pre-paid audio delivery admission

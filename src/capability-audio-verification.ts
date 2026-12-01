@@ -8,6 +8,7 @@ import { gatewayFingerprint } from "./capability-bindings.js";
 import { capabilityBody, capabilityDocument, codexBinaryHash } from "./capability-verification.js";
 import { capabilityAudioPlan, capabilityAudioReference, type AudioProbeSpecification } from "./capability-audio-plan.js";
 import { validateProductionAudio } from "./audio-production-media.js";
+import { audioWireLanguage } from "./audio-wire-language.js";
 import { parseAudioTranscription } from "./audio-production-model.js";
 import { internalAIRequest, type AIRequestAuthority } from "./internal-ai-gateway.js";
 import { CodexRuntimeAdapter } from "./runtime.js";
@@ -200,7 +201,7 @@ export class CapabilityAudioVerification {
       if (units > Number(probe.quoted_units)) throw denied("AUDIO_VERIFICATION_REFERENCE_TOO_LONG");
       body = new FormData(); body.set("model", probe.model_alias);
       body.set("file", new Blob([new Uint8Array(reference.bytes)], { type: spec.mime_type }), reference.filename);
-      body.set("language", spec.locale === "en" ? "en" : spec.locale === "yue-HK" ? "yue" : "zh");
+      body.set("language", audioWireLanguage(spec.locale));
       body.set("response_format", spec.timestamps ? "verbose_json" : "json");
       if (spec.timestamps) body.set("timestamp_granularities[]", "segment");
     }

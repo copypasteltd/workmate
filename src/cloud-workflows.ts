@@ -21,6 +21,7 @@ import { saveAsset } from "./storage.js";
 import { bindWorkflowInputs, captureWorkflowOutput, pendingWorkflowFailure, reviewableWorkflowFailure, workflowFailureReceipt } from "./workflow-handoffs.js";
 import { workflowInputValues,bindWorkflowContract,assertWorkflowContract,workflowTaskBinding,workflowContractPrompt,collectWorkflowOutputs } from "./workflow-contracts.js";
 import { assertWorkflowReadAccess } from "./workflow-read-access.js";
+import { claimWorkflowAdvanceCandidates } from "./workflow-advance-cursor.js";
 
 // These roles have actual company-tool implementations. Engineering, browser,
 // and recursive workflow execution do not become available by catalog label.
@@ -878,11 +879,7 @@ export async function advanceCloudWorkflows(
   catalog: Catalog,
   storage: Storage,
 ) {
-  const candidates = (
-    await db.control.query(
-      "SELECT id,tenant_id,created_by FROM workflow_runs WHERE state='running' AND execution_location='cloud' AND private_owner IS NOT NULL ORDER BY created_at LIMIT 20",
-    )
-  ).rows;
+  const candidates = await claimWorkflowAdvanceCandidates(db, true);
   const service = new CloudWorkflows(db, catalog, storage);
   for (const candidate of candidates)
     await db

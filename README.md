@@ -1,3 +1,13 @@
+<!-- development-round-207 -->
+
+## 207 · 0.5.14 · 工作流公平推进、冻结与真实字幕
+
+工作流按独立控制元数据持久轮转巡检，使用 coalesce(checked_at,created_at) 排序与全池 SKIP LOCKED 补位；等待中的任务仍重验撤权、来源和定义，不改业务创建时间或版本。手动 run 接受时原子冻结 definition、workflow version 和全部 Codex role hash（含 assistant），缺失旧快照或未安装旧角色明确失败，不切换 current。真实 provider-timed 空识别输出零条 SRT/VTT，不伪造时间、不改变费用或三件套门；验证与生产共用有限语言映射，原 yue-HK 语义保留，协议通过不等于粤语质量认证。源码要求 schema167（独立巡检表仅 cp_control 可读写），未自动迁移生产。
+
+[207 evidence and remaining work / 证据与未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-207/README.md)
+
+No production deployment, installer publication or full acceptance is implied. / 不隐含生产部署、安装包发布或完整验收。
+
 <!-- development-round-206 -->
 
 ## 206 · 0.5.13 · 音频付费前交付准入

@@ -11,11 +11,13 @@ import { assertDesktopVideoOrigin } from "./desktop-video-origin.js";
 import { Storage, saveAsset } from "./storage.js";
 import { canonical, hash, Problem } from "./lib.js";
 import { internalAIRequest, AIRequestFailure, finishInternalAIRequest, type AIRequestInfo, type AIRequestPermit } from "./internal-ai-gateway.js";
-import { audioProductionRequest, audioProductionToolRequest, parseAudioTranscription, audioSubtitles, subtitleEdit, validateAudioCues, type AudioProductionRequest } from "./audio-production-model.js";
+import { audioProductionRequest, audioProductionToolRequest, parseAudioTranscription, subtitleEdit, validateAudioCues, type AudioProductionRequest } from "./audio-production-model.js";
 import { parseToolArguments, ToolInputFailure } from "./runtime-tool-feedback.js";
 import { validateProductionAudio } from "./audio-production-media.js";
+import { audioWireLanguage } from "./audio-wire-language.js";
 import { AudioAuthorizations } from "./audio-authorizations.js";
 import { audioAccountingFact } from "./audio-accounting.js";
+import { audioSubtitleArtifacts } from "./audio-subtitle-artifacts.js";
 
 const unavailable = (code = "AUDIO_OPERATION_UNAVAILABLE") => new Problem(409, code, "The audio operation is unavailable under its current authority");
 type Authorize = (tx: Tx) => Promise<unknown>;
@@ -211,7 +213,7 @@ export class AudioProduction {
         if (bytes.length !== Number(prepared.source.bytes) || hash(bytes) !== job.source_sha256) throw unavailable("AUDIO_SOURCE_INTEGRITY_FAILED");
         body = new FormData();
         body.set("model", job.model_alias); body.set("file", new Blob([new Uint8Array(bytes)], { type: prepared.source.mime_type }), prepared.source.mime_type === "audio/wav" ? "source.wav" : "source.mp3");
-        body.set("language", spec.locale === "en" ? "en" : "zh");
+        body.set("language", audioWireLanguage(spec.locale));
         body.set("response_format", spec.timestamps ? "verbose_json" : "json");
         if (spec.timestamps) body.set("timestamp_granularities[]", "segment");
       }
@@ -302,9 +304,10 @@ export class AudioProduction {
   }
   private async subtitleArtifacts(tx: Tx, job: any, revision: number, doc: any, actor: string, reason: string) {
     await this.artifact(tx, job, revision, "transcript", Buffer.from(JSON.stringify({ ...doc, audio_job_id: job.id, revision }, null, 2) + "\n"), "application/json", "json", actor, reason);
-    if (doc.cues.length) {
-      await this.artifact(tx, job, revision, "srt", Buffer.from(audioSubtitles(doc.cues, false)), "application/x-subrip", "srt", actor, reason);
-      await this.artifact(tx, job, revision, "vtt", Buffer.from(audioSubtitles(doc.cues, true)), "text/vtt", "vtt", actor, reason);
+    const subtitles = audioSubtitleArtifacts(doc);
+    if (subtitles) {
+      await this.artifact(tx, job, revision, "srt", Buffer.from(subtitles.srt), "application/x-subrip", "srt", actor, reason);
+      await this.artifact(tx, job, revision, "vtt", Buffer.from(subtitles.vtt), "text/vtt", "vtt", actor, reason);
     }
   }
 

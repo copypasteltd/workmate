@@ -20,7 +20,9 @@ import { analyticsEvidence } from "./analytics.js";
 import { enqueueTask } from "./task-service.js";
 import { cancelWorkflowRun } from "./workflow-control.js";
 import { advanceCloudWorkflows } from "./cloud-workflows.js";
+import { claimWorkflowAdvanceCandidates } from "./workflow-advance-cursor.js";
 import { advanceAgentGroups } from "./agent-groups.js";
+import { freezeWorkflowRoleSnapshot, resolveWorkflowRoleSnapshot } from "./workflow-role-snapshot.js";
 
 const params = z.object({ tenant: uuid, project: uuid });
 const color = z.string().regex(/^#[a-f\d]{6}$/i);
@@ -466,7 +468,7 @@ export function registerBusiness(
           async () => {
             const w = (
               await tx.query(
-                "SELECT * FROM workflows WHERE id=$1 AND project_id=$2 AND state='published' AND execution_location='cloud'",
+                "SELECT * FROM workflows WHERE id=$1 AND project_id=$2 AND state='published' AND content_state='active' AND execution_location='cloud' FOR UPDATE",
                 [id, project],
               )
             ).rows[0];
@@ -476,16 +478,20 @@ export function registerBusiness(
                 "WORKFLOW_NOT_PUBLISHED",
                 "Publish the workflow before running it",
               );
+            const definition = workflow.parse(w.definition),
+              roleHashes = await freezeWorkflowRoleSnapshot(tx, db.config, catalog, definition);
             return (
               await tx.query(
-                "INSERT INTO workflow_runs(tenant_id,project_id,workflow_id,created_by,actor_auth_version,definition) VALUES($1,$2,$3,$4,$5,$6) RETURNING *",
+                "INSERT INTO workflow_runs(tenant_id,project_id,workflow_id,created_by,actor_auth_version,definition,workflow_version,role_hashes) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *",
                 [
                   tenant,
                   project,
                   id,
                   req.principal.id,
                   req.principal.authVersion,
-                  w.definition,
+                  JSON.stringify(definition),
+                  w.version,
+                  JSON.stringify(roleHashes),
                 ],
               )
             ).rows[0];
@@ -909,11 +915,7 @@ export async function advanceWorkflows(
 ) {
   await advanceCloudWorkflows(db, catalog, storage);
   await advanceAgentGroups(db, catalog);
-  const candidates = (
-    await db.control.query(
-      "SELECT id,tenant_id FROM workflow_runs WHERE state='running' AND execution_location='cloud' AND private_owner IS NULL ORDER BY created_at LIMIT 20",
-    )
-  ).rows;
+  const candidates = await claimWorkflowAdvanceCandidates(db, false);
   for (const run of candidates)
     await db
       .tx(async (tx) => {
@@ -1047,18 +1049,22 @@ export async function advanceWorkflows(
           );
           return;
         }
-        await catalog.ensureEnabled(tx, s.role_key, r.role_hashes[s.role_key]);
-        const role = catalog.role(s.role_key, r.role_hashes[s.role_key]);
-        if (
-          r.role_hashes[s.role_key] &&
-          r.role_hashes[s.role_key] !== catalog.digest(role)
-        ) {
+        let frozen: ReturnType<typeof resolveWorkflowRoleSnapshot>;
+        try {
+          frozen = resolveWorkflowRoleSnapshot(catalog, r.role_hashes, s.role_key);
+        } catch (error) {
+          if (!(error instanceof Problem) ||
+              !["WORKFLOW_ROLE_SNAPSHOT_MISSING", "ROLE_VERSION_CHANGED"].includes(error.code))
+            throw error;
           await tx.query(
-            "UPDATE workflow_runs SET state='failed',error_code='ROLE_VERSION_CHANGED' WHERE id=$1",
-            [r.id],
+            "UPDATE workflow_runs SET state='failed',error_code=$2 WHERE id=$1",
+            [r.id, error.code],
           );
           return;
         }
+        const { role, digest: roleHash } = frozen;
+        await catalog.boundSkills(role);
+        await catalog.ensureEnabled(tx, s.role_key, roleHash);
         if (!(await catalog.availableFor(tx, db.config, role)).available) {
           await tx.query(
             "UPDATE workflow_runs SET state='failed',error_code='AI_SETUP_REQUIRED' WHERE id=$1",
@@ -1080,7 +1086,7 @@ export async function advanceWorkflows(
             budget_micros: s.budget_micros,
           },
           `workflow:${r.id}:${cursor}`,
-          { role_hash: r.role_hashes[s.role_key] },
+          { role_hash: roleHash },
         );
         await tx.query("UPDATE workflow_runs SET active_task=$2 WHERE id=$1", [
           r.id,
