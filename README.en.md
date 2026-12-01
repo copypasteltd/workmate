@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.7.23 · Write-ahead intents, cooperative locks and step approval
+
+New file writes persist and read back metadata-only prepared intent before create-only I/O. Results are staged while prepared; after root validation the final succeeded commit establishes the receipt. Lost commit ACKs require exact readback proof, never repeated file effects. Sign-out retains unknown intents and minimal legacy-success tombstones. Every lock acquire/stale reclamation/release shares one short-lived metadata guard, preventing double reclamation; retry admission uses a monotonic five-second budget. An abandoned guard fails closed pending manually verified recovery. All main/native-host peers must upgrade. This does not claim mixed-old-peer compatibility, power-loss durability or protection against malicious same-user rollback. Renderer approvals submit only the observed shared-workflow step.
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- development-round-209 -->
 
 ## 209 · 0.7.22 · Selected-root object identity and terminal receipt review

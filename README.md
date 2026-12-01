@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.7.23 · 写前意图、协作锁与步骤审批
+
+所有新文件写入先保存 metadata-only prepared 意图并读回证明，再打开 create-only 文件；成功结果先保存于 prepared 阶段，经原根复核后才提交 succeeded，最终提交 ACK 丢失只能读取精确已提交证明，不重复文件效果。注销保留未知意图及旧成功写入的最小墓碑。跨进程锁的 acquire／stale回收／release 都经同一短期 guard 串行，避免双回收删新锁，使用单调5秒等待预算；guard自身崩溃故障安全拒绝，需人工确认恢复。必须全部 main/native-host 升级；不冒混跑旧进程、掉电耐久或恶意同用户回滚。renderer 只提交观察到的当前共享审批步骤，过期或无绑定要求刷新。
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- development-round-209 -->
 
 ## 209 · 0.7.22 · 目錄根身分與終態回執核對

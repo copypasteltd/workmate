@@ -1,0 +1,26 @@
+{
+  "protocol": 1,
+  "from": "file-grant-root-209-v1.test.ts",
+  "to": "file-grant-root-210-v1.test.ts",
+  "originalSha256": "73cc76a0cafeac720716f1305f948ec3a7bfc7bbe385c1273ad312598eb30f40",
+  "expandedCaseCount": 14,
+  "onlyChanges": "fixture isolation path and save hooks aligned to completed success; every test body/assertion is retained verbatim",
+  "patches": [
+    {
+      "old": "../../.data/file-grant-root209/",
+      "new": "../../.data/file-grant-root210/"
+    },
+    {
+      "old": "    const hook = afterSave; afterSave = undefined;\n    if (hook) await hook();",
+      "new": "    // Write-ahead saves precede I/O. Fire only at a saved completed-success boundary.\n    const completedSuccess = Object.values(next.completed).some(entry => entry.outcome !== \"unknown\");\n    if (completedSuccess && afterSave) { const hook = afterSave; afterSave = undefined; await hook(); }"
+    },
+    {
+      "old": "      if (armed && fault === \"success-and-tombstone\")",
+      "new": "      if (armed && fault === \"success-and-tombstone\" && Object.values(next.completed).some(entry => entry.outcome !== \"unknown\"))"
+    },
+    {
+      "old": "      if (armed && fault === \"late-root-tombstone\") {",
+      "new": "      if (armed && fault === \"late-root-tombstone\" && Object.values(next.completed).some(entry => entry.outcome !== \"unknown\")) {"
+    }
+  ]
+}
