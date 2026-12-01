@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.5.13 · Native independent-workspace validation
+
+New scripts/native-workspace-206-v1.mjs requires --root and recognizes independent component branches and traditional layouts. The default creates a unique plan; --execute permits controlled source builds and explicitly selected tests. Keep output/temp/cache under the root. No .env loading, npm lifecycle, dependency install, production deployment, server network edits or Git push. Selected tests do not qualify the full product, installers or professional workflows.
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+Validation is recorded in the206 report; do not reuse205 pass counts. No production deployment, new installer/download publication or external/professional acceptance is implied. The historical guide follows unchanged.
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.12 · Exact per-call delivery and durable correction

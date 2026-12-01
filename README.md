@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.5.13 · 独立目录原生验证入口
+
+新增 scripts/native-workspace-206-v1.mjs，显式 --root 识别独立分支目录和传统布局；默认只产生唯一计划，--execute 才运行受控源码构建与明确选择的测试。输出、临时目录和缓存位于工作根；不加载 .env 或执行 npm 生命周期、安装、生产部署、服务器网络改写及 Git 推送。不把选定测试等同全产品、安装包或真实专业验收。
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+统一构建与回归结果以206报告为准，不沿用205通过数。本轮不隐含生产部署、新安装包／下载发布或外部／专业验收。以下历史指南保留原范围。
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.12 · 逐项交付与精确修正
