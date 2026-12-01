@@ -30,9 +30,15 @@ export const audioProductionRequest = z.discriminatedUnion("kind", [
   }).strict(),
 ]);
 export type AudioProductionRequest = z.infer<typeof audioProductionRequest>;
+// The lower-level API keeps text-only transcription and historical receipts.
+// The company tool must satisfy 205: actual transcript plus both timed formats.
+export const audioProductionToolRequest = audioProductionRequest.superRefine((spec, ctx) => {
+  if (spec.kind === "transcription" && !spec.timestamps) ctx.addIssue({ code: "custom", path: ["timestamps"],
+    message: "audio_produce requires timestamps:true and verified actual segments for transcript, SRT and VTT delivery; text-only transcription is not supported by this tool" });
+});
 // The pinned native harness projects flat object schemas reliably. Per-kind
-// required fields and forbidden fields are still enforced by the strict union
-// above before any persisted intent, source read, budget or provider request.
+// required fields and forbidden fields are enforced by the company tool parser
+// before any persisted intent, source read, budget or provider request.
 export const audioProductionToolSchema = {
   type: "object", properties: {
     kind: { type: "string", enum: ["speech", "transcription"] },
@@ -44,7 +50,7 @@ export const audioProductionToolSchema = {
     speed: { type: "number", description: "Speech only: rate between 0.25 and 4." },
     source: { type: "object", properties: { asset_id: { type: "string" }, version: { type: "integer" } },
       required: ["asset_id", "version"], additionalProperties: false, description: "Transcription only: exact authorized WAV/MP3 asset version." },
-    timestamps: { type: "boolean", description: "Transcription only: request actual segment times only when independently verified." },
+    timestamps: { type: "boolean", enum: [true], description: "Required for transcription only: must be true. This tool delivers the actual transcript, SRT and VTT using independently verified provider segment times. Text-only (false) is rejected before any proposal, source read, reservation or dispatch. Omit for speech; never invent times." },
   }, required: ["kind", "locale", "rights"], additionalProperties: false,
 };
 export function speechLimits(c: Config) {

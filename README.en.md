@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.5.13 · Pre-paid audio delivery admission
+
+Company-Agent audio_produce transcription requires timestamps:true and a pinned verified actual-segment capability. Untimed or malformed input is rejected before source reads, customer audio proposals, reservations or upstream dispatch and can be corrected within the original task/budget. Preserve lower-level text-only API/history, speech and independent customer confirmation. Never invent timing or relax the205 three-file delivery gate.
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+Validation is recorded in the206 report; do not reuse205 pass counts. No production deployment, new installer/download publication or external/professional acceptance is implied. The historical guide follows unchanged.
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.12 · Exact per-call delivery and durable correction

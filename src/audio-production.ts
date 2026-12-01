@@ -3,7 +3,7 @@ import type { Catalog } from "./catalog.js";
 import type { Principal } from "./auth.js";
 import { audit } from "./auth.js";
 import { projectAccess, replay } from "./access.js";
-import { taskCapabilities, gatewayFingerprint } from "./capability-bindings.js";
+import { taskCapabilities, gatewayFingerprint, type TaskCapabilities } from "./capability-bindings.js";
 import { authorizeExecutionPlan } from "./plans.js";
 import { assertTaskSkills } from "./skill-lifecycle.js";
 import { assertTaskContentSources, recordTaskContentRead } from "./task-content-sources.js";
@@ -11,7 +11,8 @@ import { assertDesktopVideoOrigin } from "./desktop-video-origin.js";
 import { Storage, saveAsset } from "./storage.js";
 import { canonical, hash, Problem } from "./lib.js";
 import { internalAIRequest, AIRequestFailure, finishInternalAIRequest, type AIRequestInfo, type AIRequestPermit } from "./internal-ai-gateway.js";
-import { audioProductionRequest, parseAudioTranscription, audioSubtitles, subtitleEdit, validateAudioCues } from "./audio-production-model.js";
+import { audioProductionRequest, audioProductionToolRequest, parseAudioTranscription, audioSubtitles, subtitleEdit, validateAudioCues, type AudioProductionRequest } from "./audio-production-model.js";
+import { parseToolArguments, ToolInputFailure } from "./runtime-tool-feedback.js";
 import { validateProductionAudio } from "./audio-production-media.js";
 import { AudioAuthorizations } from "./audio-authorizations.js";
 import { audioAccountingFact } from "./audio-accounting.js";
@@ -19,6 +20,10 @@ import { audioAccountingFact } from "./audio-accounting.js";
 const unavailable = (code = "AUDIO_OPERATION_UNAVAILABLE") => new Problem(409, code, "The audio operation is unavailable under its current authority");
 type Authorize = (tx: Tx) => Promise<unknown>;
 const currentMode = (db: Database) => db.config.DEMO_MODE ? "simulated" : "configured_services";
+// taskCapabilities has already authenticated the frozen version, protocol,
+// verification and gateway. A text-only ready capability is not timed delivery.
+const hasVerifiedTranscriptionTimes = (cap: TaskCapabilities["transcription"]) => !!cap && cap.ready && !cap.revoked
+  && Array.isArray(cap.body.limits.response_formats) && cap.body.limits.response_formats.includes("verbose_json");
 
 /** One original HTTP submission. Unknown OpenAI audio POSTs have no invented
  * lookup/retry protocol. They retain their capacity and original budget hold. */
@@ -60,6 +65,10 @@ export class AudioProduction {
     const binding = await taskCapabilities(tx, this.db.config, this.catalog, task), cap = job.kind === "speech" ? binding.speech : binding.transcription;
     if (!cap || cap.id !== job.capability_version_id || cap.body.model_alias !== job.model_alias
       || cap.body.rates[0] !== Number(job.rate_micros) || job.gateway_fingerprint !== gatewayFingerprint(this.db.config)) throw unavailable("AUDIO_CAPABILITY_REVOKED");
+    // Recheck before source access and again inside the atomic dispatch permit.
+    // Historical reads (active=false) and text-only API jobs remain unchanged.
+    if (active && job.kind === "transcription" && job.specification?.timestamps === true && !hasVerifiedTranscriptionTimes(cap))
+      throw unavailable("AUDIO_TIMESTAMPS_NOT_VERIFIED");
     if (active && task.execution_location === "desktop") await assertDesktopVideoOrigin(tx, { origin_task_id: task.id,
       tenant_id: task.tenant_id, project_id: task.project_id, actor_id: task.created_by, actor_auth_version: task.actor_auth_version });
     await tx.query("SELECT set_config('app.task_id',$1,true)", [task.id]);
@@ -68,15 +77,29 @@ export class AudioProduction {
     return { task, actor, cap };
   }
 
+  /** Company-only admission. Invalid optional input is known not performed and
+   * may be corrected in the original task/budget; no intent has been written. */
+  async prepareTool(task: any, fencing: string, args: unknown, callId: string, authorize: Authorize, signal?: AbortSignal) {
+    const spec = parseToolArguments(audioProductionToolRequest, args);
+    return this.prepareParsed(task, fencing, spec, callId, authorize, signal, true);
+  }
+
+  /** Lower-level API compatibility: text-only transcription is still valid. */
   async prepare(task: any, fencing: string, args: unknown, callId: string, authorize: Authorize, signal?: AbortSignal) {
-    const spec = audioProductionRequest.parse(args);
+    return this.prepareParsed(task, fencing, audioProductionRequest.parse(args), callId, authorize, signal);
+  }
+
+  private async prepareParsed(task: any, fencing: string, spec: AudioProductionRequest, callId: string,
+    authorize: Authorize, signal?: AbortSignal, companyTool = false) {
     signal?.throwIfAborted();
     if (fencing !== task.fencing_token) throw unavailable("AUDIO_ORIGIN_UNAVAILABLE");
     let pending: string | undefined;
     try {
       for (;;) {
         signal?.throwIfAborted();
-        const next = await this.prepareOnce(task, fencing, spec, callId, authorize, signal);
+        // Only initial admission is a correctable no-effect boundary. Once a
+        // proposal exists, authority changes retain the original receipt/error.
+        const next = await this.prepareOnce(task, fencing, spec, callId, authorize, signal, companyTool && !pending);
         if ("job" in next) return next.job!;
         pending = next.authorization.id;
         await this.authorizations.wait(task, pending!, authorize, signal);
@@ -87,17 +110,28 @@ export class AudioProduction {
     }
   }
 
-  private async prepareOnce(task: any, fencing: string, spec: ReturnType<typeof audioProductionRequest.parse>,
-    callId: string, authorize: Authorize, signal?: AbortSignal) {
+  private async prepareOnce(task: any, fencing: string, spec: AudioProductionRequest,
+    callId: string, authorize: Authorize, signal?: AbortSignal, companyTool = false) {
     return this.db.tx(async tx => {
       await authorize(tx);
       await tx.query("SELECT set_config('app.task_id',$1,true)", [task.id]);
       const binding = await taskCapabilities(tx, this.db.config, this.catalog, task), cap = spec.kind === "speech" ? binding.speech : binding.transcription;
+      if (companyTool && spec.kind === "transcription" && !hasVerifiedTranscriptionTimes(cap)) {
+        // A fresh admission rejection has no business effects. Do not turn an
+        // earlier proposal/job (possibly unknown) into a correctable operation.
+        const prior = (await tx.query(`SELECT 1 FROM ai_audio_jobs WHERE task_id=$1 AND (call_id=$2 OR specification_hash=$3)
+          UNION ALL SELECT 1 FROM audio_authorizations WHERE task_id=$1 AND (call_id=$2 OR specification_hash=$3) LIMIT 1`,
+        [task.id, callId, hash(canonical(spec))])).rows[0];
+        if (prior) throw unavailable("AUDIO_TIMESTAMPS_NOT_VERIFIED");
+        // Before source reads, proposal, job intent, reserve or provider request.
+        throw new ToolInputFailure([{ code: "custom", path: ["timestamps"],
+          message: "audio_produce transcription requires independently verified actual segment times for transcript, SRT and VTT; no audio operation was performed" }]);
+      }
       if (!cap || !this.catalog.forTask(task).tool_ids.includes("speech.generate.internal")) throw unavailable("AUDIO_CAPABILITY_SETUP_REQUIRED");
       if (!(cap.body.limits.locales as string[]).includes(spec.locale)) throw unavailable("AUDIO_LANGUAGE_NOT_VERIFIED");
       if (spec.kind === "speech" && !(cap.body.limits.voices as string[]).includes(spec.voice))
         throw unavailable("AUDIO_VOICE_NOT_VERIFIED");
-      if (spec.kind === "transcription" && spec.timestamps && !(cap.body.limits.response_formats as string[]).includes("verbose_json"))
+      if (spec.kind === "transcription" && spec.timestamps && !hasVerifiedTranscriptionTimes(cap))
         throw unavailable("AUDIO_TIMESTAMPS_NOT_VERIFIED");
       // A replay returns the exact original fact, including unknown/cancelled.
       const digest = hash(canonical(spec));

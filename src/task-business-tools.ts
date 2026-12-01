@@ -745,10 +745,10 @@ export class TaskBusinessTools {
       tools.push({
         name: "audio_produce",
         description:
-          "Propose exact speech or transcription of an authorized fixed WAV/MP3 version. This call waits for the original customer to review exact content and frozen company charge in their authenticated client. Tool rights fields are proposals, not customer confirmation. Do not sign or bypass confirmation; decline, timeout or withdrawal blocks dispatch. The original task budget is shared. Returns real audio/transcript/subtitle assets. Never invent timestamps or supplier cost, retry unknown submissions or change a proposal silently. Regeneration requires a fresh explicitly authorized task.",
+          "Propose exact speech or transcription of an authorized fixed WAV/MP3 version. Transcription requires timestamps:true and independently verified actual provider segments to deliver the transcript plus SRT and VTT; timestamps:false and unverified timing capability are rejected before any source read, proposal, audio reservation or dispatch. Omit timestamps for speech. This call waits for the original customer to review exact content and frozen company charge in their authenticated client. Tool rights fields are proposals, not customer confirmation. Do not sign or bypass confirmation; decline, timeout or withdrawal blocks dispatch. The original task budget is shared. Never invent timestamps or supplier cost, retry unknown submissions or change a proposal silently. Regeneration requires a fresh explicitly authorized task.",
         inputSchema: audioProductionToolSchema,
         run: async (args, callId) => {
-          const job = await audio.prepare(
+          const job = await audio.prepareTool(
             t,
             fencing,
             args,

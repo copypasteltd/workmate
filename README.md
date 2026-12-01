@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.5.13 · 音频付费前交付准入
+
+公司 Agent 的 audio_produce 转写只接受 timestamps:true，并要求冻结且已验证的实际分段时间能力。无时间戳／格式错误在来源读取、客户音频提案、预留和上游派发前确定拒绝，可在原任务与预算内纠正。原始 text-only 底层 API、历史回执、语音和独立客户确认保持兼容；不伪造时间戳，也不降低205三件套完成门。
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+统一构建与回归结果以206报告为准，不沿用205通过数。本轮不隐含生产部署、新安装包／下载发布或外部／专业验收。以下历史指南保留原范围。
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.12 · 逐项交付与精确修正
