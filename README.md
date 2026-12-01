@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.7.19 · 本机逐调用持久结果
+
+本机主进程新增绑定账户、企业／项目、会话、任务、回合、调用和权限版本的最小化结果账本，经既有加密 journal 原子保存。动态公司／浏览器／程序调用在效果前持久登记；内核命令／文件按实际事件观察，不将事后通知冒充效果前授权。只有明确未执行且可修正的原项可精确关联；未知结果不重放，原费用和部分文件保留。此为源码候选，不宣称任意断电后自动继续或全部设备验收。
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+统一构建与回归结果以206报告为准，不沿用205通过数。本轮不隐含生产部署、新安装包／下载发布或外部／专业验收。以下历史指南保留原范围。
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.7.18 · 逐项交付与精确修正

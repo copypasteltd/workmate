@@ -1,3 +1,13 @@
+<!-- development-round-206 -->
+
+## 206 · 0.7.19 · Durable native call outcomes
+
+The native main process records minimal outcomes bound to actor, tenant/project, session, task, turn/call and permission revision in the existing encrypted atomic journal. Dynamic company/browser/program operations register durably before effects; native command/file notifications are observations, not pre-effect authorization. Only exact explicitly not-performed correctable failures can be repaired. Unknown outcomes are never replayed; retain costs and partial files. This is a source candidate, not arbitrary power-loss resume or full device qualification.
+
+[206 validation / 验证与边界](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/README.md) · [Current scope / 当前102条范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-206/current-scope.md)
+
+Validation is recorded in the206 report; do not reuse205 pass counts. No production deployment, new installer/download publication or external/professional acceptance is implied. The historical guide follows unchanged.
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.7.18 · Exact per-call delivery and durable correction

@@ -35,6 +35,8 @@ import {
   LocalProgramError,
   type LocalProgramSession,
 } from "./program-contract.js";
+import { nativeOutcomeProtocol, newNativeOutcomeLedger, validateNativeOutcomeLedger, restoreNativeOutcomeLedger, applyNativeOutcomeChange, nativeOutcomeGate, nativeOutcomePending, NativeOutcomeError,
+  type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomePort, type NativeOutcomeChange } from "./native-tool-outcomes.js";
 import {
   LocalStartupCoordinator,
   LocalStartupRecoveryPending,
@@ -115,6 +117,8 @@ interface LocalRecord extends LocalAgentScope {
   dispatches?: LocalDispatchReceipt[];
   messages: { role: "user" | "assistant"; text: string; status?: string }[];
   events: { kind: string; value: Record<string, unknown> }[];
+  nativeOutcomesVersion?: 1;
+  nativeOutcomes?: NativeOutcomeLedger;
 }
 export interface LocalDispatchReceipt {
   id: string;
@@ -191,6 +195,7 @@ export class LocalAgentController {
   private writeTail: Promise<void> = Promise.resolve();
   private generation = 0;
   private closed = false;
+  private outcomeTail: Promise<void> = Promise.resolve();
   private busy = new Set<string>();
   private permissions = new Set<string>();
   private running = new Map<string, ActiveLocalOperation>();
@@ -212,11 +217,17 @@ export class LocalAgentController {
       }
     >
   >();
+  private readonly runtimeFactory: LocalRuntimeFactory;
+  private readonly requireDurableResults: boolean;
   constructor(
     private readonly io: LocalAgentIO,
-    private readonly runtimeFactory: LocalRuntimeFactory = (p, b, h) =>
-      new LocalCodexSession(p, b, h),
-  ) {}
+    runtimeFactory?: LocalRuntimeFactory,
+  ) {
+    // Injected factories are test-only protocol doubles. The production factory
+    // never accepts an observation-only or missing-coverage completion.
+    this.requireDurableResults = runtimeFactory === undefined;
+    this.runtimeFactory = runtimeFactory ?? ((p, b, h) => new LocalCodexSession(p, b, h));
+  }
 
   private async state() {
     if (this.journal) return this.journal;
@@ -232,6 +243,20 @@ export class LocalAgentController {
         !Array.isArray(j.sessions)
       )
         throw new LocalAgentError("LOCAL_STATE_INVALID");
+      const beforeRecovery = JSON.stringify(j);
+      // 205 -> 206 migration does not infer that missing historical calls succeeded.
+      // New records carry both marker and ledger: deleting either fails closed.
+      for (const r of j.sessions) {
+        const owner = this.outcomeOwner(r);
+        if (r.nativeOutcomesVersion === undefined && r.nativeOutcomes === undefined) {
+          r.nativeOutcomesVersion = nativeOutcomeProtocol;
+          r.nativeOutcomes = newNativeOutcomeLedger(owner);
+          if (r.events?.length || r.messages?.length || r.lastTask || r.operation?.phase === "native_running")
+            r.nativeOutcomes = applyNativeOutcomeChange(r.nativeOutcomes, { type: "coverage", taskId: null, turnId: null, code: "LOCAL_OUTCOME_LEGACY_HISTORY_UNOBSERVED" });
+        } else if (r.nativeOutcomesVersion !== nativeOutcomeProtocol || !r.nativeOutcomes)
+          throw new LocalAgentError("LOCAL_OUTCOME_STATE_INVALID");
+        r.nativeOutcomes = restoreNativeOutcomeLedger(validateNativeOutcomeLedger(r.nativeOutcomes, owner));
+      }
       // A saved running phase is evidence of an uncertain local action, not a
       // reason to start it again after an application/process crash.
       for (const r of j.sessions)
@@ -251,6 +276,12 @@ export class LocalAgentController {
           }
           r.error = "LOCAL_EXECUTION_RECONCILIATION_REQUIRED";
         }
+      if (JSON.stringify(j) !== beforeRecovery) {
+        // Persist recovery before exposing a ready view or admitting company work.
+        const write = this.writeTail.then(() => this.io.write(structuredClone(j)));
+        this.writeTail = write.catch(() => {});
+        try { await write; } catch { throw new LocalAgentError("LOCAL_OUTCOME_STORAGE_FAILED"); }
+      }
       return (this.journal = j);
     })();
     return this.loading;
@@ -261,6 +292,67 @@ export class LocalAgentController {
     this.writeTail = write.catch(() => {});
     await write;
     this.io.changed();
+  }
+  private outcomeOwner(r: LocalRecord): NativeOutcomeOwner {
+    return { actorId: r.actorId, epoch: r.epoch, tenantId: r.tenant, projectId: r.project, rootSessionId: r.id, workspaceHash: r.workspaceHash };
+  }
+  private outcomeLedger(r: LocalRecord) {
+    if (r.nativeOutcomesVersion !== nativeOutcomeProtocol || !r.nativeOutcomes) throw new LocalAgentError("LOCAL_OUTCOME_STATE_INVALID");
+    return validateNativeOutcomeLedger(r.nativeOutcomes, this.outcomeOwner(r));
+  }
+  private outcomePort(r: LocalRecord, taskId: string, sessionId: string, generation: number): NativeOutcomePort {
+    const owner = this.outcomeOwner(r), grant = { ...this.grant(r) }, operation = r.operation;
+    const checkReceipt = async () => {
+      // Local-only identity check remains available after a network/lease failure.
+      // No renewed tool authority is implied by retaining an original receipt.
+      if (await this.io.localEpoch() !== owner.epoch || generation !== this.generation
+        || r.actorId !== owner.actorId || r.epoch !== owner.epoch || r.operation !== operation
+        || r.tenant !== owner.tenantId || r.project !== owner.projectId || r.workspaceHash !== owner.workspaceHash
+        || !(operation?.taskId === taskId || operation?.workflow?.taskId === taskId))
+        throw new NativeOutcomeError("LOCAL_OUTCOME_OWNER_CHANGED");
+      return this.outcomeLedger(r);
+    };
+    return {
+      read: async () => structuredClone(await checkReceipt()),
+      change: async change => {
+        let updated!: NativeOutcomeLedger;
+        const apply = this.outcomeTail.then(async () => {
+          const current = await checkReceipt();
+          if (change.type === "begin") {
+            const b = change.binding;
+            this.grant(r);
+            if (this.closed || r.operation?.stopped || r.revoked || b.taskId !== taskId || b.sessionId !== sessionId
+              || b.grantId !== grant.id || b.grantRevision !== grant.revision || b.permissionMode !== grant.mode
+              || r.grant?.id !== grant.id || r.grant.revision !== grant.revision || r.grant.mode !== grant.mode)
+              throw new NativeOutcomeError("LOCAL_OUTCOME_AUTHORITY_CHANGED");
+          } else if (change.type === "seal" && change.taskId !== taskId || change.type === "coverage" && change.taskId !== taskId)
+            throw new NativeOutcomeError("LOCAL_OUTCOME_TASK_MISMATCH");
+          else if (change.type === "finish" && !current.entries.some(e => e.ref === change.ref && e.binding.taskId === taskId && e.binding.sessionId === sessionId))
+            throw new NativeOutcomeError("LOCAL_OUTCOME_RECEIPT_SCOPE_INVALID");
+          updated = applyNativeOutcomeChange(current, change);
+          r.nativeOutcomes = updated;
+          try { await this.persist(); }
+          catch {
+            // Keep the attempted pending/failure row in memory. Any later write
+            // retains the fault, and no subsequent effect or success is admitted.
+            updated.storageFault = true; r.error = "LOCAL_OUTCOME_STORAGE_FAILED"; r.uncertain = true;
+            throw new NativeOutcomeError("LOCAL_OUTCOME_STORAGE_FAILED");
+          }
+        });
+        this.outcomeTail = apply.catch(() => {});
+        await apply;
+        return structuredClone(updated);
+      },
+    };
+  }
+  private gateNativeReport(r: LocalRecord, report: NonNullable<Operation["report"]>, taskId: string) {
+    const ledger = this.outcomeLedger(r), gate = nativeOutcomeGate(ledger, taskId);
+    if (gate === "unknown") {
+      report.status = "unknown"; report.error_code = "LOCAL_NATIVE_OUTCOME_UNKNOWN"; r.uncertain = true;
+    } else if (gate === "failed" && report.status === "completed") {
+      report.status = "failed"; report.error_code = "LOCAL_NATIVE_OUTCOME_PENDING";
+    }
+    return report;
   }
   private async identity() {
     const generation = this.generation;
@@ -384,6 +476,9 @@ export class LocalAgentController {
       programToolsVersion: r.programToolsVersion,
       uncertain: !!r.uncertain,
       receiptPending: !!r.operation?.workflow && r.operation.workflow.phase !== "finished",
+      nativeOutcomes: { protocol: 1, state: nativeOutcomeGate(this.outcomeLedger(r), r.operation?.taskId),
+        pending: nativeOutcomePending(this.outcomeLedger(r)), coverage: this.outcomeLedger(r).coverage,
+        storageFault: this.outcomeLedger(r).storageFault },
       task: r.lastTask,
       messages: r.messages,
       events: r.events,
@@ -452,6 +547,7 @@ export class LocalAgentController {
       checkpoint.report = { status: "unknown", output: "", thread_id: "unknown", turn_id: "unknown" };
       checkpoint.phase = "settling";
     }
+    this.gateNativeReport(r, checkpoint.report, checkpoint.taskId);
     // Restored uncertain checkpoints must reach disk before a company write.
     await this.persist();
     await this.assertReceiptOwner(r, generation);
@@ -650,6 +746,8 @@ export class LocalAgentController {
       messages: [],
       events: [],
     };
+    r.nativeOutcomesVersion = nativeOutcomeProtocol;
+    r.nativeOutcomes = newNativeOutcomeLedger(this.outcomeOwner(r));
     (await this.state()).sessions.push(r);
     await this.persist();
     return this.view(r);
@@ -839,6 +937,7 @@ export class LocalAgentController {
       prompt: r.messages[0].text, budget: Number(input.budget), phase: "accepting", geo: { experimentId: input.experiment, request } };
     const beforeWrite = await this.identity();
     if (generation !== this.generation || beforeWrite.actorId !== actor.actorId || beforeWrite.epoch !== actor.epoch) throw new LocalAgentError("LOCAL_ACCOUNT_CHANGED");
+    for (const r of records) { r.nativeOutcomesVersion = nativeOutcomeProtocol; r.nativeOutcomes = newNativeOutcomeLedger(this.outcomeOwner(r)); }
     journal.sessions.push(...records); await this.persist();
     try { return await this.admitGeo(records[0]); }
     catch (error) { for (const r of records) r.error = error instanceof LocalAgentError ? error.code : "GEO_LOCAL_RESERVATION_UNKNOWN"; await this.persist(); throw error; }
@@ -1278,6 +1377,8 @@ export class LocalAgentController {
       await this.assertReceiptOwner(r, generation);
       await this.settleWorkflowReport(r, op, generation);
       await this.assertReceiptOwner(r, generation);
+      this.gateNativeReport(r, op.report!, op.taskId!);
+      await this.persist();
       // Reporting a terminal/unknown outcome is allowed after local permission
       // withdrawal; it never starts tools or another model request.
       const receipt = await this.api(
@@ -1480,6 +1581,7 @@ export class LocalAgentController {
           profile,
           {
             sessionId: r.id,
+            nativeOutcomesVersion: nativeOutcomeProtocol, taskId: op.taskId!, epoch: r.epoch,
             actorId: r.actorId,
             tenantId: r.tenant,
             projectId: r.project,
@@ -1496,6 +1598,7 @@ export class LocalAgentController {
           },
           {
             authorize,
+            nativeOutcomes: this.outcomePort(r, op.taskId!, r.id, generation),
             approval: (kind, value) => this.io.approval(kind, value),
             ...(browser
               ? {
@@ -1677,6 +1780,8 @@ export class LocalAgentController {
           ...(result.status !== "completed" ? {error_code: result.errorCode ?? r.error ??
             (result.status === "failed" ? "LOCAL_CODEX_TURN_FAILED" : "LOCAL_EXECUTION_CANCELLED")} : {}),
         };
+        if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { op.report.status = "unknown"; op.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
+        this.gateNativeReport(r, op.report, op.taskId!);
         op.phase = "settling";
         await this.persist();
       }
@@ -1954,6 +2059,7 @@ export class LocalAgentController {
         },
         {
           sessionId: fields.local_session_id,
+          nativeOutcomesVersion: nativeOutcomeProtocol, taskId: child.task_id, epoch: r.epoch,
           actorId: r.actorId,
           tenantId: r.tenant,
           projectId: r.project,
@@ -1967,6 +2073,7 @@ export class LocalAgentController {
         },
         {
           authorize,
+          nativeOutcomes: this.outcomePort(r, child.task_id, fields.local_session_id, generation),
           approval: (kind, value) => this.io.approval(kind, value),
           ...(ownedBrowser
             ? {
@@ -2083,6 +2190,8 @@ export class LocalAgentController {
         ...(result.status !== "completed" ? {error_code: result.errorCode ?? r.error ??
           (result.status === "failed" ? "LOCAL_CODEX_TURN_FAILED" : "LOCAL_EXECUTION_CANCELLED")} : {}),
       };
+      if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { checkpoint.report.status = "unknown"; checkpoint.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
+      this.gateNativeReport(r, checkpoint.report, child.task_id);
       checkpoint.phase = "settling";
       await this.persist();
       await runtime.close();
@@ -2229,6 +2338,7 @@ export class LocalAgentController {
         grant: { ...this.grant(root) }, teamMember: { rootId: root.id, runId: t.run!.id, stepKey: a.step_key },
         companyToolsVersion: 1, browserToolsVersion: root.browserToolsVersion, programToolsVersion: root.programToolsVersion,
         messages: [], events: [] };
+      r.nativeOutcomesVersion = nativeOutcomeProtocol; r.nativeOutcomes = newNativeOutcomeLedger(this.outcomeOwner(r));
       journal.sessions.push(r);
     }
     r.operation = { createKey: randomUUID(), startKey: randomUUID(), finishKey: randomUUID(), cancelKey: randomUUID(),
