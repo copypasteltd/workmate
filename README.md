@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.5.15 · 只批准观察到的流程步骤
+
+工作流审批使用服务端投影的当前 step／revision／冻结版本／定义摘要，不在前端重算或自动绑定下一步。单次观察的请求只复制确切字段，同运行同步 pending 围栏阻止重复点击；会话、企业、项目或数据刷新后旧回执不能更新新范围。按钮明确“核准此步骤”，缺失／过期绑定禁用并要求刷新，错误不自动重试审批。既有独立取消保持。当前验证是类型、纯域／synthetic SSR 及后端真实事务，不将 SSR 当真实浏览器画面。
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.14 · 逐项交付与精确修正

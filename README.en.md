@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.5.15 · Approve only the observed workflow step
+
+Workflow approval uses the server-projected step/revision/frozen version/definition hash, without recomputing a binding or upgrading an old click. Exact field projection and synchronous per-run pending guards prevent duplicate submissions; stale scope/session/data promises cannot mutate the new context. The control explicitly approves this step, disables missing/stale bindings and requires refresh without automatic retry. Independent run cancellation is preserved. Type, domain/synthetic SSR and native transaction evidence are not a browser screenshot or full visual acceptance.
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.14 · Exact per-call delivery and durable correction

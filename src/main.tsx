@@ -2349,14 +2349,48 @@ function Analytics() {
     </>
   );
 }
+import { projectSharedWorkflowApproval, sharedWorkflowApprovalBody, type SharedWorkflowApprovalSnapshot } from "./shared-workflow-approval";
+import { clientSessionGeneration } from "./api";
 function Workflows() {
   const { t } = useI18n(),
     w = useWorkspace(),
     [refresh, setRefresh] = useState(0),
     [open, setOpen] = useState(false),
     [err, setErr] = useState<Error | null>(null);
-  const { data, error } = useData(w.base + "/workflows", refresh, 5000);
+  const sessionGeneration = clientSessionGeneration();
+  const scope = { ownerId: typeof w.me?.user?.id === "string" ? w.me.user.id : "", tenantId: w.tenant, projectId: w.project, sessionGeneration };
+  const scopeKey = JSON.stringify(scope);
+  const { data, error } = useData(w.base + "/workflows", refresh + sessionGeneration, 5000);
   const datasets = useData(w.base + "/analytics");
+  const pendingApprovals = useRef(new Set<string>());
+  const [approvalState, setApprovalState] = useState<Record<string, "pending" | "refresh">>({});
+  const approvalOwner = useRef({ scopeKey, blockedData: data });
+  if (approvalOwner.current.scopeKey !== scopeKey) approvalOwner.current = { scopeKey, blockedData: data };
+  const approvalReady = data !== null && data !== approvalOwner.current.blockedData;
+  const approvalCurrent = useRef({ scope, scopeKey, base: w.base, refresh, data, ready: approvalReady });
+  approvalCurrent.current = { scope, scopeKey, base: w.base, refresh, data, ready: approvalReady };
+  const approvalLive = useRef(true);
+  React.useLayoutEffect(() => { approvalLive.current = true; return () => { approvalLive.current = false; }; }, []);
+  function approveObservedStep(observed: SharedWorkflowApprovalSnapshot | null, observedData: unknown) {
+    if (!observed) return;
+    const current = approvalCurrent.current;
+    const run = current.data?.runs?.find((item: any) => item?.id === observed.runId);
+    const body = sharedWorkflowApprovalBody(observed, run, current.scope, "approve");
+    const key = JSON.stringify([current.scopeKey, observed.runId, observed.binding]);
+    const runKey = JSON.stringify([current.scopeKey, observed.runId]);
+    if (!approvalLive.current || !current.ready || clientSessionGeneration() !== observed.scope.sessionGeneration || observedData !== current.data || !body || pendingApprovals.current.has(runKey) || approvalState[key] === "refresh") return;
+    pendingApprovals.current.add(runKey); // Synchronous fence: two clicks cannot start two POSTs.
+    setApprovalState((state) => ({ ...state, [key]: "pending" }));
+    // Scope/data/refresh identity is compared by values below because pending state rerenders.
+    const canSettle = () => approvalLive.current && approvalCurrent.current.scopeKey === current.scopeKey &&
+      approvalCurrent.current.data === current.data && approvalCurrent.current.refresh === current.refresh &&
+      clientSessionGeneration() === observed.scope.sessionGeneration &&
+      sharedWorkflowApprovalBody(observed, approvalCurrent.current.data?.runs?.find((item: any) => item?.id === observed.runId), approvalCurrent.current.scope, "approve") !== null;
+    void post(current.base + "/workflow-runs/" + encodeURIComponent(observed.runId) + "/decision", body)
+      .then(() => { if (canSettle()) { setApprovalState((state) => ({ ...state, [key]: "refresh" })); setRefresh((value) => value + 1); } })
+      .catch(() => { if (canSettle()) setApprovalState((state) => ({ ...state, [key]: "refresh" })); })
+      .finally(() => { pendingApprovals.current.delete(runKey); });
+  }
   return (
     <>
       <PageHeader
@@ -2452,20 +2486,20 @@ function Workflows() {
                   {t("取消這次執行", "Cancel this run")}
                 </button>
               )}
-              {r.state === "awaiting_approval" && (
-                <button
-                  className="button secondary small"
-                  onClick={() =>
-                    void post(w.base + "/workflow-runs/" + r.id + "/decision", {
-                      decision: "approve",
-                    })
-                      .then(() => setRefresh((v) => v + 1))
-                      .catch(setErr)
-                  }
-                >
-                  {t("核准繼續", "Approve & continue")}
-                </button>
-              )}
+              {r.state === "awaiting_approval" && (() => {
+                const observed = approvalReady ? projectSharedWorkflowApproval(r, scope) : null;
+                const key = JSON.stringify([scopeKey, r.id, observed?.binding]);
+                const runKey = JSON.stringify([scopeKey, r.id]);
+                const storedStatus = approvalState[key];
+                const status = storedStatus === "pending" && !pendingApprovals.current.has(runKey) ? undefined : storedStatus;
+                return <span className="workflow-step-approval">
+                  {observed && <small>{t("此步驟", "Step")} {observed.binding.expected_cursor + 1} · {t("原流程版本", "Original workflow version")} {observed.binding.workflow_version === null ? t("未編號", "unversioned") : "v" + observed.binding.workflow_version} · <code>{observed.binding.definition_hash.slice(0, 12)}</code></small>}
+                  <button type="button" className="button secondary small" disabled={!observed || status === "pending" || status === "refresh" || pendingApprovals.current.has(runKey)} aria-busy={status === "pending"} onClick={() => approveObservedStep(observed, data)}>
+                    {status === "pending" ? t("正在核准此步驟…", "Approving this step…") : t("核准此步驟", "Approve this step")}
+                  </button>
+                  {(!observed || status === "refresh") && <small role="status">{t("需要重新整理；核准前請重新讀取此步驟。", "Refresh required. Reload this step before approval.")}</small>}
+                </span>;
+              })()}
             </div>
           ))}
         </section>
