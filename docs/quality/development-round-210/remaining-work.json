@@ -1,0 +1,79 @@
+{
+  "round": 210,
+  "goal_complete": false,
+  "full_acceptance": false,
+  "inherited_original_scope": {
+    "requirements": 102,
+    "groups": 32,
+    "mandatory": 89,
+    "unconfirmed_suggestions": 12,
+    "optional": 1,
+    "base": "../development-round-206/verified-audio/current-scope.json",
+    "previous": "../development-round-209/remaining-work.json",
+    "REQ095": "Original bounded twelve-condition accepted status preserved"
+  },
+  "implemented_scoped": [
+    {
+      "id": "ROOT-PROCESS-RESTART",
+      "status": "scoped_verified",
+      "boundary": "New writes ACK and read back prepared metadata before create-only I/O; prepared/unknown precede completed; exact succeeded commit/readback is receipt-only recovery, not new I/O. Failure before prepared acknowledgement has zero file effects."
+    },
+    {
+      "id": "ROOT-LEGACY-SIGNOUT",
+      "status": "scoped_verified",
+      "boundary": "Legacy succeeded writes without intent become digest/null/unknown tombstones on revokeAll; no invented historical intent; read/list plaintext cleared."
+    },
+    {
+      "id": "STORE-STALE-RECLAIM",
+      "status": "scoped_verified_bounded",
+      "boundary": "All upgraded cooperative ordinary acquire/reclaim/release operations share metadata guard; live/ownerless/EPERM preserved; monotonic deadlines are not hard real-time."
+    },
+    {
+      "id": "M210-WORKFLOW-APPROVAL01",
+      "status": "scoped_verified",
+      "boundary": "Observed shared step revision/cursor/frozen version/hash and actor/run body-bound replay; current ACL/content before replay; private ID404; both actual UI callers updated."
+    }
+  ],
+  "open": [
+    {
+      "id": "ROOT-ACTIVE-TOCTOU",
+      "status": "qualified_remaining",
+      "scope": "Strong same-user swap/restore between checks not fully defended; no kernel-relative handle guarantee."
+    },
+    {
+      "id": "ROOT-STORAGE-POWERLOSS",
+      "status": "qualified_remaining",
+      "scope": "Persisted/read-back prepared process restart is tested, not OS/power loss before fsync, full vault loss, malicious rollback or mixed obsolete peers. Metadata capacity2000/2MB fails closed; no unsafe automatic tombstone pruning."
+    },
+    {
+      "id": "STORE-GUARD-RECOVERY",
+      "status": "qualified_remaining",
+      "scope": "Guard crash/ownerless guard needs manually confirmed recovery. All main/native-host peers must upgrade; old peers ignore the guard. No arbitrary-crash automatic recovery or malicious same-user defense claimed."
+    },
+    {
+      "id": "NATIVE03-EXTENDED",
+      "status": "open",
+      "scope": "Non-first-root, parent-bound, team/workflowchild, GEO/handoff/solution continuation keeps original task/grant/budget constraints; not silently enabled."
+    },
+    {
+      "id": "NATIVE-PIN",
+      "status": "open_fail_closed",
+      "scope": "Company pinned00c vs official same-version f7a artifact requires authentication or explicit reviewed replacement; locked native E2E not executed."
+    },
+    {
+      "id": "VISUAL-QUALIFICATION",
+      "status": "not_completed",
+      "scope": "210 supported foreground browser recovery confirms peer2.0/local1.9 mismatch; no actual210 screenshot/session; no upgrade or bypass, owned daemon cleaned."
+    },
+    {
+      "id": "MANDATORY-CONVERGENCE",
+      "status": "not_assessed_fully",
+      "scope": "21 cumulative local source slices plus REQ034 spec-only and67 source-not-assessed mandatory items, not21 complete requirements. Four210 slices are REQ010/004/032/013; original102/32/89 identities and close criteria preserved."
+    },
+    {
+      "id": "INHERITED-CLOSE-CRITERIA",
+      "status": "open",
+      "scope": "All original external/configuration/decision/professional/production owners, remaining items and close criteria from206–209 remain; no installer or production release."
+    }
+  ]
+}

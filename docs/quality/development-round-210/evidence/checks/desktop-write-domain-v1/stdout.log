@@ -1,0 +1,45 @@
+✔ M209 root pin is private, versioned, stable and preserves synchronous issuance (254.7063ms)
+✔ M209 junction root replacement rejects fresh and cached read/list/write without touching unselected S (475.2907ms)
+✔ M209 ordinary-directory root replacement rejects fresh and cached read/list/write without touching unselected S (372.9183ms)
+✔ M209 initial alias is canonicalized once; retargeting only the alias preserves the selected root (330.3741ms)
+✔ M209 ordinary file updates preserve authority; restoring the exact original root object restores validity (289.5503ms)
+✔ M209 legacy missing pins and malformed/mismatched private identities fail closed without upgrade (149.2726ms)
+✔ M209 expiry, revoke, child junctions, traversal, ADS and create-only remain enforced (290.0051ms)
+✔ M209 late root replacement after actual file.read never returns/caches success (269.5357ms)
+✔ M209 late root replacement after actual file.list never returns/caches success (185.3619ms)
+✔ M209 late root replacement after actual file.write never returns/caches success (568.25ms)
+✔ M209 unknown write outcomes survive cache pruning and bound new writes failclosed (175.5339ms)
+✔ M209 late-root-tombstone persistence failure fences unknown writes for the instance lifetime (360.893ms)
+✔ M209 success-and-tombstone persistence failure fences unknown writes for the instance lifetime (407.0094ms)
+✔ M209 invalid grant roots return only path-free reselection errors (154.7291ms)
+✔ M210 intent schema is bounded metadata with canonical-object/grant/command proof (264.9677ms)
+✔ M210 prepare-save failure and unproved readback cause zero file effects (351.8114ms)
+✔ M210 before-result-save: effect then all result/unknown saves fail; fresh instance never returns old success or redoes IO (332.9519ms)
+✔ M210 after-result-save: effect then all result/unknown saves fail; fresh instance never returns old success or redoes IO (253.7622ms)
+✔ M210 final commit ACK loss is accepted only after exact succeeded proof readback (255.3293ms)
+✔ M210 real child exits after-prepare; fresh LocalFiles rejects prepared ID (415.3009ms)
+✔ M210 real child exits after-file-write; fresh LocalFiles rejects prepared ID (370.5496ms)
+✔ M210 revokeAll/signout retains intent tombstones, clears grants and read plaintext, regrant cannot release old ID (433.8103ms)
+✔ M210 EEXIST records known not_performed and never replays that identifier (279.9208ms)
+✔ M210 old journal migrates empty, legacy success stays receipt, historic unknown is never upgraded (366.7043ms)
+✔ M210 prepared/unknown/succeeded metadata cannot be count-pruned, and full table fails closed (7671.932ms)
+✔ M210 metadata byte capacity is independently failclosed without deleting prepared fences (15.7001ms)
+✔ M210 malformed JSON scalars, arrays and objects cannot coerce intent proof/state/result (1.4171ms)
+✔ M210 machine mapping preserves all fourteen M209 cases and every assertion body (1.1443ms)
+✔ folder grants enforce expiry, explicit writes, create-only semantics and idempotency (382.0257ms)
+✔ API bridge cannot change origin or escape the API prefix (0.6224ms)
+✔ native workspace bridge permits canonical session/onboarding/business calls and rejects credential and path escapes (1.665ms)
+✔ marketing bridge permits scoped reporting operations while rejecting admin and OAuth credential access (0.2952ms)
+✔ provider authorization opens only the configured company page with a bounded state (0.3769ms)
+✔ website audit bridge admits explicit read/create/recheck operations and rejects unrelated writes (0.2519ms)
+✔ saved website change bridge exposes creation and private reads without any website mutation operation (0.2303ms)
+✔ sign-out removes every folder grant and cached file result before queued work can replay (43.2329ms)
+✔ method library bridge admits scoped metadata and configuration but no cloud trial execution (0.3643ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16512.7624

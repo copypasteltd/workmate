@@ -1,3 +1,9 @@
+<!-- development-round-210 -->
+
+210：写前意图与读回防止进程重启后未知请求变成新文件效果，协作guard串行过期锁回收；共享工作流审批在两个实际调用端绑定观察到的步骤。原生23/23通过；完整当前回归与未闭合范围分列，不等于全量验收。
+
+[210 evidence / 证据](quality/development-round-210/README.md) · [Remaining / 未闭合](quality/development-round-210/remaining-work.json)
+
 <!-- development-round-209 -->
 
 209：記憶幂等範圍與舊墓碑、已選目錄根物件身分、同實例保存故障圍欄及只讀修正終態契約。491項不重複限定檢查通過，完整mandatory收斂、視覺／原生資格和未閉合保證繼續保留。

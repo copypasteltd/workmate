@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "reviewer": "r210-intent-review",
+  "kind": "supplemental-bounded-static-readback",
+  "verdict": "qualified-readscope-no-open",
+  "active_blocker": false,
+  "started_at": "2026-12-02T01:47:37+08:00",
+  "completed_at": "2026-12-01T17:49:45.794Z",
+  "scope": [
+    "monotonic absolute acquire deadline",
+    "separate release wait deadline",
+    "non-preemption of held-guard cleanup",
+    "token-aware bounded cooperative release"
+  ],
+  "current_snapshot": {
+    "path": "workmate/desktop/src/lock.ts",
+    "lines": 143,
+    "git_blob": "94b78cd5bfe98c36b3e95e9befdcb02fda018edc",
+    "identity_method": "independent read-only git hash-object"
+  },
+  "previous_snapshot": {
+    "git_blob": "58839e699193a74f81353cf2222dc8c0a1167e18",
+    "lines": 132,
+    "status": "historical-not-current-signoff",
+    "original_reports_unmodified": true
+  },
+  "checks": [
+    {
+      "id": "monotonic-absolute-budget",
+      "status": "implemented-static",
+      "evidence": [
+        "workmate/desktop/src/lock.ts:4-12",
+        "workmate/desktop/src/lock.ts:35-39",
+        "workmate/desktop/src/lock.ts:108-123"
+      ]
+    },
+    {
+      "id": "no-new-guard-after-observed-deadline",
+      "status": "implemented-static",
+      "evidence": [
+        "workmate/desktop/src/lock.ts:80-88",
+        "workmate/desktop/src/lock.ts:109-120"
+      ]
+    },
+    {
+      "id": "held-guard-cleanup-not-preempted",
+      "status": "implemented-static-bounded",
+      "evidence": [
+        "workmate/desktop/src/lock.ts:112-120",
+        "workmate/desktop/src/lock.ts:130-135"
+      ],
+      "qualification": "in-flight filesystem work/critical sections may finish beyond nominal deadline; not a hard real-time wall-clock guarantee"
+    },
+    {
+      "id": "release-independent-budget-and-token",
+      "status": "implemented-static-bounded",
+      "evidence": [
+        "workmate/desktop/src/lock.ts:66-77",
+        "workmate/desktop/src/lock.ts:126-141"
+      ],
+      "qualification": "removeOwned false still sets released=true, unchanged; not all ownership mismatches report error"
+    }
+  ],
+  "retained_qualifications": [
+    "5000ms admission/retry budget, not hard bound on exclusive total duration",
+    "callback not canceled by acquire deadline",
+    "in-flight filesystem or event-loop stalls may exceed nominal budget",
+    "held guard cleanup must complete safely beyond deadline",
+    "guard crash/partial init/ownerless guard requires manually confirmed recovery",
+    "mixed old/new lock protocol peers not guaranteed",
+    "not malicious same-OS-user filesystem mutation protection",
+    "no renewed writeahead/powerloss/rollback signoff"
+  ],
+  "tests": {
+    "executed_by_reviewer": false,
+    "raw_logs_read_by_reviewer": false,
+    "lead_reported": {
+      "passed": 19,
+      "total": 19,
+      "store": 8,
+      "lock": 11,
+      "assertions_not_relaxed": true
+    },
+    "independent_pass_claimed": false
+  },
+  "operations": {
+    "source_modified": false,
+    "tests_modified": false,
+    "original_reports_modified": false,
+    "tests_run": false,
+    "build_run": false,
+    "api_or_service_run": false,
+    "virtualization": false,
+    "push": false,
+    "browser": false,
+    "write_scope": [
+      "analysis/development-210/intent-deadline-review.md",
+      "analysis/development-210/intent-deadline-review.json"
+    ],
+    "read_search_limitation": "initial glob timed out; precise read confirmed new report paths not found before creation"
+  }
+}

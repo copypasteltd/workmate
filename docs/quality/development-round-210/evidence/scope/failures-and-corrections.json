@@ -1,0 +1,41 @@
+{
+  "round": 210,
+  "source_not_overwritten_by_cleanup": true,
+  "attempts": [
+    {
+      "id": "store-process-v1",
+      "result": "19 tests /9pass /10fail",
+      "cause": [
+        "TypeScript7 compiler API missing in new native test harness, all8newstore cases failed before production operations",
+        "Lock retry-count budget accumulated filesystem latency; live/EPERM assertions exceeded12sec"
+      ],
+      "correction": "Use built-in Node stripTypeScriptTypes transform on actual production modules; monotonic absolute5sec retry deadline without relaxing timing assertions",
+      "retest": "store-process-v2 19/19 pass"
+    },
+    {
+      "id": "type-web-v1",
+      "result": "failed TS2769 in synthetic SSR test props",
+      "correction": "Remove whole default props object while keeping per-field defaults, types and assertions unchanged",
+      "retest": "type-web-v2 and approval-web-v1 pass"
+    },
+    {
+      "id": "discovery-check-v1",
+      "result": "failed new current-test entry syntax",
+      "correction": "Use explicit newline codepoint and literal-dot regex in generated runner; preserve root fixture mapping and assertions",
+      "retest": "discovery-check-v2 pass"
+    },
+    {
+      "id": "newr210-batch-v1",
+      "result": "23/22/1, actual RLS hid quarantined row and new test accessed undefined.approval",
+      "correction": "Only new test expectation changed to explicit missing row and public JSON absence; current ACL/RLS/production source unchanged",
+      "retest": "newr210-batch-v2 23/23, exactcleanup confirmed/source1118changes[]"
+    }
+  ],
+  "not_proven": [
+    "fullmandatoryacceptance",
+    "lockedCodexnativeE2E",
+    "powerlossoradversarialrollback",
+    "strongsameuserTOCTOU",
+    "actualbrowservisualqualification"
+  ]
+}

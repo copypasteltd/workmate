@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "reviewer": "r210-intent-review",
+  "review_type": "bounded-read-only-static",
+  "verdict": "qualified-static-bounded",
+  "started_at": "2026-12-02T00:31:43+08:00",
+  "cutoff_at": "2026-12-02T00:39:43+08:00",
+  "source_root": "D:/dev/copypaste/企业agent",
+  "skills_loaded": [
+    "security-review",
+    "spec-to-code-compliance",
+    "audit-context-building"
+  ],
+  "workflow_limitation": "No further delegation allowed; not full independent fanout spec-compliance workflow",
+  "write_scope": [
+    "analysis/development-210/intent-review.md",
+    "analysis/development-210/intent-review.json"
+  ],
+  "snapshot": {
+    "workmate/desktop/src/files.ts": "893bcab27adbbb539b1bd6005fefeacde79a7afc",
+    "workmate/desktop/src/file-write-intents.ts": "bb2bb58c7414b5fa3194a8dd44075460602705fe",
+    "workmate/desktop/src/lock.ts": "58839e699193a74f81353cf2222dc8c0a1167e18",
+    "workmate/desktop/src/vault.ts": "77abcaa511e22cec37135fcb4e0c83980e576fb6",
+    "workmate/desktop/src/main.ts": "bc0563c1c6ff1f37979c042bc1144830b0a3193e",
+    "workmate/desktop/src/native-host.ts": "07d122a9874ff850989efb5614b4b07c5d3ebe35",
+    "workmate/desktop/src/file-grant-root.ts": "640cb9b6b6f7deb4703373e2d45b834dce809d3c"
+  },
+  "new_intent_state_machine": {
+    "readback": true,
+    "confirmed_open_replay_blocker": false,
+    "status": "bounded-static-no-replay-path-seen",
+    "evidence": [
+      "workmate/desktop/src/files.ts:183-203",
+      "workmate/desktop/src/files.ts:247-290",
+      "workmate/desktop/src/files.ts:292-335",
+      "workmate/desktop/src/files.ts:157-165",
+      "workmate/desktop/src/file-write-intents.ts:4-80"
+    ],
+    "requirements": [
+      {
+        "id": "prepare-ack-readback-before-open",
+        "verdict": "implemented-static",
+        "evidence": "files.ts:247-274"
+      },
+      {
+        "id": "restart-prepared-never-newwrite",
+        "verdict": "implemented-static",
+        "evidence": "files.ts:183-197"
+      },
+      {
+        "id": "same-id-success-failure-ackloss-no-newwork",
+        "verdict": "implemented-static",
+        "evidence": "files.ts:273-290,301-335"
+      },
+      {
+        "id": "digest-grant-root-binding",
+        "verdict": "implemented-static",
+        "evidence": "files.ts:179-191,file-write-intents.ts:26-28,63-65"
+      },
+      {
+        "id": "prune-and-revoke-preserve-prepared-unknown",
+        "verdict": "implemented-static",
+        "evidence": "files.ts:157-166,294-300,file-write-intents.ts:69-80"
+      },
+      {
+        "id": "metadata-no-root-args-content",
+        "verdict": "implemented-static",
+        "evidence": "file-write-intents.ts:4-48",
+        "qualification": "minimal basename/bytes/created retained; SHA256 not dictionary-proof"
+      },
+      {
+        "id": "legacy-no-invented-newprotocol-success",
+        "verdict": "implemented-static",
+        "evidence": "file-write-intents.ts:52-63,files.ts:157-166,199-204"
+      },
+      {
+        "id": "actual-cross-process-full-callback-exclusive",
+        "verdict": "implemented-static-bounded",
+        "evidence": "files.ts:116-125,lock.ts:61-130",
+        "qualification": "all peers use upgraded lock; process-crash guard recovery is manually confirmed failclosed; not dynamic proof"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "R210-LOCK-DOUBLE-STALE",
+      "status": "fixed-static-bounded",
+      "active_blocker": false,
+      "impact": "ordinary cooperating processes can concurrently load/save and erase fences after double stale-owner recovery",
+      "evidence": "workmate/desktop/src/lock.ts:17-38",
+      "sequence": [
+        "A and B both read old dead pid and observe ESRCH",
+        "A removes old lock and acquires replacement, enters callback",
+        "B delayed after old observation removes A replacement and enters callback",
+        "both save divergent journal; unchecked finally may remove next owner"
+      ],
+      "requires": [
+        "dead ordinary lock holder",
+        "at least two recovery contenders",
+        "scheduling interleaving"
+      ],
+      "does_not_require": [
+        "malicious same-user mutation"
+      ],
+      "notified": [
+        "lead",
+        "r210-write-intent",
+        "r210-store-tests"
+      ],
+      "fix_assigned": "r210-lock-fix",
+      "fix_readback": "completed",
+      "historical_snapshot": "24228aeb1243cd55dccd14a07128718516c2d654",
+      "fixed_snapshot": "58839e699193a74f81353cf2222dc8c0a1167e18",
+      "fix_evidence": [
+        "lock.ts:75-82",
+        "lock.ts:85-110",
+        "lock.ts:115-130",
+        "lock.ts:61-72"
+      ]
+    }
+  ],
+  "client_wiring": {
+    "standard_windows_same_absolute_profile": "same folders.enc + vault/key.dpapi + folders.lock",
+    "evidence": [
+      "main.ts:79-118",
+      "native-host.ts:9-38"
+    ],
+    "qualifications": [
+      "COPYPASTE_USER_DATA must match absolute profile across processes",
+      "main accepts legacy safeStorage; native only CPVAULT1; not migration proof"
+    ],
+    "posteffect_lastunknown": "save callbacks have no closed-store withdrawal guard; correct serial lock allows active callback final unknown before queued revokeAll retains fence",
+    "withdrawal_evidence": [
+      "main.ts:157-163",
+      "native-session.ts:215-224",
+      "desktop-removal.ts:224-234",
+      "native-host.ts:34-38"
+    ]
+  },
+  "qualification": [
+    "process-restart visibility under normal filesystem only",
+    "atomicFile temp-write/rename has no file/dir fsync guarantee",
+    "DPAPI key initial wx lacks fsync",
+    "not powerloss or malicious-sameuser rollback resistance",
+    "not strong active sameuser TOCTOU guarantee",
+    "legacy records not upgraded to new success proof",
+    "full lifecycle and dynamic crossprocess tests unverified",
+    "guard crash/partial init failclosed with manual recovery",
+    "mixed old/new lock peers not covered"
+  ],
+  "tests": {
+    "executed_by_reviewer": false,
+    "pass_claimed": false,
+    "build_executed": false,
+    "services_or_api": false,
+    "virtualization": false,
+    "push": false,
+    "browser": false
+  },
+  "lock_final_readback": {
+    "status": "fixed-static-bounded",
+    "active_blocker": false,
+    "blob": "58839e699193a74f81353cf2222dc8c0a1167e18",
+    "lines": 132,
+    "verified": [
+      "guard acquire/reclaim/release serialization",
+      "guard never automatically stale-reclaimed",
+      "ordinary stale read+ESRCH+remove+replace under guard",
+      "token-aware nonrecursive cleanup",
+      "canonical parent identity checks"
+    ],
+    "limitations": [
+      "all peers must upgrade; old running peer ignores guard",
+      "guard crash or ownerless guard requires manually confirmed recovery",
+      "release ignores removeOwned false; no claim all mismatches report error",
+      "no dynamic tests executed"
+    ]
+  },
+  "finished_at": "2026-12-01T16:49:51.628Z",
+  "timebox_overrun": "Final owner readback extended planned 8-minute cutoff to approximately 00:41 Asia/Taipei",
+  "active_blocker": false,
+  "final_freeze_readback": {
+    "reason": "writer notified final freeze after initial handoff",
+    "status": "completed-static",
+    "files_blob": "94806f5b2d6863712ce8dc5ec2c7c0ce8f371183",
+    "helper_blob": "bb2bb58c7414b5fa3194a8dd44075460602705fe",
+    "lock_blob": "58839e699193a74f81353cf2222dc8c0a1167e18",
+    "read_ranges": [
+      "workmate/desktop/src/file-write-intents.ts:1-80",
+      "workmate/desktop/src/files.ts:168-345"
+    ],
+    "changes_verified": [
+      "strict plain-object/state/bytes validation",
+      "clone inserted expected fence",
+      "prepare reserves final minimal result metadata capacity before file open"
+    ],
+    "verdict_unchanged": true,
+    "tests_executed": false
+  },
+  "legacy_revoke_final_readback": {
+    "status": "completed-static",
+    "files_blob": "893bcab27adbbb539b1bd6005fefeacde79a7afc",
+    "read_range": "workmate/desktop/src/files.ts:150-174",
+    "evidence": "workmate/desktop/src/files.ts:157-166",
+    "behavior": "preserve unknown; convert legacy success with validWriteResult and no intent to original-digest/null/unknown metadata tombstone; no historic intent minted",
+    "helper_unchanged": "bb2bb58c7414b5fa3194a8dd44075460602705fe",
+    "lock_unchanged": "58839e699193a74f81353cf2222dc8c0a1167e18",
+    "tests_executed": false,
+    "verdict_unchanged": true
+  }
+}

@@ -1,0 +1,46 @@
+✔ M209 root pin is private, versioned, stable and preserves synchronous issuance (356.5361ms)
+✔ M209 junction root replacement rejects fresh and cached read/list/write without touching unselected S (11750.3674ms)
+✔ M209 ordinary-directory root replacement rejects fresh and cached read/list/write without touching unselected S (3067.7836ms)
+✔ M209 initial alias is canonicalized once; retargeting only the alias preserves the selected root (2074.6638ms)
+✔ M209 ordinary file updates preserve authority; restoring the exact original root object restores validity (1172.3293ms)
+✔ M209 legacy missing pins and malformed/mismatched private identities fail closed without upgrade (238.8219ms)
+✔ M209 expiry, revoke, child junctions, traversal, ADS and create-only remain enforced (1344.1578ms)
+✔ M209 late root replacement after actual file.read never returns/caches success (784.21ms)
+✔ M209 late root replacement after actual file.list never returns/caches success (2201.5262ms)
+✔ M209 late root replacement after actual file.write never returns/caches success (3847.1506ms)
+✔ M209 unknown write outcomes survive cache pruning and bound new writes failclosed (830.0558ms)
+✔ M209 late-root-tombstone persistence failure fences unknown writes for the instance lifetime (2484.4078ms)
+✔ M209 success-and-tombstone persistence failure fences unknown writes for the instance lifetime (2395.3ms)
+✔ M209 invalid grant roots return only path-free reselection errors (232.9708ms)
+✔ M210 intent schema is bounded metadata with canonical-object/grant/command proof (610.3566ms)
+✔ M210 prepare-save failure and unproved readback cause zero file effects (535.8803ms)
+✔ M210 before-result-save: effect then all result/unknown saves fail; fresh instance never returns old success or redoes IO (746.3956ms)
+✔ M210 after-result-save: effect then all result/unknown saves fail; fresh instance never returns old success or redoes IO (407.2759ms)
+✔ M210 final commit ACK loss is accepted only after exact succeeded proof readback (219.7296ms)
+✔ M210 real child exits after-prepare; fresh LocalFiles rejects prepared ID (417.3406ms)
+✔ M210 real child exits after-file-write; fresh LocalFiles rejects prepared ID (361.4307ms)
+✔ M210 revokeAll/signout retains intent tombstones, clears grants and read plaintext, regrant cannot release old ID (330.0314ms)
+✔ M210 EEXIST records known not_performed and never replays that identifier (247.6878ms)
+✔ M210 old journal migrates empty, legacy success stays receipt, historic unknown is never upgraded (386.9875ms)
+✔ M210 legacy successful write receipt becomes metadata-only revokeAll tombstone, never a historical intent (210.4202ms)
+✔ M210 prepared/unknown/succeeded metadata cannot be count-pruned, and full table fails closed (8057.0809ms)
+✔ M210 metadata byte capacity is independently failclosed without deleting prepared fences (12.0796ms)
+✔ M210 malformed JSON scalars, arrays and objects cannot coerce intent proof/state/result (19.8043ms)
+✔ M210 machine mapping preserves all fourteen M209 cases and every assertion body (30.4404ms)
+✔ folder grants enforce expiry, explicit writes, create-only semantics and idempotency (351.3345ms)
+✔ API bridge cannot change origin or escape the API prefix (0.3832ms)
+✔ native workspace bridge permits canonical session/onboarding/business calls and rejects credential and path escapes (1.604ms)
+✔ marketing bridge permits scoped reporting operations while rejecting admin and OAuth credential access (0.3631ms)
+✔ provider authorization opens only the configured company page with a bounded state (0.4129ms)
+✔ website audit bridge admits explicit read/create/recheck operations and rejects unrelated writes (0.2676ms)
+✔ saved website change bridge exposes creation and private reads without any website mutation operation (0.2386ms)
+✔ sign-out removes every folder grant and cached file result before queued work can replay (46.691ms)
+✔ method library bridge admits scoped metadata and configuration but no cloud trial execution (0.4119ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62391.3513

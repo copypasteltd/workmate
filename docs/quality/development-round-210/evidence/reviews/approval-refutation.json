@@ -1,0 +1,234 @@
+{
+  "id": "M210-WORKFLOW-APPROVAL01",
+  "verdict": "confirmed",
+  "verification": "static-only",
+  "dynamic_tests": false,
+  "source_modified": false,
+  "head": {
+    "backend": "37f70c9dbcdd6a864f1647251eef03161fa8a6b1",
+    "web": "3832132b26af39e81651a86022230b5369bd5456",
+    "desktop": "2368ff3de829b448681b60b9bbb16d6741b3ec14",
+    "admin": "c1f9b106a9dd4222eb9e36b6d1d3a860480e239a",
+    "extension": "adda54512a66f91bc754242cfabc27795ea9c119",
+    "main": "ce6e2cc63ccf45931dbb3c6d7ca5561a8b9698bb"
+  },
+  "claim": "Previously authorized approval A can be replayed/delayed into approval B on the same legacy cloud project run.",
+  "preconditions": [
+    "Valid user session and current approve permission at delivery",
+    "Legal definition with at least two approval steps",
+    "A approved once; old duplicate/stale intent arrives after worker re-enters awaiting_approval for B"
+  ],
+  "evidence": [
+    {
+      "path": "workmate/backend/src/business.ts",
+      "lines": [
+        197,
+        212
+      ],
+      "fact": "One to eight steps, including multiple approval steps"
+    },
+    {
+      "path": "workmate/backend/src/business.ts",
+      "lines": [
+        504,
+        535
+      ],
+      "fact": "Strict decision-only schema, current ACL, unbound state+cursor update without replay"
+    },
+    {
+      "path": "workmate/backend/src/business.ts",
+      "lines": [
+        918,
+        1004
+      ],
+      "fact": "Worker re-enters awaiting_approval at every approval cursor"
+    },
+    {
+      "path": "workmate/backend/src/cloud-workflows.ts",
+      "lines": [
+        736,
+        821
+      ],
+      "fact": "Separate private path requires revision,cursor,hash,stage,budget and replay"
+    }
+  ],
+  "actual_legacy_approve_callers": [
+    {
+      "path": "workmate/web/src/main.tsx",
+      "lines": [
+        2455,
+        2466
+      ]
+    },
+    {
+      "path": "workmate/desktop/renderer/src/main.tsx",
+      "lines": [
+        2520,
+        2531
+      ]
+    }
+  ],
+  "caller_search": {
+    "patterns": [
+      "workflow-runs/",
+      "workflow-runs.*decision",
+      "cloud-workflows/runs"
+    ],
+    "no_direct_legacy_hits": [
+      "workmate/admin/src",
+      "workmate/extension/src"
+    ],
+    "distinct_native": "workmate/desktop/src/local-workflow.ts:78 execution-scoped /workflow-runs via backend/src/desktop-workflows.ts:216-250"
+  },
+  "schema_guard_review": [
+    {
+      "path": "workmate/backend/migrations/094-desktop-workflow-origin.sql",
+      "lines": [
+        90,
+        125
+      ],
+      "result": "Immutable origin and desktop snapshot, no shared approval context binding"
+    },
+    {
+      "path": "workmate/backend/migrations/105-private-cloud-workflows.sql",
+      "lines": [
+        75,
+        106
+      ],
+      "result": "Shared NULL private_owner bypasses private guard"
+    },
+    {
+      "path": "workmate/backend/migrations/120-private-cloud-schedules.sql",
+      "lines": [
+        131,
+        175
+      ],
+      "result": "Shared NULL private_owner returns, snapshots only"
+    },
+    {
+      "path": "workmate/backend/migrations/126-private-cloud-events.sql",
+      "lines": [
+        167,
+        201
+      ],
+      "result": "Extends 120; event binding immutability does not bind shared decision"
+    },
+    {
+      "path": "workmate/backend/migrations/142-workflow-contracts.sql",
+      "lines": [
+        8,
+        32
+      ],
+      "result": "Input immutability does not prohibit authorized shared cursor+1"
+    }
+  ],
+  "http_sequence": [
+    {
+      "method": "POST",
+      "path": "/v1/tenants/T/projects/P/workflows",
+      "body": {
+        "name": "M210 two approval review",
+        "definition": {
+          "steps": [
+            {
+              "kind": "approval",
+              "message": "Review checkpoint A"
+            },
+            {
+              "kind": "approval",
+              "message": "Review checkpoint B"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tenants/T/projects/P/workflows/W/publish",
+      "body": {}
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tenants/T/projects/P/workflows/W/run",
+      "body": {},
+      "idempotency_key": "m210-run-workflow-0001"
+    },
+    {
+      "event": "normal worker tick",
+      "state": "awaiting_approval",
+      "cursor": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tenants/T/projects/P/workflow-runs/R/decision",
+      "body": {
+        "decision": "approve"
+      },
+      "idempotency_key": "m210-first-approval-01",
+      "result": {
+        "state": "running",
+        "cursor": 1
+      }
+    },
+    {
+      "event": "normal worker tick",
+      "state": "awaiting_approval",
+      "cursor": 1
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tenants/T/projects/P/workflow-runs/R/decision",
+      "body": {
+        "decision": "approve"
+      },
+      "idempotency_key": "m210-first-approval-01",
+      "intent": "same original A intent, stale duplicate",
+      "result": {
+        "state": "running",
+        "cursor": 2
+      }
+    },
+    {
+      "event": "normal worker tick",
+      "state": "succeeded",
+      "cursor": 2
+    }
+  ],
+  "auth_headers": {
+    "cookie": "cp_session=<valid own cookie>",
+    "csrf": "X-CSRF-Token: <valid own CSRF>",
+    "content_type": "application/json"
+  },
+  "intent_scope": "current approval step; not approval of all future run gates",
+  "ui_labels": [
+    "核准繼續",
+    "Approve & continue"
+  ],
+  "requirements": {
+    "REQ-009": "Direct duplicate-intent/result mismatch",
+    "REQ-010": "Qualified: same binding principle; external write/budget modification consequences not established",
+    "REQ-032": "Partial binding gap within frozen run; existing run definition/version freeze acknowledged"
+  },
+  "severity": "medium approval integrity; higher downstream consequences unverified",
+  "refutation_results": {
+    "same_state_duplicate": "409 generally blocks while running; not the exploit sequence",
+    "authorization_revoked": "Current projectAccess/requireUser blocks; not an auth bypass",
+    "frozen_snapshot": "Existing run snapshot does not bind request to cursor",
+    "new_private_cloud": "Separate strong handler not used by legacy callers",
+    "single_delayed_request": "Insufficient to cross two gates alone; needs duplicate/stale second intent after another successful A approval"
+  },
+  "minimal_fix": [
+    "Mandatory expected_cursor/revision/workflow_version/definition_hash or server opaque frozen context",
+    "Atomic compare-and-set with per-transition revision increments",
+    "Actor+operation+run scoped body-bound idempotency replay",
+    "Current approve/owner/content checks before replay and mutation; shared/private boundary explicit",
+    "Reject missing-binding old client instead of silently using current step",
+    "Upgrade Web and Desktop renderer together; review current step/message/context"
+  ],
+  "not_checked": [
+    "No test execution or HTTP call",
+    "No live database trigger inventory or deployed version validation",
+    "No proof of downstream external write authorization bypass",
+    "Third-party and runtime-generated clients not exhaustively enumerated"
+  ]
+}

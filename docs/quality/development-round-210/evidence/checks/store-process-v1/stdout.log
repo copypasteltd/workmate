@@ -1,0 +1,115 @@
+✖ M210 real AES store is private, authenticated, and committed receipts survive fresh instances (246.9379ms)
+✖ M210 two native processes with same grant/ID/digest have one file effect and one committed receipt (110.3144ms)
+✖ M210 two native processes with same ID and different digests reject exactly one without a second effect (58.0541ms)
+✖ M210 forced child exit after durable prepared fence never automatically executes on restart, even with target absent (30.4159ms)
+✖ M210 effects then final-before-save and process exit retain restart fence, never an old cached success (98.1418ms)
+✖ M210 effects then final-after-save and process exit retain restart fence, never an old cached success (89.394ms)
+✖ M210 revoke and signout revokeAll clear grants/cache but retain metadata fences and forbid ID reuse (136.4709ms)
+✖ M210 original store lock recovers a confirmed-dead holder but bounds and preserves unrelated live or ownerless locks (196.2583ms)
+✔ 210 two real Node callbacks cannot re-enter the sentinel and the long callback holds no guard (1549.4579ms)
+✔ 210 two stale recoverers serialize their dead-owner decision; delayed peer waits until release (1643.8147ms)
+✔ 210 release preserves a replacement ordinary owner token instead of deleting the new lock (400.1234ms)
+✖ 210 live ordinary lock is preserved and acquire rejects within its retry bound (12205.186ms)
+✔ 210 ownerless ordinary lock is preserved and acquire rejects within its retry bound (10290.4491ms)
+✖ 210 EPERM ordinary lock is preserved and acquire rejects within its retry bound (12295.661ms)
+✔ 210 abandoned dead guard is never auto-reclaimed even with an ESRCH ordinary owner (5854.8111ms)
+✔ 210 abandoned ownerless guard is never auto-reclaimed even with an ESRCH ordinary owner (5754.1155ms)
+✔ 210 guard release checks its own token and cannot delete a replacement guard owner (358.7513ms)
+✔ 210 legacy numeric dead PID recovers under guard without deleting unrelated siblings (519.8225ms)
+✔ 210 even a dead ordinary owner cannot cause recursive deletion of unrelated lock contents (9010.8266ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 9
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62048.7041
+
+✖ failing tests:
+
+test at tests\file-write-store-210-v1.test.ts:1:7561
+✖ M210 real AES store is private, authenticated, and committed receipts survive fresh instances (246.9379ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:163:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\file-write-store-210-v1.test.ts:1:9358
+✖ M210 two native processes with same grant/ID/digest have one file effect and one committed receipt (110.3144ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:189:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:10349
+✖ M210 two native processes with same ID and different digests reject exactly one without a second effect (58.0541ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:207:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:11302
+✖ M210 forced child exit after durable prepared fence never automatically executes on restart, even with target absent (30.4159ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:224:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:12107
+✖ M210 effects then final-before-save and process exit retain restart fence, never an old cached success (98.1418ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:241:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:12107
+✖ M210 effects then final-after-save and process exit retain restart fence, never an old cached success (89.394ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:241:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:12954
+✖ M210 revoke and signout revokeAll clear grants/cache but retain metadata fences and forbid ID reuse (136.4709ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:257:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\file-write-store-210-v1.test.ts:1:14303
+✖ M210 original store lock recovers a confirmed-dead holder but bounds and preserves unrelated live or ownerless locks (196.2583ms)
+  TypeError: ts.preProcessFile is not a function
+      at compile (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:32:27)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:119:14)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\desktop\tests\file-write-store-210-v1.test.ts:281:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\store-lock-210-v1.test.ts:1:4030
+✖ 210 live ordinary lock is preserved and acquire rejects within its retry bound (12205.186ms)
+  Error: Timed out waiting for failure: [{"type":"ready","pid":119068},{"type":"started","pid":119068}] 
+      at Timeout._onTimeout (D:\dev\copypaste\企业agent\workmate\desktop\tests\store-lock-210-fixture.ts:44:73)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)
+
+test at tests\store-lock-210-v1.test.ts:1:4030
+✖ 210 EPERM ordinary lock is preserved and acquire rejects within its retry bound (12295.661ms)
+  Error: Timed out waiting for failure: [{"type":"ready","pid":91864},{"type":"started","pid":91864}] 
+      at Timeout._onTimeout (D:\dev\copypaste\企业agent\workmate\desktop\tests\store-lock-210-fixture.ts:44:73)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)

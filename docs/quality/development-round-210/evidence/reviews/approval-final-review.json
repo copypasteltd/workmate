@@ -1,0 +1,135 @@
+{
+  "schema": "approval-final-review-v1",
+  "reviewer": "r210-final-approval-review",
+  "created_at": "2026-12-01T17:43:39.947Z",
+  "mode": "static-only",
+  "conclusion": "qualified_no_new_reachable_blocker_in_read_scope",
+  "full_audit": false,
+  "original_finding": "M210 confirmed before fix; current static binding/replay path addresses reviewed stale-step primitive",
+  "new_blockers": [],
+  "source_or_test_changes_by_reviewer": false,
+  "tests_executed_by_reviewer": false,
+  "services_api_browser_virtualization_push": false,
+  "evidence": [
+    {
+      "file": "workmate/backend/src/shared-workflow-approval.ts",
+      "lines": [
+        5,
+        46
+      ]
+    },
+    {
+      "file": "workmate/backend/src/business.ts",
+      "lines": [
+        388,
+        406
+      ]
+    },
+    {
+      "file": "workmate/backend/src/business.ts",
+      "lines": [
+        504,
+        540
+      ]
+    },
+    {
+      "file": "workmate/backend/src/access.ts",
+      "lines": [
+        7,
+        149
+      ]
+    },
+    {
+      "file": "workmate/backend/src/workflow-control.ts",
+      "lines": [
+        7,
+        54
+      ]
+    },
+    {
+      "file": "workmate/web/src/shared-workflow-approval.ts",
+      "lines": [
+        1,
+        58
+      ]
+    },
+    {
+      "file": "workmate/desktop/renderer/src/shared-workflow-approval.ts",
+      "lines": [
+        1,
+        58
+      ]
+    },
+    {
+      "file": "workmate/web/src/main.tsx",
+      "lines": [
+        2352,
+        2502
+      ]
+    },
+    {
+      "file": "workmate/desktop/renderer/src/main.tsx",
+      "lines": [
+        2420,
+        2567
+      ]
+    },
+    {
+      "file": "workmate/backend/tests/shared-workflow-approval-210-v1.test.ts",
+      "lines": [
+        1,
+        217
+      ]
+    },
+    {
+      "file": "workmate/backend/tests/workflow-manual-snapshot-207-v2.test.ts",
+      "lines": [
+        1,
+        217
+      ]
+    },
+    {
+      "file": "workmate/web/tests/shared-workflow-approval-210.test.ts",
+      "lines": [
+        1,
+        73
+      ]
+    },
+    {
+      "file": "workmate/backend/migrations/002-content-and-financial-guards.sql",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    {
+      "file": "workmate/backend/src/db.ts",
+      "lines": [
+        24,
+        54
+      ]
+    }
+  ],
+  "quarantine": {
+    "static_explanation": "cp_app restrictive active-only RLS hides workflow_runs row; listed(find) returns undefined, not row with approval:null",
+    "incorrect_assertion_read": "210 v1 line179",
+    "do_not_weaken_rls": true,
+    "lead_notified_authorized_assertion_only_fix": true,
+    "revised_test_read_by_reviewer": false
+  },
+  "reported_not_executed_results": {
+    "source": "lead messages; not independent verifier evidence",
+    "prior": [
+      "19 cross-process pass",
+      "14+domain pass",
+      "UI10 pass"
+    ],
+    "pg23": "Lead-reported first run: 23 total, 22 pass / 1 fail (test179 quarantine assertion); original failure retained. Lead reports assertion-only correction to undefined / public GET excludes run ID, production source unchanged. Full original-23 rerun pending; not executed or independently attested by this reviewer."
+  },
+  "limitations": [
+    "Not a full large-feature or all-session-hook audit",
+    "No dynamic execution / live DB policy inventory",
+    "No inference of absence from unread code",
+    "Does not sign off PG23 all-pass or actual child cancellation runtime"
+  ]
+}

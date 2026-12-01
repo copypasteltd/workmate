@@ -1,0 +1,1548 @@
+{
+  "schema": "workmate.development-210.inventory/v1",
+  "author": "r210-inventory",
+  "review_date": "2026-12-02",
+  "timebox": {
+    "started": "2026-12-02T00:31:43+08:00",
+    "limit_minutes": 10,
+    "max_slices": 4,
+    "report_written_at": "2026-12-02T00:42:36+08:00",
+    "limit_exceeded": true,
+    "note": "Source review stopped after four slices; report writing exceeded the 10-minute total by approximately 54 seconds. No fifth slice was started."
+  },
+  "root": "D:/dev/copypaste/企业agent/",
+  "skills": [
+    "spec-to-code-compliance",
+    "security-review"
+  ],
+  "source_read_only": true,
+  "written_only": [
+    "analysis/development-210/inventory.md",
+    "analysis/development-210/inventory.json"
+  ],
+  "constraints": {
+    "tests_run": false,
+    "source_modified": false,
+    "services_started": false,
+    "api_called": false,
+    "browser_used": false,
+    "virtualization": false,
+    "push": false,
+    "shell_used": false,
+    "root_glob": false
+  },
+  "method_limit": "Depth1 and explicit human 4-slice limit; no full per-REQ fanout claimed. Strongest candidate immediately sent to lead for independent refutation. Read/grep only; malformed regex and nonexistent guessed approvals.ts are not absence evidence.",
+  "baseline": {
+    "inventory209": "analysis/development-209/inventory.md#L103-L109",
+    "coverage209": "analysis/development-209/inventory.json#L917-L1018",
+    "remaining209": "workmate/main/docs/quality/development-round-209/remaining-work.json#L1-L73",
+    "scope": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json#L1-L84",
+    "counts": {
+      "all": 102,
+      "groups": 32,
+      "mandatory": 89,
+      "unconfirmed": 12,
+      "optional": 1
+    },
+    "preserved": "Original owner/remaining/close criteria are inherited verbatim by exact scope references per slice, not rewritten. REQ095 original twelve-condition bounded accepted preserved, no rerun/downgrade. REQ059 optional,061-072 unconfirmed,079 mandatory. Full-open/external-unconfigured/not-run is not absent.",
+    "exclusions": [
+      "memory",
+      "NATIVE03",
+      "root",
+      "REQ-033",
+      "REQ-037",
+      "REQ-019",
+      "REQ-048",
+      "REQ-059",
+      "REQ-061–072"
+    ]
+  },
+  "result": {
+    "new_qualified_source_slices": 4,
+    "prior_local_source_slices": 17,
+    "cumulative_local_source_slices": 21,
+    "confirmed_new_findings": 1,
+    "confirmation_authority": "lead message: independently confirmed and implemented in backend plus both UIs; this inventory agent did not re-read the fix or run tests",
+    "author_initial_static_confirmed_findings": 0,
+    "qualified_candidates_pending_independent_refutation": 0,
+    "absent_verdicts": 0,
+    "complete_requirement_passes_claimed": 0,
+    "complete_group_passes_claimed": 0,
+    "full_acceptance": false,
+    "goal_complete": false
+  },
+  "slices": [
+    {
+      "id": "REQ-010",
+      "title": "workspace/project workflow具体审批阶段绑定",
+      "scope_lines": [
+        330,
+        346
+      ],
+      "spec_line": 132,
+      "status": "independently_confirmed_per_lead_implementation_not_rechecked_here",
+      "guarantee": "requireUser+当前project approve门禁存在；新plan/private-cloud入口有owner、hash、version、cursor和预算门禁；legacy shared workflow approval不具同等阶段绑定。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/server.ts",
+          "lines": [
+            503,
+            555
+          ],
+          "readsource": true,
+          "claim": "注册registerBusiness及private CloudWorkflows"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            197,
+            219
+          ],
+          "readsource": true,
+          "claim": "合法schema允许1..8步骤及多个独立approval"
+        },
+        {
+          "path": "workmate/web/src/main.tsx",
+          "lines": [
+            2433,
+            2468
+          ],
+          "readsource": true,
+          "claim": "真实用户按run/cursor显示审批；POST仅decision"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            504,
+            535
+          ],
+          "readsource": true,
+          "claim": "legacy decision只检查当前awaiting_approval，再cursor+1；没有提交所见阶段"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            911,
+            1004
+          ],
+          "readsource": true,
+          "claim": "worker调用当前角色/源检查；每个approval重新停为awaiting"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            1052,
+            1099
+          ],
+          "readsource": true,
+          "claim": "后继Codex步骤按run:cursor建立任务与原冻结角色"
+        },
+        {
+          "path": "workmate/backend/src/access.ts",
+          "lines": [
+            1,
+            78
+          ],
+          "readsource": true,
+          "claim": "当前tenant/user authVersion和project动作门禁"
+        },
+        {
+          "path": "workmate/backend/src/auth.ts",
+          "lines": [
+            68,
+            108
+          ],
+          "readsource": true,
+          "claim": "session撤销/过期/auth-version和CSRF认证边界"
+        },
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            1345,
+            1549
+          ],
+          "readsource": true,
+          "claim": "对照：plan approve owner/CAS/hash/source/dependency/context检查后enqueue"
+        },
+        {
+          "path": "workmate/web/src/persistent-work.tsx",
+          "lines": [
+            1543,
+            1612
+          ],
+          "readsource": true,
+          "claim": "对照：计划页明确授权并发送版本、摘要、预算"
+        },
+        {
+          "path": "workmate/backend/src/task-service.ts",
+          "lines": [
+            232,
+            268
+          ],
+          "readsource": true,
+          "claim": "callee重新校验权益预算与冻结project config"
+        },
+        {
+          "path": "workmate/backend/src/task-service.ts",
+          "lines": [
+            327,
+            371
+          ],
+          "readsource": true,
+          "claim": "callee固定能力/技能，预留后outbox/audit"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            736,
+            853
+          ],
+          "readsource": true,
+          "claim": "对照：私有云审批exact cursor/revision/definition/input/budget"
+        },
+        {
+          "path": "workmate/backend/migrations/094-desktop-workflow-origin.sql",
+          "lines": [
+            90,
+            125
+          ],
+          "readsource": true,
+          "claim": "native scope/immutable origin不是shared审批阶段token"
+        },
+        {
+          "path": "workmate/backend/migrations/105-private-cloud-workflows.sql",
+          "lines": [
+            75,
+            106
+          ],
+          "readsource": true,
+          "claim": "private_owner NULL早退；私有定义固定不是shared审批阶段绑定"
+        },
+        {
+          "path": "workmate/backend/migrations/126-private-cloud-events.sql",
+          "lines": [
+            167,
+            201
+          ],
+          "readsource": true,
+          "claim": "派生private guard新增event binding"
+        },
+        {
+          "path": "workmate/backend/migrations/142-workflow-contracts.sql",
+          "lines": [
+            1,
+            32
+          ],
+          "readsource": true,
+          "claim": "输入不变，不编码审批所见cursor"
+        }
+      ],
+      "tests": [
+        {
+          "path": "workmate/backend/tests/workflow-manual-snapshot-207-v1.test.ts",
+          "lines": [
+            83,
+            118
+          ],
+          "readsource": true,
+          "claim": "存在：手动accept冻结definition/version/role与一次approval后按原role继续"
+        },
+        {
+          "path": "workmate/backend/tests/cloud-workflows.test.ts",
+          "lines": [
+            312,
+            419
+          ],
+          "readsource": true,
+          "claim": "存在但不同入口：私有云审批错误budget/cursor409及仅一个child"
+        },
+        {
+          "path": "workmate/backend/tests/persistent-work.test.ts",
+          "lines": [
+            790,
+            901
+          ],
+          "readsource": true,
+          "claim": "存在但不同入口：同plan并发只一execute，变更源后PLAN_STALE"
+        }
+      ],
+      "not_assessed": [
+        "legacy跨两个approval的迟到/重放测试未定位；本轮不运行",
+        "lead已通知独立confirmed并实施；本代理未复读修复、未运行测试，实施和验证证据由lead负责",
+        "所有外部发布/预算/敏感覆盖、完整RBAC及生产并发矩阵未评"
+      ],
+      "candidate_id": "M210-WORKFLOW-APPROVAL01"
+    },
+    {
+      "id": "REQ-004",
+      "title": "集成撤权后新调用与迟到页",
+      "scope_lines": [
+        207,
+        223
+      ],
+      "spec_line": 126,
+      "status": "explicit_not_found_in_read_slice",
+      "guarantee": "撤销事务清secret、递增auth/binding并取消活动jobs；每个worker tick读取前guard当前权限与冻结身份，页返回后重验才写资产。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/connectors.ts",
+          "lines": [
+            82,
+            98
+          ],
+          "readsource": true,
+          "claim": "connection按tenant+id且projectAccess"
+        },
+        {
+          "path": "workmate/backend/src/connectors.ts",
+          "lines": [
+            1183,
+            1222
+          ],
+          "readsource": true,
+          "claim": "DELETE requireUser/manage+locked connection/replay/audit"
+        },
+        {
+          "path": "workmate/backend/migrations/072-marketing-connector-sync.sql",
+          "lines": [
+            101,
+            114
+          ],
+          "readsource": true,
+          "claim": "撤销trigger清密钥、递增版本、取消活动job/lease/cursor"
+        },
+        {
+          "path": "workmate/backend/src/worker.ts",
+          "lines": [
+            366,
+            380
+          ],
+          "readsource": true,
+          "claim": "worker真实定期advanceConnectors"
+        },
+        {
+          "path": "workmate/backend/src/connectors.ts",
+          "lines": [
+            1736,
+            1817
+          ],
+          "readsource": true,
+          "claim": "guardedJob租约、身份、scope、版本、配置hash、源检查"
+        },
+        {
+          "path": "workmate/backend/src/connectors.ts",
+          "lines": [
+            2057,
+            2146
+          ],
+          "readsource": true,
+          "claim": "bounded claim；refresh和page前后重验"
+        },
+        {
+          "path": "workmate/backend/src/connectors.ts",
+          "lines": [
+            2212,
+            2283
+          ],
+          "readsource": true,
+          "claim": "readConnectorPage后guard再保存真实页"
+        },
+        {
+          "path": "workmate/backend/src/connector-provider.ts",
+          "lines": [
+            273,
+            314
+          ],
+          "readsource": true,
+          "claim": "expired credential refresh受固定supplier transport"
+        },
+        {
+          "path": "workmate/backend/src/connector-provider.ts",
+          "lines": [
+            620,
+            653
+          ],
+          "readsource": true,
+          "claim": "固定query/api_version及内部credential，未承接客户端host"
+        },
+        {
+          "path": "workmate/backend/src/connector-http.ts",
+          "lines": [
+            33,
+            94
+          ],
+          "readsource": true,
+          "claim": "HTTPS官方主机/redirect拒绝/30s timeout，fixture非生产loopback限制"
+        }
+      ],
+      "tests": [
+        {
+          "path": "workmate/backend/tests/connectors.test.ts",
+          "lines": [
+            548,
+            599
+          ],
+          "readsource": true,
+          "claim": "存在：expired只一request；在途撤权后page_count0、cancelled、secret=NULL、后续无请求"
+        },
+        {
+          "path": "workmate/backend/tests/connectors.test.ts",
+          "lines": [
+            600,
+            649
+          ],
+          "readsource": true,
+          "claim": "存在：scope变更旧job取消，显式retry新ID与新scope"
+        }
+      ],
+      "not_assessed": [
+        "guard事务提交到实际fetch之间仍有并发窗口；未把微小检查/dispatch间隙升为confirmed，也不声称原子即时撤权",
+        "完整OAuth callback/refresh竞争、Admin撤权、所有provider、历史snapshot下载与后续migration全集未深读",
+        "真实Google/Meta外部资格/B03/B04未核验，不是缺代码"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "title": "长期workflow版本、手动复用与固定role快照",
+      "scope_lines": [
+        782,
+        798
+      ],
+      "spec_line": 154,
+      "status": "explicit_not_found_in_read_slice",
+      "guarantee": "手动accept固定definition/workflow_version/全部role digest；私有workflow保存新版本不覆旧、request绑定已发布exact版本/hash及输入；执行重新核对原版本和可用性，不暗换current。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            429,
+            501
+          ],
+          "readsource": true,
+          "claim": "手动published workflow run接受时保存parsed definition/version/role hashes"
+        },
+        {
+          "path": "workmate/backend/src/workflow-role-snapshot.ts",
+          "lines": [
+            1,
+            67
+          ],
+          "readsource": true,
+          "claim": "每unique角色（含assistant）固定digest；缺快照/缺保留版本fail closed"
+        },
+        {
+          "path": "workmate/backend/src/worker.ts",
+          "lines": [
+            412,
+            429
+          ],
+          "readsource": true,
+          "claim": "maintenance真实advanceWorkflows caller"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            911,
+            1004
+          ],
+          "readsource": true,
+          "claim": "shared worker按保存定义/cursor推进，current权限/withdrawal取消"
+        },
+        {
+          "path": "workmate/backend/src/business.ts",
+          "lines": [
+            1052,
+            1099
+          ],
+          "readsource": true,
+          "claim": "按保存roleHash解析，enqueue key=workflow:run:cursor"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            110,
+            202
+          ],
+          "readsource": true,
+          "claim": "私有scope/available role/skill/权益预算与源约束"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            206,
+            272
+          ],
+          "readsource": true,
+          "claim": "request绑定published version/definition_hash/role hashes及input，已有原request不复制"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            275,
+            344
+          ],
+          "readsource": true,
+          "claim": "tools先authorize、execute-mode，write replay与receipt；模型无审批tool"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            419,
+            548
+          ],
+          "readsource": true,
+          "claim": "save CAS+immutable version，publish只标ready不收费"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            641,
+            675
+          ],
+          "readsource": true,
+          "claim": "runInputs当前权限、原owner/source、保存definition/role一致及input合同"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            877,
+            924
+          ],
+          "readsource": true,
+          "claim": "worker重验授权与原角色版本"
+        },
+        {
+          "path": "workmate/backend/src/cloud-workflows.ts",
+          "lines": [
+            1040,
+            1087
+          ],
+          "readsource": true,
+          "claim": "child用原run role、选定predecessor、原付款主体；key固定private-workflow:run:cursor"
+        }
+      ],
+      "tests": [
+        {
+          "path": "workmate/backend/tests/cloud-workflows.test.ts",
+          "lines": [
+            472,
+            554
+          ],
+          "readsource": true,
+          "claim": "存在：v2保存不改v1，run仍v1，stale edit拒绝，另一私有会话不可读"
+        },
+        {
+          "path": "workmate/backend/tests/workflow-manual-snapshot-207-v1.test.ts",
+          "lines": [
+            83,
+            118
+          ],
+          "readsource": true,
+          "claim": "存在：重建catalog/部署current后child仍原digest；同key acceptance原run无新增reservation"
+        }
+      ],
+      "not_assessed": [
+        "mandatory REQ032切片不升级REQ071云计划unconfirmed身份",
+        "schedule/DST/正式事件（排除REQ033）和本机native扩展未评",
+        "全输入输出schema、failure策略、外部unknown恢复、跨端及生产矩阵未评",
+        "REQ010旧审批阶段候选不重复算第二个finding"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "title": "项目/Agent品牌版本引用不暗换current",
+      "scope_lines": [
+        391,
+        407
+      ],
+      "spec_line": 135,
+      "status": "explicit_not_found_in_read_slice",
+      "guarantee": "品牌发布CAS保存不可变版本和固定logo/font资产；Agent保存{id,version}，任务/worker重新取该版本；共享project配置冻结{id,version,sha256}并在continuation保留原版；被隔离/删除/过期source不可用。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/server.ts",
+          "lines": [
+            503,
+            555
+          ],
+          "readsource": true,
+          "claim": "真实品牌与project configuration注册"
+        },
+        {
+          "path": "workmate/backend/src/brand-production.ts",
+          "lines": [
+            399,
+            497
+          ],
+          "readsource": true,
+          "claim": "requireUser/project write，定义验证，PUT版本CAS+新publication+audit"
+        },
+        {
+          "path": "workmate/backend/migrations/096-versioned-brand-production.sql",
+          "lines": [
+            1,
+            83
+          ],
+          "readsource": true,
+          "claim": "immutable历史，连续publication，固定shared font/logo asset version；availability"
+        },
+        {
+          "path": "workmate/backend/src/brand-bindings.ts",
+          "lines": [
+            1,
+            18
+          ],
+          "readsource": true,
+          "claim": "精确versionId+project解析，不取latest"
+        },
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            100,
+            165
+          ],
+          "readsource": true,
+          "claim": "Agent绑定exact versionId或创建时当前brand版本，此后存固定pair"
+        },
+        {
+          "path": "workmate/backend/src/persistent-work.ts",
+          "lines": [
+            451,
+            530
+          ],
+          "readsource": true,
+          "claim": "getAgentVersion固定原Agent版并brandContext按原brand.version"
+        },
+        {
+          "path": "workmate/backend/src/brand-production.ts",
+          "lines": [
+            188,
+            248
+          ],
+          "readsource": true,
+          "claim": "brandVersion按项目+版本且active/source可用；facts按有效期过滤"
+        },
+        {
+          "path": "workmate/backend/src/task-service.ts",
+          "lines": [
+            232,
+            268
+          ],
+          "readsource": true,
+          "claim": "freezeProjectConfiguration携带parent原ref，不重新采用最新"
+        },
+        {
+          "path": "workmate/backend/src/task-service.ts",
+          "lines": [
+            275,
+            318
+          ],
+          "readsource": true,
+          "claim": "task input_context持久化固定projectConfiguration"
+        },
+        {
+          "path": "workmate/backend/src/project-configuration.ts",
+          "lines": [
+            1,
+            158
+          ],
+          "readsource": true,
+          "claim": "固定brand reference/共享source约束；publication exact ref/hash和continuation语义"
+        },
+        {
+          "path": "workmate/backend/src/worker.ts",
+          "lines": [
+            695,
+            722
+          ],
+          "readsource": true,
+          "claim": "worker resolveWorkContext+来源复核"
+        }
+      ],
+      "tests": [
+        {
+          "path": "workmate/backend/tests/brand-production.test.ts",
+          "lines": [
+            273,
+            334
+          ],
+          "readsource": true,
+          "claim": "存在：并发同key只一publication、变body409、历史immutable 23514、并发新版本200/409"
+        },
+        {
+          "path": "workmate/backend/tests/brand-production.test.ts",
+          "lines": [
+            335,
+            385
+          ],
+          "readsource": true,
+          "claim": "存在：新brand发布后旧task instructions仍旧copy、version1、过期facts过滤"
+        }
+      ],
+      "not_assessed": [
+        "完整颜色/字体/Logo/locale/channel和专业渲染质量矩阵未评",
+        "隔离/删除所有历史衍生/缓存/生产恢复未评",
+        "project configuration完整routes/SQL availability与浏览器UI未评",
+        "这里是REQ013客户品牌contract，不将REQ065共享配置unconfirmed升级mandatory"
+      ]
+    }
+  ],
+  "candidate": {
+    "id": "M210-WORKFLOW-APPROVAL01",
+    "requirement": "REQ-010",
+    "status": "independently_confirmed_and_implemented_per_lead_not_rechecked_here",
+    "sent_to": "lead",
+    "spec": "SRS:132 authorization binds concrete parameters/object/version, changes re-evaluate",
+    "sequence": [
+      "Create/publish legitimate shared cloud workflow [approval A,approval B,codex] (schema allows).",
+      "Worker reaches A; customer POST {decision:approve}. Run moves cursor0→1/running.",
+      "Worker reaches B; same run becomes awaiting_approval at cursor1.",
+      "Old A request delayed/replayed with same valid actor/CSRF is indistinguishable from B approval and matches UPDATE; cursor1→2.",
+      "Worker can enqueue paid next Codex task without fresh B decision."
+    ],
+    "impact": "Stale authenticated decision consumes a different mandatory human gate. Not an unauthenticated escalation or duplicate same child fee claim.",
+    "strong_existing_guarantees": [
+      "Current user/project permission and CSRF exist",
+      "Definition/role snapshots exist",
+      "New private-cloud route has exact revision/cursor/hash checks, but is distinct and does not wrap shared route"
+    ],
+    "read_db_guards": [
+      "094:90-125",
+      "105:75-106",
+      "126:167-201",
+      "142:1-32"
+    ],
+    "missing_test_search": {
+      "path": "workmate/backend/tests",
+      "include": "*.test.ts",
+      "pattern": "workflow-runs/.*decision|replayed approval|stale approval",
+      "result": "Only desktop denial, schedule single approval, and207 manual single approval matches; no cross-two-approval replay case located. Not global proof no test exists."
+    },
+    "minimum_unexecuted_tests": [
+      "Two approval shared run: old key/body from A after B is waiting must not advance B or reserve/enqueue next child",
+      "Fresh B request exact cursor/revision/hash progresses once; concurrent duplicates return original result or409",
+      "Changed request with same key conflicts; withdrawn source/current authority denies; native/private runs cannot use shared route"
+    ],
+    "suggested_minimum_fix": "Require exact reviewed cursor and revision (or authenticated approval-step ID) plus definition hash and durable idempotency; never infer from whichever phase happens to await approval. Update actual Web caller. Preserve legal fresh successive approvals."
+  },
+  "coverage": {
+    "prior_partial": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-006",
+      "REQ-008",
+      "REQ-009",
+      "REQ-019",
+      "REQ-033",
+      "REQ-037",
+      "REQ-044",
+      "REQ-045",
+      "REQ-046",
+      "REQ-048",
+      "REQ-049",
+      "REQ-079",
+      "REQ-092",
+      "REQ-094",
+      "REQ-100"
+    ],
+    "new_partial": [
+      "REQ-010",
+      "REQ-004",
+      "REQ-032",
+      "REQ-013"
+    ],
+    "cumulative_partial": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-004",
+      "REQ-006",
+      "REQ-008",
+      "REQ-009",
+      "REQ-010",
+      "REQ-013",
+      "REQ-019",
+      "REQ-032",
+      "REQ-033",
+      "REQ-037",
+      "REQ-044",
+      "REQ-045",
+      "REQ-046",
+      "REQ-048",
+      "REQ-049",
+      "REQ-079",
+      "REQ-092",
+      "REQ-094",
+      "REQ-100"
+    ],
+    "spec_only": [
+      "REQ-034"
+    ],
+    "source_not_assessed": [
+      "REQ-003",
+      "REQ-005",
+      "REQ-007",
+      "REQ-011",
+      "REQ-012",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016",
+      "REQ-017",
+      "REQ-018",
+      "REQ-020",
+      "REQ-021",
+      "REQ-022",
+      "REQ-023",
+      "REQ-024",
+      "REQ-025",
+      "REQ-026",
+      "REQ-027",
+      "REQ-028",
+      "REQ-029",
+      "REQ-030",
+      "REQ-031",
+      "REQ-035",
+      "REQ-036",
+      "REQ-038",
+      "REQ-039",
+      "REQ-040",
+      "REQ-041",
+      "REQ-042",
+      "REQ-043",
+      "REQ-047",
+      "REQ-050",
+      "REQ-051",
+      "REQ-052",
+      "REQ-053",
+      "REQ-054",
+      "REQ-055",
+      "REQ-056",
+      "REQ-057",
+      "REQ-058",
+      "REQ-060",
+      "REQ-073",
+      "REQ-074",
+      "REQ-075",
+      "REQ-076",
+      "REQ-077",
+      "REQ-078",
+      "REQ-080",
+      "REQ-081",
+      "REQ-082",
+      "REQ-083",
+      "REQ-084",
+      "REQ-085",
+      "REQ-086",
+      "REQ-087",
+      "REQ-088",
+      "REQ-089",
+      "REQ-090",
+      "REQ-091",
+      "REQ-093",
+      "REQ-095",
+      "REQ-096",
+      "REQ-097",
+      "REQ-098",
+      "REQ-099",
+      "REQ-101",
+      "REQ-102"
+    ],
+    "source_not_assessed_count": 67,
+    "this_round_not_assessed": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-005",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-009",
+      "REQ-011",
+      "REQ-012",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016",
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021",
+      "REQ-022",
+      "REQ-023",
+      "REQ-024",
+      "REQ-025",
+      "REQ-026",
+      "REQ-027",
+      "REQ-028",
+      "REQ-029",
+      "REQ-030",
+      "REQ-031",
+      "REQ-033",
+      "REQ-034",
+      "REQ-035",
+      "REQ-036",
+      "REQ-037",
+      "REQ-038",
+      "REQ-039",
+      "REQ-040",
+      "REQ-041",
+      "REQ-042",
+      "REQ-043",
+      "REQ-044",
+      "REQ-045",
+      "REQ-046",
+      "REQ-047",
+      "REQ-048",
+      "REQ-049",
+      "REQ-050",
+      "REQ-051",
+      "REQ-052",
+      "REQ-053",
+      "REQ-054",
+      "REQ-055",
+      "REQ-056",
+      "REQ-057",
+      "REQ-058",
+      "REQ-060",
+      "REQ-073",
+      "REQ-074",
+      "REQ-075",
+      "REQ-076",
+      "REQ-077",
+      "REQ-078",
+      "REQ-079",
+      "REQ-080",
+      "REQ-081",
+      "REQ-082",
+      "REQ-083",
+      "REQ-084",
+      "REQ-085",
+      "REQ-086",
+      "REQ-087",
+      "REQ-088",
+      "REQ-089",
+      "REQ-090",
+      "REQ-091",
+      "REQ-092",
+      "REQ-093",
+      "REQ-094",
+      "REQ-095",
+      "REQ-096",
+      "REQ-097",
+      "REQ-098",
+      "REQ-099",
+      "REQ-100",
+      "REQ-101",
+      "REQ-102"
+    ],
+    "this_round_not_assessed_count": 85,
+    "whole_requirements": [
+      {
+        "id": "REQ-001",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-002",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-003",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-004",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-005",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-006",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-007",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-008",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-009",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-010",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-011",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-012",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-013",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-014",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-015",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-016",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-017",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-018",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-019",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-020",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-021",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-022",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-023",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-024",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-025",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-026",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-027",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-028",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-029",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-030",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-031",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-032",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-033",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-034",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-035",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-036",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-037",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-038",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-039",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-040",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-041",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-042",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-043",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-044",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-045",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-046",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-047",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-048",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-049",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-050",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-051",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-052",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-053",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-054",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-055",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-056",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-057",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-058",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-060",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-073",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-074",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-075",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-076",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-077",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-078",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-079",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-080",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-081",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-082",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-083",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-084",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-085",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-086",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-087",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-088",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-089",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-090",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-091",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-092",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-093",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-094",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-095",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": true
+      },
+      {
+        "id": "REQ-096",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-097",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-098",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-099",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-100",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-101",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      },
+      {
+        "id": "REQ-102",
+        "status": "not_assessed_as_whole_requirement",
+        "bounded_acceptance_preserved": false
+      }
+    ],
+    "groups": [
+      {
+        "group": "01",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "02",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "03",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "04",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "05",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "06",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "07",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "08",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "09",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "10",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "11",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "12",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "13",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "14",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "15",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "16",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "17",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "18",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "19",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "20",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "21",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "22",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "23",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "24",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "25",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "26",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "27",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "28",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "29",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "30",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "31",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      },
+      {
+        "group": "32",
+        "status": "not_assessed_as_whole_group",
+        "original_owner_remaining_close": "inherit206_unmodified"
+      }
+    ]
+  }
+}

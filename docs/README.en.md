@@ -1,3 +1,9 @@
+<!-- development-round-210 -->
+
+210: persisted write-ahead intent/readback prevents unknown requests from becoming new file I/O across process restart; cooperative guard locks serialize stale reclamation; shared workflow decisions bind the observed step in both real UI callers. Native23/23 passes, complete current source receipts and remaining scope are recorded separately. Not full acceptance.
+
+[210 evidence / 证据](quality/development-round-210/README.md) · [Remaining / 未闭合](quality/development-round-210/remaining-work.json)
+
 <!-- development-round-209 -->
 
 209: memory replay scope and legacy tombstones, selected-root object identity, bounded same-instance storage-fault fences and terminal-only correction receipts.491 unique scoped checks pass; complete mandatory convergence, visual/native qualification and remaining guarantees stay open.

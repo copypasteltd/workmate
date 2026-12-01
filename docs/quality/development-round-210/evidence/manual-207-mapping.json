@@ -1,0 +1,10 @@
+{
+  "original": "tests/workflow-manual-snapshot-207-v1.test.ts",
+  "current": "tests/workflow-manual-snapshot-207-v2.test.ts",
+  "original_sha256": "163791af7cdf45600360ba5c6cda6fed6c8faf10bbd0a349daf1e9a1c51c8c92",
+  "current_sha256": "eec817ba7f35e1543d7947d1d8be35993da97497f4669a7b1714a041442a483b",
+  "removed_protocol_hook": "  // Protocol-only wiring: preserve every 207 case and assertion unchanged.\n  const decision = url.match(/^(.*)\\/workflow-runs\\/([^/]+)\\/decision$/);\n  if (decision && body?.decision) {\n    const snapshot = await s.app.inject({ method: \"GET\", url: decision[1] + \"/workflows\",\n      headers: { cookie: c.cookie, ...(c.tenant ? { \"x-tenant-id\": c.tenant } : {}) } });\n    assert.equal(snapshot.statusCode, 200, snapshot.body);\n    const run = snapshot.json().runs.find((r: any) => r.id === decision[2]);\n    assert.ok(run?.approval, \"Review a current server-projected shared approval binding\");\n    body = { ...run.approval, ...body };\n  }\n",
+  "normalized_inverse_sha256": "163791af7cdf45600360ba5c6cda6fed6c8faf10bbd0a349daf1e9a1c51c8c92",
+  "assertions_preserved": true,
+  "run_cases": 10
+}
