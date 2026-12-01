@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.5.17 · 共享工作流的当前步骤审批
+
+共享工作流 GET 只对当前审批步骤投影原 revision／cursor／冻结版本与定义摘要；决策必须提交完整观察绑定和幂等键，当前审批权限、共享／私有范围及内容状态在回放前核对。旧请求同键只读原回执，换键旧绑定拒绝，不能在下一审批静默生效；取消复用实际子任务取消链。旧裸 decision 客户端明确拒绝，不自动补当前步骤；私有云流程不借旧入口审批。隔离对象仍由 RLS 隐藏，不降低策略适配测试。
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- development-round-209 -->
 
 ## 209 · 0.5.16 · 兼容舊墓碑的記憶幂等範圍

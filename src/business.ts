@@ -19,6 +19,7 @@ import type { Catalog } from "./catalog.js";
 import { analyticsEvidence } from "./analytics.js";
 import { enqueueTask } from "./task-service.js";
 import { cancelWorkflowRun } from "./workflow-control.js";
+import { sharedWorkflowApproval, parseSharedWorkflowDecision, assertSharedWorkflowApproval } from "./shared-workflow-approval.js";
 import { advanceCloudWorkflows } from "./cloud-workflows.js";
 import { claimWorkflowAdvanceCandidates } from "./workflow-advance-cursor.js";
 import { advanceAgentGroups } from "./agent-groups.js";
@@ -400,7 +401,7 @@ export function registerBusiness(
             "SELECT * FROM workflow_runs WHERE project_id=$1 ORDER BY created_at DESC LIMIT 100",
             [project],
           )
-        ).rows,
+        ).rows.map(r => ({ ...r, approval: sharedWorkflowApproval(r) })),
       };
     }, tenant);
   });
@@ -507,30 +508,35 @@ export function registerBusiness(
       const { tenant, project, id } = params
         .extend({ id: uuid })
         .parse(req.params);
-      const b = z
-        .object({ decision: z.enum(["approve", "cancel"]) })
-        .strict()
-        .parse(req.body);
       return db.tx(async (tx) => {
         await projectAccess(tx, req.principal, tenant, project, "approve");
-        const r = (
-          await tx.query(
-            "UPDATE workflow_runs SET state=$3,cursor=cursor+$4 WHERE id=$1 AND project_id=$2 AND state='awaiting_approval' AND execution_location='cloud' RETURNING *",
-            [
-              id,
-              project,
-              b.decision === "approve" ? "running" : "cancelled",
-              b.decision === "approve" ? 1 : 0,
-            ],
-          )
-        ).rows[0];
-        if (!r)
-          throw new Problem(
-            409,
-            "NOT_AWAITING_APPROVAL",
-            "Run is not awaiting approval",
-          );
-        return r;
+        // Authorize and recheck readable active scope BEFORE replay, including cached receipts.
+        // Keep this row locked through replay/effect so erasure cannot race the response.
+        const visible = (await tx.query(
+          "SELECT id FROM workflow_runs WHERE id=$1 AND tenant_id=$2 AND project_id=$3 AND execution_location='cloud' AND private_owner IS NULL AND content_state='active' FOR UPDATE",
+          [id, tenant, project],
+        )).rows[0];
+        if (!visible) throw new Problem(404, "NOT_FOUND", "Workflow run not found");
+        const b = parseSharedWorkflowDecision(req.body);
+        // Legacy decisions wrote no receipt. This new namespace starts the bound protocol;
+        // receipts/tombstones must survive deletion and erasure, never reset the namespace.
+        return replay(tx, req.principal.id, `shared.workflow.decision:${id}`, key(req), b, async () => {
+          const run = (await tx.query(
+            "SELECT * FROM workflow_runs WHERE id=$1 AND tenant_id=$2 AND project_id=$3 AND execution_location='cloud' AND private_owner IS NULL AND content_state='active' FOR UPDATE",
+            [id, tenant, project],
+          )).rows[0];
+          assertSharedWorkflowApproval(run, b);
+          if (b.decision === "cancel") {
+            // Use the real cancellation chain, including cancellation/reconciliation of child effects.
+            await cancelWorkflowRun(tx, run, req.principal);
+            return (await tx.query(
+              "UPDATE workflow_runs SET revision=revision+1 WHERE id=$1 RETURNING *", [id],
+            )).rows[0];
+          }
+          return (await tx.query(
+            "UPDATE workflow_runs SET state='running',cursor=cursor+1,revision=revision+1 WHERE id=$1 RETURNING *", [id],
+          )).rows[0];
+        });
       }, tenant);
     },
   );

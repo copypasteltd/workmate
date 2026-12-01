@@ -1,3 +1,11 @@
+<!-- development-round-210 -->
+
+## 210 · 0.5.17 · Step-bound shared workflow approval
+
+Shared workflows project only the current approval step with persisted revision/cursor, frozen version and definition hash. Decisions require the full observed binding and idempotency key; current approval permissions, shared/private scope and content state are checked before replay. Exact old retries return the original receipt, while a new key with an old binding is rejected rather than approving a later step. Cancellation uses the real child-cancellation chain. Legacy unbound decisions fail explicitly; private cloud workflows cannot use this shared route. Quarantined rows remain hidden under RLS.
+
+[210 evidence / 证据及未闭合范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-210/README.md)
+
 <!-- development-round-209 -->
 
 ## 209 · 0.5.16 · Memory replay scope with legacy tombstone preservation
