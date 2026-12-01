@@ -1,3 +1,11 @@
+<!-- development-round-211 -->
+
+## 211 · 0.5.18 · Original-task repair in ordinary sequential native sessions
+
+Preserves the real parent_id of a follow-up task rather than relabeling it as a root. SQL169 and server checks admit only ordinary acyclic ancestry with identical tenant/project/customer/role/device/native family/session/workspace/runtime, all ancestors succeeded/finished, active and genuinely settled. Ancestor task and source locks precede the current child lock; repair transitions and paid admission revalidate those sources. B retains its own original reservation, cumulative costs, first startup, absolute deadline and single corrective permit. SQL001–168, SQL133 startup keys and historical proof remain unchanged; closure can still settle after source withdrawal. Special workflow/team/GEO/solution/handoff governance and startup recovery attempt2 remain excluded.
+
+[211 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-211/README.md)
+
 <!-- development-round-210 -->
 
 ## 210 · 0.5.17 · Step-bound shared workflow approval

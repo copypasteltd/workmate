@@ -1,3 +1,11 @@
+<!-- development-round-211 -->
+
+## 211 · 0.5.18 · 普通连续本机会话的原任务修正
+
+同一会话后续任务保持真实 parent_id，不降格为 root。SQL169 与服务端仅允许普通无环祖先链：同企业／项目／客户／角色／设备／原生登录族／会话／工作目录／运行时，祖先已 succeeded／finished、内容活跃且已真实结账。祖先任务与来源锁按 root→leaf 在当前任务锁之前取得，修正及付费准入再次验证其来源；B 仍使用自己原预算预留、累计费用、首次启动、绝对截止及一次修正许可。SQL001–168、SQL133 启动键及旧证明不改；结束／取消仍可结账，不因祖先来源撤销死锁。特殊 workflow／team／GEO／solution／handoff 等和 startup恢复attempt2仍不开放。
+
+[211 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-211/README.md)
+
 <!-- development-round-210 -->
 
 ## 210 · 0.5.17 · 共享工作流的当前步骤审批

@@ -9,6 +9,7 @@ import { canonical, hash, Problem, seal, token, uuid } from "./lib.js";
 import { desktopSessionBinding, desktopStartupProtocol } from "./desktop-startup-recovery.js";
 import { taskProviderBudgetReceipt } from "./provider-budgets.js";
 import { event } from "./tasks.js";
+import { assertDesktopRepairScope } from "./desktop-repair-scope.js";
 
 /** Main-process attestation, not model prose and not an OS permission grant. */
 export const desktopRepairProtocol = "desktop-repair-continuation-v1" as const;
@@ -98,14 +99,14 @@ export function registerDesktopRepairContinuation(app:FastifyInstance,db:Databas
   app.post(hooks.base+"/:execution/repair-checkpoint",{preHandler:requireUser(db),bodyLimit:420_000},async request=>{
     const body=desktopRepairCheckpointBody.parse(request.body),requestKey=hash(key(request)),digest=hash(canonical(body));
     const result=await scoped(request,async tx=>{
-      const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);
+      const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);await assertDesktopRepairScope(tx,t,d);
       const prior=await desktopRepairRecord(tx,t.id,true);
       if(prior){
         if(prior.checkpoint_key_hash!==requestKey||prior.checkpoint_sha256!==digest)throw unavailable("DESKTOP_REPAIR_CHECKPOINT_CONFLICT");
         if(prior.state==="closed")throw unavailable();
         return {taskId:t.id,done:prior.state!=="suspending",repair:desktopPublicRepair(prior)};
       }
-      await hooks.authorize(tx,d,t);assertDesktopRepairStandalone(t);assertDesktopRepairLive(d,t);
+      await hooks.authorize(tx,d,t);await assertDesktopRepairScope(tx,t,d);assertDesktopRepairLive(d,t);
       if(d.repair_protocol!==desktopRepairProtocol||d.repair_state!=="none"||d.state!=="running"||d.startup_protocol!==desktopStartupProtocol
         ||d.startup_attempt!==1||d.startup_state!=="turn_admitted"||d.startup_contract_sha256!==body.contract_sha256
         ||t.fencing_token!==body.startup_fencing_token||d.client_report)throw unavailable("DESKTOP_REPAIR_PROOF_INVALID");
@@ -123,7 +124,7 @@ export function registerDesktopRepairContinuation(app:FastifyInstance,db:Databas
     try{
       await hooks.close(result.taskId);
       return await scoped(request,async tx=>{
-        const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);
+        const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);await assertDesktopRepairScope(tx,t,d);
         const row=await desktopRepairRecord(tx,t.id,true);
         if(!row||row.checkpoint_key_hash!==requestKey||row.checkpoint_sha256!==digest)throw unavailable();
         if(row.state!=="suspending"){if(row.state==="closed")throw unavailable();return {repair:desktopPublicRepair(row)};}
@@ -146,10 +147,10 @@ export function registerDesktopRepairContinuation(app:FastifyInstance,db:Databas
   app.post(hooks.base+"/:execution/repair-continuation",{preHandler:requireUser(db),bodyLimit:40_000},async request=>{
     const body=desktopRepairContinuationBody.parse(request.body),requestKey=hash(key(request)),digest=hash(canonical(body));
     return scoped(request,async tx=>{
-      let {d,t}=await hooks.own(tx,request,true,true);bound(d,body);
+      let {d,t}=await hooks.own(tx,request,true,true);bound(d,body);await assertDesktopRepairScope(tx,t,d);
       let row=await desktopRepairRecord(tx,t.id,true);
       if(!row||row.id!==body.checkpoint_id||canonical(row.grant)!==canonical(body.grant))throw unavailable("DESKTOP_REPAIR_BINDING_CHANGED");
-      await hooks.authorize(tx,d,t,false);assertDesktopRepairStandalone(t);
+      await hooks.authorize(tx,d,t,false);await assertDesktopRepairScope(tx,t,d);
       if(row.continuation_key_hash){
         if(row.continuation_key_hash!==requestKey||row.continuation_sha256!==digest||!["preparing","turn_admitted"].includes(row.state))throw unavailable("DESKTOP_REPAIR_ALREADY_USED");
         assertDesktopRepairLive(d,t);return receipt(tx,request,d,t,row);
@@ -172,7 +173,7 @@ export function registerDesktopRepairContinuation(app:FastifyInstance,db:Databas
   app.post(hooks.base+"/:execution/repair-turn-admission",{preHandler:requireUser(db),bodyLimit:16_000},async request=>{
     const body=desktopRepairTurnBody.parse(request.body),requestKey=hash(key(request)),digest=hash(canonical(body));
     return scoped(request,async tx=>{
-      const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);await hooks.authorize(tx,d,t);assertDesktopRepairLive(d,t);
+      const {d,t}=await hooks.own(tx,request,true,true);bound(d,body);await assertDesktopRepairScope(tx,t,d);await hooks.authorize(tx,d,t);assertDesktopRepairLive(d,t);
       const row=await desktopRepairRecord(tx,t.id,true);
       if(!row||row.id!==body.checkpoint_id||row.contract_sha256!==body.contract_sha256||row.target_fencing_token!==body.startup_fencing_token||t.fencing_token!==body.startup_fencing_token)throw unavailable("DESKTOP_REPAIR_BINDING_CHANGED");
       if(row.state==="turn_admitted"){

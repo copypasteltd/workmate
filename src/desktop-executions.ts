@@ -1,6 +1,7 @@
 import { desktopClientError, isDesktopClientErrorCode } from "./desktop-errors.js";
 import { desktopUnstartedSettlementProof } from "./desktop-unstarted-settlement.js";
 import { desktopRepairProtocol, desktopPublicRepair, desktopRepairRecord, registerDesktopRepairContinuation, assertDesktopRepairAuthority, assertDesktopRepairLive, desktopRepairKnownIdle, closeDesktopRepair } from "./desktop-repair-continuation.js";
+import { assertDesktopRepairScope, lockDesktopRepairSequentialAncestors } from "./desktop-repair-scope.js";
 import { lockCurrentScopeSession } from "./scope-closure-authority.js";
 import { lockMemberships } from "./membership.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";
@@ -285,6 +286,7 @@ export async function registerDesktopExecutions(
         ])
       ).rows[0];
       if (hint) {
+        if (!closureOnly) await lockDesktopRepairSequentialAncestors(tx, hint);
         await lockLocalHandoffParent(tx, hint);
         await lockNativeWorkflowParent(tx, hint, false, erased);
       }
@@ -348,6 +350,7 @@ export async function registerDesktopExecutions(
       t.mode,
     );
     await assertTaskContentSources(tx, t);
+    if (d.repair_state && d.repair_state !== "none") await assertDesktopRepairScope(tx, t, d);
     if (t.input_context?.agent_id) {
       const agent = await getAgentVersion(
         tx,
@@ -395,6 +398,7 @@ export async function registerDesktopExecutions(
     const check = async (tx: Tx) => {
       // Lock the task before its execution row everywhere; dispatch, finish and
       // heartbeat use the same ordering and cannot admit behind finalization.
+      await lockDesktopRepairSequentialAncestors(tx, t);
       await lockLocalHandoffParent(tx, t);
       await lockNativeWorkflowParent(tx, t);
       const current = (
@@ -502,6 +506,7 @@ export async function registerDesktopExecutions(
       ["brand-visual", "presentation"].includes(role.role_key);
     const tools = new TaskBusinessTools(db, catalog, storage, {
       authorize: async (tx) => {
+        await lockDesktopRepairSequentialAncestors(tx, t);
         await lockLocalHandoffParent(tx, t);
         await lockNativeWorkflowParent(tx, t);
         const current = (
@@ -1337,6 +1342,7 @@ export async function registerDesktopExecutions(
             await tx.query("SELECT * FROM tasks WHERE id=$1", [d.task_id])
           ).rows[0];
           if (hint) {
+            await lockDesktopRepairSequentialAncestors(tx, hint, d);
             await lockLocalHandoffParent(tx, hint);
             await lockNativeWorkflowParent(tx, hint);
           }
