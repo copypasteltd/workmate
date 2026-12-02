@@ -1,3 +1,15 @@
+<!-- development-round-215 -->
+
+## 215 · 0.5.4 · Do not label known configuration drift currently ready
+
+The model panel distinguishes current configuration readiness, changed configuration requiring verification, and retained prior verification. Professional delivery and production qualification remain separate. The server shares the execution catalog identity gate; historical evidence or one ready model does not certify all media.
+
+[215 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-215/README.md)
+
+![Actual current component, synthetic data only / 实际组件，仅合成数据](docs/quality/development-round-215/readiness-en-models.png)
+
+[繁中页面 / Chinese view](docs/quality/development-round-215/readiness-zh-models.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-215/screenshot-provenance.json)
+
 <!-- development-round-214 -->
 
 ## 214 · 0.5.3 · Explicit Hong Kong time in usage reports

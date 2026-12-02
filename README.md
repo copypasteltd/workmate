@@ -1,3 +1,15 @@
+<!-- development-round-215 -->
+
+## 215 · 0.5.4 · 已知配置变更不再冒称当前就绪
+
+模型面板区分目前配置就绪、配置已变更需重验与原验证记录保留；专业交付和生产资格仍独立标记。当前状态采用服务端与执行目录共用的身份门，不将历史验证或任一模型ready扩大为全部媒体可用。
+
+[215 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-215/README.md)
+
+![Actual current component, synthetic data only / 实际组件，仅合成数据](docs/quality/development-round-215/readiness-en-models.png)
+
+[繁中页面 / Chinese view](docs/quality/development-round-215/readiness-zh-models.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-215/screenshot-provenance.json)
+
 <!-- development-round-214 -->
 
 ## 214 · 0.5.3 · 消耗报表明确显示香港时区
