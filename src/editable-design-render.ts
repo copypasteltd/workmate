@@ -7,7 +7,6 @@ import { Resvg } from "@resvg/resvg-js";
 import { PDFDocument } from "pdf-lib";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { zipSync, unzipSync, type Zippable } from "fflate";
 import { XMLValidator } from "fast-xml-parser";
@@ -50,6 +49,23 @@ const staticFontFaces = [
     sha256: "a06b8d91e4211d2a8ed90e70a50425ed3423f154fb691d08451f422b5a80feb1",
   },
 ];
+// Canvas registrations are shared by font bytes, not independently owned by aliases.
+// Keep only the two verified static faces for this process; per-render removal can
+// invalidate a concurrent renderer or another consumer of the same pinned face.
+const registeredEditableFaces = new Map<400 | 700, FontKey>();
+function editableFamilies(font: Awaited<ReturnType<typeof editableFontFiles>>): FontFamilies {
+  const families = {} as FontFamilies;
+  for (const face of font.faces) {
+    const family = "CPEditable_" + face.sha256 + "_" + face.weight;
+    if (!registeredEditableFaces.has(face.weight) || !GlobalFonts.has(family)) {
+      const key = GlobalFonts.register(face.bytes, family);
+      if (!key) throw unavailable("The bundled static layout font could not load");
+      registeredEditableFaces.set(face.weight, key);
+    }
+    families[face.weight] = family;
+  }
+  return families;
+}
 type PreparedPage = {
   scene: DesignScene;
   lines: Map<string, string[]>;
@@ -162,7 +178,7 @@ function wrap(layer: TextLayer, family: string) {
       granularity: "grapheme",
     }).segment(paragraph)) {
       if (context.measureText(current + part.segment).width > layer.w) {
-        if (!current)
+        if (!current || context.measureText(part.segment).width > layer.w)
           throw unavailable(
             `Text ${layer.id} contains a glyph wider than its box`,
           );
@@ -475,24 +491,10 @@ export async function renderEditableDesign(
     .filter((l) => l.kind === "text")
     .map((l) => (l as TextLayer).text);
   const font = await editableFontFiles(texts);
-  const alias = "CPEditable_" + randomUUID().replaceAll("-", "");
-  const registered: FontKey[] = [];
-  const families: FontFamilies = {
-    400: alias + "_Regular",
-    700: alias + "_Bold",
-  };
+  // Fixed static faces preserve requested weight in measurement and outlines.
+  const families = editableFamilies(font);
   const pages: PreparedPage[] = [];
-  try {
-    // The pinned SVG outliner uses a variable font's default instance for all
-    // requested weights. Distinct checked static faces preserve 400/700 in the
-    // measured layout, outlines and the editable file's installable family.
-    for (const face of font.faces) {
-      const key = GlobalFonts.register(face.bytes, families[face.weight]);
-      if (!key)
-        throw unavailable("The bundled static layout font could not load");
-      registered.push(key);
-    }
-    for (const scene of expanded) {
+  for (const scene of expanded) {
       if (new Set(scene.layers.map((l) => l.id)).size !== scene.layers.length)
         throw unavailable(
           "A chart-generated layer ID collides with another layer",
@@ -516,9 +518,6 @@ export async function renderEditableDesign(
         outlined,
         png,
       });
-    }
-  } finally {
-    GlobalFonts.removeBatch(registered);
   }
   const files: DesignFile[] = [],
     pdf = await PDFDocument.create();

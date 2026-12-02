@@ -1,3 +1,11 @@
+<!-- development-round-212 -->
+
+## 212 · 0.5.19 · 换行后的单字宽度必须重新核验
+
+固定字体测量下，窄字后接超宽 grapheme 不再借换行绕过文字框宽度检查。每次将 grapheme 放到新行时都核验其自身宽度，维持原422布局错误、不静默剪切或缩小文字；保留可编辑SVG／PPTX、字体来源、垂直溢出与既有字体拒绝合同。新增真实固定字重／边界／CRLF／grapheme及有限域回归；完整专业字体与跨机器验收仍开放。首轮真实回归另发现原生同字节字体注册共享身份，逐次注销会使其他消费者别名失效；现固定两种已验SHA字重为有界进程生命周期注册，不逐请求删除，不累积随机别名。专用已审阅特效请求在付费任务准入前、所有特效调用在执行前额外核验固定滤镜／PNG输入／H.264能力；通用Agent任务此前已发生模型费用并不因此撤销或隐去；旧编码器缺项明确503，不降级效果图或改变原审阅profile字段。
+
+[212 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-212/README.md)
+
 <!-- development-round-211 -->
 
 ## 211 · 0.5.18 · 普通连续本机会话的原任务修正

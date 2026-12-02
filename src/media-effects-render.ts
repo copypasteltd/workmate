@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { assertEffectsEncoderHelp } from "./media-effects-capabilities.js";
 import { promisify } from "node:util";
 import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -70,6 +71,15 @@ export async function effectsRendererProfile(signal?: AbortSignal) {
   const font = await loadVideoFont();
   const e = await run(encoder(), ["-version"], signal, 10000),
     p = await run(probe(), ["-version"], signal, 10000);
+  // Exit0 from help may still say Unknown filter; verify the required names.
+  // These free read-only checks run before admission and again before rendering.
+  const [filters, encoders, scale, xfade, image2] = await Promise.all([
+    ["-hide_banner", "-filters"], ["-hide_banner", "-encoders"],
+    ["-hide_banner", "-h", "filter=scale"], ["-hide_banner", "-h", "filter=xfade"],
+    ["-hide_banner", "-h", "demuxer=image2"],
+  ].map(args => run(encoder(), args, signal, 10000)));
+  assertEffectsEncoderHelp({ filters: filters.stdout, encoders: encoders.stdout,
+    scale: scale.stdout, xfade: xfade.stdout, image2: image2.stdout });
   return {
     renderer: "copypaste-media-effects-1",
     font_id: font.font_id,

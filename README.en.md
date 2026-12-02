@@ -1,3 +1,11 @@
+<!-- development-round-212 -->
+
+## 212 · 0.5.19 · Recheck an over-wide grapheme at every line start
+
+A narrow prefix no longer lets an over-wide grapheme evade its text-box width limit after wrapping. Recheck the new-line grapheme itself and retain the original422 layout rejection, editable text, pinned font provenance and vertical overflow behavior; do not clip or shrink copy silently. Native pinned-font boundary, weight, paragraph and bounded-domain regressions are included. Full professional font and cross-machine acceptance remain open. The first real regression also exposed shared native font identity across identical bytes: per-call removal invalidated other aliases. Two SHA-verified static weights now have bounded process lifetime without request-alias growth or per-call removal. Dedicated reviewed effects requests verify required filter, PNG-input and H.264 capabilities before task admission; all effect calls recheck before execution. Generic Agent tasks may already have incurred model charges, which remain recorded; unsupported encoders receive explicit503 without weakening graphs or changing existing reviewed-profile fields.
+
+[212 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-212/README.md)
+
 <!-- development-round-211 -->
 
 ## 211 · 0.5.18 · Original-task repair in ordinary sequential native sessions
