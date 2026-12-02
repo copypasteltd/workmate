@@ -54,6 +54,7 @@ async function fixture() {
         assert.equal(saved.budget, 100000); assert.equal(body.native_status, "completed"); assert.equal(body.ledger_sha256, saved.repair!.seal.ledgerSha256);
         checkpoint = { protocol: localRepairProtocol, id: randomUUID(), state: "waiting", revision: 1, task_id: task.task_id,
           thread_id: body.thread_id, turn_id: body.turn_id, ledger_sha256: body.ledger_sha256, grant: body.grant,
+          source_startup_attempt: 1, source_startup_recovery_sha256: null,
           // JSONB-like reordered object keys, not original insertion order.
           failures: body.failures.map((e: any) => Object.fromEntries(Object.entries(e).reverse())), deadline_at: task.startup.deadline_at, remaining_budget_micros: "90000" };
         task.state = "repair_pending"; task.status = "needs_input";

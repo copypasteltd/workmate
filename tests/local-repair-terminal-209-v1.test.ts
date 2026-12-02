@@ -26,7 +26,7 @@ function record(state: string, revision: unknown): any {
 function receipt(repair = record("preparing", 2)): any {
   return { ...structuredClone(contract), task_id: task, state: "running", status: "running", cancel_requested: false,
     repair_protocol: localRepairProtocol, repair: { ...repair, continuation_key: continuationKey },
-    startup: { contract_sha256: "c".repeat(64), fencing_token: targetFence, deadline_at: new Date(deadlineAt).toISOString() },
+    startup: { attempt: 1, contract_sha256: "c".repeat(64), fencing_token: targetFence, deadline_at: new Date(deadlineAt).toISOString() },
     credential: { token: "209_SYNTHETIC_NOT_A_SECRET", expires_at: new Date(deadlineAt).toISOString() } };
 }
 const invalid = (run: () => unknown) => assert.throws(run, (error: unknown) => error instanceof LocalRepairError && error.code === "LOCAL_REPAIR_RECEIPT_INVALID");

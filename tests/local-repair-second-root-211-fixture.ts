@@ -84,6 +84,7 @@ export async function secondRootFixture() {
         assert.equal(body.ledger_sha256, saved.repair!.seal.ledgerSha256);
         t.checkpoint = { protocol: localRepairProtocol, id: randomUUID(), state: "waiting", revision: 1, task_id: t.task_id,
           thread_id: body.thread_id, turn_id: body.turn_id, ledger_sha256: body.ledger_sha256, grant: body.grant,
+          source_startup_attempt: 1, source_startup_recovery_sha256: null,
           failures: body.failures.map((e: any) => Object.fromEntries(Object.entries(e).reverse())),
           deadline_at: t.startup.deadline_at, remaining_budget_micros: String(t.budget_micros - 10000) };
         t.state = "repair_pending"; t.status = "needs_input"; return { status: 200, body: { repair: structuredClone(t.checkpoint) } };

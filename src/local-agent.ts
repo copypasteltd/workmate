@@ -1951,13 +1951,15 @@ export class LocalAgentController {
         };
         if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { op.report.status = "unknown"; op.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
         this.gateNativeReport(r, op.report, op.taskId!);
-        const candidate = !op.repair && localRepairCandidate({ protocol: started.repair_protocol, taskId: op.taskId!, sessionId: r.id,
+        const candidate = !op.repair && (op.startup!.attempt === 1 || op.startup!.attempt === 2 && op.startup!.recovery?.state === "ready")
+          && localRepairCandidate({ protocol: started.repair_protocol, taskId: op.taskId!, sessionId: r.id,
           contractSha256: op.startup!.contractSha256, owner: this.outcomeOwner(r), grant: this.grant(r), ledger: this.outcomeLedger(r), result,
           standalone: !r.team && !r.teamMember && !r.geo && !r.handoff && !op.localHandoff && !op.solution && !op.geo && !op.dispatchId && !op.workflow && !op.workflowRunId,
           stopped: !!op.stopped || abort.signal.aborted || !!r.uncertain });
         if (candidate) {
           op.repair = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, contractSha256: op.startup!.contractSha256,
-            sourceFencingToken: started.startup.fencing_token, contractSnapshot: repairContractSnapshot(started), deadlineAt: op.startup!.deadlineAt, originalBudget: op.budget };
+            sourceStartupAttempt: op.startup!.attempt, sourceFencingToken: started.startup.fencing_token,
+            contractSnapshot: repairContractSnapshot(started), deadlineAt: op.startup!.deadlineAt, originalBudget: op.budget };
           op.phase = "repair_suspending"; await this.persist();
           await this.prepareRepairCheckpoint(r, op, fields, abort.signal);
           return this.view(r);

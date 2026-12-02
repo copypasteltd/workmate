@@ -1,3 +1,11 @@
+<!-- development-round-223 -->
+
+## 223 · 0.7.25 · 修正来源与原turn绑定
+
+修正journal固定来源启动次数，第二次启动必须已有ready恢复记录；安全检查点冻结来源摘要，后续回执严格匹配。候选及本机恢复检查均绑定原task／thread／turn／call，unknown或partial不能变为可重放修正。原预算、期限、授权和一次消费不变。renderer没有本轮视觉变更，原实际截图保留历史身份；本轮协议回归不是固定Codex实机证明。
+
+[223 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-223/README.md)
+
 <!-- development-round-211 -->
 
 ## 211 · 0.7.24 · 连续任务检查点与修正隔离资格

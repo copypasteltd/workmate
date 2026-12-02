@@ -1,3 +1,11 @@
+<!-- development-round-223 -->
+
+## 223 · 0.7.25 · Bind corrections to the original startup and turn
+
+Repair journals bind the source startup attempt; startup2 requires a ready recovery. A safe checkpoint freezes its source digest and later receipts must match. Candidate and native resume checks bind the original task/thread/turn/call; unknown or partial effects cannot become replayable corrections. Budget, deadline, grants and once-only consumption stay fixed. The renderer has no visual change; existing actual screenshots remain historical evidence. Protocol tests are not pinned-Codex E2E.
+
+[223 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-223/README.md)
+
 <!-- development-round-211 -->
 
 ## 211 · 0.7.24 · Sequential task checkpoint and correction isolation qualification

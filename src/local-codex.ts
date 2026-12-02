@@ -379,6 +379,7 @@ export class LocalCodexSession {
           || checkpoint.grantId !== this.grant.id || checkpoint.grantRevision !== this.grant.revision || checkpoint.permissionMode !== this.grant.mode
           || ledger.storageFault || ledger.coverage.length || !nativeOutcomePending(ledger).length
           || nativeOutcomePending(ledger).some(item => item.binding.taskId !== this.binding.taskId || item.binding.sessionId !== this.binding.sessionId
+            || item.binding.threadId !== continuation.sourceThreadId || item.binding.turnId !== continuation.sourceTurnId
             || item.binding.grantId !== this.grant.id || item.binding.grantRevision !== this.grant.revision || item.binding.permissionMode !== this.grant.mode
             || item.state !== "failed" || item.effect !== "not_performed" || !item.repairable || item.partial))
           throw new LocalCodexError("LOCAL_REPAIR_CHECKPOINT_MISMATCH");
