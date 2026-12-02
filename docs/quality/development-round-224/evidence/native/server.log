@@ -1,0 +1,183 @@
+2026-12-02 21:49:48.615 GMT [36860] LOG:  starting PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit
+2026-12-02 21:49:48.615 GMT [36860] LOG:  listening on IPv4 address "127.0.0.1", port 52881
+2026-12-02 21:49:48.962 GMT [35432] LOG:  database system was shut down at 2026-12-02 21:44:47 GMT
+2026-12-02 21:49:49.029 GMT [36860] LOG:  database system is ready to accept connections
+2026-12-02 21:50:43.245 GMT [17452] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:43.245 GMT [17452] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:43.245 GMT [17452] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 21:50:43.249 GMT [14908] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:43.249 GMT [14908] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:43.249 GMT [14908] STATEMENT:  UPDATE desktop_repair_continuations SET ledger_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 21:50:43.337 GMT [35532] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:43.337 GMT [35532] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:43.337 GMT [35532] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 21:50:43.393 GMT [23900] ERROR:  Repair state is monotonic
+2026-12-02 21:50:43.393 GMT [23900] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 36 at RAISE
+2026-12-02 21:50:43.393 GMT [23900] STATEMENT:  UPDATE desktop_repair_continuations SET state='suspending',revision=0 WHERE task_id=$1
+2026-12-02 21:50:43.438 GMT [21328] ERROR:  Immutable local startup authority
+2026-12-02 21:50:43.438 GMT [21328] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:50:43.438 GMT [21328] STATEMENT:  UPDATE desktop_executions SET startup_state='preparing' WHERE task_id=$1
+2026-12-02 21:50:43.444 GMT [36312] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 21:50:43.444 GMT [36312] STATEMENT:  UPDATE desktop_repair_continuations SET state='closed',revision=2,closed_at=now() WHERE task_id=$1
+2026-12-02 21:50:43.634 GMT [31436] ERROR:  Immutable local startup authority
+2026-12-02 21:50:43.634 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:50:43.634 GMT [31436] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:50:43.637 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:43.637 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:43.637 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:50:44.492 GMT [33164] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 21:50:44.492 GMT [33164] STATEMENT:  UPDATE desktop_repair_continuations SET known_charge_micros=0 WHERE task_id=$1
+2026-12-02 21:50:44.513 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:44.513 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:44.513 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_attempt=1,source_startup_recovery_sha256=NULL WHERE task_id=$1
+2026-12-02 21:50:44.515 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:44.515 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:44.515 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 21:50:44.517 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:44.517 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:44.517 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET source_fencing_token=gen_random_uuid() WHERE task_id=$1
+2026-12-02 21:50:44.519 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:44.519 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:44.519 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 21:50:44.520 GMT [31436] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:50:44.520 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:50:44.520 GMT [31436] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 21:50:44.523 GMT [31436] ERROR:  Immutable local recovery receipt
+2026-12-02 21:50:44.523 GMT [31436] CONTEXT:  PL/pgSQL function guard_desktop_startup_recovery() line 17 at RAISE
+2026-12-02 21:50:44.523 GMT [31436] STATEMENT:  UPDATE desktop_startup_recoveries SET proof=jsonb_set(proof,'{safe}','false') WHERE task_id=$1
+2026-12-02 21:50:45.072 GMT [30032] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 21:50:45.072 GMT [30032] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 21:50:45.072 GMT [30032] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 21:50:45.076 GMT [30032] ERROR:  permission denied for function desktop_repair_scope_223
+2026-12-02 21:50:45.076 GMT [30032] STATEMENT:  SELECT desktop_repair_scope_223($1)
+2026-12-02 21:50:45.078 GMT [30032] ERROR:  permission denied for function desktop_repair_recovery_digest_223
+2026-12-02 21:50:45.078 GMT [30032] STATEMENT:  SELECT desktop_repair_recovery_digest_223($1,$2)
+2026-12-02 21:50:46.065 GMT [36020] ERROR:  duplicate key value violates unique constraint "desktop_one_active_session"
+2026-12-02 21:50:46.065 GMT [36020] STATEMENT:  INSERT INTO desktop_executions(task_id,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version) SELECT $1,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version FROM desktop_executions WHERE task_id=$2
+2026-12-02 21:50:46.728 GMT [30032] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 21:50:46.728 GMT [30032] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 21:50:46.730 GMT [30032] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 21:50:46.730 GMT [30032] STATEMENT:  DELETE FROM desktop_repair_continuations WHERE task_id=$1
+2026-12-02 21:50:46.863 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:51:25.895 GMT [36696] LOG:  checkpoint complete: wrote 5024 buffers (30.7%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=0.578 s, sync=37.448 s, total=39.033 s; sync files=440, longest=1.915 s, average=0.086 s; distance=77943 kB, estimate=77943 kB; lsn=0/6D25B540, redo lsn=0/6D0AC2F0
+2026-12-02 21:51:26.012 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:51:27.589 GMT [36696] LOG:  checkpoint complete: wrote 30 buffers (0.2%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.087 s, sync=1.196 s, total=1.577 s; sync files=4, longest=0.923 s, average=0.299 s; distance=1724 kB, estimate=70321 kB; lsn=0/6D25B618, redo lsn=0/6D25B5B8
+2026-12-02 21:53:19.280 GMT [36020] ERROR:  Immutable local startup authority
+2026-12-02 21:53:19.280 GMT [36020] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:53:19.280 GMT [36020] STATEMENT:  UPDATE desktop_executions SET startup_state='preparing' WHERE task_id=$1
+2026-12-02 21:53:20.559 GMT [22652] ERROR:  Workflow version is immutable
+2026-12-02 21:53:20.559 GMT [22652] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 21:53:20.559 GMT [22652] STATEMENT:  UPDATE workflow_versions SET definition='{}' WHERE workflow_id=$1
+2026-12-02 21:53:20.614 GMT [14944] ERROR:  Workflow version is immutable
+2026-12-02 21:53:20.614 GMT [14944] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 21:53:20.614 GMT [14944] STATEMENT:  UPDATE workflow_versions SET source_refs='{}' WHERE workflow_id=$1
+2026-12-02 21:53:20.661 GMT [38652] ERROR:  Native workflow run definition is immutable
+2026-12-02 21:53:20.661 GMT [38652] CONTEXT:  PL/pgSQL function check_native_workflow_scope() line 17 at RAISE
+2026-12-02 21:53:20.661 GMT [38652] STATEMENT:  UPDATE workflow_runs SET definition='{}' WHERE id=$1
+2026-12-02 21:53:20.712 GMT [28668] ERROR:  Workflow origin and privacy are immutable
+2026-12-02 21:53:20.712 GMT [28668] CONTEXT:  PL/pgSQL function check_native_workflow_scope() line 4 at RAISE
+2026-12-02 21:53:20.712 GMT [28668] STATEMENT:  UPDATE workflows SET private_owner=NULL,origin_task_id=NULL,execution_location='cloud' WHERE id=$1
+2026-12-02 21:53:24.377 GMT [32972] ERROR:  Immutable local startup authority
+2026-12-02 21:53:24.377 GMT [32972] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:53:24.377 GMT [32972] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:53:24.426 GMT [29280] ERROR:  Local startup proof requires its owner
+2026-12-02 21:53:24.426 GMT [29280] CONTEXT:  PL/pgSQL function desktop_startup_admission_proof(uuid) line 10 at RAISE
+	PL/pgSQL function guard_desktop_startup_state() line 31 at assignment
+2026-12-02 21:53:24.426 GMT [29280] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 21:53:24.432 GMT [23908] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 21:53:24.432 GMT [23908] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 21:53:24.432 GMT [23908] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 21:53:24.435 GMT [23908] ERROR:  Local startup proof requires its owner
+2026-12-02 21:53:24.435 GMT [23908] CONTEXT:  PL/pgSQL function desktop_startup_admission_proof(uuid) line 10 at RAISE
+2026-12-02 21:53:24.435 GMT [23908] STATEMENT:  SELECT desktop_startup_admission_proof($1)
+2026-12-02 21:53:24.570 GMT [28556] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 21:53:24.570 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 21:53:24.570 GMT [28556] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 21:53:24.646 GMT [31628] ERROR:  Immutable local recovery receipt
+2026-12-02 21:53:24.646 GMT [31628] CONTEXT:  PL/pgSQL function guard_desktop_startup_recovery() line 17 at RAISE
+2026-12-02 21:53:24.646 GMT [31628] STATEMENT:  UPDATE desktop_startup_recoveries SET state='fenced',finished_at=NULL WHERE task_id=$1
+2026-12-02 21:53:25.139 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:53:40.071 GMT [28556] ERROR:  Native workflow step binding is immutable
+2026-12-02 21:53:40.071 GMT [28556] CONTEXT:  PL/pgSQL function check_native_workflow_step() line 4 at RAISE
+2026-12-02 21:53:40.071 GMT [28556] STATEMENT:  UPDATE tasks SET desktop_workflow_run_id=$2 WHERE id=$1
+2026-12-02 21:53:40.088 GMT [28556] ERROR:  Native workflow step binding is immutable
+2026-12-02 21:53:40.088 GMT [28556] CONTEXT:  PL/pgSQL function check_native_workflow_step() line 4 at RAISE
+2026-12-02 21:53:40.088 GMT [28556] STATEMENT:  UPDATE tasks SET desktop_workflow_cursor=desktop_workflow_cursor+1 WHERE id=$1
+2026-12-02 21:53:40.196 GMT [28556] ERROR:  Immutable desktop execution ownership
+2026-12-02 21:53:40.196 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_execution() line 13 at RAISE
+2026-12-02 21:53:40.196 GMT [28556] STATEMENT:  UPDATE desktop_executions SET device_id=$2 WHERE task_id=$1
+2026-12-02 21:53:40.215 GMT [28556] ERROR:  Immutable desktop execution ownership
+2026-12-02 21:53:40.215 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_execution() line 13 at RAISE
+2026-12-02 21:53:40.215 GMT [28556] STATEMENT:  UPDATE desktop_executions SET workspace_hash=$2 WHERE task_id=$1
+2026-12-02 21:53:54.651 GMT [28556] ERROR:  Immutable local startup authority
+2026-12-02 21:53:54.651 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:53:54.651 GMT [28556] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:53:54.653 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:53:54.653 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:53:54.653 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:53:57.952 GMT [28556] ERROR:  Immutable local startup authority
+2026-12-02 21:53:57.952 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 21:53:57.952 GMT [28556] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:53:57.955 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:53:57.955 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:53:57.955 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 21:54:24.056 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.056 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.056 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.058 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.058 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.058 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.059 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.059 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.059 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.061 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.061 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.061 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.062 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.062 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.062 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.064 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.064 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.064 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.066 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.066 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.066 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 21:54:24.067 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.067 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.067 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 21:54:24.069 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.069 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.069 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 21:54:24.071 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.071 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.071 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_attempt=2,source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 21:54:24.073 GMT [28556] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 21:54:24.073 GMT [28556] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 21:54:24.073 GMT [28556] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 21:54:24.075 GMT [28556] ERROR:  Workflow version is immutable
+2026-12-02 21:54:24.075 GMT [28556] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 21:54:24.075 GMT [28556] STATEMENT:  UPDATE workflow_versions SET definition='{}'::jsonb WHERE workflow_id=$1 AND version=$2
+2026-12-02 21:54:24.657 GMT [39400] ERROR:  permission denied for function desktop_repair_workflow_source_224
+2026-12-02 21:54:24.657 GMT [39400] STATEMENT:  SELECT desktop_repair_workflow_source_224($1)
+2026-12-02 21:54:24.659 GMT [39400] ERROR:  permission denied for function desktop_repair_scope_224
+2026-12-02 21:54:24.659 GMT [39400] STATEMENT:  SELECT desktop_repair_scope_224($1)
+2026-12-02 21:54:24.661 GMT [39400] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 21:54:24.661 GMT [39400] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 21:54:39.654 GMT [36696] LOG:  checkpoint complete: wrote 5950 buffers (36.3%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=1.184 s, sync=72.079 s, total=74.515 s; sync files=2846, longest=1.931 s, average=0.026 s; distance=78447 kB, estimate=78447 kB; lsn=0/7231B920, redo lsn=0/71EF72D0
+2026-12-02 21:54:39.902 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:54:58.944 GMT [36696] LOG:  checkpoint complete: wrote 460 buffers (2.8%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.417 s, sync=17.733 s, total=19.042 s; sync files=219, longest=1.613 s, average=0.081 s; distance=4276 kB, estimate=71030 kB; lsn=0/7241A3C8, redo lsn=0/72324548
+2026-12-02 21:55:05.786 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:56:12.861 GMT [36696] LOG:  checkpoint complete: wrote 2161 buffers (13.2%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=4.220 s, sync=61.584 s, total=67.075 s; sync files=997, longest=0.676 s, average=0.062 s; distance=13921 kB, estimate=65319 kB; lsn=0/73BB9078, redo lsn=0/730BC988
+2026-12-02 21:57:25.055 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:58:36.556 GMT [36696] LOG:  checkpoint complete: wrote 4021 buffers (24.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=1.843 s, sync=67.383 s, total=71.502 s; sync files=1065, longest=2.992 s, average=0.064 s; distance=60224 kB, estimate=64809 kB; lsn=0/78360380, redo lsn=0/76B8CC78
+2026-12-02 21:58:36.876 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:58:41.532 GMT [36696] LOG:  checkpoint complete: wrote 49 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.226 s, sync=2.616 s, total=4.656 s; sync files=13, longest=0.514 s, average=0.202 s; distance=24397 kB, estimate=60768 kB; lsn=0/78360458, redo lsn=0/783603F8
+2026-12-02 21:59:09.658 GMT [36696] LOG:  checkpoint starting: immediate force wait
+2026-12-02 21:59:11.213 GMT [36696] LOG:  checkpoint complete: wrote 58 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.015 s, sync=1.154 s, total=1.556 s; sync files=14, longest=0.268 s, average=0.083 s; distance=26169 kB, estimate=57308 kB; lsn=0/79D09138, redo lsn=0/79CEE8D0
+2026-12-02 21:59:14.960 GMT [36860] LOG:  received fast shutdown request
+2026-12-02 21:59:15.204 GMT [36860] LOG:  aborting any active transactions
+2026-12-02 21:59:15.208 GMT [36860] LOG:  background worker "logical replication launcher" (PID 38356) exited with exit code 1
+2026-12-02 21:59:15.209 GMT [36696] LOG:  shutting down
+2026-12-02 21:59:15.301 GMT [36696] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 21:59:17.256 GMT [36696] LOG:  checkpoint complete: wrote 20 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.054 s, sync=1.354 s, total=2.048 s; sync files=11, longest=0.243 s, average=0.123 s; distance=127 kB, estimate=51590 kB; lsn=0/79D0E7E8, redo lsn=0/79D0E7E8
+2026-12-02 21:59:17.497 GMT [36860] LOG:  database system is shut down

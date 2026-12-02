@@ -1,0 +1,176 @@
+{
+  "round": 224,
+  "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+  "original_dev01": {
+    "id": "DEV-01",
+    "title": "统一本机逐调用持久outcome与精确repair/对账",
+    "priority": "P0",
+    "type": "明确开发完善范围（非新漏洞）",
+    "group_ids": [
+      "14",
+      "18"
+    ],
+    "review_status": "范围限制已文档声明并经独立代码反证支持；没有运行复现",
+    "gap": "最新205明示保留范围，经native-clients-reader独立反证支持。局部Files/Programs/company/startup/finish恢复已存在，但browser内存ledger、整turn checkpoint/unknown核对不能替代所有shell/file/browser/program逐项耐久失败与精确修正闭环；不是新漏洞。",
+    "action": "设计受task/turn/call/权限绑定的持久账本，only确认未执行可修正项精确repair，unknown核对原回执；复用局部幂等。",
+    "close_criteria": "新turn/等待/重启/日志清理不丢项；独立成功不解除他项；unknown不重做；费用/partial文件保留，所有受支持native工具有回执。",
+    "owner": "Desktop/Runtime负责人",
+    "status": "verified",
+    "full_acceptance_closed": false,
+    "evidence": [
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/README.md",
+        "line_ranges": [
+          [
+            5,
+            7
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "完整native协议未闭合",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/README.md#L5-L7"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/README.md"
+      },
+      {
+        "branch": "desktop",
+        "path": "README.md",
+        "line_ranges": [
+          [
+            9,
+            11
+          ]
+        ],
+        "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+        "claim": "明确不声称全本机通用协议",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "desktop",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/README.md#L9-L11"
+        ],
+        "repository_relative": null
+      },
+      {
+        "branch": "desktop",
+        "path": "src/browser-session.ts",
+        "line_ranges": [
+          [
+            13,
+            19
+          ]
+        ],
+        "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+        "claim": "不恢复crash",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "desktop",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/browser-session.ts#L13-L19"
+        ],
+        "repository_relative": null
+      },
+      {
+        "branch": "desktop",
+        "path": "src/local-codex.ts",
+        "line_ranges": [
+          [
+            67,
+            75
+          ],
+          [
+            288,
+            304
+          ],
+          [
+            641,
+            650
+          ]
+        ],
+        "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+        "claim": "整turn checkpoint及事件边界",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "desktop",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/local-codex.ts#L67-L75",
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/local-codex.ts#L288-L304",
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/local-codex.ts#L641-L650"
+        ],
+        "repository_relative": null
+      },
+      {
+        "branch": "desktop",
+        "path": "src/local-agent.ts",
+        "line_ranges": [
+          [
+            235,
+            252
+          ],
+          [
+            1529,
+            1545
+          ]
+        ],
+        "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+        "claim": "整次unknown与已有公司幂等",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "desktop",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/local-agent.ts#L235-L252",
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/local-agent.ts#L1529-L1545"
+        ],
+        "repository_relative": null
+      }
+    ],
+    "verification": {
+      "id": "DEV-01",
+      "status": "verified",
+      "source_bindings": [
+        {
+          "branch": "desktop",
+          "revision": "f9934f8de3523a83e60269159f07ff7da94de3e9",
+          "version": "0.7.19"
+        }
+      ],
+      "checks": [
+        {
+          "name": "356 current desktop source/native-helper regression checks",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/clients/logs/004-desktop-test.log",
+          "sha256": "e6530a3748f2c3196229502f1d41dfb325f1cd288dcf5cae28150a4880d8965e"
+        },
+        {
+          "name": "six-component typecheck/source-build scoped run",
+          "status": "passed",
+          "evidence_path": "docs/quality/development-round-206/evidence/build/receipt.json",
+          "sha256": "57d42bf6a0357b605ed2cc6d0f850cdab2862b25c46872c77eeb6bddabb454ae"
+        }
+      ]
+    }
+  },
+  "original_scope": {
+    "requirements": 102,
+    "groups": 32,
+    "mandatory": 89,
+    "unconfirmed_suggestions": 12,
+    "optional": 1
+  },
+  "REQ095": {
+    "original_bounded": {
+      "status": "accepted",
+      "scope": "original_TC-095_twelve_conditions",
+      "reexecuted_this_round": false,
+      "revoked": false
+    },
+    "full_scope": {
+      "status": "open",
+      "closed_this_round": false,
+      "original_TC095_acceptance_retained": true,
+      "scope": "independent_platform_operational_SLA_and_other_requirements"
+    }
+  },
+  "scope_delta": "One ordinary desktop workflow codex child original startup1 exact known-failure correction; not automatic full DEV01 or whole requirement acceptance",
+  "full_acceptance_closed": false
+}

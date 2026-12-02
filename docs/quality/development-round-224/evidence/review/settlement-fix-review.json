@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "review": "development-224-settlement-fix-review",
+  "verdict": "CONDITIONAL_STATIC_APPROVAL_NORMAL_PATH; NULL_FAIL_CLOSED_NOT_FULLY_MET",
+  "summary": "Two-phase normal workflow-repair finalization is appropriately narrowed and retains billing/report binding. SQL NULL status rejection and local frozen-proof null gating remain conditions before an unqualified fail-closed approval.",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "source_files": [
+      "workmate/backend/src/desktop-executions.ts",
+      "workmate/backend/migrations/171-desktop-workflow-child-repair.sql"
+    ],
+    "source_file_count": 2,
+    "read_ranges": {
+      "workmate/backend/src/desktop-executions.ts": [
+        "317-394",
+        "1209-1310"
+      ],
+      "workmate/backend/migrations/171-desktop-workflow-child-repair.sql": [
+        "1-104",
+        "130-154 (file ends at 144)"
+      ]
+    },
+    "writes": [
+      "analysis/development-224/settlement-fix-review.md",
+      "analysis/development-224/settlement-fix-review.json"
+    ],
+    "new_source_reads_stopped": true,
+    "executed_checks": [],
+    "no_product_or_test_changes": true,
+    "time_limit_minutes": 4
+  },
+  "skills": [
+    "security-review",
+    "fp-check"
+  ],
+  "confirmed_static_properties": [
+    {
+      "property": "First newly accepted successful workflow repair invokes full authorize before closing",
+      "evidence": "workmate/backend/src/desktop-executions.ts:1219-1222",
+      "qualification": "conditional on nonnull repair_public.workflow_source"
+    },
+    {
+      "property": "Second transaction invokes authorize with active=false and finalizingWorkflowRepair=true, retaining recursive parent/default full auth, project/session/catalog/skills/plan/tasksource/reservation checks",
+      "evidence": "workmate/backend/src/desktop-executions.ts:317-394,1254-1258",
+      "qualification": "only direct child active-state block and closed live-repair predicate are bypassed in this branch; parent call does not inherit finalizing flag"
+    },
+    {
+      "property": "private SQL core takes explicit finalizing boolean; ordinary source/scope continue to call false; finish source calls true",
+      "evidence": "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:6-103",
+      "qualification": "core and finish source EXECUTE revoked from PUBLIC/cp_app/cp_queue; control role retained"
+    },
+    {
+      "property": "finalization retains current child/root leases, child startup deadline/credentials, run/source state, owner/family/device identity, role/budget and original holds, with same hash material",
+      "evidence": "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:19-70",
+      "qualification": "subject to explicit NULL gap SF224-N1; other referenced functions not newly inspected"
+    },
+    {
+      "property": "NULL/absent finishSource or canonical mismatch against existing frozen source yields sourceWithdrawn",
+      "evidence": "workmate/backend/src/desktop-executions.ts:1252-1269",
+      "qualification": "only when existing repairSource itself truthy"
+    },
+    {
+      "property": "Savepoint handles authorization/SQL exceptions without leaving transaction aborted; failed/source-revoked has null output and actual server charge",
+      "evidence": "workmate/backend/src/desktop-executions.ts:1255-1296",
+      "qualification": "uncertain accounting retains reconciling precedence; output is also null when sourceWithdrawn with uncertainty"
+    },
+    {
+      "property": "Initial report canonical hash conflict and stored completed report remain; terminal replay returns existing result before revalidating an already completed settlement",
+      "evidence": "workmate/backend/src/desktop-executions.ts:1211-1213,1224-1232,1241-1242",
+      "qualification": "no full repository call-site scan or live replay executed"
+    }
+  ],
+  "residual_findings": [
+    {
+      "id": "SF224-N1",
+      "assessment": "NULL-fail-closed condition not fully established; SQL logic gap",
+      "file": "workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+      "lines": [
+        26,
+        27,
+        28
+      ],
+      "claim": "A non-NULL client_report with missing or JSON-null status can make the invalid-state rejection condition NULL, so PL/pgSQL IF does not reject.",
+      "static_counterexample": {
+        "p_finalizing": true,
+        "state": "stopping",
+        "repair_state": "closed",
+        "client_report": {},
+        "existing_closed_record_with_nonnull_source": true,
+        "other_authority_checks": "valid"
+      },
+      "truth": "state_not_in_live = TRUE; completed_status = NULL; valid_finish = NULL; TRUE AND NOT(NULL) = NULL; finalizing_state_reject = FALSE; all_other_rejections=FALSE; final IF=NULL, so no RETURN NULL at this guard.",
+      "reachability": "Normal finish route writes a validated report status; malformed persisted report reachability is not demonstrated within this review. No external exploit verdict.",
+      "recommendation": "Make required finalizing predicates NULL-safe, e.g. reject status IS DISTINCT FROM completed, or require the entire positive finalization conjunction IS TRUE."
+    },
+    {
+      "id": "SF224-N2",
+      "assessment": "NULL frozen source is guarded by storage invariant, not locally fail-closed",
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        1219,
+        1252,
+        1254,
+        1265
+      ],
+      "claim": "Absent/null repairSource skips phase1 authorization, phase2 finish-source query, and sourceWithdrawn=true. A damaged workflow-repair record could therefore reach completed=>succeeded fallback.",
+      "reachability": "SQL171 INSERT guard rejects missing workflow_source, and normal own/repair DTO is expected to preserve it. Update immutability and DTO definitions were not freshly inspected because only requested ranges are authorized. No externally reachable bypass is established.",
+      "recommendation": "Distinguish legitimate workflow execution with no repair from workflow repair lacking frozen source; for the latter require a nonnull frozen proof before considering success."
+    }
+  ],
+  "not_established": [
+    "new externally reachable security vulnerability",
+    "runtime pass for settlement fix",
+    "runtime result of ongoing v3 batch",
+    "all call sites of new authorize flag",
+    "SQL001-170 inherited schema/not-null/immutability guarantees",
+    "source locks behavior of referenced helpers outside requested ranges"
+  ],
+  "lead_reported_runtime_context": {
+    "client_tests": "233 pass",
+    "typecheck": "0",
+    "native": "38 pass / 0 fail, still running",
+    "provenance": "Lead message only; not independently executed or verified by this review",
+    "used_as_pass_evidence": false
+  },
+  "recommended_next_action": "Apply narrow NULL-safe SQL guard and explicit frozen-source invariant check if malformed proof must fail locally, then let lead collect their already-running exact v3 verification. Do not replay provider work or mark static approval as runtime pass."
+}

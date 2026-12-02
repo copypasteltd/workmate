@@ -1,3 +1,9 @@
+<!-- development-round-224 -->
+
+224：普通本机流程同一子任务的显式精确修正、父调用独立保留、两阶段成功结算来源复核。客户端233＋原生83＝316个不同测试标题通过；历史失败和原断言保全完整保留，原实机／专业／生产验收继续开放。
+
+[224 evidence / 证据](quality/development-round-224/README.md) · [Remaining / 未闭合](quality/development-round-224/remaining-work.json)
+
 <!-- development-round-223 -->
 
 223：普通原任务在一次确认启动恢复后，补齐原首turn exact未执行失败的一次显式修正。SQL170固定来源证明、原预算和deadline；完整153测试通过，六端构建另见原回执；原专业／生产／固定Codex验收仍开放。

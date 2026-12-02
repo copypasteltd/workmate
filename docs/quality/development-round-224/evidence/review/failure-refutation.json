@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "review": "development-224-failure-refutation",
+  "skills": [
+    "security-review",
+    "fp-check"
+  ],
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "source_file_count": 6,
+    "source_files": [
+      "workmate/backend/tests/desktop-workflow-repair-224.test.ts",
+      "workmate/backend/tests/desktop-video-fixture.ts",
+      "workmate/backend/src/desktop-executions.ts",
+      "workmate/backend/src/desktop-repair-scope.ts",
+      "workmate/backend/src/desktop-repair-continuation.ts",
+      "workmate/backend/migrations/171-desktop-workflow-child-repair.sql"
+    ],
+    "artifacts": [
+      "analysis/development-224/native-v2-07e6b7de-f49e-42bb-a854-7c4d37f7f8d5/tests.stdout.log"
+    ],
+    "performed": "read-only bounded source and existing log review",
+    "not_performed": [
+      "test",
+      "typecheck",
+      "build",
+      "process execution",
+      "database call",
+      "browser",
+      "network"
+    ],
+    "writes": [
+      "analysis/development-224/failure-refutation.md",
+      "analysis/development-224/failure-refutation.json"
+    ],
+    "cap_reached": true,
+    "log_growing": true
+  },
+  "counts": {
+    "confirmed_contract_true_positives": 1,
+    "false_positive_as_product_vulnerability_interpretation": 3
+  },
+  "findings": [
+    {
+      "case": 45,
+      "verdict": "TRUE POSITIVE",
+      "classification": "source withdrawal authorization contract violation at successful finalization",
+      "preconditions": [
+        "authenticated same owner and native family",
+        "workflow child repair turn_admitted",
+        "source quarantined before finish",
+        "known usage and live child lease",
+        "not cancelled or erased"
+      ],
+      "observed": {
+        "log_start": 1161,
+        "status_from_corresponding_assertion": 200,
+        "task_status": "succeeded",
+        "operator": "notStrictEqual"
+      },
+      "evidence": [
+        "workmate/backend/tests/desktop-workflow-repair-224.test.ts:399-420",
+        "workmate/backend/src/desktop-executions.ts:1200-1309",
+        "workmate/backend/src/desktop-executions.ts:268-353",
+        "workmate/backend/src/desktop-repair-continuation.ts:82-84",
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:25-48"
+      ],
+      "impact": "task success and output persisted after source withdrawal",
+      "not_established": [
+        "unauthenticated access",
+        "cross-tenant access",
+        "RCE",
+        "additional provider spend",
+        "successful workflow asset capture",
+        "external source-revocation API reachability"
+      ],
+      "repair_evaluation": {
+        "phase1": "before close require current authorize and immutable workflow source proof for proposed successful repair",
+        "phase2": "recheck after gateway/company close before succeeded/output write",
+        "sql": "existing proof excludes stopping; finalization-only stopping+closed same-record proof must never authorize inference",
+        "mismatch": "failure, output null, retain known charge, same report key/hash, no replay/new inference"
+      }
+    },
+    {
+      "case": 42,
+      "verdict": "FALSE POSITIVE",
+      "verdict_scope": "direct interpretation as an established product vulnerability",
+      "observed": {
+        "duration_ms": 89710.5849,
+        "status": 409,
+        "code": "NATIVE_WORKFLOW_UNAVAILABLE",
+        "phase": "workflowFixture advance before mutations"
+      },
+      "reason": "live fixture setup failed before target assertions; no wrong run/cursor/owner bypass demonstrated",
+      "expiry_causality": "plausible not directly observed"
+    },
+    {
+      "case": 43,
+      "verdict": "FALSE POSITIVE",
+      "verdict_scope": "direct interpretation as an established expired renewal bypass",
+      "observed": {
+        "duration_ms": 76034.7096,
+        "status": 409,
+        "code": "DESKTOP_REPAIR_SCOPE_UNSUPPORTED",
+        "phase": "waiting repair-checkpoint before deliberate expiry"
+      },
+      "reason": "negative-case precondition failed; no expired heartbeat assertion was reached in failing iteration",
+      "expiry_causality": "plausible not directly observed"
+    },
+    {
+      "case": 46,
+      "verdict": "FALSE POSITIVE",
+      "verdict_scope": "direct interpretation as an established SQL privilege or immutability vulnerability",
+      "observed": {
+        "duration_ms": 99320.7235,
+        "actual": false,
+        "expected": true,
+        "phase": "corresponding ownMatch true assertion"
+      },
+      "reason": "matches delegates current live source/scope, not permanent ownership; false is allowed when live parent/source preconditions fail",
+      "expiry_causality": "plausible not directly observed",
+      "limitation": "compiled JS not inspected; line mapping uses test title and current matching assertion, later privilege assertions not proven executed"
+    }
+  ],
+  "fixture": {
+    "exact_helpers": {
+      "root": "rootFixture lines 77-85, workflowFixture 92-122",
+      "call": "videoCall lines 13-20 performs authenticated app.inject with CSRF/cookie or native bearer and Idempotency-Key",
+      "waiting": "waiting lines 136-140 sends checkpoint"
+    },
+    "heartbeat_in_helpers": false,
+    "lease_seconds": 45,
+    "contract_references": [
+      "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:27-39",
+      "workmate/backend/src/desktop-executions.ts:1105-1138",
+      "workmate/backend/src/desktop-repair-continuation.ts:62-64"
+    ],
+    "recommendation": "authenticated HTTP heartbeat every 10 seconds for live root and child; no direct lease renewal UPDATE, no original deadline change; stop/drain targeted pump before intentional expiry, retain server denial and revoke assertions"
+  },
+  "limitations": [
+    "6 source file and 6 minute bound",
+    "no new execution",
+    "log grew during reads",
+    "per-owner expiry timeline absent",
+    "synthetic native/runtime attestations",
+    "source cap reached; no repository-wide validation"
+  ]
+}

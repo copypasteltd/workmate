@@ -1,0 +1,107 @@
+{
+  "round": 224,
+  "status": "AUTHORED_UNEXECUTED",
+  "author": "r224-controller-regression",
+  "test_file": "workmate/desktop/tests/local-workflow-repair-controller-224.test.ts",
+  "top_level_tests": 3,
+  "scenarios": [
+    "positive actual LocalAgentController full workflow child correction",
+    "lost accepted continuation ACK",
+    "lost admitted repair-turn ACK",
+    "stale launch request and random request rejection",
+    "8001-character correction rejection",
+    "parent cancellation withdrawal"
+  ],
+  "real_components": [
+    "LocalAgentController public create/permission/send/answer/list/stop",
+    "LocalStartupCoordinator",
+    "LocalRepairTurnCoordinator",
+    "controller outcomePort authenticated binding and persistence",
+    "native outcome begin/finish/seal and nativeOutcomeGate/nativeWorkflowOutcomeGate",
+    "executeLocalWorkflow published version consent and child callback"
+  ],
+  "synthetic_components": [
+    "LocalAgentIO request in-memory protocol dispatcher",
+    "LocalRuntimeFactory native peer",
+    "server workflow_source/source_sha256",
+    "scoped credential and runtime metadata"
+  ],
+  "invariants": [
+    "root workflow_run ledger pending created using hooks.nativeOutcomes.change begin before hooks.companyTool",
+    "child completed native first turn has durable failed/not_performed repairable nonpartial entry",
+    "nativeSeal hashes full ledger including pending parent",
+    "parent operation remains native_running while child repair_pending and freeform request awaits answer",
+    "zero finish and exactly original first advance while await input",
+    "same child task/session/workspace/runtime/grant/contract/deadline and original budget across correction",
+    "seven-field server source stored and reused",
+    "checkpoint persisted and original child closed before checkpoint request",
+    "admissionRequested persisted before continuation request",
+    "launchConsumed persisted before repair factory",
+    "turnConsumed persisted before repair turn-admission request",
+    "same-child new repairOf begin plus successful finish resolves only exact original failure",
+    "ordinary nativeOutcomeGate stays unknown while parent pending",
+    "parent entry unchanged until workflow returns to root runtime",
+    "final child gate passes before advance; root succeeds only after parent result",
+    "lost ACK never replays original start or native child turn; state remains unknown/reconciling"
+  ],
+  "execution": {
+    "tests": "NOT_RUN",
+    "types": "NOT_RUN",
+    "build": "NOT_RUN",
+    "process": "NOT_RUN",
+    "codex": "NOT_RUN",
+    "browser": "NOT_USED",
+    "network": "NOT_USED",
+    "database": "NOT_USED",
+    "app": "NOT_USED",
+    "virtualization": "NOT_USED"
+  },
+  "source_inventory": {
+    "read_paths": [
+      "analysis/development-224/implementation-contract.json",
+      "analysis/development-224/client-implementation.md",
+      "workmate/desktop/tests/local-agent.test.ts",
+      "workmate/desktop/tests/local-repair-continuation-208-v1.test.ts",
+      "workmate/desktop/src/local-agent.ts",
+      "workmate/desktop/src/local-workflow.ts",
+      "workmate/desktop/src/local-workflow-repair.ts",
+      "workmate/desktop/src/local-repair-continuation.ts",
+      "workmate/desktop/src/native-tool-outcomes.ts",
+      "workmate/desktop/src/local-input.ts"
+    ],
+    "grep_only_paths": [
+      "workmate/desktop/tests/local-workflow.test.ts"
+    ],
+    "read_count": 10,
+    "grep_only_count": 1,
+    "total_observed": 11,
+    "budget_note": "Ten repository input files were read; one additional donor file had only a one-match targeted grep. Total observed paths is 11, exceeding the requested 10 by one. No further production or donor source reads were made after the lead requested immediate authoring.",
+    "observed_author_turn_elapsed_seconds": 645,
+    "author_time_bound_seconds": 480,
+    "within_time_bound": false,
+    "final_handoff": "AUTHORED_UNEXECUTED_SOURCE_FROZEN",
+    "skill_files_excluded": true,
+    "new_owned_outputs_excluded": true
+  },
+  "skills": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "property_strategy": "Deterministic focused lifecycle examples plus finite admission/turn ACK-loss domain. No PBT dependency added; fixture-native effects stay explicit and observable.",
+  "acceptance": {
+    "controller_protocol": "UNKNOWN until root unified execution",
+    "sql_http": "NOT_ESTABLISHED",
+    "native_executable": "NOT_ESTABLISHED",
+    "full_acceptance": false
+  },
+  "ownership": {
+    "production_edits": 0,
+    "old_test_edits": 0,
+    "output_paths": [
+      "workmate/desktop/tests/local-workflow-repair-controller-224.test.ts",
+      "analysis/development-224/controller-test-design.md",
+      "analysis/development-224/controller-test-design.json"
+    ]
+  },
+  "written_at": "2026-12-02T20:32:40.536Z"
+}

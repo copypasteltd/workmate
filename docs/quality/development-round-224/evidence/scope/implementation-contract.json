@@ -1,0 +1,34 @@
+{
+  "round": 224,
+  "baseline": {
+    "backend": "8748c2855ce9cf5966b44dfa1ae04edbfbb1c3ef",
+    "desktop": "13ce9782582d3431dd25bca052763e4e1183be63",
+    "main_docs": "7f77d99faa6c24939449a263c578bc321674ce9a"
+  },
+  "scope": "Only ordinary desktop workflow codex child startup1/taskattempt1 originalcompletedfirstturn knownnotperformed exactrepair. Existing standalone/sequential/recoveredroot unchanged; team/GEO/solution/handoff/revision/schedule/nestedworkflow excluded.",
+  "backend": {
+    "schema": 171,
+    "public_repair": {
+      "workflow_source": "null for nonworkflow; else {run_id,root_task_id,cursor,run_revision,definition_sha256,input_hash,source_sha256}; immutable snapshot from serverSQL proof; client cannot self-report authoritative proof"
+    },
+    "record": "workflow_source jsonb nullable immutable via original to_jsonb guard; null oldrows; fullproof exact compare while record nonterminal",
+    "proof": "ordinaryworkflow child role/budget/hash perstep; root running/current task&execution/nativefamily/device/workspace/runtime owneridentity, root startupadmitted; runauthorized/running/active/activechild/cursor+revision immutable; workflow currentactive/publishedversion fixeddefinition/currentinputsource. SQL171 checkedunique derive current170 scope/guard, no oldmigration changes",
+    "advance": "for child with real repair suspending/waiting/preparing/admitted, returnwait before failure handling; do not mutate parentrun cursor/revision/active/results. pending unknown no legitimate repair not accepted."
+  },
+  "client": {
+    "checkpoint": "Operation.workflow gets repair?:LocalRepairJournal, fields, parentOutcome, workflowSource, budget; workflowphase repair_suspending/repair_pending/repair_starting; originalparent op remainsnative_running",
+    "parentOutcome": "type NativeWorkflowParentOutcome {ref:string;binding:NativeOutcomeBinding}; exact in-memory/current root workflow_run entry statepending kindcompany toolworkflow_run, root task/session/thread/turn/call/grant all match. No other pending outsidechild allowed. Never mutate/resolve/exempt unknown or old parent; ordinary global gate unchanged.",
+    "shared_helpers_root_owns": {
+      "nativeWorkflowRepairPending": "(ledger,parent) returns NativeOutcomeEntry[]|null: exactly one owned validparent pending; returns all other unresolved entries; null if missing/unknown/resolved/foreign metadata",
+      "nativeWorkflowOutcomeGate": "(ledger,parent)→completed|failed|unknown uses above and no storagefault/coverage. Ordinary nativeOutcomeGate unchanged.",
+      "LocalSessionBinding": "workflowParentOutcome?: NativeWorkflowParentOutcome trustedmainprocess; Native preflight/completedseal use scoped helper and preserve fullledgerhash; continuation otherwiseoriginal task/session/thread/turn strict"
+    },
+    "agent_integration": "pass parentbinding from workflow_run actualcompanycall into executeWorkflowChild; validate persistedexactrun tuple and childfields. Close firstnative/resources before checkpoint. source1 only, capture with explicit workflowhelper validates fullledger but excludes exact activeparent pending. childseal session usesfields.local_session_id, ledgerowner stillroot. savefull sourcecall not token.",
+    "wait": "keep parentheartbeat; childauthorize recognizes exactrepairwaiting needs_input when childjournalwaiting; runread exact id/revision/cursor/activechild/version/sourcehash; no /advance while awaitio.child unresolved. MainprocesswaitForInput existingonefreeformquestion idworkflow_correction max8000; typedcorrection only, cancelled/stale no permit. originalstepbudget/deadline display no extra grant.",
+    "correction": "LocalRepairTurnCoordinator reuse source1+workflow_source parsedexact; fields childsession, parentSourcebinding, originalsource seal/ref/newcall repairOf. persistjournal consumed before effects. make runtime factory helper reused, contract+binding on repair gets protocol/continuation. onecorrectiononly, failed/unknown retain ledger and actualpartial output/fees.",
+    "restart": "do NOT autorun/ask/resume. assert childjournal task/session/parentOutcome/fullledger; then mark recovered and parent/child unknownreconcile on restart consistent original state recovery. No implicit startup/newhold.",
+    "ownership": "root owns native-tool-outcomes.ts and local-codex.ts and backendSQL/TS. clientagent owns local-agent.ts/local-repair-continuation.ts/new local-workflow-repair.ts + new tests only. Report required root nativehunks before use."
+  },
+  "testing": "completecode first then unified types/clienttests/nativeSQLHTTP/sixbuild; no author execution; originalassertions notweakened",
+  "full_acceptance": false
+}

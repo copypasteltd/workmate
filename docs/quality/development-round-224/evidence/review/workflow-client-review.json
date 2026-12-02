@@ -1,0 +1,398 @@
+{
+  "round": 224,
+  "reviewer": "r224-workflow-client",
+  "root": "D:/dev/copypaste/企业agent",
+  "mode": "bounded_design_static_refutation",
+  "result": "current_failure_obligation_gate_present; proposed_same_child_continuation_not_implemented_in_inspected_paths",
+  "baseline": {
+    "backend": "8748c285",
+    "desktop": "13ce9782",
+    "main_docs": "7f77d99f",
+    "source": "user_supplied_not_git_verified"
+  },
+  "limits": {
+    "maxActualEvidenceFiles": 8,
+    "actualEvidenceFiles": 8,
+    "maxMinutes": 6,
+    "sourceInspectionStoppedAt": "2026-12-02T19:59:08.622Z",
+    "stopReason": "8_file_cap_reached",
+    "onlyOutputs": [
+      "D:/dev/copypaste/企业agent/analysis/development-224/workflow-client-review.md",
+      "D:/dev/copypaste/企业agent/analysis/development-224/workflow-client-review.json"
+    ]
+  },
+  "skills": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "skillLimit": "Already delegated bounded single branch; no deeper delegation allowed. No plugin multi-agent compliance workflow or independent refutation performed.",
+  "evidence": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/205-call-scoped-delivery.md",
+      "lines": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        17
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-workflow.ts",
+      "lines": [
+        36,
+        73,
+        83,
+        94,
+        150,
+        155,
+        163,
+        175,
+        177
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "lines": [
+        51,
+        73,
+        267,
+        280,
+        368,
+        478,
+        533,
+        569,
+        597,
+        645,
+        1392,
+        1836,
+        1882,
+        1954,
+        2092,
+        2144,
+        2187,
+        2233,
+        2359,
+        2376
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": [
+        44,
+        48,
+        56,
+        58,
+        66,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/main.ts",
+      "lines": [
+        742,
+        749,
+        757,
+        770,
+        793,
+        795
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "lines": [
+        10,
+        26,
+        56,
+        61,
+        70,
+        128,
+        134,
+        139,
+        150,
+        170,
+        173,
+        186
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        182,
+        202
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-input.ts",
+      "lines": [
+        2,
+        23,
+        30,
+        51,
+        62,
+        64
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "verdict": "implemented_in_inspected_child_path",
+      "claim": "现有 child durable outcome gate 已保留原交付失败，不能把 native completed 直接当 child success。",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:368-375",
+        "workmate/desktop/src/local-agent.ts:2376-2382",
+        "workmate/desktop/src/local-agent.ts:569-595"
+      ],
+      "limit": "未读 backend finish / advance 或 native outcome reducer；不宣称端到端父成功门已完整验证。"
+    },
+    {
+      "id": "F2",
+      "verdict": "contradicted_for_proposed_extension",
+      "claim": "当前 child 结束后直接 settle/finish；standalone repair candidate 与 correct 明确排除 workflow，不能仅删除排除项。",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:1401-1403",
+        "workmate/desktop/src/local-agent.ts:1954-1958",
+        "workmate/desktop/src/local-agent.ts:2378-2382"
+      ]
+    },
+    {
+      "id": "F3",
+      "verdict": "different_semantics_not_failure_obligation_bug",
+      "claim": "on_failure review 是终结失败后的 skip-and-continue；其 failure_review 记录要求 last.cursor+1===run.cursor，不能作为 cursor frozen 的修正许可。",
+      "evidence": [
+        "workmate/desktop/src/local-workflow.ts:163-168"
+      ]
+    },
+    {
+      "id": "F4",
+      "verdict": "partial_reuse_ui_boundary",
+      "claim": "现有 io.ask / waitForInput / answer 可承载显式有界修正文；root operation 须仍 native_running 且 running map 存活；standalone correct 在 busy/workflow 下拒绝。",
+      "evidence": [
+        "workmate/desktop/src/local-agent.ts:1882-1883",
+        "workmate/desktop/src/local-agent.ts:597-643",
+        "workmate/desktop/src/local-agent.ts:645-685",
+        "workmate/desktop/src/main.ts:795",
+        "workmate/desktop/src/local-input.ts:51-68"
+      ],
+      "limit": "renderer/WorkflowView 未定位到可读源码；不可认定 UI 展示、按钮和实际提交已成立。"
+    },
+    {
+      "id": "F5",
+      "verdict": "child_journal_requires_separate_binding",
+      "claim": "原 LocalRepairJournal 校验要求 saved.seal.sessionId===owner.rootSessionId；workflow child 的 local_session_id 明确不得等于 root session，不能把 child repair 挂在 op.repair 冒充 standalone。",
+      "evidence": [
+        "workmate/desktop/src/local-repair-continuation.ts:128-134",
+        "workmate/desktop/src/local-agent.ts:2106-2116"
+      ]
+    }
+  ],
+  "scope": {
+    "allowed": "only ordinary desktop workflow codex child startup1 first completed native turn",
+    "excluded": [
+      "specialist",
+      "team",
+      "teamMember",
+      "GEO",
+      "solution",
+      "handoff",
+      "schedule",
+      "delivery revision",
+      "recovered startup2",
+      "nested workflow",
+      "new child",
+      "retry lineage"
+    ],
+    "frozen": [
+      "root task/operation",
+      "parent run id/revision/cursor/active_task",
+      "workflow version/definition hash/input hash",
+      "child task/session/thread and original source turn seal",
+      "grant id/revision/mode/device/workspace",
+      "runtime/model/skills/company tools/project config/source authority",
+      "step original budget/remainder/deadline/credential expiry"
+    ]
+  },
+  "proposedChildJournal": {
+    "note": "Design-only field names; no product schema added",
+    "fields": [
+      "parent_task_id",
+      "parent_local_session_id",
+      "run_id",
+      "run_version",
+      "expected_run_revision",
+      "cursor",
+      "active_child_task_id",
+      "definition_sha256",
+      "input_sha256",
+      "child_local_session_id",
+      "device_id",
+      "workspace_hash",
+      "runtime_version",
+      "runtime_sha256",
+      "child_role_key",
+      "source_startup_attempt=1",
+      "contract_sha256",
+      "contract_snapshot",
+      "source_thread_id",
+      "source_turn_id",
+      "source_ledger_sha256",
+      "exact_failure_refs_hash",
+      "exact_failures",
+      "grant_id/revision/mode",
+      "source_startup_fencing_token",
+      "checkpoint_id",
+      "checkpoint_revision",
+      "checkpoint/admit/turn_admit idempotency keys",
+      "original_step_budget_micros",
+      "remaining_budget_micros receipt",
+      "original_deadline_at",
+      "root_lease_until",
+      "child_lease_until",
+      "request_id/source card binding",
+      "admission_requested",
+      "launch_consumed",
+      "turn_consumed",
+      "recovered",
+      "finish_receipt_state"
+    ]
+  },
+  "ui": {
+    "reuse": "existing io.ask -> waitForInput -> local-agent answer IPC",
+    "required": "main-process generated source-bound prompt; safe child/run/step identity, exact not-performed failures, one explicit correction; no budget or grant inputs; dual parent+child live authorization before ask and answer; WorkflowView cannot show parent success while waiting",
+    "rendererStatus": "UNREAD/UNKNOWN"
+  },
+  "testMatrix": [
+    {
+      "id": "T01",
+      "input": "ordinary desktop workflow codex child startup1, first native completed, exact all pending failed/not_performed/repairable/no partial, durable seal",
+      "expected": "checkpoint child needs_input; parent/run revision cursor active_task unchanged; no finish/advance",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T02",
+      "input": "explicit exact same child correction, positive original remainder, both valid leases and unchanged authority",
+      "expected": "one admission, one native continuation, same original child thread; successful durable finish receipt then next advance once",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T03",
+      "input": "native turn failed/interrupted, startup2/recovered, wrong protocol, no seal, coverage/session-only/storage fault",
+      "expected": "no correction permit; preserve failed/unknown and receipts",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T04",
+      "input": "unknown/pending/partial operation, changed params or duplicate call identity",
+      "expected": "reconcile original receipt; zero native replay and zero replacement child",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T05",
+      "input": "mixed unrelated success plus unresolved exact failure",
+      "expected": "failure remains; parent cannot succeed from unrelated output",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T06",
+      "input": "wrong repair ref, wrong registered tool or source child/task/thread",
+      "expected": "preserve original obligation; no phantom obligation; allow metadata validation correction before consumed admission",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T07",
+      "input": "correction fails or leaves another unresolved operation",
+      "expected": "once exhausted; preserve original failure/cost/files; no third native turn/new child",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T08",
+      "input": "lost checkpoint/admission/turn ACK or crash after consumed flag",
+      "expected": "GET receipt/reconcile only; no repeat start/turn/new permit",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T09",
+      "input": "restart during waiting or correction, stale renderer requestId/revision",
+      "expected": "no auto resume; mark owner review/reconcile; stale answer cannot launch",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T10",
+      "input": "root lease expires, child lease expires, cancel, stop, revoke, grant mode/revision changes",
+      "expected": "abort wait/runtime; no revive from child heartbeat, no parent success",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T11",
+      "input": "definition/input/sourceauthority/role/model/skills/company tools/contract/runtime/workspace/device mutation",
+      "expected": "reject before inference; frozen snapshot remains",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T12",
+      "input": "root pending output or root ledger item versus exact child failures",
+      "expected": "never make another owner pending item repairable through this child",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T13",
+      "input": "two answers / two windows / late callback after cancellation",
+      "expected": "request mutex plus persisted admission and turn consumption admits at most one",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T14",
+      "input": "team/teamMember/GEO/specialist/solution/handoff/revision/schedule/nested workflow",
+      "expected": "all excluded; zero permission expansion",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T15",
+      "input": "budget zero, original deadline, quote/reservation/credential binding changed",
+      "expected": "reject; retain actual usage and no additional reservation",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T16",
+      "input": "first child finish success ACK lost, run advance response lost",
+      "expected": "receipt readback with exact child id; do not create another child or rerun turn",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T17",
+      "input": "on_failure review legacy terminal failure",
+      "expected": "existing skip behavior retains failure; never relabel as exact repair",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "T18",
+      "input": "UI stale card, overflow >4000 display, >8000 correction, activity pruning",
+      "expected": "bounded display/pagination; safe source child identifiers and persistent obligation survive pruning; no budget/permission controls",
+      "status": "DESIGN_ONLY_NOT_EXECUTED"
+    }
+  ],
+  "notChecked": [
+    "DEV01 exact authoritative text/location (requirements targeted DEV01 search returned no match; user requirement remains binding)",
+    "backend implementation, source authority and workflow parent active locks",
+    "renderer/WorkflowView and source UI actual component",
+    "local-codex same-thread resume implementation",
+    "native-tool-outcomes reduction and typo-ref handling",
+    "baseline git state, hashes, all clone clean and push receipts",
+    "any runtime behavior or tests"
+  ],
+  "prohibitedActionsPerformed": false,
+  "productOrTestEdits": false,
+  "testsExecuted": [],
+  "commandsExecuted": [],
+  "newProcesses": 0,
+  "browserCalls": 0,
+  "networkCalls": 0,
+  "dbCalls": 0,
+  "virtualizationCalls": 0
+}

@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "round": 224,
+  "reviewer": "r224-workflow-backend",
+  "scope": "bounded design and static refutation only",
+  "status": "FINAL_BOUNDED_DESIGN_NOT_IMPLEMENTED",
+  "root": "D:/dev/copypaste/企业agent",
+  "baseline": {
+    "backend": "8748c285",
+    "desktop": "13ce9782",
+    "main_docs": "7f77d99f",
+    "verification": "provided by delegator; no git/network/runtime verification performed"
+  },
+  "limits": {
+    "actual_source_files": 8,
+    "max_actual_source_files": 8,
+    "time_limit_minutes": 6,
+    "stop_reason": "8 actual source file cap reached; no subsequent source reads",
+    "started_at": "2026-12-03T03:54:15+08:00",
+    "cap_reached_at": "2026-12-03T03:56:56.503+08:00",
+    "excluded_actions": [
+      "product edits",
+      "test edits",
+      "test execution",
+      "typecheck",
+      "build",
+      "application execution",
+      "database access",
+      "process control",
+      "browser",
+      "network",
+      "virtualization"
+    ],
+    "writes": [
+      "analysis/development-224/workflow-backend-review.md",
+      "analysis/development-224/workflow-backend-review.json"
+    ]
+  },
+  "skills": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "skill_scope_note": "Direct bounded subagent assignment and depth/file/time limits supersede skill fan-out/report path defaults. No additional agents or external workflows were started.",
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/205-call-scoped-delivery.md",
+      "lines": [
+        6,
+        7,
+        8,
+        11,
+        13,
+        17
+      ],
+      "coverage": "full 17 lines"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/backend/src/desktop-workflows.ts",
+      "lines": [
+        49,
+        51,
+        56,
+        58,
+        62,
+        67,
+        194,
+        200,
+        225,
+        247,
+        248,
+        255,
+        258,
+        264,
+        269,
+        272,
+        274,
+        276,
+        279,
+        282,
+        288,
+        289,
+        314,
+        318,
+        322,
+        323,
+        324
+      ],
+      "coverage": "335-line file requested in chunks; relevant 194-289 and 282-335 visible; some earlier body delivery truncated"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/desktop-repair-scope.ts",
+      "lines": [
+        5,
+        14,
+        16,
+        18,
+        37,
+        49,
+        50,
+        57,
+        58,
+        61,
+        67,
+        78,
+        90,
+        97,
+        102,
+        106
+      ],
+      "coverage": "108-line file requested; main guards plus final chain comparison visible"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": [
+        19,
+        22,
+        25,
+        27,
+        57,
+        60,
+        65,
+        67,
+        69,
+        76,
+        101,
+        104,
+        111,
+        112,
+        118,
+        121,
+        125,
+        132,
+        138,
+        140,
+        145,
+        152,
+        155,
+        157,
+        163,
+        166,
+        167,
+        168,
+        169,
+        178,
+        181,
+        187,
+        188,
+        189
+      ],
+      "coverage": "196-line file; 111-196 re-read visibly, earlier relevant guards visible"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql",
+      "lines": [
+        1,
+        2,
+        4,
+        17,
+        20,
+        24,
+        32,
+        34,
+        35,
+        37,
+        39,
+        41,
+        48,
+        58,
+        61,
+        65,
+        74
+      ],
+      "coverage": "full 76 lines visible"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+      "lines": [
+        1,
+        18,
+        21,
+        24,
+        27,
+        31,
+        32,
+        49,
+        59,
+        62,
+        65,
+        66,
+        69,
+        72,
+        81,
+        85,
+        91,
+        94,
+        98,
+        100,
+        103,
+        116
+      ],
+      "coverage": "full 119 lines visible"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/tests/desktop-workflows.test.ts",
+      "lines": [
+        26,
+        30,
+        38,
+        44,
+        67,
+        70,
+        79,
+        92,
+        106,
+        184,
+        186
+      ],
+      "coverage": "301-line file requested but output truncated after early tests; targeted grep confirmed reconciliation assertions at 184/186; not a complete test inventory"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/src/workflow-handoffs.ts",
+      "lines": [
+        29,
+        30,
+        54,
+        59,
+        62,
+        63,
+        76,
+        80,
+        87,
+        91,
+        92,
+        116,
+        117,
+        118,
+        121
+      ],
+      "coverage": "1-118 visible; reviewableWorkflowFailure 121-134 body omitted by delivery truncation and remains unknown"
+    }
+  ],
+  "requirements": {
+    "primary": {
+      "source": "E1",
+      "claim": "Exact linked correction only for unresolved server-confirmed not-performed failures within original task, authorization and budget; unknown operations reconcile, never replay; waiting/new turns preserve obligations."
+    },
+    "secondary": {
+      "path": "workmate/main/docs/requirements/206-development-gap-closure.md",
+      "line": 17,
+      "authority": "lead message, not independently read",
+      "claim": "DEV01 durable per-call outcome/exact-repair reconciliation; waits/new turns/restarts/log pruning preserve obligations, unrelated success does not resolve others, unknown no redo, charges/partial persist."
+    },
+    "verdict": "205 states a general safe-correction requirement; it does not explicitly require native workflow-child support or override current special-lineage exclusions. Treat proposed support as a gated design increment, not a proven mandatory vulnerability fix."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "verdict": "existing_failure_review_does_not_resolve_exact_repair",
+      "evidence": [
+        "E2:247-248",
+        "E2:267-280",
+        "E2:288-289",
+        "E8:116-118"
+      ],
+      "detail": "For a non-success child, advance calls reviewableWorkflowFailure: true clears active_task and increments cursor into awaiting_approval; false fails the run. Approving pending failure records skipped_failed_step and automatically_replayed:false. Thus neither path retains the same active child/cursor for repair. The eligibility body of reviewableWorkflowFailure is truncated, so its full admission set is unknown."
+    },
+    {
+      "id": "F2",
+      "verdict": "needs_input_requires_explicit_workflow_wait_branch",
+      "evidence": [
+        "E2:269-280",
+        "E4:138-141"
+      ],
+      "detail": "Repair checkpoint changes child to needs_input/repair_pending. Existing advance waits only for running or queued; needs_input enters the non-success branch. A future supported workflow repair must return wait/input for the exact verified repair state before terminal-failure handling and must leave run revision, cursor, active_task and results unchanged."
+    },
+    {
+      "id": "F3",
+      "verdict": "current_exclusions_are_security_boundary_not_cosmetic",
+      "evidence": [
+        "E3:5-18",
+        "E3:49-51",
+        "E3:78-106",
+        "E5:17-41",
+        "E6:81-108",
+        "E2:49-67",
+        "E2:318-324"
+      ],
+      "detail": "Sequential repair assumes succeeded/finished/settled same-role ancestors; a workflow child has a live governance root and independent reservation, distinct local_session_id, workflow binding and active run/cursor. Removing workflow from a regex would neither establish those governance checks nor satisfy the ancestor assumptions. SQL170 only extends startup provenance and retains SQL169 special-lineage exclusions."
+    },
+    {
+      "id": "F4",
+      "verdict": "reuse_same_task_repair_mechanics_with_additional_workflow_proof",
+      "evidence": [
+        "E4:19-32",
+        "E4:65-71",
+        "E4:111-149",
+        "E4:155-190"
+      ],
+      "detail": "Existing ordinary repair freezes old credentials before close, requires known idle usage and original reserved hold, retains task/reservation/deadline/attempt, binds original grant/session/thread/ledger and admits one persisted continuation. This is a reusable mechanism, but hook implementations, startup capacity semantics, finish delivery ledger and all admission callers are unverified here."
+    }
+  ],
+  "contract": {
+    "proposed_only": true,
+    "eligibility": [
+      "only ordinary desktop native workflow codex child, original first completed turn, task attempt=1 and startup_attempt=1; no recovered startup2 child",
+      "workflow parent root is original active standalone workflow-consultant; reject team/group/GEO/solution/handoff/schedule/revision/dispatch and mixed ancestry in task, execution and input_context",
+      "allow only exact existing native workflow metadata, including canonical workflow binding and predecessor inputs; do not delete workflow from generic special regex",
+      "server-confirmed unresolved same-task same-registered-tool not_performed failure, repairable true and partial false; completed native turn is evidence of turn completion, not proof the tool did not execute",
+      "root/run/child tenant, project, actor/private owner and existing native device/family/workspace/runtime identities match their immutable bindings; child local_session_id remains its own original value, not root session equality"
+    ],
+    "locks_and_pinning": [
+      "use verified root task/execution -> workflow run -> child task/execution -> repair row/hold order on every checkpoint, continuation, inference/company admission/revalidation and finish/cancel path; never acquire governance parent after child",
+      "pin run_id, workflow_id/version/definition hash, role hash, input contract/hash, cursor, active_task, expected run revision, root/child identity and source-authority facts",
+      "require run running+authorized+active and active_task exactly child at cursor; root running+active, cancellation false, live root lease/credential, live child lease/credential/deadline; revalidate published sources/contract and current permissions"
+    ],
+    "state_transitions": [
+      "first completed child turn with exact failure -> invalidate original credential, safely close in-flight calls, prove known idle accounting -> same child needs_input/repair_pending",
+      "during suspension/wait/preparing/admitted, keep parent root running, run state running, run revision/cursor/active_task/results unchanged; advance emits waiting/input and creates no child or output receipt",
+      "owning desktop asks a named explicit correction through io.ask or equivalent user-input UI; model approval or workflow failure-review approval does not supply it",
+      "same child one explicit correction -> one persisted revision-bound permit -> fresh fence/token within original expiry -> same thread/session permitted repair turn; no new child/task/attempt/reservation or retry lineage",
+      "after successful child finish, unresolved per-call ledger must be empty and actual delivery/source/usage checks must pass; existing captureWorkflowOutput then cursor advance may execute once",
+      "repeat repair failure retains original obligations; unknown/partial transitions to original receipt reconciliation/stop with no second permit; cancellation/withdrawal/expiry closes permit and prevents further dispatch or advance"
+    ],
+    "budget": [
+      "root original reservation and lease remain live independently; never borrow root/ancestor hold for child",
+      "child original budget/reservation stays reserved; cumulative known spend plus remaining capacity stay within exact step budget; uncertain cost or in-flight work denies repair",
+      "same deadline/attempt/grant revision/mode, no TTL refresh, no fee confirmation bypass; checkpoint/ref is not authorization",
+      "continuation replay with same key/digest returns same permit only; changed key/digest/grant/fence/session/ledger/run binding or second correction rejected"
+    ]
+  },
+  "required_negative_proofs": [
+    {
+      "group": "eligibility",
+      "cases": [
+        "ordinary non-workflow unaffected; startup2 child rejected",
+        "team/GEO/solution/handoff/schedule/revision/dispatch mixed native workflow lineage rejected in TS and direct SQL",
+        "wrong child/run/cursor/active_task/revision, wrong definition/input hash/role/source binding rejected",
+        "unknown, accepted, partial, cancelled, duplicate changed-args operation and mistyped reference never produce replacement output"
+      ]
+    },
+    {
+      "group": "state_and_once",
+      "cases": [
+        "checkpoint gives same child needs_input and exact frozen run state/revision/cursor/active_task/results",
+        "advance before input/while waiting/preparing returns wait/input, no enqueue/no capture/no cursor increment",
+        "only owning-desktop explicit correction creates one permit; model approval and failure review do not",
+        "parallel continuation/replayed key/turn-admission produce at most one permit; changed digest and second permit denied",
+        "repair failure retains obligation, unrelated tool success does not clear failure; success only advances once after durable ledger empty/finish confirmed"
+      ]
+    },
+    {
+      "group": "revocation_and_races",
+      "cases": [
+        "root cancellation/withdrawal/erasure, workflow deletion/source withdrawal/permission revoke/role change before checkpoint, during close, after waiting, during admission and before finish prevents further dispatch and successful advance",
+        "root or child lease/credential/deadline expiry denies continuation without refresh",
+        "close uncertainty leaves old credential unusable; in-flight/unknown accounting retains stop/reconciliation and hold, no replay",
+        "root-stop and repair/advance concurrent ordering shows no child->root locks; cancellation and media invalidation remain effective"
+      ]
+    },
+    {
+      "group": "budget_and_storage",
+      "cases": [
+        "same root and child hold ids/amounts and original step budget before/after; no reserve/attempt/lineage increment",
+        "spend at/exceeding limit, missing/reconciling/settled hold, mismatched amount and unknown usage all deny",
+        "SQL direct insert/update cannot forge workflow proof or bypass ordinary guard, monotonic permit/identity/expiry checks",
+        "test scripts are planned only; no tests ran and no passing security proof is claimed"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Exact native workflow SQL metadata/trigger enforcement was not read; targeted *native-workflow*.sql lookup returned no matches and does not establish absence. Must locate/read actual migration before any implementation approval.",
+    "DEV01 evidence is secondary lead-provided only.",
+    "reviewableWorkflowFailure callee body at workflow-handoffs.ts121-134 was output-truncated; cannot claim all current failure-review eligibility rules.",
+    "own/authorize/capacity/finish/inference/company admission caller implementations and io.ask desktop consumer were not read. Correct lock/admission/ledger wiring remains unknown.",
+    "Test file delivery was truncated; grep shows reconciliation assertion but cannot establish complete review/exact-repair coverage or absence.",
+    "SQL168 original derived guard and SQL133 native invariants were not read; SQL169/170 comments/derivation do not independently prove installed database enforcement."
+  ],
+  "decision": "Do not broaden current repair exclusions or implement from this bounded review. Minimal defensible contract is one startup1 ordinary native workflow codex child, exact failure, same child one explicit correction, frozen parent/run until successful finish, current authorities and original holds/leases intact. No confirmed exploitable security finding; unresolved paths remain unknown."
+}

@@ -1,0 +1,301 @@
+{
+  "round": 224,
+  "review": "backend-fix-review",
+  "verdict": "STATIC_PARTIAL_NOT_ACCEPTED",
+  "runtime_tested": false,
+  "full_acceptance": false,
+  "review_started_at": "2026-12-03T04:16:44+08:00",
+  "review_ended_at": "2026-12-02T20:25:09.944Z",
+  "timing_note": "Source expansion stopped at seven files before the eight-minute limit; initial report writing completed about 26 seconds after the total eight-minute budget. No additional source was opened after the stop.",
+  "constraints": {
+    "read_only_source": true,
+    "source_file_cap": 8,
+    "actual_source_files": 7,
+    "time_budget_minutes": 8,
+    "modified_only": [
+      "analysis/development-224/backend-fix-review.md",
+      "analysis/development-224/backend-fix-review.json"
+    ],
+    "no_tests_types_build_app_database_process_browser_network_virtualization": true
+  },
+  "skills": [
+    "security-review",
+    "audit-context-building",
+    "fp-check"
+  ],
+  "contract": "D:/dev/copypaste/企业agent/analysis/development-224/implementation-contract.json",
+  "source_files": [
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+      "coverage": "complete 1-129"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+      "coverage": "complete 1-119"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-scope.ts",
+      "coverage": "complete 1-112"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+      "coverage": "complete 1-201"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+      "coverage": "1-340; focused re-read of lock and advance"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+      "coverage": "selected sections 256-405,1110-1254,1320-1384,1480-1544; targeted grep including line651"
+    },
+    {
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/schema-compatibility.ts",
+      "coverage": "complete 1-34"
+    }
+  ],
+  "confirmed_security_findings": [],
+  "confirmed_true_positive_count": 0,
+  "confirmed_false_positive_count": 0,
+  "checks": [
+    {
+      "id": "source-freeze",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "SQL recomputes current workflow source and compares complete JSON to persisted workflow_source once a record exists. run id/root/cursor/revision/definition/input plus role/input_context/results and native identities are pinned. known_charge_micros, child fencing_token, task lease, child execution state and repair state are excluded from the digest.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 61
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 83
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+          "line": 120
+        }
+      ],
+      "caveat": "root_fence is included at SQL171:64. It is distinct from the child fence rotated by continuation. No root fence rotation on this repair path was observed; do not report child-fence hash invalidation or spec breach from this field alone."
+    },
+    {
+      "id": "root-current-authority",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "SQL checks root running/active/not-cancelled, lease/credential expiry/startup admission, tenant/project/actor/native family/device/workspace/runtime and both reserved holds. authorize recursively authorizes the parent then checks current project access/native session/federation/catalog role hash/skills/execution plan/content sources and hold.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 33
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 46
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 317
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 330
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 384
+        }
+      ],
+      "caveat": "Dependencies implementing role/permission/content-source/hold guards were not read; SQL isolation and privilege behavior not executed."
+    },
+    {
+      "id": "child-family-session-special",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "Child startup1/task attempt1, role/hash/budget match the codex step; root and child share family/device/workspace/runtime but local_session_id must differ. task/execution/input/run special metadata is rejected with narrow workflow field allowances.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 20
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 40
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 49
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 53
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 328
+        }
+      ]
+    },
+    {
+      "id": "derive170-preservation",
+      "status": "PARTIAL_UNKNOWN",
+      "observed": "171 derives the current 223 guard produced by 170, requires exact anchor counts (name1/scope2/return1), changes name and scope target and appends insert source validation. 170 derives current 211 and preserves startup/recovery checks via counted substitutions.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 106
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+          "line": 81
+        }
+      ],
+      "caveat": "Original 168/169 guard bodies and live pg_get_functiondef were not read/executed. Full preservation of all original constraints and to_jsonb immutability cannot be certified."
+    },
+    {
+      "id": "app-private-rls",
+      "status": "PARTIAL_UNKNOWN",
+      "observed": "Private source and scope helpers revoke cp_app/public/queue; only control can execute. App gets boolean wrapper, checking session tenant/actor/private owner/content state before calling scope. SECURITY DEFINER pins search_path and row_security=on.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 70
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 90
+        }
+      ],
+      "caveat": "Actual roles/BYPASSRLS/RLS policies/pool session settings and db.tx authority implementation not read. No cross-owner leak established; no complete RLS acceptance."
+    },
+    {
+      "id": "before-insert-self-read",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "Scope explicitly accepts absent repair row, with fresh workflow source separately compared to NEW on insert. checkpoint captures source, updates child to repair_suspending, then inserts state suspending. Hash excludes this changing child state.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 83
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+          "line": 118
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+          "line": 120
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+          "line": 126
+        }
+      ],
+      "caveat": "App path is coherent statically; complete inherited trigger execution is unverified."
+    },
+    {
+      "id": "actual-lock-order",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "own calls lockNativeWorkflowParent before current task/execution FOR UPDATE. Parent helper takes root task/execution FOR SHARE then workflow_run FOR SHARE. authorize later reacquires locks already held. workflow register binds own(write=true,lock=true), so advance locks root before run UPDATE lock and child UPDATE locks. SQL171 helper/scope/matches use read-only SELECTs and acquire no late parent locks.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 281
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 651
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 49
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 255
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 270
+        }
+      ],
+      "caveat": "This is checked application-path ordering, not a proof for every repository caller/trigger. Do not report late-lock inversion based on authorize in isolation."
+    },
+    {
+      "id": "close-cancel-settlement",
+      "status": "PARTIAL_UNKNOWN",
+      "observed": "Cancellation/finish use closureOnly ownership and closeDesktopRepair without calling live repair scope; sweep acquires parent(active=false), closes and settles. Closed/cancelled source should therefore not be rejected by an explicit TS live-source check on these read paths.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 1157
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 1210
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 1491
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+          "line": 1520
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+          "line": 82
+        }
+      ],
+      "caveat": "Inherited SQL record guard closed-state escape and settlement/content-cancellation triggers not read; cannot conclude end-to-end closure remains unblocked."
+    },
+    {
+      "id": "advance-wait-freeze",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "Real repair suspending/waiting/preparing/turn_admitted with running/needs_input child checks frozen source and returns wait before failure logic, cursor/results mutation and enqueueTask. A mismatched source throws without an explicit run update. Ordinary needs_input without legitimate repair falls into existing failure handling.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 269
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 279
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 294
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-workflows.ts",
+          "line": 323
+        }
+      ],
+      "caveat": "Concurrent root closure, lease expiry and pending unknown behavior were not runtime tested."
+    },
+    {
+      "id": "schema171",
+      "status": "STATIC_EVIDENCE_ONLY",
+      "observed": "requiredSchemaVersion is171 and boot check demands complete range/count1..171.",
+      "evidence": [
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/schema-compatibility.ts",
+          "line": 5
+        },
+        {
+          "file": "D:/dev/copypaste/企业agent/workmate/backend/src/schema-compatibility.ts",
+          "line": 26
+        }
+      ]
+    }
+  ],
+  "remaining_required_validation": [
+    "Read original 168/169 immutable record guard and 133/RLS definitions in a separately authorized bounded review; do not infer them from comments.",
+    "Execute owner migration171 and verify counted derive guard plus before-insert absent row and child suspending cases.",
+    "Run role-separated cross-owner boolean/private-function denial and record RLS cases.",
+    "Run repair known-charge updates and child-fence rotation while run tuple remains frozen.",
+    "Run root close/cancel/expiry settlement and concurrent advance-vs-checkpoint/continuation lock interleavings."
+  ],
+  "limits": [
+    "Root glob discovery timed out repeatedly before exact paths arrived, consuming review time; no content from those timed-out searches was treated as evidence.",
+    "Stopped source expansion at7 files before budget expiry; 8-file ceiling was not exhausted, and no extra repository audit performed.",
+    "No runtime tests, builds, type checks, application DB access, process/browser/network/virtualization operations; no production or test file changes.",
+    "fp-check deep runtime/PoC gates are not complete under this task authorization, therefore no all-clear or confirmed vulnerability verdict."
+  ]
+}

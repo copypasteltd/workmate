@@ -1,0 +1,37 @@
+{
+  "file": "workmate/backend/tests/desktop-workflows.test.ts",
+  "original_sha256": "27b0277eb7d60f2fccbf85a6715e7a096003abd9f5b9bcaaa1568572d5fec89c",
+  "final_sha256": "89b5f052bdacf1e54cd5b3960b88b9a14392f85d4c50914d42aa027c24db7bc7",
+  "changes": [
+    {
+      "old_string": "  videoFinish as complete, videoActor } from \"./desktop-video-fixture.js\";",
+      "new_string": "  videoFinish as complete, videoActor } from \"./desktop-video-fixture.js\";\nimport { nativeTestHeartbeats224 } from \"./native-test-heartbeats-224.js\";"
+    },
+    {
+      "old_string": "videoOK as ok, videoCall as call,",
+      "new_string": "videoOK as originalOK, videoCall as originalCall,"
+    },
+    {
+      "old_string": "const ownedFixtures: Awaited<ReturnType<typeof nativeVideoFixture>>[] = [];",
+      "new_string": "const ownedFixtures: Awaited<ReturnType<typeof nativeVideoFixture>>[] = [];\nconst heartbeat = nativeTestHeartbeats224(() => s);\nconst call: typeof originalCall = (_system, client, method, url, body, key) => heartbeat.call(client, method, url, body, key);\nconst ok: typeof originalOK = async (_system, client, method, url, body, key) => { const result = await call(s, client, method, url, body, key); assert.equal(result.status, 200, JSON.stringify(result.data)); return result.data; };"
+    },
+    {
+      "old_string": "  try { assert.equal(aiCalls, 0,",
+      "new_string": "  try { await heartbeat.stopAll(); assert.equal(aiCalls, 0,"
+    },
+    {
+      "old_string": "afterEach(async () => {",
+      "new_string": "afterEach(async () => {\n  await heartbeat.stopAll();"
+    },
+    {
+      "old_string": "  const root = await startNativeVideo(s, f, { role_key: \"workflow-consultant\" });",
+      "new_string": "  const root = await startNativeVideo(s, f, { role_key: \"workflow-consultant\" });\n  await call(s, f.c, \"POST\", root.url + \"/heartbeat\", {});\n  // Register the already-started root without replaying its original start.\n  heartbeat.track(root.url, f.c);"
+    },
+    {
+      "old_string": "  return { ...f, root: await startNativeVideo(s, { ...f, fields: { ...f.fields, local_session_id: randomUUID() } }, { role_key: \"workflow-consultant\" }) };",
+      "new_string": "  const root = await startNativeVideo(s, { ...f, fields: { ...f.fields, local_session_id: randomUUID() } }, { role_key: \"workflow-consultant\" });\n  heartbeat.track(root.url, f.c);\n  return { ...f, root };"
+    }
+  ],
+  "all_original_assertions_and_case_titles_inverse_retained": true,
+  "scope": "Only connected-client authenticated heartbeat fixture plumbing; no lease SQL or original deadline change"
+}

@@ -1,0 +1,259 @@
+{
+  "round": 224,
+  "author": "r224-native-tests",
+  "status": "AUTHORED_NOT_EXECUTED",
+  "full_acceptance": false,
+  "workspace": "D:/dev/copypaste/企业agent",
+  "contract": "analysis/development-224/implementation-contract.json",
+  "review": "analysis/development-224/workflow-backend-review.md",
+  "ownership": {
+    "created_only": [
+      "workmate/backend/tests/desktop-workflow-repair-224.test.ts",
+      "analysis/development-224/native-test-design.md",
+      "analysis/development-224/native-test-design.json"
+    ],
+    "existing_test_modified": false,
+    "production_modified": false,
+    "migration_modified": false
+  },
+  "skills": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "actual": {
+    "source_test_files_read": 12,
+    "source_read_cap": 12,
+    "source_reads_stopped": true,
+    "authored_cases": 8,
+    "authored_test_lines": 457,
+    "static_file_review": true,
+    "types": false,
+    "tests": false,
+    "build": false,
+    "application": false,
+    "database": false,
+    "http_api": false,
+    "process": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false,
+    "git": false,
+    "test_results": null,
+    "provider_calls_observed": null,
+    "costs_observed": null
+  },
+  "source_files_read": [
+    {
+      "path": "workmate/backend/tests/desktop-workflows.test.ts",
+      "coverage": "read 1-301 in bounded calls; some tool delivery truncated"
+    },
+    {
+      "path": "workmate/backend/tests/desktop-video-fixture.ts",
+      "coverage": "read 1-78"
+    },
+    {
+      "path": "workmate/backend/tests/desktop-repair-recovered-startup-223.test.ts",
+      "coverage": "bounded calls 1-295; some delivery truncated"
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-continuation.ts",
+      "coverage": "read 1-196; selected schemas/public DTO/routes reread"
+    },
+    {
+      "path": "workmate/backend/src/desktop-workflows.ts",
+      "coverage": "bounded calls 1-335; tool delivery truncated; exact tools/decision/advance/capture branch reread"
+    },
+    {
+      "path": "workmate/backend/src/workflow-handoffs.ts",
+      "coverage": "read 1-134; tail delivery partial"
+    },
+    {
+      "path": "workmate/backend/src/desktop-startup-recovery.ts",
+      "coverage": "read 1-180 of 184; delivery partial"
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "coverage": "grep fencing/startup route names; read 189-213,606-632,950-981 only"
+    },
+    {
+      "path": "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+      "coverage": "read 1-119"
+    },
+    {
+      "path": "workmate/backend/src/workflow-contracts.ts",
+      "coverage": "read 1-93"
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-scope.ts",
+      "coverage": "read 1-108"
+    },
+    {
+      "path": "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql",
+      "coverage": "read 1-76"
+    }
+  ],
+  "parent_reported_contract": {
+    "schema": 171,
+    "source_helper": "desktop_repair_workflow_source_224(uuid) jsonb; control-only",
+    "scope_helper": "desktop_repair_scope_224(uuid) boolean; control-only",
+    "matches_helper": "desktop_repair_workflow_matches_224(uuid) boolean; cp_app owner-bound",
+    "workflow_source_keys": [
+      "run_id",
+      "root_task_id",
+      "cursor",
+      "run_revision",
+      "definition_sha256",
+      "input_hash",
+      "source_sha256"
+    ],
+    "advance_waiting_for": "exact_child_repair",
+    "mismatch_code": "NATIVE_WORKFLOW_REPAIR_SOURCE_CHANGED",
+    "source_semantics": "fresh source proof is not itself the stored original source; revision change may yield a different valid current proof while scope/matches reject",
+    "independently_read_sql171": false
+  },
+  "cases": [
+    {
+      "id": "N224-01",
+      "line": 223,
+      "title": "same-child HTTP paid repair and capture",
+      "assertions": [
+        "root startup1 admitted before fenced company tools",
+        "workflow_save/publish/run and explicit launch consent",
+        "child startup1 turn admission; cumulative 30 then 60",
+        "waiting/preparing/admitted advance returns wait without run mutation",
+        "original role/hash/attempt/deadline/session, parent hold and child hold retained",
+        "one continuation/admission, idempotent same-key response",
+        "same child finish; real stored output bytes/hash and named output; capture once"
+      ]
+    },
+    {
+      "id": "N224-02",
+      "line": 299,
+      "title": "scope eligibility and nonworkflow null source",
+      "assertions": [
+        "unadmitted child checkpoint rejected",
+        "ordinary startup1 child allowed",
+        "team/GEO/solution/handoff/schedule/revision/dispatch/nested-workflow/taskattempt2/startup2/parent-lineage guarded mutants rejected",
+        "standalone repair workflow_source null"
+      ]
+    },
+    {
+      "id": "N224-03",
+      "line": 320,
+      "title": "strict request DTO and original binding",
+      "assertions": [
+        "forged workflow_source/run/revision/hash/budget request extras strict400",
+        "unknown/performed/partial/nonrepairable failures strict400",
+        "wrong fence/contract/session409",
+        "continuation and admission DTO extras strict400",
+        "changed checkpoint ledger and old fence rejected"
+      ]
+    },
+    {
+      "id": "N224-04",
+      "line": 344,
+      "title": "wrong run/cursor/active child/revision and owner",
+      "assertions": [
+        "mutants use existing wrong run, cursor, active_task, revision, authorized_at, root device/workspace",
+        "23514 immutability denial or reachable SQL/TS scope rejection, always rollback",
+        "fresh current proof may differ; original source matches=false; record/run unchanged"
+      ]
+    },
+    {
+      "id": "N224-05",
+      "line": 363,
+      "title": "original deadlines and lease expiry",
+      "assertions": [
+        "parent and child original startup deadlines immutable",
+        "repair deadline immutable",
+        "expired child or parent lease blocks correction/heartbeat",
+        "parent expiry blocks advance; no new permit/provider dispatch"
+      ]
+    },
+    {
+      "id": "N224-06",
+      "line": 380,
+      "title": "explicit parent cancellation",
+      "assertions": [
+        "waiting/preparing cancellation stops run and child",
+        "continuation/admission and original/rotated token dispatch blocked",
+        "recovery closes repair; no replacement or captured output"
+      ]
+    },
+    {
+      "id": "N224-07",
+      "line": 399,
+      "title": "workflow and fixed input revocation",
+      "assertions": [
+        "workflow quarantine while waiting",
+        "input quarantine while preparing/admitted",
+        "scope/source revoked; continuation/admission/inference/advance denied",
+        "finish cannot report successful delivery after withdrawal; may honestly finalize failure",
+        "frozen source retained, no capture or paid dispatch"
+      ]
+    },
+    {
+      "id": "N224-08",
+      "line": 424,
+      "title": "metadata immutability, budget/role/version and ACL",
+      "assertions": [
+        "each seven-field workflow_source mutation and NULL denied23514",
+        "original budget, recovered-source flag, grant revision immutable",
+        "published definition immutable; role/budget guarded mutants rejected",
+        "cp_app sees own record only; foreign tenant sees zero rows",
+        "cp_app owner-bound workflow matches true; foreign tenant false",
+        "source/scope helpers denied42501 to cp_app and no cp_queue execute privilege",
+        "cp_app cannot update record; original root/child holds and record unchanged"
+      ]
+    }
+  ],
+  "property_strategy": {
+    "kind": "bounded contract invariant and metamorphic matrix",
+    "random_pbt_library_added": false,
+    "reason": "Finite privileged workflow transitions are asserted through real HTTP/SQL seams; the one-field authority mutants and immutable-state comparisons provide useful invariants without a new dependency. These are table-driven tests, not randomized PBT or exhaustive verification.",
+    "invariants": [
+      "run frozen across nonterminal repair phases",
+      "one child and one original reservation per task",
+      "seven-field source identity remains immutable",
+      "guard rejection or current-authority mismatch cannot replace original proof",
+      "known cost and captured bytes independently verified"
+    ]
+  },
+  "fixture": {
+    "basis": [
+      "desktop-video-fixture.ts",
+      "desktop-repair-recovered-startup-223.test.ts",
+      "desktop-workflows.test.ts"
+    ],
+    "native_identity": "SYNTHETIC pinned runtime/device/session/thread/turn and sealed file failure",
+    "real_when_independently_run": [
+      "isolated native SQL fixture",
+      "registered Fastify HTTP routes and auth",
+      "loopback SSE model input10/output20 at one micro/token",
+      "reservation/ledger accounting",
+      "storage capture and content hash"
+    ],
+    "synthetic": [
+      "no Codex process",
+      "no actual native file-write failure or OS permission grant",
+      "no live desktop/browser action",
+      "no production provider",
+      "no production DB"
+    ],
+    "cleanup": "API cancellation/finish, fixture-project lease expiry and normal recovery; no physical business-data erasure; no trigger disable",
+    "guarded_mutants": "transaction + savepoint; accept only real23514 denial or observed SQL/TS authority rejection; always rollback"
+  },
+  "limitations": [
+    "No author execution: syntax/types/schema171/runtime compatibility and all expected results await the lead frozen native batch.",
+    "SQL171 and updated DTO implementation are parent-reported, not read after the12-file cap.",
+    "Raw/native executable, local ledger registration, trusted customer IO, OS action, concurrent lock-order and restart/UI flows are not attested by this backend suite.",
+    "Broad API denial after revocation accepts403/404/409; exact strict-body validation uses400, immutable repair guard23514 and cp_app permission42501.",
+    "An existing immutable guard may make a forged state unreachable; such a case proves the guard, not behavior inside that unreachable state.",
+    "Paid30/60 and output capture in this report are expected assertions, not observed execution evidence."
+  ],
+  "handoff": {
+    "owner": "lead",
+    "next": "Review new source and run the single unified types/client/nativeSQLHTTP/build batch; record actual outputs separately.",
+    "do_not_claim": "passed tests, live Codex behavior, paid production inference, full acceptance"
+  }
+}
