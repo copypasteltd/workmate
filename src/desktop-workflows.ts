@@ -269,6 +269,11 @@ export class DesktopWorkflows {
         if (r.active_task) {
           const child = (await tx.query("SELECT * FROM tasks WHERE id=$1 FOR UPDATE", [r.active_task])).rows[0];
           const childD = (await tx.query("SELECT * FROM desktop_executions WHERE task_id=$1 FOR UPDATE", [r.active_task])).rows[0];
+          if (childD && ["suspending","waiting","preparing","turn_admitted"].includes(childD.repair_state)
+            && ["running","needs_input"].includes(child?.status) && !child.cancel_requested) {
+            if ((await tx.query("SELECT desktop_repair_workflow_matches_224($1) AS ok", [child.id])).rows[0]?.ok !== true) throw unavailable("NATIVE_WORKFLOW_REPAIR_SOURCE_CHANGED");
+            return { action: "wait", run: this.publicRun(r), waiting_for: "exact_child_repair" };
+          }
           if (child?.status === "queued" && childD?.state === "prepared" && child.attempt === 0 && !child.cancel_requested) return this.childAction(r, child, childD);
           if (["running", "queued"].includes(child?.status) && !child.cancel_requested) return { action: "wait", run: this.publicRun(r) };
           if (child?.status !== "succeeded") {

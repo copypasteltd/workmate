@@ -1,3 +1,11 @@
+<!-- development-round-224 -->
+
+## 224 · 0.5.25 · One exact correction of the original workflow child
+
+An ordinary local workflow Codex step can wait for one explicit customer correction of confirmed not-performed first-turn failures. SQL171 freezes parent/run/step/role/input and the independent original hold. Waiting does not advance the cursor or create a replacement child; fees, permissions and expiry stay fixed. Other governed lineages and pinned-Codex E2E remain open. Central evidence records final verification and failure history.
+
+[224 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-224/README.md)
+
 <!-- development-round-223 -->
 
 ## 223 · 0.5.24 · Exact original-task repair after startup recovery

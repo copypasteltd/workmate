@@ -1,3 +1,11 @@
+<!-- development-round-224 -->
+
+## 224 · 0.5.25 · 原流程子任务一次精确修正
+
+普通本机流程的Codex子步骤在首轮确认未执行失败时，可以等待客户明确修正，继续原子任务。SQL171固定父流程、步骤、角色、输入及原独立预留；等待期不推进cursor、不新建子任务，原费用、权限和期限保持。团队／GEO／交接等其他治理及固定Codex实机验收仍开放。本轮验证结果与失败历史见中央证据。
+
+[224 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-224/README.md)
+
 <!-- development-round-223 -->
 
 ## 223 · 0.5.24 · 启动恢复后的原任务精确修正

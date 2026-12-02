@@ -8,11 +8,15 @@ import { loadConfig } from "../src/config.js";
 import { advanceWorkflows } from "../src/business.js";
 import { ErasureService } from "../src/erasure.js";
 import { saveAsset } from "../src/storage.js";
-import { nativeVideoFixture, startNativeVideo, videoOK as ok, videoCall as call, videoToolRequest as tool,
+import { nativeVideoFixture, startNativeVideo, videoOK as originalOK, videoCall as originalCall, videoToolRequest as tool,
   videoFinish as complete, videoActor } from "./desktop-video-fixture.js";
+import { nativeTestHeartbeats224 } from "./native-test-heartbeats-224.js";
 
 let isolated: Awaited<ReturnType<typeof isolatedTestEnvironment>>, s: Awaited<ReturnType<typeof buildApp>>, aiCalls = 0;
 const ownedFixtures: Awaited<ReturnType<typeof nativeVideoFixture>>[] = [];
+const heartbeat = nativeTestHeartbeats224(() => s);
+const call: typeof originalCall = (_system, client, method, url, body, key) => heartbeat.call(client, method, url, body, key);
+const ok: typeof originalOK = async (_system, client, method, url, body, key) => { const result = await call(s, client, method, url, body, key); assert.equal(result.status, 200, JSON.stringify(result.data)); return result.data; };
 const provider = createServer((_req, res) => { aiCalls++; res.writeHead(502).end(); });
 before(async () => {
   isolated = await isolatedTestEnvironment();
@@ -23,10 +27,11 @@ before(async () => {
     AI_INPUT_COUNT_VERIFIED: "true", AI_INPUT_COUNT_HKD_MICROS_PER_CALL: "0", AI_SCOPE_TTL_MS: "300000" }), { worker: false });
 });
 after(async () => {
-  try { assert.equal(aiCalls, 0, "The company workflow control plane must never secretly execute a model"); await s?.app.close(); }
+  try { await heartbeat.stopAll(); assert.equal(aiCalls, 0, "The company workflow control plane must never secretly execute a model"); await s?.app.close(); }
   finally { provider.closeAllConnections(); await new Promise<void>(resolve => provider.close(() => resolve())); await isolated?.cleanup(); }
 });
 afterEach(async () => {
+  await heartbeat.stopAll();
   // This is an API-control-plane fixture: no native process or AI request was
   // started. Close its known failed starts honestly; retain deliberately
   // reconciling cases, which must continue occupying a real capacity slot.
@@ -47,6 +52,9 @@ const definition = () => ({ steps: [{ kind: "codex", role_key: "fullstack", prom
 async function fixture() {
   const f = await nativeVideoFixture(s); ownedFixtures.push(f);
   const root = await startNativeVideo(s, f, { role_key: "workflow-consultant" });
+  await call(s, f.c, "POST", root.url + "/heartbeat", {});
+  // Register the already-started root without replaying its original start.
+  heartbeat.track(root.url, f.c);
   return { ...f, root };
 }
 type Fixture = Awaited<ReturnType<typeof fixture>>;
@@ -253,7 +261,9 @@ async function readWorkflowSource(f: Fixture) {
   return { ...source, version_id: version };
 }
 async function nextConsultant(f: Fixture): Promise<Fixture> {
-  return { ...f, root: await startNativeVideo(s, { ...f, fields: { ...f.fields, local_session_id: randomUUID() } }, { role_key: "workflow-consultant" }) };
+  const root = await startNativeVideo(s, { ...f, fields: { ...f.fields, local_session_id: randomUUID() } }, { role_key: "workflow-consultant" });
+  heartbeat.track(root.url, f.c);
+  return { ...f, root };
 }
 
 test("reused native workflows preserve original file lineage across fresh sessions, child admission, cached reads and published SOPs", async () => {

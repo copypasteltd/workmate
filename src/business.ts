@@ -516,7 +516,22 @@ export function registerBusiness(
           "SELECT id FROM workflow_runs WHERE id=$1 AND tenant_id=$2 AND project_id=$3 AND execution_location='cloud' AND private_owner IS NULL AND content_state='active' FOR UPDATE",
           [id, tenant, project],
         )).rows[0];
-        if (!visible) throw new Problem(404, "NOT_FOUND", "Workflow run not found");
+        if (!visible) {
+          // Only the authenticated owning Desktop family may learn that its own
+          // native run requires the native confirmation route. All other private
+          // runs remain hidden, including private cloud runs and cached replies.
+          if (req.principal.audience === "native" && (await db.control.query(
+            `SELECT 1 FROM workflow_runs r JOIN tasks root ON root.id=r.origin_task_id
+             JOIN desktop_executions d ON d.task_id=root.id
+             JOIN refresh_tokens f ON f.family_id=d.native_family_id AND f.session_id=$4 AND f.user_id=$3
+             WHERE r.id=$1 AND r.tenant_id=$2 AND r.project_id=$5 AND r.execution_location='desktop'
+             AND r.private_owner=$3 AND r.created_by=$3 AND r.content_state='active'
+             AND root.private_owner=$3 AND root.created_by=$3 AND root.content_state='active'
+             AND d.actor_id=$3 AND f.client_id='desktop' AND f.revoked_at IS NULL AND f.expires_at>now()`,
+            [id, tenant, req.principal.id, req.principal.sessionId, project],
+          )).rowCount) throw new Problem(409, "NATIVE_WORKFLOW_CONFIRMATION_REQUIRED", "Confirm this workflow from its original Desktop task");
+          throw new Problem(404, "NOT_FOUND", "Workflow run not found");
+        }
         const b = parseSharedWorkflowDecision(req.body);
         // Legacy decisions wrote no receipt. This new namespace starts the bound protocol;
         // receipts/tombstones must survive deletion and erasure, never reset the namespace.

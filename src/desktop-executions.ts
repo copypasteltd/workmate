@@ -314,7 +314,7 @@ export async function registerDesktopExecutions(
     return { d, t, erased };
   }
 
-  async function authorize(tx: Tx, d: any, t: any, active = true, observedLeaseAt?: number) {
+  async function authorize(tx: Tx, d: any, t: any, active = true, observedLeaseAt?: number, finalizingWorkflowRepair = false) {
     t.native_method_tools_version = d.method_tools_version;
     const parent = await lockNativeWorkflowParent(tx, t, true);
     if (parent) await authorize(tx, parent.d, parent.t);
@@ -350,7 +350,7 @@ export async function registerDesktopExecutions(
       t.mode,
     );
     await assertTaskContentSources(tx, t);
-    if (d.repair_state && d.repair_state !== "none") await assertDesktopRepairScope(tx, t, d);
+    if (d.repair_state && d.repair_state !== "none" && !finalizingWorkflowRepair) await assertDesktopRepairScope(tx, t, d);
     if (t.input_context?.agent_id) {
       const agent = await getAgentVersion(
         tx,
@@ -1214,6 +1214,12 @@ export async function registerDesktopExecutions(
         if (!["running", "recovering", "repair_suspending", "repair_pending", "stopping"].includes(d.state)) throw denied();
         if (!d.client_report && report.status === "completed" && d.repair_state !== "none" && d.repair_state !== "turn_admitted")
           throw denied("DESKTOP_REPAIR_NOT_COMPLETED");
+        // A successful workflow repair result is still a governed source use.
+        // Cleanup reports remain allowed after withdrawal, but success does not.
+        if (!d.client_report && report.status === "completed" && t.desktop_workflow_run_id && d.repair_state !== "none") {
+          if (!d.repair_public?.workflow_source) throw denied("DESKTOP_REPAIR_PROOF_INVALID");
+          await authorize(tx, d, t);
+        }
         await closeDesktopRepair(tx, t.id);
         await tx.query(
           "UPDATE desktop_executions SET state='stopping',client_report=$2 WHERE task_id=$1",
@@ -1244,8 +1250,25 @@ export async function registerDesktopExecutions(
           (!unstartedProof && (report.status === "unknown" ||
           t.status === "reconciling" ||
           new Date(t.lease_until).getTime() <= Date.now()));
+        const repairSource = d.repair_public?.workflow_source;
+        const workflowRepairResult = report.status === "completed" && !!t.desktop_workflow_run_id && d.repair_state !== "none";
+        let finishSource = null;
+        if (workflowRepairResult && repairSource) {
+          await tx.query("SAVEPOINT workflow_finish_authority_224");
+          try {
+            await authorize(tx, d, t, false, undefined, true);
+            finishSource = (await tx.query("SELECT desktop_repair_workflow_finish_source_224($1) AS source", [t.id])).rows[0]?.source;
+            await tx.query("RELEASE SAVEPOINT workflow_finish_authority_224");
+          } catch {
+            await tx.query("ROLLBACK TO SAVEPOINT workflow_finish_authority_224");
+            await tx.query("RELEASE SAVEPOINT workflow_finish_authority_224");
+          }
+        }
+        const sourceWithdrawn = workflowRepairResult
+          && (!repairSource || !finishSource || canonical(finishSource) !== canonical(repairSource));
         const status = uncertain
           ? "reconciling"
+          : sourceWithdrawn ? "failed"
           : unstartedProof ? report.status === "failed" ? "failed" : "cancelled"
           : erased || t.cancel_requested || report.status === "interrupted"
             ? "cancelled"
@@ -1257,13 +1280,13 @@ export async function registerDesktopExecutions(
           [
             t.id,
             status,
-            unstartedProof ? null : report.output,
+            unstartedProof || sourceWithdrawn ? null : report.output,
             unstartedProof ? null : report.thread_id,
             unstartedProof ? null : report.turn_id,
             cost.inputTokens,
             cost.outputTokens,
             cost.knownChargeMicros,
-            uncertain ? "USAGE_RECONCILIATION_REQUIRED" : status === "failed" ? report.error_code ?? "DESKTOP_LOCAL_EXECUTION_FAILED" : null,
+            uncertain ? "USAGE_RECONCILIATION_REQUIRED" : status === "failed" ? sourceWithdrawn ? "TASK_SOURCE_REVOKED" : report.error_code ?? "DESKTOP_LOCAL_EXECUTION_FAILED" : null,
           ],
         );
         await settle(
@@ -1286,7 +1309,7 @@ export async function registerDesktopExecutions(
           usage_known: !uncertain,
           startup_zero_admission: unstartedProof,
           client_error_code: desktopClientError(report),
-          error_code: uncertain ? "USAGE_RECONCILIATION_REQUIRED" : status === "failed" ? report.error_code ?? "DESKTOP_LOCAL_EXECUTION_FAILED" : null,
+          error_code: uncertain ? "USAGE_RECONCILIATION_REQUIRED" : status === "failed" ? sourceWithdrawn ? "TASK_SOURCE_REVOKED" : report.error_code ?? "DESKTOP_LOCAL_EXECUTION_FAILED" : null,
         });
         await audit(
           tx,
