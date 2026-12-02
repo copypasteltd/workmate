@@ -65,7 +65,7 @@ export function registerAdminUsageReports(app: FastifyInstance, db: Database) {
       const work = selected(report, selection).find((w: any) => w.id === p.work && w.kind === p.kind);
       if (!work) throw new Problem(404, "NOT_FOUND", "Work is outside this report");
       await audit(tx, req.principal, "admin.usage.read", p.id, "succeeded", { operation: "report_work", work_id: p.work, kind: p.kind });
-      const { exportable, ...safe } = work; return { id: p.id, as_of: report.as_of, watermark: row.payload_hash, time_basis: report.time_basis, units_time_basis: report.units_time_basis ?? "selected_work_lifetime", selection, work: safe };
+      const { exportable, ...safe } = work; return { id: p.id, as_of: report.as_of, watermark: row.payload_hash, timezone: report.timezone, time_basis: report.time_basis, units_time_basis: report.units_time_basis ?? "selected_work_lifetime", selection, work: safe };
     }, undefined, true);
   });
   app.get(root + "/:id/export", auth, async (req, reply) => {

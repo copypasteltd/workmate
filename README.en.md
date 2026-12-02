@@ -1,3 +1,15 @@
+<!-- development-round-214 -->
+
+## 214 · 0.5.21 · Preserve frozen report timezone in accounting detail
+
+Usage detail returns the timezone from the original authenticated, hash-checked snapshot. Requests cannot override it. Accounting facts, monetary strings, filters, exports and authority remain unchanged. Missing historical timezone metadata is not invented; Admin requests a fresh explicit-zone report. Actual supplier bills, the full financial matrix and external acceptance remain open.
+
+[214 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-214/README.md)
+
+![Actual Admin component with synthetic data, not authentication or financial acceptance / 实际后台组件合成数据，不代表认证或财务验收](docs/quality/development-round-214/report-en.png)
+
+[Charge and refund dates / 扣费与退回日期](docs/quality/development-round-214/detail-en-dates.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-214/screenshot-provenance.json)
+
 <!-- development-round-213 -->
 
 ## 213 · 0.5.20 · Render package previews once, then revalidate live sources

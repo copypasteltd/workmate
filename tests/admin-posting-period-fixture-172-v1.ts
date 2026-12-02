@@ -19,9 +19,19 @@ export async function postingFixture(s: System) {
   const dates = [new Date(midnight - 1000).toISOString(), new Date(midnight + 1000).toISOString(), new Date(midnight + 61000).toISOString()];
   const charges: string[] = [];
   for (let i = 0; i < 2; i++) {
-    const row = (await s.db.control.query(`INSERT INTO ledger(tenant_id,user_id,billing_account_id,task_id,kind,amount_micros,idempotency_key,reason,created_at,data_mode)
-      VALUES($1,$2,$3,$4,'charge',$5,$6,'Explicit synthetic historical report fact; no real payment',$7,'simulated') RETURNING id`,
-      [f.first.tenant, f.first.owner.id, f.first.tenantWallet, historical.id, i === 0 ? "-200001" : "-300002", randomUUID(), dates[i]])).rows[0];
+    const row = await s.db.tx(async tx => {
+      const amount = i === 0 ? "200001" : "300002";
+      const lot = (await tx.query("SELECT id,kind FROM funding_lots WHERE billing_account_id=$1 AND remaining_micros-reserved_micros>=$2 ORDER BY created_at,id LIMIT 1 FOR UPDATE", [f.first.tenantWallet, amount])).rows[0];
+      if (!lot) throw new Error("Historical fixture needs actual available source funds");
+      await tx.query("UPDATE funding_lots SET remaining_micros=remaining_micros-$2 WHERE id=$1", [lot.id, amount]);
+      await tx.query("UPDATE wallets SET balance_micros=balance_micros-$2,spent_micros=spent_micros+$2,version=version+1 WHERE id=$1", [f.first.tenantWallet, amount]);
+      const entry = (await tx.query(`INSERT INTO ledger(tenant_id,user_id,billing_account_id,task_id,kind,amount_micros,idempotency_key,reason,created_at,data_mode)
+        VALUES($1,$2,$3,$4,'charge',$5,$6,'Explicit synthetic historical report fact; no real payment',$7,'simulated') RETURNING id`,
+        [f.first.tenant, f.first.owner.id, f.first.tenantWallet, historical.id, "-" + amount, randomUUID(), dates[i]])).rows[0];
+      await tx.query("INSERT INTO billing_settlement_sources(tenant_id,billing_account_id,task_id,charge_id,lot_id,kind,amount_micros) VALUES($1,$2,$3,$4,$5,$6,$7)",
+        [f.first.tenant, f.first.tenantWallet, historical.id, entry.id, lot.id, lot.kind, amount]);
+      return entry;
+    }, undefined, true);
     charges.push(row.id);
   }
   const original = (await s.db.control.query("SELECT id FROM billing_journal WHERE raw_entry_id=$1 AND kind='consume'", [charges[0]])).rows[0];

@@ -1,3 +1,15 @@
+<!-- development-round-214 -->
+
+## 214 · 0.5.21 · 账务明细保留固定报表时区
+
+消耗明细返回经过原权限、会话与摘要验证的快照时区。请求不能覆盖该值；原始账务、金额字符串、筛选、导出及权限规则保持不变。缺少时区的历史快照不由后端猜测补值；后台要求重新建立明确时区的报表。真实供应商账单、财务组合及外部验收仍开放。
+
+[214 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-214/README.md)
+
+![Actual Admin component with synthetic data, not authentication or financial acceptance / 实际后台组件合成数据，不代表认证或财务验收](docs/quality/development-round-214/report-en.png)
+
+[Charge and refund dates / 扣费与退回日期](docs/quality/development-round-214/detail-en-dates.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-214/screenshot-provenance.json)
+
 <!-- development-round-213 -->
 
 ## 213 · 0.5.20 · 工程ZIP只生成一次预览，仍实时重验来源
