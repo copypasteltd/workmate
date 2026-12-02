@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "report": "supplemental-REQ-043",
+  "round": 214,
+  "status": "FINAL",
+  "mode": "bounded_per_requirement_static_spec_compliance",
+  "workspace_root": "D:/dev/copypaste/企业agent/",
+  "requirement_id": "REQ-043",
+  "verdict": "partial",
+  "candidate_count": 0,
+  "strong_candidate_count": 0,
+  "candidates": [],
+  "whole_requirement_accepted": false,
+  "runtime_reverified_this_round": false,
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "skill_workflow_note": "This delegated leaf is the per-REQ checker. No fanout/workflow scripts or extra artifacts; user constraints override broad audit/test workflow.",
+  "scope_authority": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(id === \"REQ-043\")",
+    "line_range": [
+      14628,
+      14921
+    ],
+    "original_requirement": {
+      "id": "REQ-043",
+      "title": "公司统一 AI API",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "统一 AI 路径：文本、图片、视频、语音、向量等所有 AI 请求经内部服务；工具脚本与后台执行同样受控。",
+      "spec_line": 165,
+      "mapping": {
+        "original_group_ids": [
+          "24"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "24"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "产品＋SRE/安全",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收",
+        "remaining": "生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。",
+        "close_criteria": [
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-05"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B11"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "Codex、图片、视频、音频等受控公司网关路径",
+        "historical_remaining_scope": "所有新增工具、媒体、后台和出站分支的完整约束验证。",
+        "current_194_overlay": "194 gpt-6-luna 与 gpt-image-2 逐模型上游/密钥存在、验证 passed；其他真实能力未接通。",
+        "current_group_references": [
+          "24"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "24",
+            "status": "已补准确就绪视图，生产资格开放",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "24",
+            "status": "沿用195状态和开放范围",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "24",
+            "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "24",
+            "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "24",
+            "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "24",
+            "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "24",
+            "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "24",
+            "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "status": "已补准确就绪视图，生产资格开放",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "status": "沿用195状态和开放范围",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "24",
+              "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5091,
+              5165
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5091-L5165"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              165,
+              165
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L165"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "24"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  },
+  "spec_authorities": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line_range": [
+        165,
+        165
+      ],
+      "text": "统一 AI 路径：文本、图片、视频、语音、向量等所有 AI 请求经内部服务；工具脚本与后台执行同样受控。"
+    },
+    {
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "line_range": [
+        1,
+        98
+      ],
+      "priority": "CLIENT01 overrides historical Desktop cloud-execution default"
+    }
+  ],
+  "scope_preservation": {
+    "original_requirements": 102,
+    "original_groups": 32,
+    "mandatory": 89,
+    "unconfirmed_suggestions": "061-072 remain undecided; not reclassified from priority or newer SRS",
+    "optional": "059 remains optional",
+    "REQ095": "Original twelve-condition accepted boundary unchanged; this REQ-043 report does not modify it",
+    "original_owner_remaining_closecriteria_preserved": true,
+    "old_evidence_modified": false
+  },
+  "coverage": {
+    "unique_actual_source_spec_files": 8,
+    "maximum": 8,
+    "scope": "one actual backend runtime audio tool→AudioProduction→internalAIRequest chain, plus bounded Desktop supervisor policy/revocation fragment",
+    "exhaustive": false,
+    "unread_is_not_absent": true,
+    "search_error": "One malformed regex with close( rejected; replaced with close and rerun successfully. Rejected search establishes nothing.",
+    "prohibited_operations_executed": [],
+    "no_tests_build_db_api_host_browser_network_docker_wsl": true,
+    "no_tree_hash": true
+  },
+  "reads": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          150,
+          169
+        ]
+      ],
+      "coverage": "REQ-043 row165; adjacent context only, not acceptance of other REQs"
+    },
+    {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "ranges": [
+        [
+          14628,
+          14921
+        ]
+      ],
+      "coverage": "Only requirements.find(id===REQ-043) retained; initial 14620-14859 delivery included neighboring boundary lines, not used"
+    },
+    {
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "coverage": "complete CLIENT01; historical test claims treated as historical, not rerun"
+    },
+    {
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          275,
+          439
+        ],
+        [
+          485,
+          589
+        ],
+        [
+          668,
+          795
+        ],
+        [
+          1047,
+          1085
+        ]
+      ],
+      "coverage": "targeted ranges; 590-667,796-1046 and dependencies not fully read"
+    },
+    {
+      "path": "workmate/backend/src/runtime.ts",
+      "ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          269,
+          344
+        ],
+        [
+          480,
+          524
+        ],
+        [
+          600,
+          623
+        ],
+        [
+          779,
+          789
+        ]
+      ],
+      "coverage": "targeted cloud Codex routing, tool invocation, cancel/cleanup only"
+    },
+    {
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "ranges": [
+        [
+          725,
+          774
+        ]
+      ],
+      "coverage": "actual audio_produce registration/run only; explicit 734-766 reread"
+    },
+    {
+      "path": "workmate/desktop/src/local-codex.ts",
+      "ranges": [
+        [
+          1,
+          145
+        ],
+        [
+          254,
+          271
+        ],
+        [
+          393,
+          444
+        ],
+        [
+          655,
+          759
+        ],
+        [
+          1030,
+          1089
+        ]
+      ],
+      "coverage": "supervisor policy, provider overrides, tool-hook authority and revoke/close only"
+    },
+    {
+      "path": "workmate/backend/src/audio-production.ts",
+      "ranges": [
+        [
+          35,
+          72
+        ],
+        [
+          185,
+          294
+        ],
+        [
+          374,
+          405
+        ]
+      ],
+      "coverage": "actual audio operation and failure/recovery; preparation/authorization helper implementations unread"
+    }
+  ],
+  "searches": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "pattern": "SRS165|REQ-043|CLIENT01|本机模型|主 Key|主Key|内部 AI|内部AI",
+      "result": "REQ-043 at165; CLIENT01 pointers107/109; other matched rows not reviewed as requirements"
+    },
+    {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "pattern": "REQ-043",
+      "result": "14629 chosen; 40505/40512 other collections not consumed"
+    },
+    {
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "pattern": "CLIENT01|模型|供应商|网关|主.*[Kk]ey",
+      "result": "led to complete1-98 read"
+    },
+    {
+      "paths": [
+        "workmate/backend/src/internal-ai-gateway.ts",
+        "workmate/backend/src/runtime.ts",
+        "workmate/backend/src/task-business-tools.ts",
+        "workmate/desktop/src/local-codex.ts"
+      ],
+      "pattern": "gatewayCall|gateway.call|InternalAi|internalAi|modelProviderRoute|allowedLocalDiagnostics|audio|synthesize|transcribe|credentials|allowlist",
+      "result": "audio_produce743-760 and gateway audio operations; runtime no hit for that case-sensitive pattern is not absence"
+    },
+    {
+      "path": "workmate/backend/src/runtime.ts",
+      "pattern": "startScopedInference|model_provider|base_url|env:|AI_API_KEY|finally|close|abort|network",
+      "result": "corrected successful search; previous close( regex rejected before search, not negative evidence"
+    },
+    {
+      "path": "workmate/desktop/src/local-codex.ts",
+      "pattern": "baseURL|model_provider|env:|OPENAI|validateProfile|companyOrigin|revoke",
+      "result": "targeted routing/cleanup line ranges read"
+    },
+    {
+      "path": "workmate/backend/src/audio-production.ts",
+      "pattern": "internalAI|AIRequest|execute|authorize|cancel|abort|audio.speech|transcriptions|MODEL_CONNECTION",
+      "result": "actual gateway caller220-246 and cancel/recover374-405"
+    },
+    {
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "pattern": "modelConnectionFetch|permit|Authorization|redirect|signal:|export async function startScoped|allowedLocal|close:|baseURL:|token",
+      "result": "targeted dispatch/scoped-token ranges read; no global absence inference"
+    },
+    {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "pattern": "\"id\": \"REQ-044\"",
+      "result": "14923 boundary only, next requirement not consumed"
+    },
+    {
+      "path": "analysis/development-214",
+      "pattern": "glob:supplemental-REQ-043.*",
+      "result": "empty before creation; scoped output existence check, no root glob"
+    }
+  ],
+  "actual_evidence": [
+    {
+      "id": "E01",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        165,
+        165
+      ],
+      "observation": "All AI requests including scripts/background execution must use internal service.",
+      "supports": "normative invariant"
+    },
+    {
+      "id": "E02",
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": [
+        48,
+        75
+      ],
+      "observation": "Local Codex/files/commands are required; model/media inference remains company gateway. Local Agent is not local model.",
+      "supports": "CLIENT01 precedence; full-access alone is not a bypass finding"
+    },
+    {
+      "id": "E03",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "lines": [
+        743,
+        763
+      ],
+      "observation": "Role speech.generate.internal registers audio_produce; run awaits AudioProduction.prepareTool then execute with original authorize callback and AbortSignal, then delivery gate.",
+      "supports": "actual tool caller, not test mock"
+    },
+    {
+      "id": "E04",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": [
+        196,
+        246
+      ],
+      "observation": "AudioProduction.execute builds frozen speech/transcription body and calls internalAIRequest; authority binds job/task/capability/model/operation. dispatch rechecks original authorization, task origin and job prepared/noncancelled state before recording dispatched.",
+      "supports": "actual media callee to gateway + dispatch fence"
+    },
+    {
+      "id": "E05",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": [
+        52,
+        72
+      ],
+      "observation": "origin checks active task/lease/fence/actor/auth_version, project access, role/skills/capability and gateway fingerprint.",
+      "supports": "revocation failure chain; called helpers and SQL function bodies remain unverified"
+    },
+    {
+      "id": "E06",
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": [
+        106,
+        168
+      ],
+      "observation": "endpoint accepts fixed operation suffixes, configured allowlisted hostname, no URL userinfo/query/fragment; legacy production path requires HTTPS. speechFields limits fields/model/voice/speed/WAV.",
+      "supports": "bounded URL/body allowlist; perModel HTTPS exception must not be hidden"
+    },
+    {
+      "id": "E07",
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": [
+        307,
+        339
+      ],
+      "observation": "MODEL_CONNECTION_RESOLVER receives task/capability/model/operation; a returned connection replaces baseURL/apiKey and derives AI_ALLOWED_HOSTS from its hostname. Callers supply no URL/header. Transcription body fields constrained.",
+      "supports": "provider route is server resolver boundary; resolver validation itself unknown"
+    },
+    {
+      "id": "E08",
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": [
+        490,
+        573
+      ],
+      "observation": "Server inserts Bearer AI_API_KEY; authorize/permit and abort checks precede dispatch. Per-model modelConnectionFetch is delegated with allowPrivateNetwork and NODE_ENV===test; fallback fetch redirect:error.",
+      "supports": "actual gateway dispatch; not proof of transport helper or production config correctness"
+    },
+    {
+      "id": "E09",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": [
+        247,
+        293
+      ],
+      "observation": "Response validation occurs before artifact delivery. origin/cancel rechecked before delivery; failure blocks delivery. Owned dispatched failures stay unknown; non-dispatched failures cancelled. No automatic resubmit in execute.",
+      "supports": "failure and late-revocation chain with financial unknown retained"
+    },
+    {
+      "id": "E10",
+      "path": "workmate/backend/src/audio-production.ts",
+      "lines": [
+        374,
+        405
+      ],
+      "observation": "cancel distinguishes prepared cancelled/0 from dispatched unknown/null. recover marks inactive prepared cancelled or dispatched unknown without reissuing synthesis/transcription POST.",
+      "supports": "cancel/restart no-replay path"
+    },
+    {
+      "id": "E11",
+      "path": "workmate/backend/src/runtime.ts",
+      "lines": [
+        269,
+        344
+      ],
+      "observation": "Cloud Codex configured copypaste_internal at scoped gateway URL, shell disabled/read-only, explicit minimal child environment with COPYPASTE_RUNTIME_KEY=gateway.credential rather than supplier API key.",
+      "supports": "native provider configuration and secret boundary"
+    },
+    {
+      "id": "E12",
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": [
+        686,
+        793
+      ],
+      "observation": "Scoped gateway creates independent random secret/grant, timing-safe token check, TTL/cancel checks, POST exact grant/responses path, bounded concurrency, then internalAIRequest with combined task/stop/disconnect signals.",
+      "supports": "scoped runtime token is not upstream master key"
+    },
+    {
+      "id": "E13",
+      "path": "workmate/backend/src/runtime.ts",
+      "lines": [
+        480,
+        516
+      ],
+      "observation": "Actual current-turn registered tool dispatch awaits tool.run; failed calls return safe failure feedback and forbid replay of unknown operations.",
+      "supports": "runtime caller to registered audio tool; worker registration outside this slice unread"
+    },
+    {
+      "id": "E14",
+      "path": "workmate/backend/src/runtime.ts",
+      "lines": [
+        600,
+        623
+      ],
+      "observation": "Task abort interrupts turn then terminates kernel if needed; finally779-789 closes scoped gateway.",
+      "supports": "cloud task cancellation and cleanup as static code only"
+    },
+    {
+      "id": "E15",
+      "path": "workmate/desktop/src/local-codex.ts",
+      "lines": [
+        254,
+        271
+      ],
+      "observation": "Desktop profile validates companyOrigin equality, /v1 path, no URL userinfo/query/fragment and HTTPS except loopback.",
+      "supports": "Desktop profile URL fence; source/controller trust of companyOrigin not followed"
+    },
+    {
+      "id": "E16",
+      "path": "workmate/desktop/src/local-codex.ts",
+      "lines": [
+        393,
+        444
+      ],
+      "observation": "Local native process is explicitly copypaste_internal with profile.baseURL and COPYPASTE_LOCAL_INFERENCE_TOKEN; command-line overrides project provider settings. Child env is whitelisted; inference token excluded from shell environment.",
+      "supports": "local Agent != local model; credential issuance unread, so no universal secret-no-leak claim"
+    },
+    {
+      "id": "E17",
+      "path": "workmate/desktop/src/local-codex.ts",
+      "lines": [
+        655,
+        725
+      ],
+      "observation": "Local company tool path checks grant, closed/revoked/abort and hooks.authorize, requires registered tool/hook, calls companyTool with shutdown.signal; post-call revoke fence and unknown-outcome handling.",
+      "supports": "Desktop hook authority fragment; actual hook to backend audio HTTP bridge not read"
+    },
+    {
+      "id": "E18",
+      "path": "workmate/desktop/src/local-codex.ts",
+      "lines": [
+        1031,
+        1086
+      ],
+      "observation": "revoke closes session, aborts shutdown signal, interrupts/ends owned child, waits for exit, seals unfinished outcomes unknown, clears in-memory credential.",
+      "supports": "Desktop revocation handling; not runtime observation"
+    },
+    {
+      "id": "E19",
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "lines": [
+        1051,
+        1083
+      ],
+      "observation": "Scoped URL returns independent credential; close sets closed, aborts stop signal and closes owned connections/server.",
+      "supports": "runtime finally revokes scoped token path"
+    }
+  ],
+  "actual_chain": [
+    "Runtime current-turn registered tool.run (E13)",
+    "audio_produce role registration/run (E03)",
+    "AudioProduction.execute fixed speech/transcription request and original authority (E04/E05)",
+    "internalAIRequest resolver + operation/URL/body constraints (E06/E07)",
+    "permit authorize/dispatch and gateway-owned upstream header/transport (E08)",
+    "validated response, late-revoke delivery block, unknown/cancel settlement and restart no replay (E09/E10)"
+  ],
+  "desktop_chain_fragment": [
+    "company profile URL validation (E15)",
+    "local Codex copypaste_internal and token env/provider overrides (E16)",
+    "registered companyTool hook plus grant/revocation/abort (E17)",
+    "hook bridge to backend audio not read: no end-to-end Desktop audio assertion",
+    "revoke→shutdown.abort→interrupt/owned-child-close/credential clear (E18)"
+  ],
+  "unknowns": [
+    "MODEL_CONNECTION_RESOLVER implementation, model-provider registration/publish validation, URL/DNS/private-network/HTTPS enforcement in modelConnectionFetch were not read. Derived per-model allowlist is not independent evidence of an approved company route, nor proof of a bypass.",
+    "Desktop local-agent/controller and real companyTool HTTP bridge/token issuance were not read; cannot join Desktop supervisor hook to backend audio with an invented edge, nor prove every delivered credential is scoped across the whole product.",
+    "prepareTool input/confirmation helpers (AudioAuthorizations), capability/skill/plan helper implementations, SQL authorization functions, response audio validator, delivery assertion and storage helper are unverified dependencies.",
+    "Vector, all image/video variants, Extension implementation, background scheduler, approved-program script network egress and remaining local full-access shell branches were not expanded. Universal all-AI-and-scripts coverage therefore remains unknown.",
+    "allowedLocalDiagnostics and NODE_ENV test/mocks are not treated as production bypasses. No tests or test mocks were read or executed, and no production configuration was inspected.",
+    "No static source evidence is runtime, deployment, external provider behavior, actual revocation timing, actual secret issuance, billing reconciliation or production acceptance evidence."
+  ],
+  "decision": "partial / 0 candidates, not absence and not whole-requirement implementation or acceptance. Observed production-shaped audio path uses internal service; unreviewed resolver/controller/scripts/background/vector branches keep universal REQ-043 open.",
+  "next_bounded_falsification": [
+    "Read only the model-connection resolver/publisher and modelConnectionFetch implementations to determine whether server-derived routes independently constrain scheme/host/private egress and keep master keys server-side.",
+    "Read Desktop local-agent companyTool/token issuance bridge to join the currently explicit supervisor hook gap; check supplier-master-key never enters client payload.",
+    "For script/background coverage, first identify one actual AI invocation with a permitted caller rather than treating every external connector fetch as AI."
+  ],
+  "written_outputs": [
+    "analysis/development-214/supplemental-REQ-043.md",
+    "analysis/development-214/supplemental-REQ-043.json"
+  ]
+}

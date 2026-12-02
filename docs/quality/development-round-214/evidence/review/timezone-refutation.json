@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "FINAL",
+  "finding_id": "REQ051-C1",
+  "verdict": "INCONCLUSIVE",
+  "reviewer": "r214-timezone-refuter",
+  "started_at": "2026-12-02T10:43:45.000Z",
+  "finalized_at": "2026-12-02T10:52:54.987Z",
+  "elapsed_seconds": 550,
+  "time_budget_seconds": 480,
+  "time_budget_met": false,
+  "time_budget_overrun_seconds": 70,
+  "skills_loaded": [
+    "fp-check",
+    "security-review"
+  ],
+  "mode": "bounded_read_only_static_refutation",
+  "decision": "Conditional host-versus-HK date divergence is established. Necessary universal detail-display policy, backend field provenance and runtime/deployment path are not established. Do not promote to TRUEPOSITIVE; do not treat unresolved alternatives as proof of FALSEPOSITIVE.",
+  "scope": {
+    "actual_file_budget": 6,
+    "actual_files_read": 6,
+    "product_specs": 2,
+    "code_files": 4,
+    "control_metadata": "analysis/development-214/additional-authority-bindings.json",
+    "app_started": false,
+    "tests_run": false,
+    "db_access": false,
+    "api_access": false,
+    "browser_access": false,
+    "network_access": false,
+    "prod_tests_or_old_evidence_modified": false,
+    "published_213_modified": false,
+    "writes": [
+      "analysis/development-214/timezone-refutation.md",
+      "analysis/development-214/timezone-refutation.json"
+    ]
+  },
+  "inventory": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "coverage": "Read125-189; bounded grep within file; relevant173/230."
+    },
+    {
+      "path": "workmate/main/docs/requirements/30-admin-posting-period.md",
+      "coverage": "Read all1-34."
+    },
+    {
+      "path": "workmate/admin/src/ui.tsx",
+      "coverage": "Read requests1-375,270-389,89-148,179-243; initial structured display abbreviated. Explicit relevant Preferences27-87, useData89-130, Modal194-215, PageHeader218-239, DateText300-311. No review claim for unrelated helpers."
+    },
+    {
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "coverage": "Read full1-118 with explicit90-118 continuation."
+    },
+    {
+      "path": "workmate/admin/src/main.tsx",
+      "coverage": "Read1-634; file-local targeted grep. Other implementations635-3022 unread."
+    },
+    {
+      "path": "workmate/admin/src/data-mode.tsx",
+      "coverage": "Read full1-18."
+    }
+  ],
+  "claim": {
+    "root_cause": "DateText uses en-HK medium/short without timeZone or zone label; report periods parse +08:00.",
+    "trigger": "Authorized admin sees valid ISO accounting instant near HK midnight on host whose default timezone differs from HK.",
+    "potential_impact": "Calendar date interpretation differs between local display and Hong Kong business filtering/grouping.",
+    "not_proven": [
+      "Local-time preference is invalid",
+      "en-HK implies Hong Kong timezone",
+      "Stored instant or financial total changes",
+      "Security exploit or authorization bypass",
+      "Observed deployed UI behavior"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": "173,230",
+      "fact": "Clear timezone/metric language mandatory; all calculation must determine timezone/basis. No universal all-detail HK display rule established."
+    },
+    {
+      "id": "E2",
+      "path": "analysis/development-214/additional-authority-bindings.json",
+      "lines": "399-434,457-465",
+      "fact": "Existing mandatory confirmed REQ051/group25; original bounded/full acceptance open. Current438-441 contains performance text; preserved and not used as timezone authority."
+    },
+    {
+      "id": "E3",
+      "path": "workmate/main/docs/requirements/30-admin-posting-period.md",
+      "lines": "3,11-15",
+      "fact": "Periods set in HK time; HK day groups project each posting; selected summary/list/detail/CSV share projection. These constrain business selection, not explicitly every displayed timestamp."
+    },
+    {
+      "id": "E4",
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": "14-32,76-79,94",
+      "fact": "Defaults/query decoding +8h; filters append +08:00, serialize ISO; explicit Period basis · Hong Kong time/HK day group language."
+    },
+    {
+      "id": "E5",
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": "102-117",
+      "fact": "Work selection/detail reads -> data.work.ledger/refunds -> DateText(r.created_at), optional original_charge_posted_at, with no in-file date adjustment or local-time explanation."
+    },
+    {
+      "id": "E6",
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": "300-311",
+      "fact": "new Date(value).toLocaleString(en-HK,{dateStyle:medium,timeStyle:short}); no timeZone, zone label or title. Default Intl timeZone follows host under normal unpatched API semantics."
+    },
+    {
+      "id": "E7",
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": "27-87,89-130,194-239",
+      "fact": "Read Preferences controls/context only locale/theme. useData stores API data without timezone rewrite; Modal/PageHeader add no local-time declaration."
+    },
+    {
+      "id": "E8",
+      "path": "workmate/admin/src/main.tsx",
+      "lines": "180-193,436-630",
+      "fact": "Preferences/DataModeNotice wrap route; usage -> AdminUsageReports. Inspected shell/topbar/footer carry admin/audit copy, no local-time declaration; AuthenticatorSettings/recovery imports unread."
+    },
+    {
+      "id": "E9",
+      "path": "workmate/admin/src/data-mode.tsx",
+      "lines": "1-18",
+      "fact": "Only simulated-data/upstream/admin-audit explanation; no timezone declaration."
+    }
+  ],
+  "trace": {
+    "frontend_closed": "main App/Preferences -> AdminShell usage route -> AdminUsageReports -> work detail selection -> WorkDetail/useData -> ledger/refund fields -> imported DateText -> host-default Intl formatting.",
+    "filter_closed": "draft period -> filters -> +08:00 Date -> ISO -> post boundary.",
+    "not_closed": "API implementation, backend field production/serialization/projection; actual supported/deployed host timezone or loaded asset identity; other imported/global explanations."
+  },
+  "conditional_example": {
+    "kind": "static_math_and_standard_API_semantics_not_executed",
+    "instant": "2026-01-01T16:30:00Z",
+    "assumptions": [
+      "Backend returns valid ISO instant into displayed accounting field",
+      "Normal unpatched Intl",
+      "Host default UTC",
+      "Business filtering follows read HK contract"
+    ],
+    "utc_components": "2026-01-01 16:30",
+    "hk_components": "2026-01-02 00:30 +08:00",
+    "hk_jan2_range_utc": "[2026-01-01T16:00:00Z,2026-01-02T16:00:00Z)",
+    "inequality": "16:00Z <= 16:30Z < next-day16:00Z",
+    "negative_control": "Host Asia/Hong_Kong/same +08 offset removes date divergence. A legitimate, clearly communicated local-time policy can make different local/business dates intentional.",
+    "locale_semantics": "en-HK defines locale formatting, not timezone. Exact punctuation/hour cycle not observed."
+  },
+  "devils_advocate": [
+    {
+      "alternative": "Host-local display is valid user preference",
+      "result": "Not refuted by two read specs; absence of timeZone alone is not defect proof."
+    },
+    {
+      "alternative": "Hong Kong time label modifies period filters only",
+      "result": "Plausible; posting spec is about selected-entry projection."
+    },
+    {
+      "alternative": "Global settings/layout explains local display",
+      "result": "Not authored in inspected Preferences/shell/DataModeNotice; imported settings/recovery/CSS/HTML/bootstrap not read. Do not infer global absence from grep."
+    },
+    {
+      "alternative": "Backend normalizes fields/periods",
+      "result": "Unread; valid ISO example conditional; a Z/offset instant still formats in host zone normally."
+    },
+    {
+      "alternative": "Only Hong Kong hosts supported",
+      "result": "Not established; if true divergence does not occur in that environment."
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Necessary contract",
+      "status": "UNRESOLVED"
+    },
+    {
+      "gate": "Frontend caller",
+      "status": "PASS_STATIC_FRONTEND_ONLY"
+    },
+    {
+      "gate": "Math trigger",
+      "status": "PASS_CONDITIONAL"
+    },
+    {
+      "gate": "Environment",
+      "status": "CONDITIONAL"
+    },
+    {
+      "gate": "Impact",
+      "status": "UX_RISK_ONLY_NO_SECURITY_PROVEN"
+    },
+    {
+      "gate": "Runtime PoC",
+      "status": "NOT_EXECUTED_BY_CONSTRAINT"
+    }
+  ],
+  "unread_edges": [
+    "API implementation/backend timestamp provenance, serialization and HK selection/projection",
+    "Actual deployed asset identity and supported host/user timezone policy",
+    "Imported AuthenticatorSettings and revision-recovery implementations",
+    "CSS/HTML/bootstrap/polyfills or global Intl overrides",
+    "Product policies outside two selected specs and their linked machine contracts",
+    "main.tsx other page implementations635-3022"
+  ],
+  "acceptance": {
+    "original_bounded": "open",
+    "full_scope": "open",
+    "screenshots": "open",
+    "real_ui": "open",
+    "security_exploit_proven": false,
+    "autofix_authorized": false
+  },
+  "next_evidence": [
+    "Clarify product HK-versus-host display/disclosure policy without inferring timezone from locale.",
+    "Under separate runtime authorization, capture same valid instant on UTC/HK hosts with complete layout/preferences and same HK-period selection.",
+    "Trace backend-returned timestamp fields and selected-day projection before whole-path promotion."
+  ]
+}

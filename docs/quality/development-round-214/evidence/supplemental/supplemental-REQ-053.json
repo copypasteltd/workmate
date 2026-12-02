@@ -1,0 +1,855 @@
+{
+  "status": "FINAL",
+  "requirement_id": "REQ-053",
+  "round": 214,
+  "review_type": "single_requirement_bounded_static_supplement",
+  "verdict": "partial",
+  "coverage": "partial_static_chain",
+  "whole_requirement_pass": false,
+  "whole_requirement_acceptance_delta": 0,
+  "original_authority": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-214/additional-authority-bindings.json",
+    "lines": [
+      1215,
+      1504
+    ],
+    "selector": "requirements.find(row => row.id === \"REQ-053\")",
+    "row": {
+      "id": "REQ-053",
+      "title": "备份与灾难恢复",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "可靠性：任务、元数据、对象与费用账本备份和恢复有演练；正常进程故障不丢已确认任务，灾难恢复按 NFR 的 RPO/RTO 验收。",
+      "spec_line": 175,
+      "mapping": {
+        "original_group_ids": [
+          "26"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "26"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "DBA/SRE＋财务/隐私＋QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "备份/隔离恢复/删除重放已有；205完整恢复和回退演练标记false，RPO/RTO待实演",
+        "remaining": "在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。",
+        "close_criteria": [
+          "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "实际原生备份、独立恢复、删除重放及恢复隔离专项",
+        "historical_remaining_scope": "生产 RPO/RTO、异地耐久性、容量及正式切换恢复演练。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "26"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "26",
+            "status": "发布回滚路径已演练，完整灾备开放",
+            "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "26",
+            "status": "沿用195状态和开放范围",
+            "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "26",
+            "update": "发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "26",
+            "update": "保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "26",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "26",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "26",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "26",
+            "update": "真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "status": "发布回滚路径已演练，完整灾备开放",
+              "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "status": "沿用195状态和开放范围",
+              "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              6080,
+              6154
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6080-L6154"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              175,
+              175
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L175"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "26"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    "verbatim_row_lines": [
+  "    {",
+  "      \"id\": \"REQ-053\",",
+  "      \"title\": \"备份与灾难恢复\",",
+  "      \"priority\": \"P0\",",
+  "      \"origin\": \"existing_requirement\",",
+  "      \"optional\": false,",
+  "      \"mandatory\": true,",
+  "      \"confirmed_scope\": true,",
+  "      \"scope_identity\": \"confirmed_mandatory\",",
+  "      \"scope_decision\": \"confirmed_requirement\",",
+  "      \"spec\": \"可靠性：任务、元数据、对象与费用账本备份和恢复有演练；正常进程故障不丢已确认任务，灾难恢复按 NFR 的 RPO/RTO 验收。\",",
+  "      \"spec_line\": 175,",
+  "      \"mapping\": {",
+  "        \"original_group_ids\": [",
+  "          \"26\"",
+  "        ],",
+  "        \"suggested_group_ids\": [],",
+  "        \"view_group_ids\": [",
+  "          \"26\"",
+  "        ],",
+  "        \"status\": \"original\",",
+  "        \"note\": \"沿用205原有组映射。\"",
+  "      },",
+  "      \"owner\": \"DBA/SRE＋财务/隐私＋QA\",",
+  "      \"acceptance\": {",
+  "        \"original_bounded\": {",
+  "          \"status\": \"open\",",
+  "          \"scope\": \"original_requirement\",",
+  "          \"reexecuted_this_round\": false,",
+  "          \"revoked\": false",
+  "        },",
+  "        \"full_scope\": {",
+  "          \"status\": \"open\",",
+  "          \"closed_this_round\": false,",
+  "          \"original_TC095_acceptance_retained\": false,",
+  "          \"scope\": \"original_full_acceptance_or_conditional_scope_not_signed_off\"",
+  "        }",
+  "      },",
+  "      \"current\": {",
+  "        \"status\": \"已有实现/证据；原完整验收未全部闭合\",",
+  "        \"implemented\": \"备份/隔离恢复/删除重放已有；205完整恢复和回退演练标记false，RPO/RTO待实演\",",
+  "        \"remaining\": \"在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。\",",
+  "        \"close_criteria\": [",
+  "          \"真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。\"",
+  "        ],",
+  "        \"evidence_scope\": \"repository_static_review_and_historical_receipts\",",
+  "        \"runtime_reverified_this_round\": false",
+  "      },",
+  "      \"development_round_206\": {",
+  "        \"status\": \"documentation_implemented_pending_unified_verification\",",
+  "        \"work_item_ids\": [],",
+  "        \"does_not_close_full_acceptance\": true",
+  "      },",
+  "      \"external_open_item_ids\": [",
+  "        \"B09\"",
+  "      ],",
+  "      \"decision_open_item_ids\": [],",
+  "      \"historical\": {",
+  "        \"historical_167_assessment\": \"partial_verified\",",
+  "        \"historical_167_acceptance\": \"open\",",
+  "        \"implemented_scope_at_167\": \"实际原生备份、独立恢复、删除重放及恢复隔离专项\",",
+  "        \"historical_remaining_scope\": \"生产 RPO/RTO、异地耐久性、容量及正式切换恢复演练。\",",
+  "        \"current_194_overlay\": \"本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。\",",
+  "        \"current_group_references\": [",
+  "          \"26\"",
+  "        ],",
+  "        \"full_acceptance_reclassified_this_round\": false,",
+  "        \"round195_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"status\": \"发布回滚路径已演练，完整灾备开放\",",
+  "            \"update\": \"本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。\"",
+  "          }",
+  "        ],",
+  "        \"round196_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"status\": \"沿用195状态和开放范围\",",
+  "            \"update\": \"本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。\"",
+  "          }",
+  "        ],",
+  "        \"round198_overlay\": [],",
+  "        \"round199_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round200_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round201_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round202_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round203_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round204_overlay\": [",
+  "          {",
+  "            \"group\": \"26\",",
+  "            \"update\": \"真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。\",",
+  "            \"full_acceptance_closed\": false",
+  "          }",
+  "        ],",
+  "        \"round205_overlay\": {",
+  "          \"full_acceptance_closed\": false,",
+  "          \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"",
+  "        }",
+  "      },",
+  "      \"updates\": [",
+  "        {",
+  "          \"round\": 195,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"status\": \"发布回滚路径已演练，完整灾备开放\",",
+  "              \"update\": \"本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。\"",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 196,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"status\": \"沿用195状态和开放范围\",",
+  "              \"update\": \"本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。\"",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 198,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": []",
+  "        },",
+  "        {",
+  "          \"round\": 199,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 200,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 201,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 202,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 203,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 204,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": [",
+  "            {",
+  "              \"group\": \"26\",",
+  "              \"update\": \"真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。\",",
+  "              \"full_acceptance_closed\": false",
+  "            }",
+  "          ]",
+  "        },",
+  "        {",
+  "          \"round\": 205,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": {",
+  "            \"full_acceptance_closed\": false,",
+  "            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"",
+  "          }",
+  "        }",
+  "      ],",
+  "      \"evidence\": [",
+  "        {",
+  "          \"branch\": \"main\",",
+  "          \"path\": \"docs/quality/integrated-round-205/requirements-overlay.json\",",
+  "          \"line_ranges\": [",
+  "            [",
+  "              6080,",
+  "              6154",
+  "            ]",
+  "          ],",
+  "          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",",
+  "          \"claim\": \"205原需求身份、原文历史、映射及逐轮updates（历史不改写）\",",
+  "          \"evidence_scope\": \"repository_record_not_reexecuted\",",
+  "          \"github_branch\": \"main\",",
+  "          \"github_urls\": [",
+  "            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6080-L6154\"",
+  "          ],",
+  "          \"repository_relative\": \"docs/quality/integrated-round-205/requirements-overlay.json\"",
+  "        },",
+  "        {",
+  "          \"branch\": \"main\",",
+  "          \"path\": \"docs/requirements/01-srs.md\",",
+  "          \"line_ranges\": [",
+  "            [",
+  "              175,",
+  "              175",
+  "            ]",
+  "          ],",
+  "          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",",
+  "          \"claim\": \"原始需求与完成条件；来源身份另见SRS第113行\",",
+  "          \"evidence_scope\": \"specification_not_acceptance\",",
+  "          \"github_branch\": \"main\",",
+  "          \"github_urls\": [",
+  "            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L175\"",
+  "          ],",
+  "          \"repository_relative\": \"docs/requirements/01-srs.md\"",
+  "        }",
+  "      ],",
+  "      \"group_evidence_ids\": [",
+  "        \"26\"",
+  "      ],",
+  "      \"latest_updates\": [",
+  "        {",
+  "          \"round\": 205,",
+  "          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",",
+  "          \"data\": {",
+  "            \"full_acceptance_closed\": false,",
+  "            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"",
+  "          }",
+  "        },",
+  "        {",
+  "          \"round\": 206,",
+  "          \"status\": \"documentation_implemented_pending_unified_verification\",",
+  "          \"update\": \"叠加205原记录与206开发状态；工程开发状态不等同完整验收。\",",
+  "          \"evidence_scope\": \"new_documentation_implementation_not_acceptance\"",
+  "        }",
+  "      ]",
+  "    }"
+]
+  },
+  "authority_preservation": {
+    "owner": "DBA/SRE＋财务/隐私＋QA",
+    "current_remaining": "在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。",
+    "current_close_criteria": [
+      "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "all_preserved": true,
+    "original_102_32_89_unchanged": true,
+    "undecided_REQ061_072_unchanged": true,
+    "optional_REQ059_unchanged": true,
+    "REQ095_original_twelve_conditions_accepted_unchanged": true,
+    "other_requirements_reviewed": false
+  },
+  "criteria": [
+    {
+      "criterion": "任务、元数据、对象与费用账本备份和恢复有演练",
+      "source": "SRS175",
+      "assessment": "implementation_static_partial; actual_drill_not_performed"
+    },
+    {
+      "criterion": "正常进程故障不丢已确认任务及费用记录；队列可由outbox重建",
+      "source": "NFR31",
+      "assessment": "unknown_not_in_selected_backup_chain"
+    },
+    {
+      "criterion": "灾难恢复 RPO≤15分钟/RTO≤4小时，必须实际演练",
+      "source": "NFR31",
+      "assessment": "unknown_requires_authorized_real_scale_end_to_end_drill"
+    },
+    {
+      "criterion": "备份滚动35天；恢复后重应用删除账本",
+      "source": "NFR51; backup-recovery3,7,9",
+      "assessment": "deletion_replay_caller_visible; retention_callee_unread; durability_not_verified"
+    }
+  ],
+  "read_files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        175,
+        175
+      ],
+      "role": "SRS 原条件"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/02-nonfunctional-and-service-levels.md",
+      "lines": [
+        27,
+        33
+      ],
+      "role": "正常重启与灾难恢复分离；RPO≤15分钟/RTO≤4小时须实演"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/08-native-backup-recovery.md",
+      "lines": [
+        3,
+        13
+      ],
+      "role": "35天轮换、独立删除日志、新库新目录、无自动重放"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/114-native-backup-recovery.md",
+      "lines": [
+        9,
+        54
+      ],
+      "role": "原实现引用定向转入 backend；仅作为设计/历史文字，非本轮执行"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/scripts/native-recovery.ts",
+      "lines": [
+        7,
+        45
+      ],
+      "role": "CLI 校验、backup/ledger/verify/restore 分派及 explicit ack"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/native-recovery.ts",
+      "lines": [
+        26,
+        327
+      ],
+      "role": "原生 PG 备份、独立账本导出、隔离恢复调用点和失败处理"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/native-recovery-archive.ts",
+      "lines": [
+        10,
+        144
+      ],
+      "role": "严格 manifest/ledger schema、摘要/GCM验证、全条目 verify"
+    }
+  ],
+  "source_spec_file_count": 7,
+  "source_spec_file_limit": 8,
+  "metadata_files": [
+    "D:/dev/copypaste/企业agent/analysis/development-214/additional-authority-bindings.json",
+    "D:/dev/copypaste/企业agent/workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json"
+  ],
+  "strongest_chain": [
+    {
+      "seq": 1,
+      "location": "workmate/backend/scripts/native-recovery.ts:7-25",
+      "fact": "Whitelist/required arguments and operator env requirements precede createNativeBackup; verify is separately dispatched at27-28."
+    },
+    {
+      "seq": 2,
+      "location": "workmate/backend/src/native-recovery.ts:82-117",
+      "fact": "Separate keys/source scope26-31; exported repeatable-read MVCC snapshot90-94 is passed into native pg_dump108; same-snapshot object references95-106 stream into encryptEntry117."
+    },
+    {
+      "seq": 3,
+      "location": "workmate/backend/src/native-recovery-archive.ts:89-106",
+      "fact": "AES-256-GCM binds backup id/name/kind/locator as AAD; counted plaintext must match expected bytes/SHA at104; ciphertext SHA at106."
+    },
+    {
+      "seq": 4,
+      "location": "workmate/backend/src/native-recovery.ts:143-154",
+      "fact": "Manifest includes source/migrations/ledger/files; durable publish precedes verifyBackup150; verified receipt follows verification153."
+    },
+    {
+      "seq": 5,
+      "location": "workmate/backend/src/native-recovery-archive.ts:122-143",
+      "fact": "Strict manifest identity, one database entry, duplicate/locator and exact directory membership checks; verifyBackup iterates every entry."
+    },
+    {
+      "seq": 6,
+      "location": "workmate/backend/src/native-recovery-archive.ts:108-120",
+      "fact": "Each entry must match encrypted digest, GCM tag/AAD, decrypted byte count and plaintext SHA; errors throw."
+    },
+    {
+      "seq": 7,
+      "location": "workmate/backend/scripts/native-recovery.ts:31-34; workmate/backend/src/native-recovery.ts:211-240",
+      "fact": "restore requires acknowledge-isolation true, verifies backup and authenticated ledger/source/time, rejects existing target dir/db, creates dedicated db, revokes CONNECT and checks fence before native pg_restore --exit-on-error --single-transaction."
+    },
+    {
+      "seq": 8,
+      "location": "workmate/backend/src/native-recovery.ts:248-286,309-324",
+      "fact": "Replay newer deletion ledger before object materialization; tombstoned objects skipped284. Outcome incomplete/quarantined, gaps and native timing recorded; production_release false314; catch keeps target disconnected323."
+    }
+  ],
+  "negative_chain": [
+    {
+      "input": "Unknown/duplicate/missing CLI argument; restore acknowledgement not exactly true",
+      "guard": "CLI9,17,32",
+      "result": "RECOVERY_ARGUMENT_INVALID / RECOVERY_ISOLATION_ACKNOWLEDGEMENT_REQUIRED before restore invocation"
+    },
+    {
+      "input": "Wrong entry digest, GCM authentication, byte count or extra archive entry",
+      "guard": "archive110-120,136-142; recovery216",
+      "result": "reject verification before CREATE DATABASE231"
+    },
+    {
+      "input": "Wrong source/master key, older/wrong ledger, reused target directory/database",
+      "guard": "recovery217-222,228",
+      "result": "reject before import, preserves existing target"
+    },
+    {
+      "input": "Service role still has CONNECT or later import/deletion failure",
+      "guard": "recovery227,232-235,320-324",
+      "result": "fails/quarantines; no drop/unfence in catch; new isolated target retained for diagnosis"
+    },
+    {
+      "input": "Object deleted since snapshot",
+      "guard": "recovery252-275,278-284",
+      "result": "caller applies ledger targets/tombstones before writing object; exact erasure service callees not audited"
+    }
+  ],
+  "execution_mode": {
+    "native_cli_verify": "explicit verification branch CLI27-28; filesystem reads and cryptography only in inspected verify implementation",
+    "native_cli_restore": "explicit action plus --acknowledge-isolation true CLI31-34; performs new isolated restore when executed",
+    "native_cli_dryrun_execute_flags": "not accepted by this inspected CLI whitelist12-17; not asserted a defect because authoritative backup spec requires explicit isolation acknowledgement, not those literal flags",
+    "delivery_wrappers": "unknown_unread; directed backup-name glob found provisioning/download/runtime-read candidates, not read or executed",
+    "this_review_executed_product_code": false
+  },
+  "findings": [],
+  "confirmed_code_gap_count": 0,
+  "candidate_gaps": [],
+  "refutation_notes": [
+    "Quarantined recovery and production_release=false are required protections, not automatic-cutover defects (backup requirement9; implementation314).",
+    "Ten-minute backup/one-minute ledger caller cadence190-206 is not proof of production RPO/RTO.",
+    "A usable backup/dump or successful static verification is not an actual disaster drill or application rollback acceptance.",
+    "No finding does not establish implemented/wholepass for REQ-053."
+  ],
+  "unverified": [
+    "Actual normal process crash/restart persistence, outbox and external unknown side-effect reconciliation",
+    "Real production-scale drill: RPO≤15min/RTO≤4h end-to-end timing including service cutover",
+    "Independent fault-domain/offsite storage and 35-day rotation operation; retention callee not read",
+    "Delivery wrapper dryrun/execute entry and deploy cutover/backout scripts",
+    "Storage.stream, Database startup quarantine enforcement, runMigrations, ErasureService/replayScopeErasure/fence callees, lib seal/unseal/hash were not independently audited; caller-only claims remain partial",
+    "Full permission, financial facts, deletion and unknown external operation consistency after recovery/fallback",
+    "Multi-node/gray rollout and old-client compatibility acceptance"
+  ],
+  "search_record": [
+    {
+      "operation": "glob",
+      "scope": ". basename *SRS* and ./ pattern",
+      "result": "timed_out; abandoned; no absence inference",
+      "root_recursive_attempt": true
+    },
+    {
+      "operation": "glob",
+      "scope": "workmate/delivery scripts/*backup*",
+      "result": "legacy glob returned empty, later bounded OPS direct scripts pattern returned6; conflicting inventory not used as absence"
+    },
+    {
+      "operation": "ops_glob",
+      "scope": "workmate/delivery/scripts *backup*",
+      "result": "6 path matches only; no source content read"
+    },
+    {
+      "operation": "ops_glob",
+      "scope": "workmate/main/docs/tools *backup*/*restore*",
+      "result": "4 filename matches only; no file contents read"
+    },
+    {
+      "operation": "grep",
+      "scope": "single current-scope metadata file REQ-053/backup/restore/recovery",
+      "result": "exact native-recovery and requirement08 citations; used for targeted reads, not as acceptance"
+    },
+    {
+      "operation": "ops_glob",
+      "scope": "workmate/delivery/scripts recovery/restore/pg",
+      "result": "66 path matches, first25 returned, row-limit partial; not exhausted and not used as absence"
+    },
+    {
+      "operation": "ops_glob",
+      "scope": "workmate/backend/scripts *recovery*",
+      "result": "5 path matches; only native-recovery.ts read"
+    }
+  ],
+  "constraints": {
+    "only_written": [
+      "D:/dev/copypaste/企业agent/analysis/development-214/supplemental-REQ-053.md",
+      "D:/dev/copypaste/企业agent/analysis/development-214/supplemental-REQ-053.json"
+    ],
+    "product_tests_old_evidence_modified": false,
+    "tests_build_DB_API_runtime_browser_network_Docker_WSL_run": false,
+    "tree_hash_run": false
+  },
+  "stop_reason": "bounded FINAL; seven source/spec files and one selected positive/negative chain; production acceptance remains open; no further graph expansion"
+}

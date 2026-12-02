@@ -1,0 +1,611 @@
+{
+  "schema": "workmate.supplemental-bounded-static.v1",
+  "round": 214,
+  "requirement_id": "REQ-050",
+  "status": "FINAL",
+  "review_type": "single-requirement bounded static supplement",
+  "verdict": "partial",
+  "new_confirmed_findings": [],
+  "confirmed_finding_count": 0,
+  "whole_requirement_pass": false,
+  "full_acceptance_closed": false,
+  "source_authority": {
+    "path": "analysis/development-214/additional-authority-bindings.json",
+    "lines": [
+      5,
+      397
+    ],
+    "selection": "requirements.find(id === \"REQ-050\")",
+    "row": {
+      "id": "REQ-050",
+      "title": "凭证和数据流向",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "凭证与数据边界：供应商主密钥不下发，平台 OAuth 保存在服务端密钥域；本地文件与云推理数据流向有可理解说明。",
+      "spec_line": 172,
+      "mapping": {
+        "original_group_ids": [
+          "20",
+          "24"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "20",
+          "24"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "安全QA＋各领域维护者；产品＋SRE/安全",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证；schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致",
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-05"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B11"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "服务端密钥域、本机/云端边界及受控凭证",
+        "historical_remaining_scope": "所有传输/媒体分支、正式 OAuth 和实际区域流向核验。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "20",
+          "24"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "20",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "24",
+            "status": "已补准确就绪视图，生产资格开放",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "20",
+            "status": "新增读写边界回归通过，全业务矩阵开放",
+            "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+          },
+          {
+            "group": "24",
+            "status": "沿用195状态和开放范围",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "20",
+            "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "20",
+            "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "20",
+            "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "20",
+            "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "20",
+            "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "20",
+            "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "20",
+            "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "24",
+              "status": "已补准确就绪视图，生产资格开放",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "新增读写边界回归通过，全业务矩阵开放",
+              "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+            },
+            {
+              "group": "24",
+              "status": "沿用195状态和开放范围",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5711,
+              5832
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5711-L5832"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              172,
+              172
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L172"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "20",
+        "24"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  },
+  "authority_preservation": {
+    "row_retained_whole": true,
+    "owner_unchanged": true,
+    "current_remaining_unchanged": true,
+    "current_close_criteria_unchanged": true,
+    "acceptance_unchanged": true,
+    "aggregate_102_32_89": "unchanged; not recalculated",
+    "undecided_REQ061_072": "unchanged",
+    "optional_REQ059": "unchanged",
+    "REQ095_original_twelve_conditions_accepted": "unchanged; no reopening or reinterpretation"
+  },
+  "scope": {
+    "selected_path": "Desktop task-scoped inference issuance → company receipt → LocalAgent → local-codex config/environment → backend inference route → scoped gateway → inferenceAuthority/authorize",
+    "detailed_source_spec_budget": 8,
+    "source_spec_files": [
+      {
+        "path": "workmate/main/docs/requirements/01-srs.md",
+        "ranges": [
+          [
+            163,
+            182
+          ]
+        ],
+        "purpose": "SRS172 authority; SRS109 CLIENT01 pointer located"
+      },
+      {
+        "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+        "ranges": [
+          [
+            40,
+            98
+          ]
+        ],
+        "purpose": "CLIENT01 local versus platform credential authority"
+      },
+      {
+        "path": "workmate/backend/src/desktop-executions.ts",
+        "ranges": [
+          [
+            320,
+            474
+          ],
+          [
+            594,
+            638
+          ],
+          [
+            895,
+            948
+          ],
+          [
+            1310,
+            1458
+          ]
+        ],
+        "purpose": "scope issuance, receipt, bearer admission, per-request revoke/scope check"
+      },
+      {
+        "path": "workmate/backend/src/internal-ai-gateway.ts",
+        "ranges": [
+          [
+            482,
+            564
+          ],
+          [
+            668,
+            829
+          ],
+          [
+            990,
+            1085
+          ]
+        ],
+        "purpose": "internal caller, independent scope token, provider auth, permit before dispatch"
+      },
+      {
+        "path": "workmate/desktop/src/local-codex.ts",
+        "ranges": [
+          [
+            190,
+            274
+          ],
+          [
+            276,
+            454
+          ],
+          [
+            1030,
+            1090
+          ]
+        ],
+        "purpose": "profile same-origin validation, config/environment exclusion, local revoke"
+      },
+      {
+        "path": "workmate/backend/src/model-connections.ts",
+        "ranges": [
+          [
+            86,
+            115
+          ],
+          [
+            196,
+            219
+          ]
+        ],
+        "purpose": "server model-key seal/unseal, not OAuth proof"
+      },
+      {
+        "path": "workmate/desktop/src/main.ts",
+        "ranges": [],
+        "purpose": "targeted grep only; main imports LocalAgentController at24 and customer-local grant text at223; no deployment value inspected"
+      },
+      {
+        "path": "workmate/desktop/src/local-agent.ts",
+        "ranges": [
+          [
+            1688,
+            1763
+          ],
+          [
+            1918,
+            1934
+          ],
+          [
+            2738,
+            2783
+          ]
+        ],
+        "purpose": "real Desktop main-process caller; fixed company inference path, no journal credential, withdrawal"
+      }
+    ],
+    "authority_file_excluded_from_source_spec_budget": true,
+    "discovery_only": "Targeted backend *desktop*.ts grep returned candidate lines in additional files; none were followed/opened or used to establish a verdict. File budget denotes the eight named source/spec files above; discovery is not evidence of absence.",
+    "stop_reason": "source/spec budget reached; retain partial/unknown rather than expand to OAuth/startup adapter/deployment/Extension",
+    "no_product_or_tests_or_prior_evidence_changes": true
+  },
+  "strongest_chain": {
+    "legal_sequence": [
+      "Authorized customer starts a native Desktop task; backend generates fresh token()+AI_SCOPE_TTL_MS and stores only its sealed cipher/hash/expiry (desktop-executions.ts915–923).",
+      "startReceipt returns that task scope credential and fixed /v1/desktop-inference/v1 path, not a model-provider API key (601,629–631).",
+      "LocalAgent receives startup admission, rejects changed runtime/path, strips credential from r.lastTask, builds companyOrigin+fixed inference_path and runtimeFactory (1702–1756); startup.start invocation1925 is observed but its imported adapter body was not read.",
+      "LocalCodexSession.start requires current credential/authorized binding; verifyProfile requires same company HTTPS origin (260–264); config uses env_key only and a sanitized Codex child environment (399–443).",
+      "Backend /v1/desktop-inference/v1/responses requires exact scope bearer, reloads execution under lock, compares its current hash and calls authorize (1313–1364). It constructs startScopedInferenceGateway with inferenceAuthority callback (1388–1415) and forwards only to that loopback scope gateway (1435–1442).",
+      "Scoped gateway has a separate random secret, operation/TTL checks (internal-ai-gateway.ts688–726), provider authorization uses server c.AI_API_KEY (490–492); authorize(info) and permit.dispatch precede upstream invocation (516–564).",
+      "inferenceAuthority reloads current task/execution, applies authorize, and binds task/tenant/project/actor/attempt/fence/capability/model (desktop-executions.ts397–442)."
+    ],
+    "read_covered_enforcement_chain": "desktop-executions.ts1313–1415 → internal-ai-gateway.ts668–726 / 516–564 → desktop-executions.ts397–467 / 330–392",
+    "cut_edges": [
+      "Imported startup/repair coordinator exact receipt→runtime.start mapping not opened at eight-file cap.",
+      "ProviderRequestPermit implementation not opened: current callback wiring/check observed, not all in-flight cancellation semantics proven.",
+      "seal/unseal and token implementations not opened: source call sites establish separation and intended encrypted storage, not independent cryptographic verification."
+    ]
+  },
+  "negative_withdrawal_chain": {
+    "local": "LocalAgent.revoke2738–2758 sets revoked and aborts; runtime.revoke→LocalCodexSession.revoke1037–1039→close1042–1086 sets closed, aborts, interrupts, terminates owned child and clears memory credential. Main UI/logout callsite completeness not inspected.",
+    "server": "Keep old task token and revoke native family/session or expire/cancel task. authorize333–340 rejects revoked/expired desktop session;374–383 rejects nonrunning/cancelled/inactive/expired lease/token; inferenceAuthority397–442 reloads and rejects scope/fence/model mismatch. Credential hash is rechecked under row lock1360, not just preliminary lookup1328.",
+    "ordinary_shell": "local-codex config408 and command-line override435 exclude COPYPASTE_LOCAL_INFERENCE_TOKEN plus proxies from ordinary spawned shell inheritance; child env420 deliberately contains this task scope token for inference.",
+    "counterevidence_to_candidate": "A local inference token in Codex child env is not supplier master-key distribution: issuer915 uses token(), provider model connection API key is sealed97 and unsealed only in backend214; shell inheritance exclusion408/435; company/task binding enforced independently. Customer full-OS authority can inspect its own process state; this is distinct from granting platform tenant/model/OAuth privileges."
+  },
+  "candidate_triage": [
+    {
+      "id": "REQ050-C1",
+      "candidate": "Scoped local inference token could be confused with supplier master key or unrestricted platform credential",
+      "outcome": "not promoted; observed counterevidence",
+      "missing_gate": "No missing gate established on the selected chain; exact origin provisioning, helper behavior and all alternate routes remain unknown",
+      "exactlines": [
+        "desktop-executions.ts915–923",
+        "desktop-executions.ts629–631",
+        "local-codex.ts399–443",
+        "desktop-executions.ts1317–1364",
+        "desktop-executions.ts333–442"
+      ],
+      "independent_refutation_performed": false
+    }
+  ],
+  "coverage_assessment": {
+    "supplier_master_key_not_sent": "selected Desktop issuance chain supported statically, not global proof",
+    "OAuth_server_encryption_and_redaction": "unknown; model API-key seal/unseal is not OAuth evidence; no OAuth source opened",
+    "revocation_and_scope": "selected admission/local withdrawal guards observed; full in-flight/offline/role/field/external matrix remains open",
+    "local_customer_full_permission": "CLIENT01 current OS permission is separate from server company/data/billing controls; no finding merely because full access is allowed",
+    "data_flow_explanation": "CLIENT01 lines54–58 explains local Agent versus company-cloud AI and selected local-file sync; actual end-user UI copy, all payload/region routes unknown",
+    "extension": "not selected/read; no conclusion",
+    "company_domain": "same-origin HTTPS guard observed; literal deployment/companyOrigin provenance not inspected"
+  },
+  "unverified": [
+    "No tests/build/runtime/browser/network/DB/API/Docker/WSL executed.",
+    "No vault access, token acquisition, plaintext credential read, whole-tree hashing, or product file write.",
+    "No complete route inventory or absence claim.",
+    "OAuth, production encryption keys/rotation, region/residency, whole-business authorization, old device/offline/in-flight matrix and user-facing disclosure not closed."
+  ],
+  "tool_limitations": [
+    "Initial read limit10000 rejected; corrected to bounded reads.",
+    "Full authority JSON reconstruction failed due output truncation; exact REQ-050 lines5–397 then parsed successfully and copied without editing source.",
+    "Root SRS glob and exact source glob timed out; direct known source paths used; no absence inference.",
+    "One main.ts grep regex rejected; corrected to literal alternatives.",
+    "Targeted backend *local*.ts search had no matches; not interpreted as missing implementation."
+  ],
+  "final_written_at": "2026-12-02T10:46:41.161Z"
+}

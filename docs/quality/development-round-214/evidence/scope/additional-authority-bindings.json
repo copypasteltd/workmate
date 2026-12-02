@@ -1,0 +1,1508 @@
+{
+  "round": 214,
+  "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+  "requirements": [
+    {
+      "id": "REQ-050",
+      "title": "凭证和数据流向",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "凭证与数据边界：供应商主密钥不下发，平台 OAuth 保存在服务端密钥域；本地文件与云推理数据流向有可理解说明。",
+      "spec_line": 172,
+      "mapping": {
+        "original_group_ids": [
+          "20",
+          "24"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "20",
+          "24"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "安全QA＋各领域维护者；产品＋SRE/安全",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证；schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致",
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-05"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B11"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "服务端密钥域、本机/云端边界及受控凭证",
+        "historical_remaining_scope": "所有传输/媒体分支、正式 OAuth 和实际区域流向核验。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "20",
+          "24"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "20",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "24",
+            "status": "已补准确就绪视图，生产资格开放",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "20",
+            "status": "新增读写边界回归通过，全业务矩阵开放",
+            "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+          },
+          {
+            "group": "24",
+            "status": "沿用195状态和开放范围",
+            "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "20",
+            "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "20",
+            "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "20",
+            "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "20",
+            "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "20",
+            "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "20",
+            "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "20",
+            "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "24",
+            "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "24",
+              "status": "已补准确就绪视图，生产资格开放",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "新增读写边界回归通过，全业务矩阵开放",
+              "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+            },
+            {
+              "group": "24",
+              "status": "沿用195状态和开放范围",
+              "update": "真实服务、Office、模型和依赖状态可检查；测试邮箱和 development 配置继续明确显示 test_only。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163不变，候选就绪后切换199覆盖目录，原凭证不变；开发机公网出口异常使用保留原域名与TLS的独立SSH验收通道，未改产品安全策略；不能把此视为开发机直连恢复。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163不变，200候选就绪及活动客户任务0才切换；原app/migration凭证、数据库与代理进程保留。服务器普通网页探测外层403/1010保留，不当成产品就绪或公开浏览器结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "schema163、原凭证、数据库／代理进程保持；线上通过原域名TLS检查，普通HTTP客户端403仍不改变防护。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "只切换Workmate应用，沿用现有端口／下载alias／静态入口；DNS／路由／防火墙／反代配置及规则指纹保持，不改写／重载Nginx，DB／代理进程和凭证保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "修正应用自身两个原生运行时目录为精确真实副本，保留原沙箱／完整性要求；Web静态及下载只用既有入口，9份网络文件／实时规则、凭证及DB／代理进程保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "24",
+              "update": "应用schema165及既有静态／下载入口更新；两份原生运行时保持真实目录／精确字节，网络文件／实时规则和DB／代理保持。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5711,
+              5832
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5711-L5832"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              172,
+              172
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L172"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "20",
+        "24"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-051",
+      "title": "香港使用体验",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "香港使用体验：繁中与英文、港币展示、时区和指标语言明确；粤语配音作为独立能力按需开放。",
+      "spec_line": 173,
+      "mapping": {
+        "original_group_ids": [
+          "25"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "25"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "SRE＋性能QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明",
+        "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+        "close_criteria": [
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "繁中/英文、港币与部分时区及指标展示",
+        "historical_remaining_scope": "全动态文案、时区转换和指标语言完整性；粤语效果另验。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "25"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "25",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "25",
+            "status": "本轮观察到连接超时，长期稳定性开放",
+            "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "25",
+            "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "25",
+            "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "25",
+            "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "25",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "status": "本轮观察到连接超时，长期稳定性开放",
+              "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5834,
+              5914
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5834-L5914"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              173,
+              173
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L173"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "25"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-052",
+      "title": "资源与性能",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "资源与性能：按企业及能力限流、限并发和限制文件；长媒体任务不阻塞交互查询，目标及负载条件见 NFR。",
+      "spec_line": 174,
+      "mapping": {
+        "original_group_ids": [
+          "23",
+          "25",
+          "32"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "23",
+          "25",
+          "32"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "上传/客户端负责人＋QA；SRE＋性能QA；SRE＋支持运营",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Web/Desktop100MiB/1GiB分片已有；全实传/异常/内存矩阵及扩展入口承诺待确认；公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明；REQ095十二条件有界接受保留；告警触达、值班升级、恢复SLA与长期探针待验收",
+        "remaining": "1GiB媒体/100MiB普通资料真实实传续传、校验/撤权/磁盘满/断线/并发/各端内存峰值/生产对象存储。\nNATIVE-DEV-02先确认扩展私聊/Host是否承诺同门槛；确认后才立分块/流式扩展。；用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+        "close_criteria": [
+          "批准路径实际大小/SHA一致、续传不重复版本/预留、撤权有效、内存磁盘并发受限；例外入口明示限制/降级。",
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。",
+          "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+          "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+          "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-03"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B06",
+        "B09",
+        "B10",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-03"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "企业/用户/能力槽位、多 Worker 和公平派发",
+        "historical_remaining_scope": "逐调用限流、长媒体独立调度及完整 NFR 负载/容量验收。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "23",
+          "25",
+          "32"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "23",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "25",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "32",
+            "status": "就绪可见性已增强，运营验收开放",
+            "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "23",
+            "status": "新安装包完整下载已核对，大文件矩阵开放",
+            "update": "当前三个客户端包及校验清单的真实字节和SHA通过，不能等同于1GiB上传/网络/存储兼容矩阵。"
+          },
+          {
+            "group": "25",
+            "status": "本轮观察到连接超时，长期稳定性开放",
+            "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+          },
+          {
+            "group": "32",
+            "status": "沿用195状态和开放范围",
+            "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "25",
+            "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "23",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "23",
+            "update": "实际隔离16MB可编辑ZIP与线上ZIP完整下载；新发布客户端三包及校验文件内网全文件SHA通过。公网字节与浏览器下载事件分别记录，大文件／全浏览器长期矩阵继续。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "23",
+            "update": "新视频实际播放／下载SHA和全部客户端包内网／公网完整字节通过；不是全部大文件断点矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "23",
+            "update": "HTML／CSV／JSON实际Web及原生文件字节一致；全部客户端包内网／公网完整字节通过，不等于全部大文件断点矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "23",
+            "update": "明确文件获取、实际上传、固定版本、上传中阻止发送已实测；四份发布文件完整验证，1GiB／全部断点及撤权矩阵保持开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "23",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "安全支持参考号及有界工具诊断已接入；未知结果要求核对原回执，完整支持SLA和生产运营验收保持开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "25",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "32",
+              "status": "就绪可见性已增强，运营验收开放",
+              "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "status": "新安装包完整下载已核对，大文件矩阵开放",
+              "update": "当前三个客户端包及校验清单的真实字节和SHA通过，不能等同于1GiB上传/网络/存储兼容矩阵。"
+            },
+            {
+              "group": "25",
+              "status": "本轮观察到连接超时，长期稳定性开放",
+              "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+            },
+            {
+              "group": "32",
+              "status": "沿用195状态和开放范围",
+              "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "实际隔离16MB可编辑ZIP与线上ZIP完整下载；新发布客户端三包及校验文件内网全文件SHA通过。公网字节与浏览器下载事件分别记录，大文件／全浏览器长期矩阵继续。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "新视频实际播放／下载SHA和全部客户端包内网／公网完整字节通过；不是全部大文件断点矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "HTML／CSV／JSON实际Web及原生文件字节一致；全部客户端包内网／公网完整字节通过，不等于全部大文件断点矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "明确文件获取、实际上传、固定版本、上传中阻止发送已实测；四份发布文件完整验证，1GiB／全部断点及撤权矩阵保持开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "安全支持参考号及有界工具诊断已接入；未知结果要求核对原回执，完整支持SLA和生产运营验收保持开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5916,
+              6078
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5916-L6078"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              174,
+              174
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L174"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "desktop",
+          "path": "renderer/src/resumable-upload.tsx",
+          "line_ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              48,
+              73
+            ],
+            [
+              99,
+              136
+            ],
+            [
+              150,
+              187
+            ]
+          ],
+          "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+          "claim": "分片100MiB/1GiB/原键恢复实现",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "desktop",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L6",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L48-L73",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L99-L136",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L150-L187"
+          ],
+          "repository_relative": null
+        }
+      ],
+      "group_evidence_ids": [
+        "23",
+        "25",
+        "32"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-053",
+      "title": "备份与灾难恢复",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "可靠性：任务、元数据、对象与费用账本备份和恢复有演练；正常进程故障不丢已确认任务，灾难恢复按 NFR 的 RPO/RTO 验收。",
+      "spec_line": 175,
+      "mapping": {
+        "original_group_ids": [
+          "26"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "26"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "DBA/SRE＋财务/隐私＋QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "备份/隔离恢复/删除重放已有；205完整恢复和回退演练标记false，RPO/RTO待实演",
+        "remaining": "在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。",
+        "close_criteria": [
+          "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "实际原生备份、独立恢复、删除重放及恢复隔离专项",
+        "historical_remaining_scope": "生产 RPO/RTO、异地耐久性、容量及正式切换恢复演练。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "26"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "26",
+            "status": "发布回滚路径已演练，完整灾备开放",
+            "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "26",
+            "status": "沿用195状态和开放范围",
+            "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "26",
+            "update": "发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "26",
+            "update": "保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "26",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "26",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "26",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "26",
+            "update": "真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "status": "发布回滚路径已演练，完整灾备开放",
+              "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "status": "沿用195状态和开放范围",
+              "update": "本次静态检查失败实际回滚到兼容 schema163 的旧代码并恢复健康；未据此宣称 RPO/RTO 或完整生产数据恢复达标。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "发布前检查活动任务0，原198-v2可回退且本轮无schema变更；不等于完整新轮生产灾备演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留200-v1及199-v1可回退、旧下载及候选校验；本轮无schema迁移，不声称新增完整生产灾备演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "26",
+              "update": "真实应用库备份及兼容前向schema的代码回退已准备；未冒充完整灾备演练或回退演练。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              6080,
+              6154
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6080-L6154"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              175,
+              175
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L175"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "26"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  ],
+  "whole_requirement_acceptance_delta": 0,
+  "original_REQ095_preserved": true
+}

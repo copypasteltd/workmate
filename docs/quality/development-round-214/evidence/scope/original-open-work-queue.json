@@ -1,0 +1,1504 @@
+{
+  "round": 214,
+  "baseline_round": 213,
+  "source_slices_without_local_review": 39,
+  "source_slice_is_not_full_acceptance": true,
+  "original_requirements": 102,
+  "original_mandatory": 89,
+  "REQ095_bounded_accepted_unchanged": true,
+  "items": [
+    {
+      "id": "REQ-041",
+      "title": "三端接续",
+      "owner": "企业IdP管理员＋身份/客户端QA；工作区负责人＋产品研究/QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "OTP/PKCE/会话代次已有；真实企业IdP及首次安装/换账号/多设备组合待验收；拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证",
+        "remaining": "真实企业IdP/成员映射/登录与撤权验收。\n首次安装/换账号/多设备/会话过期/迟到响应/上传期间换范围组合。；全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。",
+        "close_criteria": [
+          "IdP登录/映射/撤权可追溯，各端仅当前epoch/企业/项目有效，旧响应不跨身份生效。",
+          "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B06",
+        "B07"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "三端接续：同一任务、设备与产物身份一致；设备离线进入等待，不把依赖本机的步骤误报完成。",
+      "spec_line": 163
+    },
+    {
+      "id": "REQ-042",
+      "title": "浏览器资源回收",
+      "owner": "SRE＋性能QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明",
+        "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+        "close_criteria": [
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "浏览器资源：任务创建的标签页和上下文有归属及上限，成功、失败、取消后释放不用资源，保留用户原有页面。",
+      "spec_line": 164
+    },
+    {
+      "id": "REQ-043",
+      "title": "公司统一 AI API",
+      "owner": "产品＋SRE/安全",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收",
+        "remaining": "生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。",
+        "close_criteria": [
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B11"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "spec": "统一 AI 路径：文本、图片、视频、语音、向量等所有 AI 请求经内部服务；工具脚本与后台执行同样受控。",
+      "spec_line": 165
+    },
+    {
+      "id": "REQ-047",
+      "title": "商业方案",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "商业权益：M1 提供人工开通方案、VIP、席位、额度及可追踪调整，记录主体、生效时间、来源和版本；自动收款与正式订阅扩展另行验收，客户端形态不直接决定媒体额度。",
+      "spec_line": 169
+    },
+    {
+      "id": "REQ-050",
+      "title": "凭证和数据流向",
+      "owner": "安全QA＋各领域维护者；产品＋SRE/安全",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证；schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致",
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B11"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "spec": "凭证与数据边界：供应商主密钥不下发，平台 OAuth 保存在服务端密钥域；本地文件与云推理数据流向有可理解说明。",
+      "spec_line": 172
+    },
+    {
+      "id": "REQ-051",
+      "title": "香港使用体验",
+      "owner": "SRE＋性能QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明",
+        "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+        "close_criteria": [
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "香港使用体验：繁中与英文、港币展示、时区和指标语言明确；粤语配音作为独立能力按需开放。",
+      "spec_line": 173
+    },
+    {
+      "id": "REQ-052",
+      "title": "资源与性能",
+      "owner": "上传/客户端负责人＋QA；SRE＋性能QA；SRE＋支持运营",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Web/Desktop100MiB/1GiB分片已有；全实传/异常/内存矩阵及扩展入口承诺待确认；公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明；REQ095十二条件有界接受保留；告警触达、值班升级、恢复SLA与长期探针待验收",
+        "remaining": "1GiB媒体/100MiB普通资料真实实传续传、校验/撤权/磁盘满/断线/并发/各端内存峰值/生产对象存储。\nNATIVE-DEV-02先确认扩展私聊/Host是否承诺同门槛；确认后才立分块/流式扩展。；用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+        "close_criteria": [
+          "批准路径实际大小/SHA一致、续传不重复版本/预留、撤权有效、内存磁盘并发受限；例外入口明示限制/降级。",
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。",
+          "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+          "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+          "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B06",
+        "B09",
+        "B10",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-03"
+      ],
+      "spec": "资源与性能：按企业及能力限流、限并发和限制文件；长媒体任务不阻塞交互查询，目标及负载条件见 NFR。",
+      "spec_line": 174
+    },
+    {
+      "id": "REQ-053",
+      "title": "备份与灾难恢复",
+      "owner": "DBA/SRE＋财务/隐私＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "备份/隔离恢复/删除重放已有；205完整恢复和回退演练标记false，RPO/RTO待实演",
+        "remaining": "在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。",
+        "close_criteria": [
+          "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "可靠性：任务、元数据、对象与费用账本备份和恢复有演练；正常进程故障不丢已确认任务，灾难恢复按 NFR 的 RPO/RTO 验收。",
+      "spec_line": 175
+    },
+    {
+      "id": "REQ-054",
+      "title": "发布维护",
+      "owner": "客户端发布QA＋运维；产品＋SRE/安全；DBA/SRE＋财务/隐私＋QA；发布QA＋各组件维护者；SRE＋支持运营",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "0.7.18包及205四文件限定下载已通过；干净Windows安装升级卸载/回退仍待验收；schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收；备份/隔离恢复/删除重放已有；205完整恢复和回退演练标记false，RPO/RTO待实演；675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；REQ095十二条件有界接受保留；告警触达、值班升级、恢复SLA与长期探针待验收",
+        "remaining": "干净Windows首次安装/覆盖/卸载/回退、默认浏览器、DPI/安全软件/权限降级及旧客户端兼容。\n默认直接出口、正常DNS故障转移与下载体验另行运维验收。；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。；在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。；对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+        "close_criteria": [
+          "固定包SHA的干净机矩阵通过；下载完整性、下载体验、OS安装升级分别签收；签名排除保留。",
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。",
+          "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。",
+          "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+          "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+          "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+          "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B06",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05"
+      ],
+      "spec": "可维护发布：版本、迁移、灰度、回滚和客户端兼容有明确策略；旧客户端拒绝不兼容命令。",
+      "spec_line": 176
+    },
+    {
+      "id": "REQ-055",
+      "title": "可访问性",
+      "owner": "无障碍/视觉/客户端QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "可访问交互：键盘完成主要流程，焦点可见，状态非纯颜色表达，错误可定位；缩放及窄屏可用。",
+      "spec_line": 177
+    },
+    {
+      "id": "REQ-056",
+      "title": "客户业务质量",
+      "owner": "发布QA＋各组件维护者；产品研究＋真实marketing客户",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+        "remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+        "close_criteria": [
+          "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+          "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B09",
+        "B10"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "质量评估：以客户接受的交付物、人工时间、返工、成本与复用率评估；区分技术成功和业务接受。",
+      "spec_line": 178
+    },
+    {
+      "id": "REQ-057",
+      "title": "执行安全边界",
+      "owner": "安全QA＋各领域维护者",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "执行边界：不可信网页/文件不能扩大权限；工具、路径、网络及进程能力在执行器端校验。",
+      "spec_line": 179
+    },
+    {
+      "id": "REQ-058",
+      "title": "能力真实状态",
+      "owner": "产品＋SRE/安全；交付/台账负责人＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "schema166已部署；保留测试邮箱、本地存储可选；生产资格/轮换/容量/故障需独立签收；旧current与新覆盖层混杂；14条REQ缺组映射、REQ070剩余错配，不能算当前完成率",
+        "remaining": "生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。；将旧baseline、最新增量、原需求身份、当前代码及已接受有界范围归一为单一当前状态视图/REQ-TC证据索引\n分列已实现/待外部配置/专业验收/生产验收/未确认扩展建议和可选项；明确各状态的冻结SHA/证据时间\n按原范围补齐独立检出复现与综合交付验收，不以TODO0、失败清空或新增样例数量计算虚假完成率",
+        "close_criteria": [
+          "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。",
+          "32组均有可追溯当前结论，102编号保留但不称102均必修；12扩展建议/1可选明确单列",
+          "REQ095原12条有界accepted不被组级full_acceptance_closed=false抵销；原失败和旧证据保持",
+          "当前验收值、代码存在、外部服务ready和专业/生产结论不再互相替代；本报告不输出总完成率"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B11",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-05",
+        "DEC-06"
+      ],
+      "spec": "能力可用性：未接入媒体、未授权账户及离线设备准确标识；失败或未开放的能力不生成虚假的完成结果。",
+      "spec_line": 180
+    },
+    {
+      "id": "REQ-060",
+      "title": "文档与开发交付",
+      "owner": "发布QA＋各组件维护者；交付/台账负责人＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；旧current与新覆盖层混杂；14条REQ缺组映射、REQ070剩余错配，不能算当前完成率",
+        "remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；将旧baseline、最新增量、原需求身份、当前代码及已接受有界范围归一为单一当前状态视图/REQ-TC证据索引\n分列已实现/待外部配置/专业验收/生产验收/未确认扩展建议和可选项；明确各状态的冻结SHA/证据时间\n按原范围补齐独立检出复现与综合交付验收，不以TODO0、失败清空或新增样例数量计算虚假完成率",
+        "close_criteria": [
+          "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+          "32组均有可追溯当前结论，102编号保留但不称102均必修；12扩展建议/1可选明确单列",
+          "REQ095原12条有界accepted不被组级full_acceptance_closed=false抵销；原失败和旧证据保持",
+          "当前验收值、代码存在、外部服务ready和专业/生产结论不再互相替代；本报告不输出总完成率"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-06"
+      ],
+      "spec": "文档与开发约束：所有文档和本套配套契约位于 docs；本地开发/验证不调度 Docker、WSL；浏览器资源在使用后清理。",
+      "spec_line": 182
+    },
+    {
+      "id": "REQ-073",
+      "title": "至少十二个角色",
+      "owner": "客户专业签收人＋产品/角色负责人",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "预设角色目录：至少 12 个不同且可直接选用的专业角色，同时覆盖软件开发和设计并包含「设计师」；名称、职责、样例和交付清晰，未验证、禁用及重复改名条目不计入可用数量。",
+      "spec_line": 195
+    },
+    {
+      "id": "REQ-074",
+      "title": "角色 Skill 组合",
+      "owner": "客户专业签收人＋产品/角色负责人",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "可执行技能组合：每个角色绑定精确版本的必需/可选 Skill、工具、输入输出、流程及验收；发布验证包、依赖和运行约束，不能仅靠角色提示词或换名称构成专业模块。",
+      "spec_line": 196
+    },
+    {
+      "id": "REQ-075",
+      "title": "Codex 实际加载 Skill",
+      "owner": "客户专业签收人＋产品/角色负责人",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "Codex 技能执行：所有角色由 Codex 发现并在相应步骤加载绑定 Skill，固定内核/技能版本及摘要，记录实际加载/工具调用；客户无需逐包配置，缺失必需技能阻止该步骤，模板定制及恢复不得切换其他内核。",
+      "spec_line": 197
+    },
+    {
+      "id": "REQ-076",
+      "title": "选择与创建角色",
+      "owner": "客户专业签收人＋产品/角色负责人",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "角色选择与创建：首页、Agent 页面、能力中心共用分类/搜索目录，展示能力、示例、产物及缺口；使用已发布版本时实例化并绑定允许依赖，缺资料在原会话补齐，重复操作不重复创建。",
+      "spec_line": 198
+    },
+    {
+      "id": "REQ-077",
+      "title": "设计师和 Image 2",
+      "owner": "设计业务负责人＋客户",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "画布/六模板/版本/源工程已有；完整客户brief、品牌与修改质量待签收",
+        "remaining": "按真实客户brief完成成套设计、品牌一致性、至少一次真实修改及可恢复源工程的客户签收。\n明确‘全部生产格式/全部专业输入’的承诺清单后进行跨机器恢复、字体、Office编辑器与导出质量验收；不能从宽泛remaining倒推出某一格式必然缺实现。",
+        "close_criteria": [
+          "真实configured_services任务绑定固定角色/Skills/runtime及不可变交付hash；客户接受成套文件与修改，工程在约定目标机器可恢复重导出，按角色验收记录签收。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [
+        "DEC-01"
+      ],
+      "spec": "设计师与 Image 2：预置 Codex、设计 Skill 和独立 Image 2 图片能力，经内部服务器真实生成/编辑并分层排版，交付图片及可恢复工程；内部 alias/协议实测，不静默替换用户指定模型或返回提示词充当出图。",
+      "spec_line": 199
+    },
+    {
+      "id": "REQ-078",
+      "title": "角色交付约定",
+      "owner": "客户专业签收人＋产品/角色负责人；设计业务负责人＋客户；产品研究＋真实marketing客户",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格；画布/六模板/版本/源工程已有；完整客户brief、品牌与修改质量待签收；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。；按真实客户brief完成成套设计、品牌一致性、至少一次真实修改及可恢复源工程的客户签收。\n明确‘全部生产格式/全部专业输入’的承诺清单后进行跨机器恢复、字体、Office编辑器与导出质量验收；不能从宽泛remaining倒推出某一格式必然缺实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。",
+          "真实configured_services任务绑定固定角色/Skills/runtime及不可变交付hash；客户接受成套文件与修改，工程在约定目标机器可恢复重导出，按角色验收记录签收。",
+          "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [
+        "DEC-01"
+      ],
+      "spec": "角色工作与交付约定：逐角色明确输入、步骤、工具、实际文件、编辑范围、继续修改及异常；Web、扩展、Desktop 复用同一模板版本和业务约定，本地依赖按端能力准确显示。",
+      "spec_line": 200
+    },
+    {
+      "id": "REQ-080",
+      "title": "角色发布资格",
+      "owner": "客户专业签收人＋产品/角色负责人；产品研究＋真实marketing客户",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。",
+          "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "角色发布资格：每个可用角色须有完整任务、产物修改和依赖/越权异常的运行证据，包含内核/模板/Skill/模型版本、实际交付及费用；首个角色版至少 12 个合格角色并含开发、设计及指定设计师，设计记录不算运行通过。",
+      "spec_line": 202
+    },
+    {
+      "id": "REQ-081",
+      "title": "CopyPaste 品牌",
+      "owner": "工作区负责人＋产品研究/QA；无障碍/视觉/客户端QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证；品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。",
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "CopyPaste 品牌一致性：最终产品对标 copypaste.hk，沿用核查后的品牌浅/深配色、真实 Logo、衬线展示标题与无衬线正文、胶囊按钮、圆角细边卡片和轻阴影；Web、扩展、Desktop 及管理页复用版本化 token/组件，客户作品使用客户品牌。",
+      "spec_line": 203
+    },
+    {
+      "id": "REQ-082",
+      "title": "品牌设计验收",
+      "owner": "工作区负责人＋产品研究/QA；无障碍/视觉/客户端QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证；品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。",
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "品牌设计验收：保存官网 CSS/截图与颜色来源，覆盖两主题、关键组件/状态、繁中英文、375/768/1024/1440px、缩放及键盘/对比检查；官网装饰边框按需要增强，主题切换不改变任务或客户交付，静态样板与产品验收分别记录。",
+      "spec_line": 204
+    },
+    {
+      "id": "REQ-083",
+      "title": "后台独立身份",
+      "owner": "安全QA＋各领域维护者",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "后台独立身份：平台管理员与企业管理员分离，后台采用独立会话、MFA、CSRF 和权限版本；普通用户、设备令牌和企业 Owner 不可进入平台后台，撤销后旧会话与排队操作失效。",
+      "spec_line": 205
+    },
+    {
+      "id": "REQ-084",
+      "title": "完整用户列表",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "完整用户管理：按全局用户去重提供分页、筛选、搜索、详情和企业成员关系，含注册与登录、状态、费用、VIP、任务及内容入口；联系资料按字段授权展示，不把多企业成员算作多个用户。",
+      "spec_line": 206
+    },
+    {
+      "id": "REQ-085",
+      "title": "用户与企业控制",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "账号与企业控制：可按权限冻结或恢复用户、停用成员关系、限制企业和撤销会话，冻结范围及在途任务策略明确；恢复不自动恢复旧会话、已撤销授权或旧公开链接。",
+      "spec_line": 207
+    },
+    {
+      "id": "REQ-086",
+      "title": "用户消耗",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "用户消耗分析：按用户、付费主体、企业、项目、时间、能力、任务和来源钻取；分别显示确认扣费、预留、对账中及内部成本，去重归属且不将未知金额当作零。",
+      "spec_line": 208
+    },
+    {
+      "id": "REQ-087",
+      "title": "人工费用管理",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "人工费用管理：管理员可在权限和限额内充值、赠送限时额度、调整信用上限、扣回误发额度及登记退款；金额采用正数最小单位和明确动作，幂等、账本及原始来源可回溯，不允许直接改余额。",
+      "spec_line": 209
+    },
+    {
+      "id": "REQ-088",
+      "title": "人工 VIP",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "VIP 人工开通：支持个人或企业主体开通、延期、换方案、撤销和到期，展示来源、精确生效时段、授予者及操作原因；重叠规则可预览，人工授予默认不自动续费或扣款。",
+      "spec_line": 210
+    },
+    {
+      "id": "REQ-089",
+      "title": "方案与权益",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "方案与权益版本：方案明确功能、角色、席位、并发、存储及额度规则，已授予权益固定版本；VIP、余额、促销额度、信用上限和预算分别管理，修改目录不追溯改变历史交易。",
+      "spec_line": 211
+    },
+    {
+      "id": "REQ-090",
+      "title": "全量用户内容管理",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "全量用户内容管理：以受控资源目录覆盖会话消息、Agent、团队、资料、记忆、文件版本、产物、报告、工作流及连接元数据；授权管理员可直接查看和管理正文，原始产物修改创建新版本，永不暴露密钥。",
+      "spec_line": 212
+    },
+    {
+      "id": "REQ-091",
+      "title": "内容生命周期控制",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "内容状态与生命周期：支持隔离、解除隔离、下架、恢复、撤销分享和申请删除，联动列表、检索、索引、模型读取及下载；恢复重新检查当前权限，删除保留进度与失败项，财务和审计记录不走通用删除。",
+      "spec_line": 213
+    },
+    {
+      "id": "REQ-093",
+      "title": "用户端内容配置",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "用户端公开内容配置：角色目录、Skill、方案展示、公告、帮助、菜单和功能开关支持草稿、预览、发布及回滚；按主体与端灰度，发布不绕过能力资格、权限和 Codex 内核约束。",
+      "spec_line": 215
+    },
+    {
+      "id": "REQ-095",
+      "title": "客服受控协助",
+      "owner": "SRE＋支持运营",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "accepted",
+          "scope": "original_TC-095_twelve_conditions",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": true,
+          "scope": "independent_platform_operational_SLA_and_other_requirements"
+        }
+      },
+      "current": {
+        "status": "原TC095十二条件有界接受保留；不是本次复验",
+        "implemented": "REQ095十二条件有界接受保留；告警触达、值班升级、恢复SLA与长期探针待验收",
+        "remaining": "原十二条件已接受，不重新列失败；运营告警/SLA归DL-32，全平台权限/无障碍各归自身范围。",
+        "close_criteria": [
+          "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+          "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+          "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B12"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "客服受控协助：支持只读用户视图和限时支持会话，始终保留真实管理员身份、目标范围及提示条；客服角色不因用户视图获得正文、费用、VIP 或登录凭证权限。",
+      "spec_line": 217
+    },
+    {
+      "id": "REQ-097",
+      "title": "批量与导出",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "批量与导出：按冻结的对象 ID、版本及筛选快照异步处理，逐项鉴权、去重、展示部分成功与重试；导出按字段权限、有效期和下载时权限控制，避免敏感列越权及表格公式执行。",
+      "spec_line": 219
+    },
+    {
+      "id": "REQ-098",
+      "title": "后台交互",
+      "owner": "Admin运营＋QA；无障碍/视觉/客户端QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收；品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限",
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B06",
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "后台交互与视觉：提供概览、用户、用量、财务、VIP、内容、执行、目录、权限、支持、审计及作业导航，沿用 CopyPaste 品牌；表格分页、筛选、列配置、清晰异常与可访问表单支持真实运营。",
+      "spec_line": 220
+    },
+    {
+      "id": "REQ-099",
+      "title": "平台能力配置",
+      "owner": "Admin运营＋QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "受控平台配置：可管理能力开放、模型别名、价格、Skill 和版本策略，但固定 Codex 和内部 AI 路径；配置必须验证后发布，不能上传客户端供应商密钥、静默换模型或开放未合格角色。",
+      "spec_line": 221
+    },
+    {
+      "id": "REQ-101",
+      "title": "收退款和对账",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "收款退款与对账：人工确认充值须关联真实收款记录，赠送额度不伪装到账；退款关联原交易并限制累计可退额度，退款到账与余额退回分别记录，差异进入对账，所有财务纠错以补偿分录完成。",
+      "spec_line": 223
+    },
+    {
+      "id": "REQ-102",
+      "title": "权益真实执行",
+      "owner": "财务＋供应商＋计费QA",
+      "scope_identity": "confirmed_mandatory",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "spec": "权益真实执行：服务端在新请求、任务启动及工具调用前计算有效方案与时间；最终能力取权益、资源权限、已验证能力、预算与本地授权交集，到期调度失效不延长 VIP，在途预留与扣费按冻结规则结算。",
+      "spec_line": 224
+    }
+  ]
+}

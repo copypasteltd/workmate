@@ -1,3 +1,9 @@
+<!-- development-round-214 -->
+
+214：消耗报表明确冻结的香港时区，其他日期行为不变；68次测试执行／59个不同标题及六端20构建步骤通过，旧夹具失败和原完整范围保留。
+
+[214 evidence / 证据](quality/development-round-214/README.md) · [Remaining / 未闭合](quality/development-round-214/remaining-work.json)
+
 <!-- development-round-213 -->
 
 213：请求内预览只生成一次，归档后仍实时重验权限与实际来源；首因期限和原生ZIP句柄收尾经129项限定检查、六端20构建步骤验证，原资格仍开放。

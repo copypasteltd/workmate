@@ -1,0 +1,472 @@
+{
+  "schema_version": "render-isolation-refutation-1",
+  "phase": "FINAL",
+  "requirement_id": "REQ-052",
+  "candidate_id": "REQ052-C1",
+  "prior_candidate_id": "C052-01",
+  "verdict": "INCONCLUSIVE",
+  "classification": "confirmed_static_same_loop_cpu_path_but_requirement_breach_not_established",
+  "confirmed_engineering_gap": false,
+  "false_positive": false,
+  "security_true_positive": false,
+  "whole_requirement_pass": false,
+  "reviewer": "r214-render-isolation-refuter",
+  "started_at": "2026-12-02T18:46:46+08:00",
+  "finalized_at": "2026-12-02T10:55:21.892Z",
+  "method": "bounded read-only static refutation; no executable reproduction",
+  "budget": {
+    "max_actual_source_spec_files": 6,
+    "actual_source_spec_files_independently_read": 6,
+    "max_minutes": 10,
+    "closed_scope": true
+  },
+  "claim": {
+    "narrow_fact": "The standard worker-enabled HTTP entry reaches synchronous drawFrame/drawStill/drawText and PNG toBuffer before an awaited filesystem operation; a JS list handler on that loop must wait for that segment to return.",
+    "rejected_escalation": "This alone does not establish that any allowed per-segment responsiveness budget, ordinary-list P95, error rate, runtime availability or entire long-media nonblocking acceptance has failed.",
+    "threat_model": "Normal authenticated project writer with valid active project, current authorization, frozen inputs, available matching font/encoder and queue capacity; ordinary authorized project reader makes independent GET. No authorization bypass claimed."
+  },
+  "authority": {
+    "srs": {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        174,
+        174
+      ],
+      "quote": "长媒体任务不阻塞交互查询，目标及负载条件见 NFR。"
+    },
+    "nfr": {
+      "path": "workmate/main/docs/requirements/02-nonfunctional-and-service-levels.md",
+      "lines": [
+        3,
+        25
+      ],
+      "quote": "执行器与业务 API 独立限并发，避免媒体任务挤占成员、任务查询和取消操作。",
+      "meaning": "Independent concurrency and responsiveness are explicit; mandatory thread/process offload or a maximum synchronous JS segment time is not stated in the reviewed requirement."
+    },
+    "original_scope": {
+      "path": "analysis/development-214/additional-authority-bindings.json",
+      "lines": [
+        702,
+        778
+      ],
+      "confirmed_mandatory": true,
+      "original_bounded": "open",
+      "full_scope": "open",
+      "runtime_reverified_this_round": false,
+      "do_not_promote_open_acceptance_to_defect": true
+    }
+  },
+  "production_reachability": {
+    "standard_entry_confirmed_at_source_level": true,
+    "current_deployment_observed": false,
+    "direct_evidence": [
+      {
+        "path": "workmate/backend/src/server.ts",
+        "lines": [
+          123,
+          123
+        ],
+        "fact": "buildApp options default to {}; no default worker:false."
+      },
+      {
+        "path": "workmate/backend/src/server.ts",
+        "lines": [
+          188,
+          197
+        ],
+        "fact": "A local imported Worker class instance and Fastify app are constructed in the same caller."
+      },
+      {
+        "path": "workmate/backend/src/server.ts",
+        "lines": [
+          559,
+          559
+        ],
+        "fact": "Video routes registered on this app."
+      },
+      {
+        "path": "workmate/backend/src/server.ts",
+        "lines": [
+          589,
+          590
+        ],
+        "fact": "options.worker !== false && c.WORKER_ENABLED condition starts worker."
+      },
+      {
+        "path": "workmate/backend/src/server.ts",
+        "lines": [
+          615,
+          621
+        ],
+        "fact": "Direct CLI loads config, calls buildApp(c), then app.listen on same entry."
+      }
+    ],
+    "lead_supplied_actual_read_evidence": [
+      {
+        "path": "workmate/backend/src/config.ts",
+        "lines": [
+          135,
+          136
+        ],
+        "sha256": "9ecb08acd86cddd435a2150adf8e6362dd0f0afc9ae338f47f2c433a2e234035",
+        "quote": "WORKER_ENABLED: bool.default(true)",
+        "other_fact": "WORKER_CONCURRENCY default 10; loadConfig at line 172 parses supplied env (default process.env); lead reports no production automatic false.",
+        "independently_read_by_this_reviewer": false
+      },
+      {
+        "path": "workmate/backend/package.json",
+        "lines": [
+          17,
+          17
+        ],
+        "quote": "start: node dist/src/server.js",
+        "independently_read_by_this_reviewer": false
+      }
+    ],
+    "qualification": "The default standard start reaches the co-resident worker; explicit WORKER_ENABLED=false or a separate role may avoid this queued render path. No actual deployment override, routing topology or separate worker CLI was observed or disproven. Test factory worker:false is not production counterevidence."
+  },
+  "strongest_chain": [
+    {
+      "path": "workmate/backend/src/server.ts",
+      "lines": [
+        615,
+        621
+      ],
+      "edge": "loadConfig -> buildApp(c) -> same app listen"
+    },
+    {
+      "path": "workmate/backend/src/server.ts",
+      "lines": [
+        188,
+        197
+      ],
+      "edge": "local Worker instance co-resident with Fastify"
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "lines": [
+        175,
+        238
+      ],
+      "edge": "ordinary Worker.start -> setInterval dispatch / immediate dispatch"
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "lines": [
+        295,
+        309
+      ],
+      "edge": "dispatch directly invokes advanceVideoProjects(db,storage,undefined,{signal})"
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "lines": [
+        1077,
+        1081
+      ],
+      "edge": "undefined renderer selects default renderVideoProject"
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "lines": [
+        1114,
+        1128
+      ],
+      "edge": "global rendering slots 2 / one per tenant; valid queued candidate"
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "lines": [
+        1277,
+        1285
+      ],
+      "edge": "await renderer(...) is a same-caller function invocation, not an offload boundary"
+    },
+    {
+      "path": "workmate/backend/src/video-render.ts",
+      "lines": [
+        519,
+        560
+      ],
+      "edge": "for each timeline interval: drawFrame synchronously first, then await writeFile and hard links"
+    },
+    {
+      "path": "workmate/backend/src/video-render.ts",
+      "lines": [
+        303,
+        362
+      ],
+      "edge": "drawStill/drawText and canvas.toBuffer(image/png) complete before return"
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "lines": [
+        639,
+        639
+      ],
+      "edge": "GET base /v1/tenants/:tenant/projects/:project/video-projects"
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "lines": [
+        784,
+        808
+      ],
+      "edge": "ordinary authorized independent list handler on same app waits for current synchronous JS segment"
+    }
+  ],
+  "legal_sequence": {
+    "provenance": "User-provided legal example corroborated by prior supplemental candidate; this reviewer did not read video-project-model.ts due to six-file cap, and did not execute schema validation.",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration_frames": 1800,
+    "duration_seconds": 60,
+    "scenes": 20,
+    "frames_per_scene": 90,
+    "pixel_frame_budget": 1658880000,
+    "budget_ceiling_supplied": 2100000000,
+    "budget_math_pass": true,
+    "fixture": "20 contiguous scenes, short fitting contrasting text; no transitions, subtitles, audio, images or logo; authorized project writer creates current version and enqueues under project capacity.",
+    "important_correction": "For this fixture bounds has 21 boundary values, hence 20 synchronous drawFrame calls, not 1800 full canvas renders. Remaining frame paths are awaited hard links.",
+    "interleaving": "A GET ready while one drawFrame/PNG segment is active cannot execute its JS handler until that call returns; requests may run at genuine async I/O yields between segments.",
+    "timing_measurement": null,
+    "executed": false
+  },
+  "counterevidence": [
+    {
+      "id": "R1",
+      "evidence": "video-render.ts:519-560",
+      "fact": "Unique sorted bounds, one draw per interval, per-interval await writeFile and per-frame await link; long still intervals reuse bytes.",
+      "effect": "Refutes whole-duration or 1800-draw uninterrupted CPU-block claim; does not isolate one draw segment."
+    },
+    {
+      "id": "R2",
+      "evidence": "video-render.ts:1-58,696-711",
+      "fact": "FFmpeg/ffprobe run via promisified execFile with timeout/maxBuffer/signal.",
+      "effect": "Encoder CPU is in child processes. Drawing and PNG serialization precede that encoder invocation in the parent."
+    },
+    {
+      "id": "R3",
+      "evidence": "video-projects.ts:334-367,1114-1128,1240; video-render.ts:543-560,790-795,847-854",
+      "fact": "Admission caps, global2/tenant1 slots, 180s abort timer, intermediate/output budgets, abort checks and owned temporary-directory cleanup exist.",
+      "effect": "Work is bounded and reclaimable; no unbounded-exhaustion claim. Abort timers require the event loop and do not preempt a synchronous draw call."
+    },
+    {
+      "id": "R4",
+      "evidence": "server.ts:123,589-590,619-621; lead config/package excerpts",
+      "fact": "Worker is optional but standard start does not pass worker:false and config default is true.",
+      "effect": "Factory/test override cannot erase the default code path; deployment-specific worker=false remains unobserved."
+    },
+    {
+      "id": "R5",
+      "evidence": "01-srs.md:174; 02-nonfunctional-and-service-levels.md:3,9,15,21,25",
+      "fact": "Spec requests nonblocking queries and independent concurrency; reviewed text does not mandate a particular CPU offload mechanism or per-sync-segment timing threshold.",
+      "effect": "Presence of bounded synchronous work, without an acceptance interpretation or observation, does not itself prove a requirement violation."
+    }
+  ],
+  "absence_search": {
+    "files": [
+      "workmate/backend/src/server.ts",
+      "workmate/backend/src/worker.ts",
+      "workmate/backend/src/video-projects.ts",
+      "workmate/backend/src/video-render.ts"
+    ],
+    "pattern": "worker_threads|node:cluster|\\bspawn\\b|\\bfork\\b|execFile|WORKER_ENABLED|options\\.worker|renderVideoProject",
+    "result": "No thread/fork offload found along this exact direct call chain; only child execution observed in renderer is async execFile used by native media operations. Not a repository-wide absence claim."
+  },
+  "gates": [
+    {
+      "gate": "Process",
+      "result": "bounded_static_complete",
+      "note": "Context, direct callers/callees, bounds, counterevidence and spec reviewed; runtime/PoC execution prohibited."
+    },
+    {
+      "gate": "Reachability",
+      "result": "source_confirmed_conditionally",
+      "note": "Standard start default plus authorized queue path confirmed; deployment presence not observed; exact maximal schema remains supplied evidence."
+    },
+    {
+      "gate": "Real impact",
+      "result": "not_established",
+      "note": "Synchronous-handler scheduling dependency established; no measured user impact, failure or security DoS established."
+    },
+    {
+      "gate": "PoC validation",
+      "result": "static_interleaving_only",
+      "note": "Documented pseudocode scenario; no executable/unit test/API reproduced."
+    },
+    {
+      "gate": "Math bounds",
+      "result": "bounded_work_confirmed",
+      "note": "1,658,880,000 < 2,100,000,000; supplied no-transition sample draws 20 intervals, not 1800; no wall-time bound inferred."
+    },
+    {
+      "gate": "Environment",
+      "result": "default_source_path_known_deployment_unknown",
+      "note": "Default true source proof supplied by lead; explicit production config/topology not observed. Native canvas internal implementation not independently audited."
+    }
+  ],
+  "fp_checklist": {
+    "validation_and_conditionals": "Auth/write/current version/queued capacity/source hash/profile checks retained, not bypassed.",
+    "source_and_trust": "Authenticated ordinary writer controls valid timeline; production env is trusted config, not attacker input.",
+    "bounds": "All observed admission/frame reuse/byte/time controls retained; no unbounded-loop claim.",
+    "api_contract": "await on a local async function is not CPU isolation; sync canvas Buffer-return call must return before caller continuation.",
+    "concurrency_and_toctou": "Single-loop scheduling interleaving, not a data race or TOCTOU claim.",
+    "primary_vs_depth": "Queue/concurrency controls are present; CPU offload is not explicitly mandated by reviewed spec.",
+    "real_vs_theoretical": "Static architecture confirmed; operational acceptance breach remains unproved; no security TRUE POSITIVE."
+  },
+  "open_items": [
+    "REQ052 complete NFR/load/P95/error-rate/fairness/large-list/monthly availability/resource-recovery acceptance remains open.",
+    "Production configuration overrides and actual HTTP/worker role routing were not observed.",
+    "Define/approve the responsiveness/nonblocking acceptance baseline; if authorized later, record render-interval CPU/event-loop delay and independent list/cancel latency under the original NFR dataset/load.",
+    "RPO/RTO and disaster recovery not runtime checked; original acceptance stays open.",
+    "Desktop/native OS and compatibility matrices not runtime checked; original acceptance stays open."
+  ],
+  "not_claimed": [
+    "P95 >800ms or error-rate failure",
+    "runtime/prod outage or DoS exploitability",
+    "entire 60s render continuously blocks HTTP",
+    "all 1800 frames are individually drawn in the same uninterrupted loop",
+    "no concurrency/rate/budget controls exist",
+    "repository has no independent worker deployment",
+    "test factory worker:false is standard production",
+    "REQ052 full pass or accepted numeric baseline",
+    "RPO/OS acceptance closed"
+  ],
+  "reviewed_files": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "sha256": "e764c03f02f3cc0d5de5620ce14c20c6a3d46b5cc8ccbcbc7ae59e08aa5c810f",
+      "lines": [
+        [
+          174,
+          174
+        ]
+      ]
+    },
+    {
+      "path": "workmate/main/docs/requirements/02-nonfunctional-and-service-levels.md",
+      "sha256": "048150aab7017c77ca165b5dd5920bc7ac4ab90d6d3ea7159e913d0793a40905",
+      "lines": [
+        [
+          3,
+          25
+        ],
+        [
+          29,
+          41
+        ],
+        [
+          63,
+          81
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/server.ts",
+      "sha256": "1eca4cc3a2b6d94cd5db01f734a0d11468c94beef57fe3220d2b91b12605f793",
+      "lines": [
+        [
+          1,
+          225
+        ],
+        [
+          525,
+          635
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "sha256": "cd946298684d5a86509f404114fefd8706b037d26a910d28a4bedc25c2232e29",
+      "lines": [
+        [
+          1,
+          150
+        ],
+        [
+          110,
+          253
+        ],
+        [
+          250,
+          354
+        ],
+        [
+          390,
+          474
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "sha256": "7096aebf38e225c87d5f8a0b84159819e8e95c997bfc2078ddd77aa02c054ed8",
+      "lines": [
+        [
+          1,
+          85
+        ],
+        [
+          240,
+          454
+        ],
+        [
+          639,
+          809
+        ],
+        [
+          810,
+          907
+        ],
+        [
+          935,
+          1076
+        ],
+        [
+          1077,
+          1319
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/video-render.ts",
+      "sha256": "88682349486533121731bf12158000d3bec40964df280d37b4763506b4290acb",
+      "lines": [
+        [
+          1,
+          643
+        ],
+        [
+          655,
+          759
+        ],
+        [
+          785,
+          856
+        ]
+      ]
+    }
+  ],
+  "context_artifacts_read": [
+    "analysis/development-214/additional-authority-bindings.json",
+    "analysis/development-214/supplemental-REQ-052.json"
+  ],
+  "constraints": {
+    "product_modified": false,
+    "tests_modified": false,
+    "qa_modified": false,
+    "tests_run": false,
+    "build_run": false,
+    "db_access": false,
+    "api_calls": false,
+    "browser_calls": false,
+    "network_calls": false,
+    "process_execution": false,
+    "docker_wsl": false,
+    "only_outputs": [
+      "analysis/development-214/render-isolation-refutation.md",
+      "analysis/development-214/render-isolation-refutation.json"
+    ]
+  }
+}

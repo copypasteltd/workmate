@@ -1,0 +1,913 @@
+{
+  "schema": "workmate.supplemental-requirement-static-review.v1",
+  "status": "FINAL",
+  "requirement_id": "REQ-041",
+  "round": 214,
+  "generated_at": "2026-12-02T10:31:22.752Z",
+  "workspace_root": "D:/dev/copypaste/企业agent/",
+  "review_mode": "bounded_static_spec_check_not_repository_security_audit",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "spec_authority": {
+    "file": "workmate/main/docs/requirements/01-srs.md",
+    "line": 163,
+    "text": "三端接续：同一任务、设备与产物身份一致；设备离线进入等待，不把依赖本机的步骤误报完成。",
+    "client_amendment": {
+      "file": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "read_complete": true,
+      "lines": [
+        1,
+        98
+      ],
+      "priority": "CLIENT01 supersedes old cloud-Desktop design; native execution stays on customer device, no cloud migration required"
+    }
+  },
+  "original_scope_source": {
+    "file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(id === \"REQ-041\")",
+    "lines": [
+      13913,
+      14324
+    ]
+  },
+  "original_scope": {
+    "id": "REQ-041",
+    "title": "三端接续",
+    "priority": "P1",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "三端接续：同一任务、设备与产物身份一致；设备离线进入等待，不把依赖本机的步骤误报完成。",
+    "spec_line": 163,
+    "mapping": {
+      "original_group_ids": [
+        "17",
+        "30"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "17",
+        "30"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "owner": "企业IdP管理员＋身份/客户端QA；工作区负责人＋产品研究/QA",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "OTP/PKCE/会话代次已有；真实企业IdP及首次安装/换账号/多设备组合待验收；拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证",
+      "remaining": "真实企业IdP/成员映射/登录与撤权验收。\n首次安装/换账号/多设备/会话过期/迟到响应/上传期间换范围组合。；全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。",
+      "close_criteria": [
+        "IdP登录/映射/撤权可追溯，各端仅当前epoch/企业/项目有效，旧响应不跨身份生效。",
+        "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "development_round_206": {
+      "status": "documentation_implemented_pending_unified_verification",
+      "work_item_ids": [],
+      "does_not_close_full_acceptance": true
+    },
+    "external_open_item_ids": [
+      "B05",
+      "B06",
+      "B07"
+    ],
+    "decision_open_item_ids": [],
+    "historical": {
+      "historical_167_assessment": "partial_verified",
+      "historical_167_acceptance": "open",
+      "implemented_scope_at_167": "统一任务/文件身份及多类会话恢复；阶段147增加云端原付费Codex等待文件、本机Desktop实际Codex准备、客户显式私有上传和原线程继续；独立预算、唯一接单、恢复和撤权约束。",
+      "historical_remaining_scope": "保留原remaining及完整验收范围；当前定向功能已落地，完整专业／生产／OS及跨端验收继续以原范围核对。",
+      "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+      "current_group_references": [
+        "17",
+        "30"
+      ],
+      "full_acceptance_reclassified_this_round": false,
+      "round195_overlay": [
+        {
+          "group": "17",
+          "status": "保留194开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        },
+        {
+          "group": "30",
+          "status": "主要输入与成果工作区已补齐，全面对标开放",
+          "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+        }
+      ],
+      "round196_overlay": [
+        {
+          "group": "17",
+          "status": "本轮Web/Admin/原生登录通过，完整矩阵开放",
+          "update": "测试收件箱新验证码、后台TOTP、Desktop/Extension浏览器授权均有本轮实际证据；不等于全部企业身份矩阵。"
+        },
+        {
+          "group": "30",
+          "status": "统一七标签及文字审阅已交付，完整交互开放",
+          "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+        }
+      ],
+      "round198_overlay": [
+        {
+          "group": "30",
+          "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round199_overlay": [
+        {
+          "group": "17",
+          "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round200_overlay": [
+        {
+          "group": "17",
+          "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round201_overlay": [
+        {
+          "group": "17",
+          "update": "实际Web会话与Desktop新S256授权接续同一工程；草稿按用户／企业／项目／工程分区。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round202_overlay": [
+        {
+          "group": "17",
+          "update": "实际Web与Desktop新S256授权接续同一私人来源；不确定付费请求按身份／企业／项目分区并锁定原请求。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round203_overlay": [
+        {
+          "group": "17",
+          "update": "新工作草稿及请求按使用者／企业／项目隔离；上传和异步后重验范围，最终原生新S256登录通过；企业IdP完整接入仍开放。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round204_overlay": [
+        {
+          "group": "17",
+          "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "30",
+          "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round205_overlay": {
+        "full_acceptance_closed": false,
+        "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+      }
+    },
+    "updates": [
+      {
+        "round": 195,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "30",
+            "status": "主要输入与成果工作区已补齐，全面对标开放",
+            "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+          }
+        ]
+      },
+      {
+        "round": 196,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "status": "本轮Web/Admin/原生登录通过，完整矩阵开放",
+            "update": "测试收件箱新验证码、后台TOTP、Desktop/Extension浏览器授权均有本轮实际证据；不等于全部企业身份矩阵。"
+          },
+          {
+            "group": "30",
+            "status": "统一七标签及文字审阅已交付，完整交互开放",
+            "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+          }
+        ]
+      },
+      {
+        "round": 198,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "30",
+            "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 199,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 200,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 201,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "实际Web会话与Desktop新S256授权接续同一工程；草稿按用户／企业／项目／工程分区。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 202,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "实际Web与Desktop新S256授权接续同一私人来源；不确定付费请求按身份／企业／项目分区并锁定原请求。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 203,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "新工作草稿及请求按使用者／企业／项目隔离；上传和异步后重验范围，最终原生新S256登录通过；企业IdP完整接入仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 204,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "17",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "30",
+            "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+        "line_ranges": [
+          [
+            4886,
+            5007
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+        "evidence_scope": "repository_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L4886-L5007"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+      },
+      {
+        "branch": "main",
+        "path": "docs/requirements/01-srs.md",
+        "line_ranges": [
+          [
+            163,
+            163
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+        "evidence_scope": "specification_not_acceptance",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L163"
+        ],
+        "repository_relative": "docs/requirements/01-srs.md"
+      },
+      {
+        "branch": "desktop",
+        "path": "src/main.ts",
+        "line_ranges": [
+          [
+            148,
+            164
+          ],
+          [
+            460,
+            535
+          ]
+        ],
+        "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+        "claim": "账号撤权/S256 callback",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "desktop",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/main.ts#L148-L164",
+          "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/src/main.ts#L460-L535"
+        ],
+        "repository_relative": null
+      }
+    ],
+    "group_evidence_ids": [
+      "17",
+      "30"
+    ],
+    "latest_updates": [
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      {
+        "round": 206,
+        "status": "documentation_implemented_pending_unified_verification",
+        "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+        "evidence_scope": "new_documentation_implementation_not_acceptance"
+      }
+    ]
+  },
+  "scope_preservation": {
+    "original_total_requirements": 102,
+    "original_groups": 32,
+    "original_mandatory": 89,
+    "unconfirmed_suggestions": "REQ-061–REQ-072 remain unconfirmed",
+    "optional": "REQ-059 remains optional",
+    "REQ095": "original twelve-condition accepted status retained, not reopened/closed by this review",
+    "no_priority_based_acceptance": true
+  },
+  "verdict": "partial",
+  "candidate_count": 0,
+  "candidates": [],
+  "whole_requirement_accepted": false,
+  "runtime_verified": false,
+  "result_summary": "partial0 / unknown outside read bounds. Positive static chain for identity/waiting/finish replay/scope; no bounded strong divergence established. Unread SQL/ledger/native runtime prevents full implementation or withdrawal proof.",
+  "caller_callee_enforcement_chain": [
+    "cloud needs_input task + pending file → create frozen local handoff / waiting_device",
+    "Desktop prepareHandoff → customer local permission → startHandoff → execute POST desktop-executions",
+    "backend POST → admitLocalHandoff exact native binding → enqueue local task → desktop start binding/authorize",
+    "native heartbeat loss/restart → abort or unknown/settling → retry same finishKey",
+    "finish own+row locks+terminal guard → server cost receipt+settle → explicit confirmed handoff complete",
+    "complete → child/source revalidation → resolveInputSelections/resources → current asset tenant/project/private version → original queued/paused, not completed"
+  ],
+  "actual_evidence": [
+    {
+      "id": "E01",
+      "file": "workmate/backend/src/task-local-handoffs.ts",
+      "lines": [
+        [
+          29,
+          55
+        ],
+        [
+          180,
+          207
+        ]
+      ],
+      "claim": "Cloud parent remains needs_input with pending file dependency; creates frozen handoff and waiting_device event. No code in this creation path sets the parent succeeded; local execution explicitly desktop.",
+      "limits": "paidInputCheckpoint and external transaction/RLS implementation unread."
+    },
+    {
+      "id": "E02",
+      "file": "workmate/desktop/src/local-agent.ts",
+      "lines": [
+        [
+          781,
+          829
+        ],
+        [
+          1469,
+          1486
+        ],
+        [
+          1602,
+          1627
+        ]
+      ],
+      "claim": "prepare/start recheck actor generation, handoff revision/hash/prompt/role/budget; local customer grant required; persist independent create/start/finish/cancel keys; native request includes device_id/local_session_id/workspace/runtime bindings and local_handoff.",
+      "limits": "identity/grant/create/API transport and native runtime implementation not followed."
+    },
+    {
+      "id": "E03",
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        [
+          707,
+          764
+        ],
+        [
+          805,
+          848
+        ],
+        [
+          867,
+          882
+        ]
+      ],
+      "callee_file": "workmate/backend/src/task-local-handoffs.ts",
+      "callee_lines": [
+        [
+          113,
+          131
+        ]
+      ],
+      "claim": "Actual POST caller invokes admitLocalHandoff before create replay; frozen native binding includes device/session/family/workspace/runtime; working handoff reuses same native task only with exact binding and revision. New local session reuse is rejected; start compares device/session/workspace/runtime.",
+      "limits": "enqueueTask, replay helper and database constraints not followed."
+    },
+    {
+      "id": "E04",
+      "file": "workmate/desktop/src/local-agent.ts",
+      "lines": [
+        [
+          280,
+          303
+        ],
+        [
+          533,
+          565
+        ],
+        [
+          907,
+          925
+        ],
+        [
+          1531,
+          1548
+        ],
+        [
+          1630,
+          1688
+        ],
+        [
+          1944,
+          2016
+        ]
+      ],
+      "claim": "Lost heartbeat has at most one transport retry within confirmed lease; heartbeat failure aborts native runtime. Saved native_running is converted to unknown/settling rather than replaying native actions. Receipt retry preserves finishKey; settling skips native startup and may report after local grant withdrawal.",
+      "limits": "Connection transport and durable native outcome ledger helpers are unread; no runtime/crash experiment."
+    },
+    {
+      "id": "E05",
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "lines": [
+        [
+          242,
+          314
+        ],
+        [
+          317,
+          394
+        ],
+        [
+          1114,
+          1141
+        ],
+        [
+          1200,
+          1299
+        ],
+        [
+          1465,
+          1552
+        ]
+      ],
+      "claim": "Own checks tenant/project/task owner/private owner/desktop refresh-token family; authorize checks live session/federation and lease. Finish locks task/execution, rejects changed report hash, returns terminal state before settle on repeated finish, and uses server-observed cost. Expired lease/unknown outcome goes reconciling; owner-loss recovery never sets succeeded.",
+      "limits": "settle/ledger SQL, closeCompanyCalls/closeGateway, taskProviderBudgetReceipt and federation helpers unread: at-most-once call-site guard observed, not independently proven ledger invariant."
+    },
+    {
+      "id": "E06",
+      "file": "workmate/backend/src/task-local-handoffs.ts",
+      "lines": [
+        [
+          76,
+          93
+        ],
+        [
+          209,
+          247
+        ]
+      ],
+      "callee_file": "workmate/backend/src/task-dependencies.ts",
+      "callee_lines": [
+        [
+          50,
+          75
+        ],
+        [
+          291,
+          427
+        ]
+      ],
+      "claim": "Return requires explicit confirm, matching hash/revision, exact distinct asset IDs, succeeded+finished+settled/released native child and current source checks. resolveInputSelections rechecks even replays, only accepts current active non-erased asset versions within tenant/project and private owner scope; queues/pauses original task after full validation rather than declaring it complete.",
+      "limits": "Asset transfer bytes, actual upload caller and checkInputDependencies body not followed; selection intentionally allows user-reviewed project resources and is not inferred to require auto-generated local-file hashes."
+    },
+    {
+      "id": "E07",
+      "file": "workmate/backend/src/task-content-sources.ts",
+      "lines": [
+        [
+          7,
+          31
+        ]
+      ],
+      "caller_files": [
+        {
+          "file": "workmate/backend/src/task-local-handoffs.ts",
+          "lines": [
+            [
+              29,
+              38
+            ],
+            [
+              231,
+              245
+            ]
+          ]
+        },
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "lines": [
+            [
+              317,
+              352
+            ],
+            [
+              854,
+              863
+            ]
+          ]
+        }
+      ],
+      "claim": "Read/admit/return and ongoing authorize call assertTaskContentSources. Wrapper invokes lock_task_content_sources, returns TASK_SOURCE_REVOKED if false and TASK_SOURCE_BUSY on lock contention; cancel handler explicitly calls requestTaskCancellation for the local child; Desktop revoke/invalidate calls abort/revoke on owned runtimes (callee effects not verified).",
+      "additional_file": "workmate/desktop/src/local-agent.ts",
+      "additional_lines": [
+        [
+          2738,
+          2778
+        ]
+      ],
+      "limits": "Underlying SQL definer, delivery source helper and requestTaskCancellation implementation unread. Cannot certify full withdrawal propagation or runtime stop solely from wrapper names."
+    }
+  ],
+  "read_records": [
+    {
+      "file": "workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          153,
+          174
+        ]
+      ],
+      "used": [
+        [
+          163,
+          163
+        ]
+      ],
+      "role": "authority"
+    },
+    {
+      "file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "ranges": [
+        [
+          13913,
+          14324
+        ]
+      ],
+      "selection": "requirements.find(id === \"REQ-041\") only; no sibling requirement used",
+      "role": "original_scope"
+    },
+    {
+      "file": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "role": "complete CLIENT01 authority; relevant 40-75, 83-98"
+    },
+    {
+      "file": "workmate/backend/src/task-local-handoffs.ts",
+      "ranges": [
+        [
+          1,
+          250
+        ]
+      ],
+      "role": "handoff lifecycle caller and callee"
+    },
+    {
+      "file": "workmate/desktop/src/local-agent.ts",
+      "ranges": [
+        [
+          250,
+          304
+        ],
+        [
+          510,
+          565
+        ],
+        [
+          781,
+          830
+        ],
+        [
+          907,
+          926
+        ],
+        [
+          1460,
+          1719
+        ],
+        [
+          1938,
+          2019
+        ],
+        [
+          2700,
+          2779
+        ]
+      ],
+      "role": "targeted ranges; intervening lines not read"
+    },
+    {
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "ranges": [
+        [
+          240,
+          459
+        ],
+        [
+          699,
+          888
+        ],
+        [
+          1114,
+          1143
+        ],
+        [
+          1200,
+          1309
+        ],
+        [
+          1462,
+          1553
+        ]
+      ],
+      "role": "targeted ranges; intervening lines not read"
+    },
+    {
+      "file": "workmate/backend/src/task-dependencies.ts",
+      "ranges": [
+        [
+          48,
+          87
+        ],
+        [
+          288,
+          432
+        ]
+      ],
+      "role": "asset scope/resolver"
+    },
+    {
+      "file": "workmate/backend/src/task-content-sources.ts",
+      "ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "role": "source check wrapper, not SQL implementation"
+    }
+  ],
+  "search_records": [
+    {
+      "tool": "grep",
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "pattern": "\"id\": \"REQ-041\"",
+      "result": "line 13914"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/src/task-local-handoff.ts",
+      "result": "singular filename absent (path error only, not enforcement absence)"
+    },
+    {
+      "tool": "glob",
+      "path": "workmate/backend",
+      "pattern": "**/task-local-handoff.ts",
+      "result": "timed out after 30 seconds; not rerun broadly; no absence conclusion"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/backend/src/task-local-handoff.ts; workmate/desktop/desktop/src/local-agent.ts; workmate/backend/backend/src/desktop-executions.ts",
+      "result": "incorrect nested path errors; no source read; corrected to independent branch clone paths"
+    },
+    {
+      "tool": "glob",
+      "path": "workmate/backend/src",
+      "pattern": "*handoff*",
+      "result": [
+        "task-local-handoffs.ts",
+        "workflow-handoffs.ts (not read)"
+      ]
+    },
+    {
+      "tool": "glob",
+      "path": "workmate/desktop/src",
+      "pattern": "local-agent.ts",
+      "result": "local-agent.ts"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/src/task-local-handoffs.ts",
+      "pattern": "export|offline|lease|finish|revok|withdraw|asset|session|complete",
+      "result": "targeted lifecycle locations read"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/desktop/src/local-agent.ts",
+      "patterns": [
+        "handoff|Handoff|reconnect|finish|revok|withdraw|offline",
+        "async recover|async resume|heartbeat|LOCAL_EXECUTION_RECOVERY|phase === \"settling\"|phase = \"settling\"",
+        "async (retry|sync|recover|continue|resume)|private async execute|const fields"
+      ],
+      "result": "targeted callers/recovery/revoke read; other teams/workflows not expanded"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "pattern": "export|finish|revok|withdraw|lease|device|asset|session",
+      "result": "create/start/own/authorize/finish/recover selected"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/src/task-dependencies.ts",
+      "pattern": "export async function resolveInputSelections|asset_version|private_owner|scope|source_task|version|selection",
+      "result": "resolver/resources selected"
+    },
+    {
+      "tool": "grep",
+      "path": "workmate/backend/src/task-content-sources.ts",
+      "pattern": "export|local_handoff|revok|withdraw|parent|retention|content_state|source_task",
+      "result": "source wrapper selected"
+    }
+  ],
+  "coverage": {
+    "unique_actual_source_spec_files": 8,
+    "source_files": 5,
+    "spec_scope_files": 3,
+    "granularity": "8 file anchors; repeated targeted line ranges within same files; not whole-file/full-graph coverage",
+    "runtime": "none",
+    "tests": "not read or run; existence not acceptance",
+    "unread_dependencies": [
+      "lock_task_content_sources SQL implementation and withdrawal triggers",
+      "assertDeliveryRevisionSource implementation",
+      "settle ledger implementation/constraints and database transaction semantics",
+      "paidInputCheckpoint/checkInputDependencies/enqueueTask internals",
+      "requestTaskCancellation propagation internals",
+      "native runtime supervisor/localStartup/native outcome gate implementations",
+      "UI/native IPC callers and upload transfer implementation",
+      "real pinnedCodexE2E remains open; intentionally not checked",
+      "IdP/multi-account/multi-device/private epoch full matrix"
+    ],
+    "unknowns": [
+      "Full source withdrawal and revocation propagation across all read/finish/download consumers",
+      "Durable ledger uniqueness under all concurrent/recovery paths, beyond observed finish-row terminal guard",
+      "Runtime offline/reconnect/stop behavior and true native pinned Codex execution",
+      "Cross-device/session identity under all token/family rotation conditions"
+    ],
+    "no_absence_inference": true
+  },
+  "prohibited_actions_executed": [],
+  "execution_constraints": {
+    "only_writes": [
+      "analysis/development-214/supplemental-REQ-041.md",
+      "analysis/development-214/supplemental-REQ-041.json"
+    ],
+    "no_product_test_dependency_or_old_evidence_changes": true,
+    "no_tests_build_db_api_host_browser_network": true,
+    "no_docker_wsl": true,
+    "no_tree_hash": true
+  }
+}

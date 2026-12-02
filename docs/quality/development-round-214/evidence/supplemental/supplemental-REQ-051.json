@@ -1,0 +1,509 @@
+{
+  "status": "FINAL",
+  "requirement_id": "REQ-051",
+  "verdict": "partial_unknown",
+  "whole_pass": false,
+  "confirmed_findings": [],
+  "candidate_count": 1,
+  "authority": {
+    "source": "analysis/development-214/additional-authority-bindings.json",
+    "lines": [
+      398,
+      700
+    ],
+    "original_row": {
+      "id": "REQ-051",
+      "title": "香港使用体验",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "香港使用体验：繁中与英文、港币展示、时区和指标语言明确；粤语配音作为独立能力按需开放。",
+      "spec_line": 173,
+      "mapping": {
+        "original_group_ids": [
+          "25"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "25"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "SRE＋性能QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明",
+        "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+        "close_criteria": [
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "繁中/英文、港币与部分时区及指标展示",
+        "historical_remaining_scope": "全动态文案、时区转换和指标语言完整性；粤语效果另验。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "25"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "25",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "25",
+            "status": "本轮观察到连接超时，长期稳定性开放",
+            "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "25",
+            "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "25",
+            "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "25",
+            "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "25",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "25",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "status": "本轮观察到连接超时，长期稳定性开放",
+              "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5834,
+              5914
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5834-L5914"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              173,
+              173
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L173"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "25"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    "owner_current_remaining_close_criteria_acceptance_preserved": true,
+    "anomaly": "Original SRE＋性能QA owner and NFR current wording deliberately retained, not repaired.",
+    "original_row_text_storage": "Full row retained structurally in original_row and as an unaltered JSON object in companion Markdown; duplicate long string omitted to avoid read-delivery truncation."
+  },
+  "budget": {
+    "actual_source_spec_files": 7,
+    "authority_file": 1,
+    "conservative_total": 8,
+    "limit": 8,
+    "stopped_at_cap": true
+  },
+  "candidate": {
+    "id": "REQ-051-C1",
+    "status": "static_candidate_pending_independent_refutation",
+    "confirmed_bug": false,
+    "runtime_reproduced": false,
+    "severity_assigned": false,
+    "title": "Accounting detail DateText uses implicit host timezone despite HK business-day metadata",
+    "legal_sequence": [
+      "Authorized in-scope Admin chooses ledger_posted_at with HK from=2026-01-02T00:00 / to=2026-01-03T00:00. usage-reports.tsx:30–32 emits [2026-01-01T16:00:00.000Z,2026-01-02T16:00:00.000Z).",
+      "A legitimate charge amount_micros=-1000001 with created_at=2026-01-01T16:30:00Z is inside that interval. backend query.ts:71–88 keeps timestamp and decimal-string micros; model.ts:31,37,43–54 places it in day=2026-01-02.",
+      "Click that Hong Kong day then View details (usage-reports.tsx:99,102,107,110–116); detail selection reaches backend admin-usage-reports.ts:60–68 and returns the charge. UI line116 passes its timestamp to DateText.",
+      "ui.tsx:304–307 calls new Date(value).toLocaleString(en-HK,{dateStyle:medium,timeStyle:short}) without timeZone. On a hypothetical UTC host, civil output fields=2026-01-01 16:30 versus report HK fields=2026-01-02 00:30."
+    ],
+    "static_counterexample": {
+      "input": "2026-01-01T16:30:00Z",
+      "host_timezone_assumption": "UTC",
+      "report_timezone": "Asia/Hong_Kong",
+      "derived_host_civil": "2026-01-01 16:30",
+      "derived_hk_civil": "2026-01-02 00:30",
+      "hk_group": "2026-01-02",
+      "exact_Intl_punctuation": "unknown/not executed"
+    },
+    "missing_gate": "Actual DateText caller/formatter does not supply HK timezone or label host timezone; locale en-HK does not choose Asia/Hong_Kong.",
+    "counterevidence": [
+      "HK period conversion and posting-day grouping use explicit +08:00 / +8h UTC ISO; no billing-day selection corruption established.",
+      "Query outputs string micros; model and formatHKD use BigInt. No monetary precision problem on this path.",
+      "When host timezone is Asia/Hong_Kong the derived mismatch disappears.",
+      "An intentional/labeled host-time product policy or supported HK-only host policy could refute/narrow this claim; not read here.",
+      "App bootstrap and transport not inspected; actual deployed timezone not observed."
+    ],
+    "impact_limit": "Potential display-only civil-day disagreement, not ledger mutation, wrong billing, or money loss.",
+    "withdrawal": [
+      "Applicable product policy explicitly intends/lucidly labels host-time display.",
+      "Supported relevant hosts are constrained to HK timezone.",
+      "Independent native semantic diagnosis contradicts derived civil fields.",
+      "Actual route evidence shows reviewed component is not the supported implementation."
+    ]
+  },
+  "evidence": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        [
+          173,
+          173
+        ]
+      ],
+      "role": "SRS authority"
+    },
+    {
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": [
+        [
+          6,
+          7
+        ],
+        [
+          13,
+          39
+        ],
+        [
+          44,
+          68
+        ],
+        [
+          75,
+          118
+        ]
+      ],
+      "role": "Actual React caller, filters, dates, metrics, money"
+    },
+    {
+      "path": "workmate/admin/src/financial-money.ts",
+      "lines": [
+        [
+          1,
+          24
+        ]
+      ],
+      "role": "Exact micros parser/formatter"
+    },
+    {
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": [
+        [
+          27,
+          43
+        ],
+        [
+          285,
+          311
+        ]
+      ],
+      "role": "Locale context, DateText; adjacent Money not selected"
+    },
+    {
+      "path": "workmate/backend/src/admin-usage-report-model.ts",
+      "lines": [
+        [
+          5,
+          26
+        ],
+        [
+          31,
+          74
+        ]
+      ],
+      "role": "HK business day and exact financial summary"
+    },
+    {
+      "path": "workmate/backend/src/admin-usage-report-query.ts",
+      "lines": [
+        [
+          8,
+          30
+        ],
+        [
+          67,
+          102
+        ]
+      ],
+      "role": "Ledger timestamps/string micros source"
+    },
+    {
+      "path": "workmate/backend/src/admin-usage-reports.ts",
+      "lines": [
+        [
+          12,
+          87
+        ]
+      ],
+      "role": "Route/snapshot timezone/currency/time_basis metadata"
+    }
+  ],
+  "negative_chain": {
+    "money": "FinancialSummary/WorkDetail→formatHKD→BigInt whole and remainder→HK$ decimal. Static arithmetic only: 1000001→HK$1.000001; -1000001→−HK$1.000001; 9223372036854775807→HK$9,223,372,036,854.775807. No Number narrowing on this path.",
+    "period": "HK Jan2T00:00→explicit+08:00→UTC Jan1T16Z; entry Jan1T16:30Z→hkDay Jan2. Invalid/non-increasing period rejected clientside and offset schema validates server-side.",
+    "metrics": "Selected UI distinguishes work creation vs posting period, holds outside posted activity, lifetime units not additive across days and capability work charges not repeated."
+  },
+  "unknowns": [
+    "web/desktop/extension matrix",
+    "complete dynamic bilingual matrix",
+    "app bootstrap and deployed host timezone policy",
+    "Cantonese capability control chain; actual voice quality external unknown, not absence",
+    "No actual time reproduction or independent refutation in this subagent pass"
+  ],
+  "preserved": {
+    "counts_102_32_89": "unchanged/not recalculated",
+    "REQ061_072": "undecided unchanged",
+    "REQ059": "optional unchanged",
+    "REQ095": "original twelve accepted conditions unchanged",
+    "acceptance_reclassified": false
+  },
+  "operations": {
+    "skills_loaded": [
+      "spec-to-code-compliance",
+      "audit-context-building",
+      "security-review"
+    ],
+    "not_run": [
+      "tests",
+      "build",
+      "DB",
+      "API",
+      "app runtime",
+      "browser",
+      "network",
+      "Docker",
+      "WSL",
+      "whole-tree hashing"
+    ],
+    "search_limitations": [
+      "Broad SRS/backend globs timed out, not absence. Narrow exact files succeeded.",
+      "Parsing the whole-document read response failed near line1114; response completeness/cause not established. Exact REQ-051 row extraction and parse succeeded; no source corruption inferred.",
+      "Other initial admin search locator snippets not used as reviewed enforcement or findings."
+    ],
+    "only_writes": [
+      "analysis/development-214/supplemental-REQ-051.md",
+      "analysis/development-214/supplemental-REQ-051.json"
+    ]
+  }
+}

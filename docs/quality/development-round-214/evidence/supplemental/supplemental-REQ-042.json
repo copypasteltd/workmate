@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "report_type": "independent_static_spec_check",
+  "round": 214,
+  "requirement_id": "REQ-042",
+  "title": "浏览器资源回收",
+  "priority": "P1",
+  "verdict": "partial",
+  "partial_count": 0,
+  "candidate_count": 0,
+  "strong_candidate": false,
+  "whole_requirement_accepted": false,
+  "verdict_basis": "无强候选。有限静态证据支持任务归属、上下文/页面租约、打开/弹窗失败关闭和销毁后释放的候选链；指定 direct files 在此 clone 不可读，资源 allocator、closePage、云端完整成功/失败/取消汇合点、真实 OS/profile/capacity 未读，未知不作 absence 或 full pass。",
+  "spec_provenance": {
+    "srs": {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line": 164,
+      "text": "浏览器资源：任务创建的标签页和上下文有归属及上限，成功、失败、取消后释放不用资源，保留用户原有页面。"
+    },
+    "client01": {
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": "1-3",
+      "note": "stage 88 states ordinary browser open/popup: three pages per task, two active contexts per executor, destroy-before-capacity-release, clear storage before reuse; not full acceptance closure."
+    },
+    "authority": {
+      "path": "analysis/development-214/authority-bindings.json",
+      "row": "REQ-042 at lines 431 onward"
+    }
+  },
+  "scope_invariants": {
+    "all_records": 102,
+    "groups": 32,
+    "confirmed_mandatory": 89,
+    "undecided_suggestions": [
+      "061-072"
+    ],
+    "optional": [
+      "059"
+    ],
+    "original_REQ095_twelve_conditions_accepted_preserved": true,
+    "note": "仅检查 REQ-042，不从 priority/后文新的 SRS 条目静默确认或关闭。"
+  },
+  "authority_binding": {
+    "id": "REQ-042",
+    "title": "浏览器资源回收",
+    "priority": "P1",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "浏览器资源：任务创建的标签页和上下文有归属及上限，成功、失败、取消后释放不用资源，保留用户原有页面。",
+    "spec_line": 164,
+    "mapping": {
+      "original_group_ids": [
+        "25"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "25"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "owner": "SRE＋性能QA",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明",
+      "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+      "close_criteria": [
+        "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "development_round_206": {
+      "status": "documentation_implemented_pending_unified_verification",
+      "work_item_ids": [],
+      "does_not_close_full_acceptance": true
+    },
+    "external_open_item_ids": [
+      "B09",
+      "B10"
+    ],
+    "decision_open_item_ids": [],
+    "historical": {
+      "historical_167_assessment": "partial_verified",
+      "historical_167_acceptance": "open",
+      "implemented_scope_at_167": "所属页面/上下文限额、停止/崩溃回收及孤儿清理",
+      "historical_remaining_scope": "全休眠/异常退出/跨端组合，以及用户原有页面不受影响的完整验收。",
+      "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+      "current_group_references": [
+        "25"
+      ],
+      "full_acceptance_reclassified_this_round": false
+    }
+  },
+  "owner": "SRE＋性能QA",
+  "remaining": "用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。",
+  "closecriteria": [
+    "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。"
+  ],
+  "acceptance_preserved": {
+    "original_bounded": {
+      "status": "open",
+      "scope": "original_requirement",
+      "reexecuted_this_round": false,
+      "revoked": false
+    },
+    "full_scope": {
+      "status": "open",
+      "closed_this_round": false,
+      "original_TC095_acceptance_retained": false,
+      "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+    }
+  },
+  "read_search_record": [
+    {
+      "kind": "read",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": "164",
+      "result": "REQ-042 SRS row"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": "1-3,48,62-77",
+      "result": "CLIENT01 stage-88 precedence and local execution boundary"
+    },
+    {
+      "kind": "read",
+      "path": "analysis/development-214/authority-bindings.json",
+      "lines": "431 onward",
+      "result": "REQ-042 identity/owner/current/acceptance row; nested current fields retained"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/desktop/src/local-browser.ts",
+      "lines": null,
+      "result": "expected path not readable in this clone; no absence inferred"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/backend/src/cloud-browser-executor.ts",
+      "lines": null,
+      "result": "expected path not readable in this clone; no absence inferred"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "lines": "154-157,192-212,245-261,387-407",
+      "result": "bounded available Desktop fallback lifecycle"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/backend/src/cloud-browser-preview.ts",
+      "lines": "122-161,197-204",
+      "result": "bounded close/abort/cancel/reclaim setup"
+    },
+    {
+      "kind": "read",
+      "path": "workmate/backend/src/cloud-browser-reclamation.ts",
+      "lines": "6-8,30-78",
+      "result": "owner/process/job-empty gated orphan cleanup"
+    },
+    {
+      "kind": "search",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "pattern": "open popup success failure cancel release destroy storage context page capacity",
+      "result": "ownership, page release, popup and close/error hooks located"
+    },
+    {
+      "kind": "search",
+      "path": "workmate/backend/src/cloud-browser-preview.ts",
+      "pattern": "reclaim close destroy storage context page popup success failure cancel capacity",
+      "result": "bounded close, cancel marker, popup denial and reclaim located"
+    },
+    {
+      "kind": "search",
+      "path": "workmate/backend/src/cloud-browser-reclamation.ts",
+      "pattern": "reclaim close destroy storage context page capacity clear",
+      "result": "identity/process/job-empty checks located"
+    },
+    {
+      "kind": "search",
+      "path": "workmate/backend/src/cloud-program-executor.ts",
+      "pattern": "browser preview reclaim cancel close",
+      "result": "generic cancellation only; no browser ownership proof"
+    }
+  ],
+  "coverage": {
+    "actual_fragments": 8,
+    "checked": [
+      "SRS row",
+      "CLIENT01 precedence",
+      "strongest available Desktop open/popup/close chain",
+      "cloud preview cleanup/reclaimer"
+    ],
+    "not_checked": [
+      "local-browser.ts direct implementation",
+      "cloud-browser-executor.ts direct implementation",
+      "browser-resources allocator",
+      "native-browser closePage body",
+      "cloud-browser-runtime profile/capacity",
+      "full cloud terminal convergence",
+      "runtime user-window preservation",
+      "actual OS/profile/capacity matrix"
+    ],
+    "static_only": true,
+    "runtime_executed": false,
+    "tests_build_db_api_host_browser_network_docker_wsl_executed": false
+  },
+  "actual_evidence": [
+    {
+      "id": "E1",
+      "kind": "spec",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": "164",
+      "observation": "REQ-042 requires ownership/upper bounds, release after success/failure/cancel, and preservation of user pages."
+    },
+    {
+      "id": "E2",
+      "kind": "spec",
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": "1-3",
+      "observation": "stage 88 records three pages per task/two active contexts per executor, destroy-before-release and clear-storage-before-reuse; not closure."
+    },
+    {
+      "id": "E3",
+      "kind": "source",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "lines": "154-157",
+      "observation": "comment says exactly two reusable contexts after clearing prior storage/cache/connections, then acquire contextLease with owner.taskId; comment is not allocator proof."
+    },
+    {
+      "id": "E4",
+      "kind": "source",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "lines": "192-212",
+      "observation": "makePage obtains releasePage from resources.page(contextLease); destroyed promise invokes releasePage on WebContents destroyed."
+    },
+    {
+      "id": "E5",
+      "kind": "source",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "lines": "387-407",
+      "observation": "open creates page; explicit close awaits page.destroyed; open/attach/navigation failure calls closePage(page)."
+    },
+    {
+      "id": "E6",
+      "kind": "source",
+      "path": "workmate/desktop/src/native-browser.ts",
+      "lines": "245-251",
+      "observation": "popup makePage/attach/load async failure catches to closePage(popup); exact release depends on unread closePage/resources."
+    },
+    {
+      "id": "E7",
+      "kind": "source",
+      "path": "workmate/backend/src/cloud-browser-preview.ts",
+      "lines": "122-161,197-204",
+      "observation": "bounded context.close; pre-run reclaim; abort writes cancel marker; complete success/failure/cancel finally not read."
+    },
+    {
+      "id": "E8",
+      "kind": "source",
+      "path": "workmate/backend/src/cloud-browser-reclamation.ts",
+      "lines": "6-8,30-78",
+      "observation": "UUID ownership/host identity, owner+host process gone and job_empty gates precede owned directory removal; orphan cleanup only."
+    }
+  ],
+  "observed_sequence": {
+    "sequence": "task owner -> acquire contextLease -> makePage/page lease -> open or popup -> closePage on explicit close/setup failure -> WebContents destroyed -> releasePage; cloud preview abort -> cancel marker and bounded context.close -> later owner/process/job-empty reclaimer",
+    "status": "partial_static_sequence_only",
+    "missing_enforcement": [
+      "allocator limit/ownership",
+      "clear-storage-before-reuse",
+      "closePage idempotence/body",
+      "cloud executor terminal convergence",
+      "user-page preservation and OS/profile capacity"
+    ]
+  },
+  "candidate_sequences": [],
+  "counterevidence_points": [
+    "resources.page/closePage releasing before WebContents destroyed would contradict CLIENT01 destroy-before-capacity-release; unread dependency.",
+    "context.close/reclaimer deleting a live or non-empty profile would contradict ownership/clean-storage; runtime/native unverified.",
+    "open/popup failure or cancellation bypassing close/context.close would contradict release-after-failure-cancel; full graph unread."
+  ],
+  "static_limitations": [
+    "requested direct paths unavailable in this clone; no absence inferred",
+    "no runtime/UI/browser/network/OS/profile/capacity evidence",
+    "unread dependencies and incomplete graph are unknown"
+  ]
+}

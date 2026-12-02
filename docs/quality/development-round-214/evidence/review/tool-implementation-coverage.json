@@ -1,0 +1,550 @@
+{
+  "schema": "development-214-tool-implementation-coverage-1",
+  "status": "FINAL",
+  "coverage": "bounded_partial_static",
+  "generated_at": "2026-12-02T10:38:47.033Z",
+  "root": "D:/dev/copypaste/企业agent",
+  "skills": [
+    "audit-context-building",
+    "security-review"
+  ],
+  "prohibited_operations_performed": [],
+  "product_changes": false,
+  "test_changes": false,
+  "codex_pin": "unchanged; not executed",
+  "catalog_execution": "not loaded/published/instantiated",
+  "counts": {
+    "base_roles": 18,
+    "default_roles": 1,
+    "dedicated_roles": 1,
+    "conditional_current_role_definitions": 20,
+    "conditional_current_unique_permissions": 32,
+    "template_implemented_permissions": 30,
+    "template_set_mismatches": 2,
+    "confirmed_no_implementation": 0,
+    "confirmed_schema_only": 0
+  },
+  "conclusion": "Bounded 0 confirmed missing-implementation/schema-only finding; 2 concrete template-predicate/runtime-surface mismatches, not absent implementation. No runtime success or 12-role qualification asserted.",
+  "actual_catalog_files_read": [
+    "role-preset-catalog.json",
+    "default-assistant.json",
+    "media-effects-release-v1.json",
+    "dedicated-computer-role-v1.json"
+  ],
+  "template_implemented_permissions": [
+    "asset.read",
+    "asset.write",
+    "dataset.read",
+    "code.read",
+    "code.patch",
+    "delivery.package",
+    "layout.render",
+    "document.render",
+    "video.render",
+    "video.generate.internal",
+    "font.inspect",
+    "image.generate.internal",
+    "image.edit.internal",
+    "sheet.calculate",
+    "chart.render",
+    "connector.read",
+    "connector.budget.read",
+    "connector.budget.prepare",
+    "publication.read",
+    "publication.prepare",
+    "workflow.validate",
+    "workflow.run",
+    "vector.render",
+    "slides.build",
+    "slides.render",
+    "speech.generate.internal",
+    "process.run.allowed",
+    "api.test",
+    "database.test.native",
+    "browser.preview"
+  ],
+  "conditional_current_bound_permissions": [
+    "api.test",
+    "asset.read",
+    "asset.write",
+    "browser.preview",
+    "chart.render",
+    "code.patch",
+    "code.read",
+    "computer.control",
+    "computer.read",
+    "connector.budget.prepare",
+    "connector.budget.read",
+    "connector.read",
+    "database.test.native",
+    "dataset.read",
+    "delivery.package",
+    "document.render",
+    "font.inspect",
+    "image.edit.internal",
+    "image.generate.internal",
+    "layout.render",
+    "process.run.allowed",
+    "publication.prepare",
+    "publication.read",
+    "sheet.calculate",
+    "slides.build",
+    "slides.render",
+    "speech.generate.internal",
+    "vector.render",
+    "video.generate.internal",
+    "video.render",
+    "workflow.run",
+    "workflow.validate"
+  ],
+  "delta": {
+    "actual_minus_template_implemented": [
+      "computer.control",
+      "computer.read"
+    ],
+    "template_implemented_minus_actual": [],
+    "interpretation": "computer.read/control have runtime run callees; absent only from template qualification predicate"
+  },
+  "roles": [
+    {
+      "role_key": "fullstack",
+      "tool_ids": [
+        "api.test",
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "database.test.native",
+        "delivery.package",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "frontend",
+      "tool_ids": [
+        "api.test",
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "delivery.package",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "backend-api",
+      "tool_ids": [
+        "api.test",
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "database.test.native",
+        "delivery.package",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "software-qa",
+      "tool_ids": [
+        "api.test",
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "delivery.package",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "ui-ux",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "delivery.package",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "designer",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "brand-visual",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "vector.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "ad-creative",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "ecommerce",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "social-content",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "publication.read",
+        "publication.prepare"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "illustration-ip",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "image.edit.internal",
+        "image.generate.internal"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "typography-layout",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "presentation",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "chart.render",
+        "connector.read",
+        "dataset.read",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "sheet.calculate",
+        "slides.build",
+        "slides.render"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "landing-page",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "browser.preview",
+        "code.patch",
+        "code.read",
+        "delivery.package",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "process.run.allowed"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "information-design",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "chart.render",
+        "dataset.read",
+        "delivery.package",
+        "document.render",
+        "font.inspect",
+        "image.edit.internal",
+        "image.generate.internal",
+        "layout.render",
+        "sheet.calculate"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "video-motion",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "delivery.package",
+        "video.render",
+        "video.generate.internal",
+        "speech.generate.internal"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "marketing-analyst",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "chart.render",
+        "connector.read",
+        "dataset.read",
+        "delivery.package",
+        "sheet.calculate",
+        "connector.budget.read",
+        "connector.budget.prepare"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "workflow-consultant",
+      "tool_ids": [
+        "asset.read",
+        "asset.write",
+        "connector.read",
+        "dataset.read",
+        "delivery.package",
+        "workflow.run",
+        "workflow.validate"
+      ],
+      "basis": "actual base role; loader-enforced overlay conditions",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "assistant",
+      "tool_ids": [
+        "asset.read",
+        "asset.write"
+      ],
+      "basis": "actual default-assistant.json:13",
+      "not_in_template_implemented_set": [],
+      "runtime_exercised": false
+    },
+    {
+      "role_key": "computer-operator",
+      "tool_ids": [
+        "asset.write",
+        "computer.read",
+        "computer.control"
+      ],
+      "basis": "actual dedicated-computer-role-v1.json:29-33",
+      "not_in_template_implemented_set": [
+        "computer.read",
+        "computer.control"
+      ],
+      "runtime_exercised": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/backend/src/agent-templates.ts",
+      "ranges": [
+        "44-85",
+        "263-307",
+        "378-394"
+      ],
+      "fact": "支持谓词30项；native例外4项；291/392为拒绝码，不是TODO。"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/backend/catalog/role-preset-catalog.json",
+      "ranges": [
+        "891-2944"
+      ],
+      "fact": "完整18个基础role的tool_ids。"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/catalog.ts",
+      "ranges": [
+        "70-128",
+        "129-428",
+        "583-619"
+      ],
+      "fact": "software/schedule/event/web release受tool_ids不变约束；budget/publication各加2项；computer新增role。均未执行load。"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/catalog/default-assistant.json",
+      "ranges": [
+        "2-13"
+      ],
+      "fact": "assistant实际仅asset.read/asset.write。"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/catalog/media-effects-release-v1.json",
+      "ranges": [
+        "5-69"
+      ],
+      "fact": "video-motion@1.5.0六个role权限，与基础相同。"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/catalog/dedicated-computer-role-v1.json",
+      "ranges": [
+        "4-33"
+      ],
+      "fact": "computer-operator实际绑定asset.write、computer.read、computer.control。"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "ranges": [
+        "191-224",
+        "286-494",
+        "599-1091",
+        "1112-1470",
+        "1611-1876"
+      ],
+      "fact": "真实工具构建、run回调及权限/角色版本/执行地点过滤；1732-1752追加DedicatedComputerTaskTools并过滤三种runtime工具。"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/src/dedicated-cloud-task-tools.ts",
+      "ranges": [
+        "13-25"
+      ],
+      "fact": "computer_inspect/command/result均有run，调用taskInspect/taskInput/taskCommandResult；worker.ts:1245-1257调用TaskBusinessTools.build，GEO固定观察特例返回[]。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "status": "manual_unknown_open",
+      "detail": "未执行Catalog.load、发布或实例化；未验证release bytes、hash、skill包及DB安装/发布状态。条件当前集合以load成功为前提。"
+    },
+    {
+      "id": "U2",
+      "status": "manual_unknown_open",
+      "detail": "未读software/schedule/event/web/budget/publication release原文件，仅据已读loader的显式tool_ids保持/增加约束推导；当前role版本和安装成功均不是已验证事实。"
+    },
+    {
+      "id": "U3",
+      "status": "manual_unknown_open",
+      "detail": "局部未定位到名为tool-registry的实际文件；局部grep无readToolSupported/staticRequest匹配不证明不存在。使用真实worker -> TaskBusinessTools.build -> run callee证据，而非猜测路径。"
+    },
+    {
+      "id": "U4",
+      "status": "manual_unknown_open",
+      "detail": "30项支持谓词不等于逐callee完整实现审计。存在run/调用点不证明所有task.mode、role版本、execution_location、capability、input_context均可用；未读helper/dynamic path保留unknown而非absent。"
+    },
+    {
+      "id": "U5",
+      "status": "professional_external_scope_open",
+      "detail": "专业外部软件/账号/许可/环境、native宿主、API/DB/process/browser、provider与实际receipt可用性未检验，不关闭外部scope。"
+    },
+    {
+      "id": "U6",
+      "status": "qualification_open",
+      "detail": "minimum_qualified_roles=12只是目录目标；role定义和工具集合吻合不能推出12角色qualified/available。固定Codex pin未改、未执行。"
+    }
+  ],
+  "method_limits": [
+    "Only file read/glob/grep and these report writes; no tests, DB, API, Codex, browser, network, process, Catalog.load or publication/instantiation.",
+    "Four actual catalog files read. Eight evidence groups summarize bounded snippets, not all runtime callees.",
+    "Initial scoped glob timeouts and oversized/truncated reads recovered using direct-directory listings and 700-line reads; partial JSON was not treated as complete.",
+    "No severity assigned, no product fix made, no external/manual unknown closed."
+  ]
+}

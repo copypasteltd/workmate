@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "FINAL",
+  "reviewer": "r214-report-timezone-review",
+  "review_date": "2026-12-02",
+  "verdict": "NO_NEW_CONFIRMED_FINDING_IN_SCOPE",
+  "method": "static_source_and_scoped_diff_only",
+  "skills": [
+    "security-review",
+    "fp-check"
+  ],
+  "actual_source_count": 5,
+  "source_limit_explicitly_raised_to": 5,
+  "sources": [
+    {
+      "path": "workmate/admin/src/date-text.ts",
+      "lines": 8,
+      "coverage": "complete"
+    },
+    {
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": 378,
+      "coverage": "targeted",
+      "evidence_lines": [
+        27,
+        35,
+        89,
+        94,
+        110,
+        121,
+        128,
+        300
+      ]
+    },
+    {
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": 124,
+      "coverage": "complete"
+    },
+    {
+      "path": "workmate/backend/src/admin-usage-reports.ts",
+      "lines": 87,
+      "coverage": "complete"
+    },
+    {
+      "path": "workmate/admin/src/usage-report-timezone.ts",
+      "lines": 7,
+      "coverage": "complete"
+    }
+  ],
+  "counts": {
+    "true_positive": 0,
+    "false_positive": 1,
+    "open_findings": 0
+  },
+  "baseline_claim": {
+    "verdict": "INCONCLUSIVE_PRESERVED",
+    "note": "Not a full SRS bug-confirmed verdict; prior host-dependent SSR evidence was supplied by lead, not rerun here."
+  },
+  "checks": [
+    {
+      "id": "REPORT_ZONE_FAIL_CLOSED",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/usage-report-timezone.ts:5-6",
+        "workmate/admin/src/usage-reports.tsx:57-58"
+      ]
+    },
+    {
+      "id": "DETAIL_ZONE_FAIL_CLOSED",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/usage-reports.tsx:110-118"
+      ]
+    },
+    {
+      "id": "PARENT_ZONE_PROPAGATION",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/usage-reports.tsx:110",
+        "workmate/admin/src/usage-report-timezone.ts:6"
+      ]
+    },
+    {
+      "id": "STALE_CALLBACK_ISOLATION",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/ui.tsx:94-130",
+        "workmate/admin/src/usage-reports.tsx:55",
+        "workmate/admin/src/usage-reports.tsx:110-114"
+      ]
+    },
+    {
+      "id": "LOCALE_SELECTION",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/ui.tsx:27-35",
+        "workmate/admin/src/usage-reports.tsx:47",
+        "workmate/admin/src/usage-reports.tsx:115"
+      ]
+    },
+    {
+      "id": "GLOBAL_DATETEXT_HOST_LOCAL_PRESERVED",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/date-text.ts:3-7",
+        "workmate/admin/src/ui.tsx:300"
+      ]
+    },
+    {
+      "id": "ALL_SCOPED_DATE_SINKS_EXPLICIT",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/admin/src/usage-reports.tsx:94",
+        "workmate/admin/src/usage-reports.tsx:118",
+        "workmate/admin/src/usage-reports.tsx:122"
+      ]
+    },
+    {
+      "id": "API_TIMEZONE_FROZEN_REPORT_ONLY",
+      "result": "PASS_STATIC",
+      "evidence": [
+        "workmate/backend/src/admin-usage-reports.ts:19-21",
+        "workmate/backend/src/admin-usage-reports.ts:40-43",
+        "workmate/backend/src/admin-usage-reports.ts:54",
+        "workmate/backend/src/admin-usage-reports.ts:68"
+      ],
+      "note": "New timezone field comes from stored report; request-derived id/selection are existing response fields, not represented as frozen metadata."
+    },
+    {
+      "id": "AMOUNT_PROJECTION_UNCHANGED",
+      "result": "PASS_DIFF_STATIC",
+      "evidence": [
+        "admin scoped diff",
+        "backend scoped diff:68"
+      ],
+      "note": "No changes to money calculation, projection, authorization, or export paths in reviewed diff."
+    },
+    {
+      "id": "AUTHORIZATION_UNCHANGED",
+      "result": "PASS_DIFF_STATIC",
+      "evidence": [
+        "workmate/backend/src/admin-usage-reports.ts:14-22",
+        "workmate/backend/src/admin-usage-reports.ts:29",
+        "workmate/backend/src/admin-usage-reports.ts:65-68",
+        "workmate/backend/src/admin-usage-reports.ts:75"
+      ],
+      "note": "Dependency implementations not read or audited."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C1",
+      "claim": "Late response A with same timezone can contaminate report/detail B",
+      "verdict": "FALSE_POSITIVE",
+      "verification": "static_counterexample",
+      "sequence": [
+        "A pending with key(A)",
+        "URL changes to B causing key(B)",
+        "A before cleanup retains key(A), so returned data is null for key(B)",
+        "A after cleanup has live=false and cannot write success/error snapshot",
+        "Only B snapshot key matches; parent id equality additionally guards detail mounting"
+      ],
+      "rejection_evidence": [
+        "workmate/admin/src/ui.tsx:94",
+        "workmate/admin/src/ui.tsx:110-113",
+        "workmate/admin/src/ui.tsx:121-130",
+        "workmate/admin/src/usage-reports.tsx:110"
+      ],
+      "gate_result": {
+        "process": "STATIC_COMPLETE_WITH_RUNTIME_PROHIBITED",
+        "reachability": "CLAIM_PRECONDITION_REFUTED",
+        "real_impact": "NOT_DEMONSTRATED",
+        "poc": "NEGATIVE_PSEUDOCODE_ONLY",
+        "math_bounds": "NOT_APPLICABLE",
+        "environment": "EXISTING_LIFECYCLE_AND_KEY_GUARD_BLOCKS_CLAIM"
+      }
+    }
+  ],
+  "validation": {
+    "source_reads": true,
+    "scoped_diff_reads": true,
+    "app_runtime": false,
+    "tests": false,
+    "build": false,
+    "network": false,
+    "browser": false,
+    "database": false,
+    "api_calls": false,
+    "docker_wsl_virtualization": false,
+    "new_tests_written": false
+  },
+  "limitations": [
+    "Static snapshot of current in-flight batch, not global SRS compliance",
+    "Lead-supplied three-process SSR evidence not independently rerun",
+    "No sixth actual source read",
+    "No proof of runtime behavior or imported dependency internals"
+  ],
+  "handoff": "Lead runs unified checks after wholebatch freeze; stop scope expansion with zero open findings."
+}

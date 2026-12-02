@@ -1,3 +1,9 @@
+<!-- development-round-214 -->
+
+214: usage reports explicitly display frozen Hong Kong time without changing other date defaults.68test executions/59distinct titles and20six-component build steps passed; historical fixture failures and original acceptance remain visible.
+
+[214 evidence / 证据](quality/development-round-214/README.md) · [Remaining / 未闭合](quality/development-round-214/remaining-work.json)
+
 <!-- development-round-213 -->
 
 213: generate request-local previews once, then revalidate live authority and sources. Explicit first-abort deadlines and joined native ZIP cleanup passed129 scoped checks and20 build steps; original acceptance remains open.

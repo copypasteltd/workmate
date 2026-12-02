@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-02T11:26:18.578Z",
+  "reviewer": "r214-fixture-review",
+  "skill": "security-review",
+  "scope": "Read-only exact fixture compatibility review; not production financial acceptance",
+  "verdict": "MINIMAL_V1_FIXTURE_REPAIR_SUPPORTED_NOT_APPLIED",
+  "source_frozen": true,
+  "root_job": {
+    "identifier_as_supplied": "bash305...",
+    "status_as_supplied": "running",
+    "inspected_or_modified": false
+  },
+  "writes_allowed": [
+    "analysis/development-214/legacy-fixture-review.md",
+    "analysis/development-214/legacy-fixture-review.json"
+  ],
+  "source_files": [
+    {
+      "path": "workmate/backend/tests/admin-posting-period-172-v1.test.ts",
+      "sha256": "b2cafd3cadad80e022b1a3fe4e81ec64008c8c1b2acd55279c078df469090004",
+      "lines": 117
+    },
+    {
+      "path": "workmate/backend/tests/admin-posting-period-172-v2.test.ts",
+      "sha256": "27ea4192f9d30dfd6336bc3babbb0ab715dfc928ef73c86ff13445741a9d0f10",
+      "lines": 117
+    },
+    {
+      "path": "workmate/backend/tests/admin-posting-period-fixture-172-v1.ts",
+      "sha256": "a633f27bafd6a2d1c253021809db51c36fc759f2f6a92d6f36ace2668e04b9f7",
+      "lines": 37
+    },
+    {
+      "path": "workmate/backend/tests/admin-posting-period-fixture-172-v2.ts",
+      "sha256": "7abbc250584f4a7e5bf54e44a554270980b8f03d742a362b12196a5e632115ac",
+      "lines": 47
+    }
+  ],
+  "read_coverage": {
+    "actual_files": 4,
+    "migration_grep_only": [
+      "workmate/backend/migrations/041-billing-settlement-sources.sql",
+      "workmate/backend/migrations/129-dedicated-cloud-runtime.sql"
+    ],
+    "existing_helper_read": false
+  },
+  "reported_runtime_evidence": {
+    "provenance": "Delegating user/parent report; not independently rerun",
+    "v1": "before fixture fails at fixture line 22 INSERT ledger with SQLSTATE 23514",
+    "v2": "all same assertions passed per parent",
+    "runtime_revalidated": false
+  },
+  "assertion_comparison": {
+    "method": "Read all 117 lines of each actual test file and compare each line; normalize only fixture import version",
+    "only_differing_line": 12,
+    "only_difference": "./admin-posting-period-fixture-172-v1.js -> ./admin-posting-period-fixture-172-v2.js",
+    "normalized_test_text_equal": true,
+    "test_count_each": 9,
+    "assert_call_sites_each": 83,
+    "business_assertions_preserved": true,
+    "cases": [
+      {
+        "line": 34,
+        "topic": "实际入账/退款与当前负债分离"
+      },
+      {
+        "line": 43,
+        "topic": "香港午夜分日；汇总/详情/CSV一致"
+      },
+      {
+        "line": 58,
+        "topic": "纯退款负净额与期间外原charge追溯"
+      },
+      {
+        "line": 67,
+        "topic": "半开边界、分组上下文及无关条目隔离"
+      },
+      {
+        "line": 77,
+        "topic": "旧请求省略time_basis的精确重放契约"
+      },
+      {
+        "line": 88,
+        "topic": "后续canonical退款不改变旧快照"
+      },
+      {
+        "line": 93,
+        "topic": "项目scope、deny及完整导出权限"
+      },
+      {
+        "line": 102,
+        "topic": "独立身份、当前MFA、用户访问与session归属"
+      },
+      {
+        "line": 110,
+        "topic": "大整数精度及lifetime units不重复"
+      }
+    ]
+  },
+  "failure": {
+    "fixture_path": "workmate/backend/tests/admin-posting-period-fixture-172-v1.ts",
+    "fixture_line": 22,
+    "test_before_fixture_call_line": 20,
+    "test_line_22": "after hook, not the INSERT site",
+    "sqlstate": "23514",
+    "exact_message": "Settlement sources must equal the confirmed charge",
+    "function": "balance_settlement_sources",
+    "trigger_on_ledger": "ledger_settlement_balanced",
+    "trigger_on_sources": "settlement_sources_balanced",
+    "deferrable": "DEFERRABLE INITIALLY DEFERRED",
+    "migration_evidence": [
+      {
+        "path": "workmate/backend/migrations/041-billing-settlement-sources.sql",
+        "lines": [
+          55,
+          59,
+          60,
+          61,
+          62,
+          66,
+          67
+        ]
+      },
+      {
+        "path": "workmate/backend/migrations/129-dedicated-cloud-runtime.sql",
+        "lines": [
+          285,
+          288,
+          289,
+          291,
+          293,
+          295
+        ]
+      }
+    ],
+    "reason": "v1 sends each INSERT charge through control.query without an explicit encompassing transaction or settlement source allocation; the charge transaction reaches deferred constraint with allocated=0 and confirmed charge magnitude=200001 or 300002. Old created_at/simulated facts do not create provenance or exempt new INSERTs. v2 adds real lot/wallet debits and equal same-account source in the same explicit db.tx."
+  },
+  "minimal_repair": {
+    "status": "ADVISORY_ONLY_SOURCE_UNCHANGED",
+    "target": "workmate/backend/tests/admin-posting-period-fixture-172-v1.ts",
+    "replace_original_lines": [
+      22,
+      24
+    ],
+    "reference": "workmate/backend/tests/admin-posting-period-fixture-172-v2.ts",
+    "reference_lines": [
+      22,
+      34
+    ],
+    "preserve_loop_and_charges_push": true,
+    "steps": [
+      "Use amount 200001 then 300002",
+      "Within the same s.db.tx, lock an available funding lot belonging to f.first.tenantWallet and reject insufficient actual funds",
+      "Decrease that lot remaining_micros by amount, preserving reserved_micros",
+      "Decrease the same wallet balance_micros and increase spent_micros by amount; increment version",
+      "Insert charge retaining tenant/user/account/task, simulated mode, reason and dates[i], negative amount and returned id",
+      "Insert billing_settlement_sources with same tenant/account/task/charge_id, actual lot.id and lot.kind, positive equal amount",
+      "Return charge entry and keep charges.push(row.id)"
+    ],
+    "lot_precondition": "At least one existing same-account eligible non-credit funding lot with sufficient available amount per charge; v2 fails explicitly if absent. Helper funding quantity not independently read or certified.",
+    "prohibited": [
+      "Do not delete, skip, replace or reimport old test suite to use new fixture",
+      "Do not change business assertions or expected values",
+      "Do not disable, drop, alter, bypass or add triggers/constraints",
+      "Do not fabricate source funds",
+      "Do not modify prod/tests/QA during this review"
+    ]
+  },
+  "fixture_fact_parity": {
+    "task_charged_micros": "500003",
+    "charge_magnitudes": [
+      "200001",
+      "300002"
+    ],
+    "charge_total": "500003",
+    "ledger_amounts": [
+      "-200001",
+      "-300002"
+    ],
+    "charge_times_relative_hk_midnight_ms": [
+      -1000,
+      1000
+    ],
+    "refund_micros": "100001",
+    "refund_time_relative_hk_midnight_ms": 61000,
+    "refund_original_charge": "charges[0], original magnitude 200001",
+    "historical_net": "400002",
+    "day_groups": [
+      {
+        "day": "previous HK day",
+        "confirmed": "200001",
+        "refunded": "0",
+        "net": "200001"
+      },
+      {
+        "day": "next HK day",
+        "confirmed": "300002",
+        "refunded": "100001",
+        "net": "200001"
+      }
+    ],
+    "refund_only_net": "-100001",
+    "outside_charge_block_identical": true,
+    "refund_path_unchanged": true
+  },
+  "verification_limits": {
+    "tests_run": false,
+    "db_access": false,
+    "runtime_network": false,
+    "prod_modified": false,
+    "tests_modified": false,
+    "qa_modified": false,
+    "triggers_modified": false,
+    "root_job_touched": false,
+    "full_ledger_audit": false,
+    "production_financial_correctness_accepted": false,
+    "raw_hashes": "Original raw-byte SHA-256 values captured using sha256sum; all four hashes rechecked unchanged after both reports were written"
+  }
+}

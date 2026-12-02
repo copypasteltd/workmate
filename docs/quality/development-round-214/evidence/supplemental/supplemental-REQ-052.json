@@ -1,0 +1,772 @@
+{
+  "schema_version": "supplemental-bounded-static-1",
+  "phase": "FINAL",
+  "requirement_id": "REQ-052",
+  "verdict": "partial",
+  "whole_requirement_pass": false,
+  "confirmed_findings": [],
+  "candidates": [
+    {
+      "id": "C052-01",
+      "status": "candidate_not_confirmed_defect",
+      "title": "Worker-enabled HTTP process reaches synchronous frame drawing and PNG encoding on its own event loop",
+      "scope": "conditional architectural non-isolation; not measured responsiveness or NFR threshold failure",
+      "preconditions": [
+        "Valid active authorized project and renderer/font available; authorization internals were not exhaustively reviewed",
+        "buildApp uses options.worker !== false and WORKER_ENABLED=true; deployment setting was not read or executed"
+      ],
+      "legal_sequence": [
+        "Authenticated project writer POST /v1/tenants/:tenant/projects/:project/video-projects with a valid 1280x720,30/1 fps,1800-frame definition: 20 contiguous 90-frame scenes, short fitting text, readable contrasting colors; null logo/images/audio and no subtitles/transition are allowed. Pixel-frame budget=1,658,880,000 < 2,100,000,000 and duration=60s.",
+        "POST /:video/renders with the returned expected_version and idempotency key; fewer than20 project pending renders and no active render of that video.",
+        "Worker.dispatch directly calls advanceVideoProjects; it claims rendering capacity under advisory lock, then invokes the default renderer in the same process.",
+        "While one interval is inside drawFrame -> drawStill/drawText -> canvas.toBuffer(image/png), an independent authorized GET of the video-project list in that HTTP process cannot run its JavaScript handler until the synchronous segment yields. Exact duration and whether an accepted responsiveness budget is exceeded remain unknown."
+      ],
+      "chain": [
+        [
+          "server.ts:188-193,559,589-590,619-621",
+          "Same-process Worker, Fastify routes and conditional worker.start"
+        ],
+        [
+          "video-projects.ts:877-905,310-394",
+          "Route -> enqueueVideoRender, per-project admission"
+        ],
+        [
+          "worker.ts:295-309",
+          "dispatch directly starts advanceVideoProjects, not a thread or child process"
+        ],
+        [
+          "video-projects.ts:1089-1195,1277-1285",
+          "serialized global2/per-tenant1 claim -> default renderVideoProject"
+        ],
+        [
+          "video-render.ts:539-552,303-362,196-301,150-177",
+          "drawFrame before awaited writeFile -> synchronous drawStill/text layout/canvas PNG encoding"
+        ],
+        [
+          "video-projects.ts:784-808",
+          "Concrete independent interactive GET handler shares process"
+        ]
+      ],
+      "missing_gate": "In this observed path there is no offload boundary between Worker.dispatch and drawFrame/PNG encoding. Async Promise wrappers do not themselves isolate CPU work.",
+      "counterevidence": [
+        "There are global2 and per-tenant1 rendering slots, project20-pending cap, schema frame/pixel budgets, per-interval await writeFile and awaited hard links. This is bounded work, not an unbounded loop.",
+        "FFmpeg/ffprobe processFile is asynchronous execFile with timeout, maxBuffer and AbortSignal (video-render.ts:45-58). No claim that encoding itself is synchronous in the Node event loop.",
+        "The same renderer serves known preview/actual fixed-font product behavior. Synchronous layout by itself is not a requirement breach; the candidate specifically requires the observed worker-enabled HTTP path.",
+        "The server can disable workers through options.worker=false or WORKER_ENABLED=false. Actual production topology and settings were not read.",
+        "No approved numerical NFR baseline, performance measurement, or independent refutation was obtained."
+      ],
+      "excluded_claims": [
+        "No P95/latency/error-rate failure asserted",
+        "No denial-of-service severity or exploitation claim",
+        "No conclusion that all synchronous preview/font functions are defects",
+        "No claim that task/capability/storage SQL enforcement is missing"
+      ]
+    }
+  ],
+  "original_authority": {
+    "path": "analysis/development-214/additional-authority-bindings.json",
+    "lines": [
+      701,
+      1214
+    ],
+    "requirements_find_id": "REQ-052",
+    "row": {
+      "id": "REQ-052",
+      "title": "资源与性能",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "资源与性能：按企业及能力限流、限并发和限制文件；长媒体任务不阻塞交互查询，目标及负载条件见 NFR。",
+      "spec_line": 174,
+      "mapping": {
+        "original_group_ids": [
+          "23",
+          "25",
+          "32"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "23",
+          "25",
+          "32"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "上传/客户端负责人＋QA；SRE＋性能QA；SRE＋支持运营",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Web/Desktop100MiB/1GiB分片已有；全实传/异常/内存矩阵及扩展入口承诺待确认；公平调度/能力并发已有；NFR固定负载P95/大列表/长任务/月度可用性未证明；REQ095十二条件有界接受保留；告警触达、值班升级、恢复SLA与长期探针待验收",
+        "remaining": "1GiB媒体/100MiB普通资料真实实传续传、校验/撤权/磁盘满/断线/并发/各端内存峰值/生产对象存储。\nNATIVE-DEV-02先确认扩展私聊/Host是否承诺同门槛；确认后才立分块/流式扩展。；用批准后的NFR设计基线在固定机器/数据库/网络/缓存条件取证：10企业、50登录/20交互、10 Agent＋2渲染；每企业1万素材/10万报表，普通接口30分钟P95≤800ms且错误率<1%、接受≤2s、持久事件≤3s。\n补后台负载：10万用户、1000企业、100万用量/审计、5管理员，同时保留普通用户负载；分页P95≤1s、指定聚合≤3s。模型生成/平台等待/编码须分开计时。\n长媒体、跨企业公平性、队列/长任务/资源回收、大列表及默认网络路径长期观测；登录后可提交并查询的月度业务探针按明确故障计入口径计算99.5%。\nNFR数值被原文标为可调整且未压测/未合同确认，先确定准入基线；当前不能用配置上限/单次HTTP200/QA HTTP1.1下载声称达标。现有实现不足与否须由该验收触发，再独立反证后才开开发缺陷。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+        "close_criteria": [
+          "批准路径实际大小/SHA一致、续传不重复版本/预留、撤权有效、内存磁盘并发受限；例外入口明示限制/降级。",
+          "固定版本/硬件/数据集/负载下保存原始延迟、错误率、公平性、取消/长媒体/资源回收及Admin大列表结果；批准的持续观测窗口和月度业务可用性口径达标，并保留默认网络失败及恢复证据。",
+          "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+          "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+          "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-03"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B06",
+        "B09",
+        "B10",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-03"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "企业/用户/能力槽位、多 Worker 和公平派发",
+        "historical_remaining_scope": "逐调用限流、长媒体独立调度及完整 NFR 负载/容量验收。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "23",
+          "25",
+          "32"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "23",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "25",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "32",
+            "status": "就绪可见性已增强，运营验收开放",
+            "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "23",
+            "status": "新安装包完整下载已核对，大文件矩阵开放",
+            "update": "当前三个客户端包及校验清单的真实字节和SHA通过，不能等同于1GiB上传/网络/存储兼容矩阵。"
+          },
+          {
+            "group": "25",
+            "status": "本轮观察到连接超时，长期稳定性开放",
+            "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+          },
+          {
+            "group": "32",
+            "status": "沿用195状态和开放范围",
+            "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "25",
+            "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "23",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "23",
+            "update": "实际隔离16MB可编辑ZIP与线上ZIP完整下载；新发布客户端三包及校验文件内网全文件SHA通过。公网字节与浏览器下载事件分别记录，大文件／全浏览器长期矩阵继续。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "23",
+            "update": "新视频实际播放／下载SHA和全部客户端包内网／公网完整字节通过；不是全部大文件断点矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "23",
+            "update": "HTML／CSV／JSON实际Web及原生文件字节一致；全部客户端包内网／公网完整字节通过，不等于全部大文件断点矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "23",
+            "update": "明确文件获取、实际上传、固定版本、上传中阻止发送已实测；四份发布文件完整验证，1GiB／全部断点及撤权矩阵保持开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "23",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "25",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "32",
+            "update": "安全支持参考号及有界工具诊断已接入；未知结果要求核对原回执，完整支持SLA和生产运营验收保持开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "25",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "32",
+              "status": "就绪可见性已增强，运营验收开放",
+              "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "status": "新安装包完整下载已核对，大文件矩阵开放",
+              "update": "当前三个客户端包及校验清单的真实字节和SHA通过，不能等同于1GiB上传/网络/存储兼容矩阵。"
+            },
+            {
+              "group": "25",
+              "status": "本轮观察到连接超时，长期稳定性开放",
+              "update": "实际浏览器与Node/Electron传输有间歇连接超时；有界只读重试完成验收，不能证明默认公网长期SLA。"
+            },
+            {
+              "group": "32",
+              "status": "沿用195状态和开放范围",
+              "update": "后台准确暴露配置/依赖状态；持续告警、值班、故障升级与长期服务水平仍须运营验证。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "25",
+              "update": "当前公开包完成真实完整下载；原导航超时及网络错误保留。单轮恢复成功不能证明长期连接SLA。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "预览沿用每用户1／全局2并发及每用户4／全局16等待上限，最新匹配响应才显示；非长期容量或SLA验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "实际隔离16MB可编辑ZIP与线上ZIP完整下载；新发布客户端三包及校验文件内网全文件SHA通过。公网字节与浏览器下载事件分别记录，大文件／全浏览器长期矩阵继续。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "素材每页20、证据每页64／最多12800，PNG10MiB／分析4MiB，沿用有界渲染；本轮不是压力／长期容量与SLA验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "新视频实际播放／下载SHA和全部客户端包内网／公网完整字节通过；不是全部大文件断点矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "HTML／CSV／JSON实际Web及原生文件字节一致；全部客户端包内网／公网完整字节通过，不等于全部大文件断点矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "明确文件获取、实际上传、固定版本、上传中阻止发送已实测；四份发布文件完整验证，1GiB／全部断点及撤权矩阵保持开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "23",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "25",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "32",
+              "update": "安全支持参考号及有界工具诊断已接入；未知结果要求核对原回执，完整支持SLA和生产运营验收保持开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              5916,
+              6078
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L5916-L6078"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              174,
+              174
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L174"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "desktop",
+          "path": "renderer/src/resumable-upload.tsx",
+          "line_ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              48,
+              73
+            ],
+            [
+              99,
+              136
+            ],
+            [
+              150,
+              187
+            ]
+          ],
+          "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+          "claim": "分片100MiB/1GiB/原键恢复实现",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "desktop",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L6",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L48-L73",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L99-L136",
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/resumable-upload.tsx#L150-L187"
+          ],
+          "repository_relative": null
+        }
+      ],
+      "group_evidence_ids": [
+        "23",
+        "25",
+        "32"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  },
+  "srs": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 174,
+    "text": "资源与性能：按企业及能力限流、限并发和限制文件；长媒体任务不阻塞交互查询，目标及负载条件见 NFR。"
+  },
+  "preserved_invariants": {
+    "original_counts": "102/32/89 unchanged; not re-executed/reclassified",
+    "undecided": "REQ-061–072 unchanged",
+    "optional": "REQ-059 remains optional",
+    "REQ095": "Original twelve-condition accepted retained; not expanded/revoked/reaccepted by this supplemental review",
+    "owner_remaining_close_criteria_acceptance": "Entire original REQ-052 row embedded unchanged"
+  },
+  "nfr": {
+    "fixed_load_source": "original_authority.row.current.remaining (authority line746)",
+    "approved_numeric_baseline": "not established this round; original pending status retained",
+    "performance_verdict": "unknown; source code alone cannot prove compliance or noncompliance",
+    "load_tests_executed": false
+  },
+  "strongest_chain": [
+    [
+      "server.ts:188-193,559,589-590,619-621",
+      "Same-process Worker, Fastify routes and conditional worker.start"
+    ],
+    [
+      "video-projects.ts:877-905,310-394",
+      "Route -> enqueueVideoRender, per-project admission"
+    ],
+    [
+      "worker.ts:295-309",
+      "dispatch directly starts advanceVideoProjects, not a thread or child process"
+    ],
+    [
+      "video-projects.ts:1089-1195,1277-1285",
+      "serialized global2/per-tenant1 claim -> default renderVideoProject"
+    ],
+    [
+      "video-render.ts:539-552,303-362,196-301,150-177",
+      "drawFrame before awaited writeFile -> synchronous drawStill/text layout/canvas PNG encoding"
+    ],
+    [
+      "video-projects.ts:784-808",
+      "Concrete independent interactive GET handler shares process"
+    ]
+  ],
+  "negative_and_withdrawal_chain": {
+    "sequence": [
+      "POST /:video/renders/:render/cancel validates expected_revision and only accepts queued/rendering; writes cancelled (video-projects.ts:453-497,908-937).",
+      "The running claim watcher every750ms checks actor/parent/input and exact state=rendering, lease_token and live lease; invalidation aborts the controller (1204-1239).",
+      "Controller reaches renderer options (1277-1284), per-frame aborted checks (video-render.ts:539-555), and child execFile signal (45-58).",
+      "Output commit requires rendering+same lease token+unexpired lease; stale/cancelled work does not publish (1297-1310).",
+      "Success/failure change state away from rendering; future claims count only rendering (1355-1363,1392-1399 vs1114-1126). Timers/listener are cleared (1419-1423); renderer removes its owned temporary directory (video-render.ts:847-854)."
+    ],
+    "limits": [
+      "Cancellation is cooperative; watcher/abort cannot interrupt a synchronous drawFrame segment mid-call. No cancellation latency measured.",
+      "State-based slot reuse is visible, but exact overlap of old encoder termination and new claim was not independently established; not reported as a separate finding.",
+      "CurrentActor/parent/verifyInput and storage/database functions beyond read ranges were not exhaustively checked. Resource cancellation evidence does not close user working-directory permission or security requirements."
+    ]
+  },
+  "partial_boundaries": [
+    {
+      "boundary": "resource quotas",
+      "evidence": "resource-quotas.ts:5-22 invokes tenant_resource_state/assert_tenant_storage_capacity",
+      "status": "SQL callee not read; enforcement completeness unknown, not absent"
+    },
+    {
+      "boundary": "task/capability concurrency",
+      "evidence": "task-service.ts:242-251,329-359; worker.ts:503-553 and import execution-capacity.ts:122",
+      "status": "caller observed; claimCapacity/authorizeTaskPlan/authorizeExecutionPlan/storage helpers not read due file budget; no complete concurrency verdict"
+    }
+  ],
+  "coverage": {
+    "actual_source_or_spec_file_limit": 8,
+    "actual_source_or_spec_files_read": 8,
+    "files": [
+      {
+        "path": "workmate/main/docs/requirements/01-srs.md",
+        "ranges": [
+          "167-182"
+        ],
+        "role": "REQ-052 authority SRS174"
+      },
+      {
+        "path": "workmate/backend/src/resource-quotas.ts",
+        "ranges": [
+          "1-23"
+        ],
+        "role": "storage SQL boundary only; SQL callee not read"
+      },
+      {
+        "path": "workmate/backend/src/task-service.ts",
+        "ranges": [
+          "1-180",
+          "236-371"
+        ],
+        "role": "task admission boundary; capacity helpers not read"
+      },
+      {
+        "path": "workmate/backend/src/worker.ts",
+        "ranges": [
+          "1-300",
+          "193-322",
+          "450-578",
+          "1048-1087",
+          "98-127"
+        ],
+        "role": "actual media worker call and task boundary"
+      },
+      {
+        "path": "workmate/backend/src/video-projects.ts",
+        "ranges": [
+          "1-54",
+          "310-399",
+          "453-499",
+          "634-644",
+          "700-845",
+          "868-937",
+          "1076-1425"
+        ],
+        "role": "actual admission, render claim, query, cancel and release chain"
+      },
+      {
+        "path": "workmate/backend/src/video-render.ts",
+        "ranges": [
+          "1-75",
+          "130-363",
+          "390-579",
+          "840-856"
+        ],
+        "role": "renderer, drawFrame callee, child-process and cleanup boundary"
+      },
+      {
+        "path": "workmate/backend/src/video-project-model.ts",
+        "ranges": [
+          "1-260"
+        ],
+        "role": "legal input envelope and budgets"
+      },
+      {
+        "path": "workmate/backend/src/server.ts",
+        "ranges": [
+          "180-193",
+          "550-563",
+          "582-601",
+          "610-624"
+        ],
+        "role": "HTTP process Worker and route registration"
+      }
+    ],
+    "authority_files_not_counted_as_source_spec": [
+      "analysis/development-214/additional-authority-bindings.json"
+    ],
+    "guidance_read": [
+      "workmate/docs/AGENTS.md"
+    ],
+    "new_files_opened_after_cap": false,
+    "budget_stop": "8 actual source/spec files reached; closed with partial/unknown, no all-green expansion"
+  },
+  "operations": {
+    "mode": "static_read_only_except_two_outputs",
+    "tests": false,
+    "build": false,
+    "DB": false,
+    "API": false,
+    "runtime": false,
+    "browser": false,
+    "network": false,
+    "Docker": false,
+    "WSL": false,
+    "whole_tree_hash": false,
+    "product_or_test_modifications": false,
+    "prior_evidence_modifications": false,
+    "only_written": [
+      "analysis/development-214/supplemental-REQ-052.md",
+      "analysis/development-214/supplemental-REQ-052.json"
+    ]
+  },
+  "limitations": [
+    "One requirement only. No complete repository or product pass.",
+    "No independent refuter agent was available at delegated depth; candidate remains unconfirmed.",
+    "Full-file authority read was delivery-truncated and did not parse; the exact701–1214 row was subsequently read and parsed successfully.",
+    "Root glob SRS lookup timed out; docs uppercase lookup returned zero; neither was treated as absence. Exact authoritative SRS path was then supplied by lead and read.",
+    "Unapproved numerical NFR, 1GiB/100MiB real transfer matrix, operating SLA/alerts, production topology, task SQL helpers, font internals and unreviewed renderer branches remain unknown."
+  ],
+  "lead_notification": "C052-01 exact legal sequence, lines, missing isolation gate and counterevidence sent immediately to lead before report write"
+}
