@@ -1,3 +1,15 @@
+<!-- development-round-215 -->
+
+## 215 · 0.5.22 · 当前就绪与历史验证分开
+
+配置面板与现有执行目录共用ready／撤销／data_mode／网关SHA身份门。合法更换内部网关后，旧发布记录继续保留但不再显示当前Ready，明确提示重新验证。不调用上游，不更改能力发布、费率、权限或专业资格。固定Codex与客户完整专业验收仍开放。
+
+[215 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-215/README.md)
+
+![Actual current component, synthetic data only / 实际组件，仅合成数据](docs/quality/development-round-215/readiness-en-models.png)
+
+[繁中页面 / Chinese view](docs/quality/development-round-215/readiness-zh-models.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-215/screenshot-provenance.json)
+
 <!-- development-round-214 -->
 
 ## 214 · 0.5.21 · 账务明细保留固定报表时区

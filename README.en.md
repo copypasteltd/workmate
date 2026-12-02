@@ -1,3 +1,15 @@
+<!-- development-round-215 -->
+
+## 215 · 0.5.22 · Separate current readiness from prior verification
+
+Readiness and the existing execution catalog share the ready/revoked/data-mode/gateway-SHA identity gate. After an authorized internal-gateway change, old publication evidence remains but is not labelled currently ready. No upstream calls, publication/rate/authority changes or professional qualification claims.
+
+[215 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-215/README.md)
+
+![Actual current component, synthetic data only / 实际组件，仅合成数据](docs/quality/development-round-215/readiness-en-models.png)
+
+[繁中页面 / Chinese view](docs/quality/development-round-215/readiness-zh-models.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-215/screenshot-provenance.json)
+
 <!-- development-round-214 -->
 
 ## 214 · 0.5.21 · Preserve frozen report timezone in accounting detail

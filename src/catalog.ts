@@ -4,6 +4,7 @@ import path from "node:path";
 import type { Config } from "./config.js";
 import { canonical, Problem } from "./lib.js";
 import type { Tx } from "./db.js";
+import { capabilityConfiguredFor } from "./capability-configuration.js";
 export interface SkillPackage {
   key: string;
   version: string;
@@ -766,19 +767,7 @@ export class Catalog {
         video = capabilities.get("internal-video-v1"),
         speech = capabilities.get("internal-speech-v1"),
         transcription = capabilities.get("internal-transcription-v1");
-      const usable = (v: any) =>
-        v?.ready &&
-        !v.revoked &&
-        v.body.data_mode ===
-          (c.DEMO_MODE ? "simulated" : "configured_services") &&
-        v.body.gateway_fingerprint ===
-          createHash("sha256")
-            .update(
-              c.DEMO_MODE
-                ? "synthetic-local-gateway-v1"
-                : (c.AI_BASE_URL ?? ""),
-            )
-            .digest("hex");
+      const usable = (v: any) => capabilityConfiguredFor(c, v);
       c = {
         ...c,
         AI_MODEL: text?.body.model_alias ?? undefined,
