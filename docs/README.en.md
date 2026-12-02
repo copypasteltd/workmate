@@ -1,3 +1,9 @@
+<!-- development-round-223 -->
+
+223: one exact original-task correction after verified startup recovery, preserving source proof, budget and deadline.153scoped tests passed; six-component build results remain bound to their original receipt. Professional, production and pinned-Codex qualification stay open.
+
+[223 evidence / 证据](quality/development-round-223/README.md) · [Remaining / 未闭合](quality/development-round-223/remaining-work.json)
+
 <!-- development-round-220 -->
 
 220: contact-safe derived-name/search/export projection and user-list column choices.40Admin+52native=92distinct titles and20six-component source steps passed. First48/4fixture failures remain visible.89mandatory bounded source slices are not89accepted requirements.

@@ -1,0 +1,30 @@
+{
+  "round": 223,
+  "scope": "Only actual server metadata added to existing synthetic source1 receipt; all original assertions/titles inverse preserved",
+  "changes": [
+    {
+      "file": "workmate/desktop/tests/local-repair-second-root-211-fixture.ts",
+      "original_sha256": "c8ff51f68c598ae47bd67abbdc499480df800c6c70bdaf551f4251c7e939cf6b",
+      "final_sha256": "f2a94e9e285eee6628e6bc29a9a3f96d0973d3ca9b9d9859e4cc0ecdd34face8",
+      "changes": [
+        {
+          "old_string": "          thread_id: body.thread_id, turn_id: body.turn_id, ledger_sha256: body.ledger_sha256, grant: body.grant,",
+          "new_string": "          thread_id: body.thread_id, turn_id: body.turn_id, ledger_sha256: body.ledger_sha256, grant: body.grant,\n          source_startup_attempt: 1, source_startup_recovery_sha256: null,"
+        }
+      ],
+      "all_original_assertions_and_titles_inverse_retained": true
+    },
+    {
+      "file": "workmate/desktop/tests/local-repair-terminal-209-v1.test.ts",
+      "original_sha256": "c4967889bada9048159edff797190352880df911cf2f006dcdf720c2a95ec1b1",
+      "final_sha256": "ac246d06701b65032250b17dc1b362145b28b079e2e6dfcc97765190b4437b66",
+      "changes": [
+        {
+          "old_string": "    startup: { contract_sha256: \"c\".repeat(64), fencing_token: targetFence, deadline_at: new Date(deadlineAt).toISOString() },",
+          "new_string": "    startup: { attempt: 1, contract_sha256: \"c\".repeat(64), fencing_token: targetFence, deadline_at: new Date(deadlineAt).toISOString() },"
+        }
+      ],
+      "all_original_assertions_and_titles_inverse_retained": true
+    }
+  ]
+}

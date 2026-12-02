@@ -1,0 +1,688 @@
+TAP version 13
+# Subtest: 208 controller retains original task/hold/budget and finishes once only after exact repair
+ok 1 - 208 controller retains original task/hold/budget and finishes once only after exact repair
+  ---
+  duration_ms: 61.2604
+  type: 'test'
+  ...
+# Subtest: 208 no native completed proof: failed
+ok 2 - 208 no native completed proof: failed
+  ---
+  duration_ms: 3.7494
+  type: 'test'
+  ...
+# Subtest: 208 no native completed proof: interrupted
+ok 3 - 208 no native completed proof: interrupted
+  ---
+  duration_ms: 3.1323
+  type: 'test'
+  ...
+# Subtest: 208 no native completed proof: undefined
+ok 4 - 208 no native completed proof: undefined
+  ---
+  duration_ms: 3.3283
+  type: 'test'
+  ...
+# Subtest: 208 unknown effects and unnegotiated old behavior never enter repair
+ok 5 - 208 unknown effects and unnegotiated old behavior never enter repair
+  ---
+  duration_ms: 7.5728
+  type: 'test'
+  ...
+# Subtest: 208 unrelated success/failure cannot loop the original repair allowance
+ok 6 - 208 unrelated success/failure cannot loop the original repair allowance
+  ---
+  duration_ms: 6.7034
+  type: 'test'
+  ...
+# Subtest: 208 stop withdraws waiting authority and expiry/grant mutation reject without native turn
+ok 7 - 208 stop withdraws waiting authority and expiry/grant mutation reject without native turn
+  ---
+  duration_ms: 19.9192
+  type: 'test'
+  ...
+# Subtest: 208 concurrent correction/send/stop dispatches at most one continuation and never another task
+ok 8 - 208 concurrent correction/send/stop dispatches at most one continuation and never another task
+  ---
+  duration_ms: 4.6289
+  type: 'test'
+  ...
+# Subtest: 208 pending restart is passive and requires explicit current owner correction
+ok 9 - 208 pending restart is passive and requires explicit current owner correction
+  ---
+  duration_ms: 6.0417
+  type: 'test'
+  ...
+# Subtest: 208 lost checkpoint ACK cannot allocate a new native turn
+ok 10 - 208 lost checkpoint ACK cannot allocate a new native turn
+  ---
+  duration_ms: 3.9464
+  type: 'test'
+  ...
+# Subtest: 208 lost admission ACK cannot allocate a new native turn
+ok 11 - 208 lost admission ACK cannot allocate a new native turn
+  ---
+  duration_ms: 5.9969
+  type: 'test'
+  ...
+# Subtest: 208 lost turn ACK cannot allocate a new native turn
+ok 12 - 208 lost turn ACK cannot allocate a new native turn
+  ---
+  duration_ms: 4.6058
+  type: 'test'
+  ...
+# Subtest: 208 failure reference hashing is JSONB key/order independent and rejects semantic mutations
+ok 13 - 208 failure reference hashing is JSONB key/order independent and rejects semantic mutations
+  ---
+  duration_ms: 8.139
+  type: 'test'
+  ...
+# Subtest: 208 public repair parser rejects coerced micros and preserves safe projection
+ok 14 - 208 public repair parser rejects coerced micros and preserves safe projection
+  ---
+  duration_ms: 0.4947
+  type: 'test'
+  ...
+# Subtest: 223 source2 completed first turn freezes the trusted recovery hash in a safe checkpoint without Codex
+ok 15 - 223 source2 completed first turn freezes the trusted recovery hash in a safe checkpoint without Codex
+  ---
+  duration_ms: 3.8291
+  type: 'test'
+  ...
+# Subtest: 223 source2 continuation rotates only its fence and consumes one launch and one admission without Codex
+ok 16 - 223 source2 continuation rotates only its fence and consumes one launch and one admission without Codex
+  ---
+  duration_ms: 1.9395
+  type: 'test'
+  ...
+# Subtest: 223 source attempt metadata rejects missing, coerced, foreign and unsupported attempts without source2 fallback
+ok 17 - 223 source attempt metadata rejects missing, coerced, foreign and unsupported attempts without source2 fallback
+  ---
+  duration_ms: 4.2375
+  type: 'test'
+  ...
+# Subtest: 223 source2 requires exactly 64 lowercase hex characters and freezes every recovery hash position
+ok 18 - 223 source2 requires exactly 64 lowercase hex characters and freezes every recovery hash position
+  ---
+  duration_ms: 11.3167
+  type: 'test'
+  ...
+# Subtest: 223 startup1 rejects recovery hashes and permits omission only for a legacy startup1 journal
+ok 19 - 223 startup1 rejects recovery hashes and permits omission only for a legacy startup1 journal
+  ---
+  duration_ms: 0.9209
+  type: 'test'
+  ...
+# Subtest: 223 repair receipt startup attempt must equal the saved source including legacy default1
+ok 20 - 223 repair receipt startup attempt must equal the saved source including legacy default1
+  ---
+  duration_ms: 5.7062
+  type: 'test'
+  ...
+# Subtest: 223 candidate rejects exact pending outcomes from a different source turn or thread
+ok 21 - 223 candidate rejects exact pending outcomes from a different source turn or thread
+  ---
+  duration_ms: 0.9063
+  type: 'test'
+  ...
+# Subtest: 223 unknown, pending, partial and uncovered outcomes never become source2 repair candidates
+ok 22 - 223 unknown, pending, partial and uncovered outcomes never become source2 repair candidates
+  ---
+  duration_ms: 0.7899
+  type: 'test'
+  ...
+# Subtest: 223 source2 consumed launch, recovered journal and lost admission ACK never reset the once flags
+ok 23 - 223 source2 consumed launch, recovered journal and lost admission ACK never reset the once flags
+  ---
+  duration_ms: 1.0586
+  type: 'test'
+  ...
+# Subtest: 211 A settled success -> B own first launch, exact correction and settlement without third task
+ok 24 - 211 A settled success -> B own first launch, exact correction and settlement without third task
+  ---
+  duration_ms: 55.394
+  type: 'test'
+  ...
+# Subtest: 211 A consumed its own repair -> B receives a distinct task-local repair allowance
+ok 25 - 211 A consumed its own repair -> B receives a distinct task-local repair allowance
+  ---
+  duration_ms: 15.0829
+  type: 'test'
+  ...
+# Subtest: 211 closed A checkpoint and same B ID with wrong revision cannot correct B
+ok 26 - 211 closed A checkpoint and same B ID with wrong revision cannot correct B
+  ---
+  duration_ms: 14.5552
+  type: 'test'
+  ...
+# Subtest: 211 real B ledger hash rejects old A task/grant bindings and A as repairOf source
+ok 27 - 211 real B ledger hash rejects old A task/grant bindings and A as repairOf source
+  ---
+  duration_ms: 8.8753
+  type: 'test'
+  ...
+# Subtest: 211 B current cancellation, revocation, grant expiry/revision or owner epoch fail closed without new native
+ok 28 - 211 B current cancellation, revocation, grant expiry/revision or owner epoch fail closed without new native
+  ---
+  duration_ms: 37.2087
+  type: 'test'
+  ...
+# Subtest: 211 B own absolute deadline and untrusted/zero remaining cost cannot borrow A budget
+ok 29 - 211 B own absolute deadline and untrusted/zero remaining cost cannot borrow A budget
+  ---
+  duration_ms: 25.3764
+  type: 'test'
+  ...
+# Subtest: 211 B unknown effects remain visible and unrepaired despite real A success
+ok 30 - 211 B unknown effects remain visible and unrepaired despite real A success
+  ---
+  duration_ms: 6.6408
+  type: 'test'
+  ...
+# Subtest: 211 native-failed B without completed proof cannot inherit A completion seal
+ok 31 - 211 native-failed B without completed proof cannot inherit A completion seal
+  ---
+  duration_ms: 4.3975
+  type: 'test'
+  ...
+# Subtest: 211 concurrent B corrections/send admit at most one continuation and never task C
+ok 32 - 211 concurrent B corrections/send admit at most one continuation and never task C
+  ---
+  duration_ms: 7.9448
+  type: 'test'
+  ...
+# Subtest: 211 synthetic dispatcher can deny follow-up child checkpoint: no native continuation after backend refusal
+ok 33 - 211 synthetic dispatcher can deny follow-up child checkpoint: no native continuation after backend refusal
+  ---
+  duration_ms: 6.6423
+  type: 'test'
+  ...
+# Subtest: 209 exact original binding suspending@0 -> closed@1
+ok 34 - 209 exact original binding suspending@0 -> closed@1
+  ---
+  duration_ms: 3.4156
+  type: 'test'
+  ...
+# Subtest: 209 exact original binding waiting@1 -> closed@2
+ok 35 - 209 exact original binding waiting@1 -> closed@2
+  ---
+  duration_ms: 0.4023
+  type: 'test'
+  ...
+# Subtest: 209 exact original binding preparing@2 -> closed@3
+ok 36 - 209 exact original binding preparing@2 -> closed@3
+  ---
+  duration_ms: 0.3958
+  type: 'test'
+  ...
+# Subtest: 209 exact original binding turn_admitted@3 -> closed@4
+ok 37 - 209 exact original binding turn_admitted@3 -> closed@4
+  ---
+  duration_ms: 0.4111
+  type: 'test'
+  ...
+# Subtest: 209 strict nonterminal revision pairs and forward progression are unchanged
+ok 38 - 209 strict nonterminal revision pairs and forward progression are unchanged
+  ---
+  duration_ms: 2.3194
+  type: 'test'
+  ...
+# Subtest: 209 known saved revision rejects stale/same-revision closes, including closed@1 over admitted@3
+ok 39 - 209 known saved revision rejects stale/same-revision closes, including closed@1 over admitted@3
+  ---
+  duration_ms: 1.5398
+  type: 'test'
+  ...
+# Subtest: 209 terminal acceptance does not relax identity, refs, grant, deadline or budget proof
+ok 40 - 209 terminal acceptance does not relax identity, refs, grant, deadline or budget proof
+  ---
+  duration_ms: 0.3279
+  type: 'test'
+  ...
+# Subtest: 209 malformed JSON and non-JSON revision scalars cannot acquire terminal status
+ok 41 - 209 malformed JSON and non-JSON revision scalars cannot acquire terminal status
+  ---
+  duration_ms: 0.9315
+  type: 'test'
+  ...
+# Subtest: 209 same-id closed@1 never admits, binds, launches or requests a turn
+ok 42 - 209 same-id closed@1 never admits, binds, launches or requests a turn
+  ---
+  duration_ms: 1.1513
+  type: 'test'
+  ...
+# Subtest: 209 same-id closed@2 never admits, binds, launches or requests a turn
+ok 43 - 209 same-id closed@2 never admits, binds, launches or requests a turn
+  ---
+  duration_ms: 0.521
+  type: 'test'
+  ...
+# Subtest: 209 same-id closed@3 never admits, binds, launches or requests a turn
+ok 44 - 209 same-id closed@3 never admits, binds, launches or requests a turn
+  ---
+  duration_ms: 0.377
+  type: 'test'
+  ...
+# Subtest: 209 same-id closed@4 never admits, binds, launches or requests a turn
+ok 45 - 209 same-id closed@4 never admits, binds, launches or requests a turn
+  ---
+  duration_ms: 0.7232
+  type: 'test'
+  ...
+# Subtest: 209 valid preparing@2 still launches once and turn_admitted@3 still confirms once
+ok 46 - 209 valid preparing@2 still launches once and turn_admitted@3 still confirms once
+  ---
+  duration_ms: 0.6777
+  type: 'test'
+  ...
+# Subtest: 209 exact closed receipt cannot be used as start receipt or turn admission confirmation
+ok 47 - 209 exact closed receipt cannot be used as start receipt or turn admission confirmation
+  ---
+  duration_ms: 0.544
+  type: 'test'
+  ...
+# Subtest: 209 closed across persistence await revokes launch and turn-request eligibility
+ok 48 - 209 closed across persistence await revokes launch and turn-request eligibility
+  ---
+  duration_ms: 0.6265
+  type: 'test'
+  ...
+# Subtest: 208 exact safe projection trims correction, sends no budget, role, permission or grant
+ok 49 - 208 exact safe projection trims correction, sends no budget, role, permission or grant
+  ---
+  duration_ms: 8.8618
+  type: 'test'
+  ...
+# Subtest: 208 finite JSON scalar and array domains do not coerce valid fields
+ok 50 - 208 finite JSON scalar and array domains do not coerce valid fields
+  ---
+  duration_ms: 16.7147
+  type: 'test'
+  ...
+# Subtest: 208 overflow, duplicate refs, revisions, impossible dates and time injection remain unknown
+ok 51 - 208 overflow, duplicate refs, revisions, impossible dates and time injection remain unknown
+  ---
+  duration_ms: 0.4074
+  type: 'test'
+  ...
+# Subtest: 208 only current server waiting, original task and current unrevoked permission can submit
+ok 52 - 208 only current server waiting, original task and current unrevoked permission can submit
+  ---
+  duration_ms: 0.3222
+  type: 'test'
+  ...
+# Subtest: 208 synchronous owner and session switches hide pending before async effects
+ok 53 - 208 synchronous owner and session switches hide pending before async effects
+  ---
+  duration_ms: 0.5243
+  type: 'test'
+  ...
+# Subtest: 208 SSR exposes named input, original-task submit and end; never a budget control
+ok 54 - 208 SSR exposes named input, original-task submit and end; never a budget control
+  ---
+  duration_ms: 8.0528
+  type: 'test'
+  ...
+# Subtest: 208 main preserves trusted sender and exact keys; renderer blocks ordinary send while repair exists
+ok 55 - 208 main preserves trusted sender and exact keys; renderer blocks ordinary send while repair exists
+  ---
+  duration_ms: 0.6533
+  type: 'test'
+  ...
+# Subtest: 209 closed@1 with stale repair_pending phase is terminal, review-only SSR
+ok 56 - 209 closed@1 with stale repair_pending phase is terminal, review-only SSR
+  ---
+  duration_ms: 8.2978
+  type: 'test'
+  ...
+# Subtest: 209 closed@2 with stale repair_pending phase is terminal, review-only SSR
+ok 57 - 209 closed@2 with stale repair_pending phase is terminal, review-only SSR
+  ---
+  duration_ms: 2.0378
+  type: 'test'
+  ...
+# Subtest: 209 closed@3 with stale repair_pending phase is terminal, review-only SSR
+ok 58 - 209 closed@3 with stale repair_pending phase is terminal, review-only SSR
+  ---
+  duration_ms: 2.3955
+  type: 'test'
+  ...
+# Subtest: 209 closed@4 with stale repair_pending phase is terminal, review-only SSR
+ok 59 - 209 closed@4 with stale repair_pending phase is terminal, review-only SSR
+  ---
+  duration_ms: 1.394
+  type: 'test'
+  ...
+# Subtest: 209 closed precedence survives expired deadline and any safe controller phase
+ok 60 - 209 closed precedence survives expired deadline and any safe controller phase
+  ---
+  duration_ms: 17.919
+  type: 'test'
+  ...
+# Subtest: 209 complete small revision/state domain keeps nonterminal pairs strict
+ok 61 - 209 complete small revision/state domain keeps nonterminal pairs strict
+  ---
+  duration_ms: 0.6512
+  type: 'test'
+  ...
+# Subtest: 209 malformed closed metadata stays unknown with disabled input and submit
+ok 62 - 209 malformed closed metadata stays unknown with disabled input and submit
+  ---
+  duration_ms: 14.2167
+  type: 'test'
+  ...
+# Subtest: 209 terminal safe projection neither imports Node/controller nor displays unexpected server data
+ok 63 - 209 terminal safe projection neither imports Node/controller nor displays unexpected server data
+  ---
+  duration_ms: 1.7757
+  type: 'test'
+  ...
+# Subtest: pre-turn recovery drains both owned resources before rotating authority and retains one deadline/task
+ok 64 - pre-turn recovery drains both owned resources before rotating authority and retains one deadline/task
+  ---
+  duration_ms: 4.2473
+  type: 'test'
+  ...
+# Subtest: unclassified startup error cannot obtain recovery authority: unknown native failure
+ok 65 - unclassified startup error cannot obtain recovery authority: unknown native failure
+  ---
+  duration_ms: 0.9616
+  type: 'test'
+  ...
+# Subtest: unclassified startup error cannot obtain recovery authority: LOCAL_CODEX_RPC_REJECTED
+ok 66 - unclassified startup error cannot obtain recovery authority: LOCAL_CODEX_RPC_REJECTED
+  ---
+  duration_ms: 0.3073
+  type: 'test'
+  ...
+# Subtest: unclassified startup error cannot obtain recovery authority: LOCAL_CODEX_PROFILE_INVALID
+ok 67 - unclassified startup error cannot obtain recovery authority: LOCAL_CODEX_PROFILE_INVALID
+  ---
+  duration_ms: 0.3114
+  type: 'test'
+  ...
+# Subtest: a second native transport failure is terminal and never creates a third process
+ok 68 - a second native transport failure is terminal and never creates a third process
+  ---
+  duration_ms: 1.0181
+  type: 'test'
+  ...
+# Subtest: incomplete native cleanup keeps the first launch consumed and cannot fence or restart
+ok 69 - incomplete native cleanup keeps the first launch consumed and cannot fence or restart
+  ---
+  duration_ms: 0.2692
+  type: 'test'
+  ...
+# Subtest: owner withdrawal after cleanup prevents recovery
+ok 70 - owner withdrawal after cleanup prevents recovery
+  ---
+  duration_ms: 0.7391
+  type: 'test'
+  ...
+# Subtest: permission withdrawal after cleanup prevents recovery
+ok 71 - permission withdrawal after cleanup prevents recovery
+  ---
+  duration_ms: 0.5482
+  type: 'test'
+  ...
+# Subtest: cancel withdrawal after cleanup prevents recovery
+ok 72 - cancel withdrawal after cleanup prevents recovery
+  ---
+  duration_ms: 0.5371
+  type: 'test'
+  ...
+# Subtest: a lost recovery response uses the exact same durable key and body without another initial admission
+ok 73 - a lost recovery response uses the exact same durable key and body without another initial admission
+  ---
+  duration_ms: 2.5791
+  type: 'test'
+  ...
+# Subtest: pending recovery survives a controller restart and retrieves only its original intent
+ok 74 - pending recovery survives a controller restart and retrieves only its original intent
+  ---
+  duration_ms: 1.2269
+  type: 'test'
+  ...
+# Subtest: an uncertain durable launch is never restarted even when no turn receipt exists
+ok 75 - an uncertain durable launch is never restarted even when no turn receipt exists
+  ---
+  duration_ms: 0.2635
+  type: 'test'
+  ...
+# Subtest: a lost turn-admission reply cannot open the native turn or restore startup replay
+ok 76 - a lost turn-admission reply cannot open the native turn or restore startup replay
+  ---
+  duration_ms: 0.3524
+  type: 'test'
+  ...
+# Subtest: recovery rejects a changed deadline receipt
+ok 77 - recovery rejects a changed deadline receipt
+  ---
+  duration_ms: 0.5193
+  type: 'test'
+  ...
+# Subtest: recovery rejects a changed contract receipt
+ok 78 - recovery rejects a changed contract receipt
+  ---
+  duration_ms: 0.324
+  type: 'test'
+  ...
+# Subtest: recovery rejects a changed epoch receipt
+ok 79 - recovery rejects a changed epoch receipt
+  ---
+  duration_ms: 0.2229
+  type: 'test'
+  ...
+# Subtest: 208 completed native event returns durable safe seal after checkpoint save despite delivery-gated failed status
+ok 80 - 208 completed native event returns durable safe seal after checkpoint save despite delivery-gated failed status
+  ---
+  duration_ms: 80.5017
+  type: 'test'
+  ...
+# Subtest: 208 native failed cannot mint a repair seal
+ok 81 - 208 native failed cannot mint a repair seal
+  ---
+  duration_ms: 144.4086
+  type: 'test'
+  ...
+# Subtest: 208 native interrupted cannot mint a repair seal
+ok 82 - 208 native interrupted cannot mint a repair seal
+  ---
+  duration_ms: 58.4196
+  type: 'test'
+  ...
+# Subtest: 208 coverage cannot return a seal
+ok 83 - 208 coverage cannot return a seal
+  ---
+  duration_ms: 74.4142
+  type: 'test'
+  ...
+# Subtest: 208 unknown cannot return a seal
+ok 84 - 208 unknown cannot return a seal
+  ---
+  duration_ms: 57.6598
+  type: 'test'
+  ...
+# Subtest: 208 pending cannot return a seal
+ok 85 - 208 pending cannot return a seal
+  ---
+  duration_ms: 56.5144
+  type: 'test'
+  ...
+# Subtest: 208 storageFault cannot return a seal
+ok 86 - 208 storageFault cannot return a seal
+  ---
+  duration_ms: 3.6381
+  type: 'test'
+  ...
+# Subtest: 208 store-reject cannot return a seal
+ok 87 - 208 store-reject cannot return a seal
+  ---
+  duration_ms: 3.6032
+  type: 'test'
+  ...
+# Subtest: 208 failed checkpoint save never delivers an in-memory candidate seal as proof
+ok 88 - 208 failed checkpoint save never delivers an in-memory candidate seal as proof
+  ---
+  duration_ms: 6.0862
+  type: 'test'
+  ...
+# Subtest: 208 first ordinary schema2 turn (durable) has no negotiated seal
+ok 89 - 208 first ordinary schema2 turn (durable) has no negotiated seal
+  ---
+  duration_ms: 74.4683
+  type: 'test'
+  ...
+# Subtest: 208 first ordinary schema2 turn (session-only) has no negotiated seal
+ok 90 - 208 first ordinary schema2 turn (session-only) has no negotiated seal
+  ---
+  duration_ms: 56.3807
+  type: 'test'
+  ...
+# Subtest: 208 correction continuation task mismatch is rejected before spawn
+ok 91 - 208 correction continuation task mismatch is rejected before spawn
+  ---
+  duration_ms: 81.1436
+  type: 'test'
+  ...
+# Subtest: 208 correction source thread mismatch is rejected before spawn
+ok 92 - 208 correction source thread mismatch is rejected before spawn
+  ---
+  duration_ms: 87.4006
+  type: 'test'
+  ...
+# Subtest: 208 correction source turn mismatch is rejected before spawn
+ok 93 - 208 correction source turn mismatch is rejected before spawn
+  ---
+  duration_ms: 77.2515
+  type: 'test'
+  ...
+# Subtest: 208 correction contract hash mismatch is rejected before spawn
+ok 94 - 208 correction contract hash mismatch is rejected before spawn
+  ---
+  duration_ms: 77.7747
+  type: 'test'
+  ...
+# Subtest: 208 correction ledger hash mismatch is rejected before spawn
+ok 95 - 208 correction ledger hash mismatch is rejected before spawn
+  ---
+  duration_ms: 79.333
+  type: 'test'
+  ...
+# Subtest: 208 correction checkpoint task mismatch is rejected before spawn
+ok 96 - 208 correction checkpoint task mismatch is rejected before spawn
+  ---
+  duration_ms: 138.6122
+  type: 'test'
+  ...
+# Subtest: 208 correction checkpoint contract mismatch is rejected before spawn
+ok 97 - 208 correction checkpoint contract mismatch is rejected before spawn
+  ---
+  duration_ms: 180.822
+  type: 'test'
+  ...
+# Subtest: 208 correction checkpoint thread mismatch is rejected before spawn
+ok 98 - 208 correction checkpoint thread mismatch is rejected before spawn
+  ---
+  duration_ms: 80.5929
+  type: 'test'
+  ...
+# Subtest: 208 correction seal session mismatch is rejected before spawn
+ok 99 - 208 correction seal session mismatch is rejected before spawn
+  ---
+  duration_ms: 89.6098
+  type: 'test'
+  ...
+# Subtest: 208 correction seal task mismatch is rejected before spawn
+ok 100 - 208 correction seal task mismatch is rejected before spawn
+  ---
+  duration_ms: 89.702
+  type: 'test'
+  ...
+# Subtest: 208 correction seal turn mismatch is rejected before spawn
+ok 101 - 208 correction seal turn mismatch is rejected before spawn
+  ---
+  duration_ms: 78.7485
+  type: 'test'
+  ...
+# Subtest: 208 correction consumed id mismatch is rejected before spawn
+ok 102 - 208 correction consumed id mismatch is rejected before spawn
+  ---
+  duration_ms: 76.2208
+  type: 'test'
+  ...
+# Subtest: 208 correction grant id mismatch is rejected before spawn
+ok 103 - 208 correction grant id mismatch is rejected before spawn
+  ---
+  duration_ms: 77.3949
+  type: 'test'
+  ...
+# Subtest: 208 correction grant revision mismatch is rejected before spawn
+ok 104 - 208 correction grant revision mismatch is rejected before spawn
+  ---
+  duration_ms: 68.9795
+  type: 'test'
+  ...
+# Subtest: 208 correction permission mode mismatch is rejected before spawn
+ok 105 - 208 correction permission mode mismatch is rejected before spawn
+  ---
+  duration_ms: 75.72
+  type: 'test'
+  ...
+# Subtest: 208 correction legacy schema2 mismatch is rejected before spawn
+ok 106 - 208 correction legacy schema2 mismatch is rejected before spawn
+  ---
+  duration_ms: 75.1467
+  type: 'test'
+  ...
+# Subtest: 208 continuation is durably consumed before startup and failed startup never permits replay
+ok 107 - 208 continuation is durably consumed before startup and failed startup never permits replay
+  ---
+  duration_ms: 131.5744
+  type: 'test'
+  ...
+# Subtest: 208 running checkpoint is never replayed
+ok 108 - 208 running checkpoint is never replayed
+  ---
+  duration_ms: 64.209
+  type: 'test'
+  ...
+# Subtest: 208 uncertain checkpoint is never replayed
+ok 109 - 208 uncertain checkpoint is never replayed
+  ---
+  duration_ms: 169.7881
+  type: 'test'
+  ...
+# Subtest: 208 same runtime continuation permits one real turn() only, not a second paid turn
+ok 110 - 208 same runtime continuation permits one real turn() only, not a second paid turn
+  ---
+  duration_ms: 11.0117
+  type: 'test'
+  ...
+# Subtest: 208 ordinary new task resumes old schema3 but never inherits prior task seal or consumed id
+ok 111 - 208 ordinary new task resumes old schema3 but never inherits prior task seal or consumed id
+  ---
+  duration_ms: 153.2102
+  type: 'test'
+  ...
+# Subtest: 208 unnegotiated correction rejects before profile probe, checkpoint access or spawn
+ok 112 - 208 unnegotiated correction rejects before profile probe, checkpoint access or spawn
+  ---
+  duration_ms: 5.6416
+  type: 'test'
+  ...
+# Subtest: 208 close seals unfinished pending effect as unknown without minting completion proof
+ok 113 - 208 close seals unfinished pending effect as unknown without minting completion proof
+  ---
+  duration_ms: 3.9099
+  type: 'test'
+  ...
+1..113
+# tests 113
+# suites 0
+# pass 113
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4855.6338

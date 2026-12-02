@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "review": "development-223-recovery-client",
+  "verdict": "feasible_with_bounded_client_and_server_source_proof_changes_currently_rejected",
+  "scope": "ordinary_standalone_original_task_original_first_turn_only_after_one_confirmed_startup_recovery_to_attempt_2",
+  "mode": "read_only_static_design",
+  "source_file_cap": 7,
+  "source_files_read": [
+    "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/206-development-gap-closure.md",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-startup.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-codex.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/native-tool-outcomes.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts"
+  ],
+  "cap_reached": true,
+  "product_changed": false,
+  "tests_changed": false,
+  "qa_changed": false,
+  "executed": {
+    "tests": false,
+    "build": false,
+    "db": false,
+    "api": false,
+    "process": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false
+  },
+  "requirement": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/206-development-gap-closure.md",
+    "line": 17,
+    "id": "DEV-01",
+    "full_acceptance": false
+  },
+  "current_blocker": {
+    "path": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+    "line": 111,
+    "predicate": "d.startup_attempt!==1",
+    "result": "DESKTOP_REPAIR_PROOF_INVALID"
+  },
+  "client_findings": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "line": 66,
+      "description": "pending entries bind task/session/thread/grant but not explicitly source turnId; add strict first-turn equality for scoped extension"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "line": 135,
+      "description": "repair accept binds original contract/deadline/fence rotation but does not bind immutable source startup attempt; persist and verify original attempt 1/2 source proof"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "line": 1954,
+      "description": "candidate is gated by !op.repair and standalone; retain exactly-one correction and ordinary task exclusions"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/native-tool-outcomes.ts",
+      "line": 123,
+      "description": "exact ref binds original call/task/session/thread/turn/grant; never replace with matching tool-name or unrelated success"
+    }
+  ],
+  "proposed_sequence": [
+    "same task contract deadline budget hold grant owner session device runtime startup1/F1",
+    "known startup failure before first turn; cleanup; durable one recovery request; accept startup2/F2 without deadline/budget renewal",
+    "admit original first turn U; known not_performed repairable nonpartial exact failure K; completed durable seal",
+    "freeze source attempt2/F2/task/thread/U/ledger/refs; checkpoint same T; suspend credential; known-idle/hold checks; waiting revision1",
+    "explicit correction same checkpoint/revision; prepare one permit revision2; rotated fence F3 and credential expiry original D",
+    "persist launch and native continuation consumption; persist turn consumption; confirmed turn admission revision3; new call K2 with repairOf exact original ref(K)",
+    "only confirmed K2 success resolves K; settle original task/reservation/cumulative charge"
+  ],
+  "required_unchanged": [
+    "deadline",
+    "credential_expiry",
+    "reservation_hold",
+    "cumulative_budget_and_charges",
+    "runtime_pin",
+    "session",
+    "device",
+    "workspace",
+    "contract",
+    "grant",
+    "fencing",
+    "scope_exclusions",
+    "unknown_no_replay",
+    "one_continuation_consumption"
+  ],
+  "parent_supplied_evidence": {
+    "source": "lead message after initial report write; not directly read by this subagent",
+    "sql168": "guard checkpoint requires startup_attempt=1",
+    "sql169": "guard_scope requires startup_attempt=1",
+    "implication": "API-only widening is insufficient; retain existing functions and migrations",
+    "proposed_sql170": "derive new scope/guard through unique anchor; attempt2 requires ready recovery proof, source fence and contract, same task/source turn, original budget and deadline",
+    "sql170_status": "proposed increment, no file existence or implementation claimed",
+    "client_capture": "no attempt1 check in local-agent capture; validate immutable source attempt/proof in journal/context/native validators"
+  },
+  "unverified": [
+    "SQL168/169 exact source and definitions not directly opened by this subagent; constraints supplied by lead",
+    "other backend startup_attempt=1 proof branches beyond lead-supplied SQL168/169",
+    "startup-recovery server persistence internals",
+    "desktop-repair-scope callee internals",
+    "capacity/reservation hook internals",
+    "verifyProfile body and actual fixed Codex binary mismatch",
+    "complete application restart recovery path",
+    "GitHub publication and clone clean baselines supplied by delegator"
+  ],
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "validation": "static_sources_only_no_runtime_or_test_claims"
+}

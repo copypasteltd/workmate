@@ -1,3 +1,9 @@
+<!-- development-round-223 -->
+
+223：普通原任务在一次确认启动恢复后，补齐原首turn exact未执行失败的一次显式修正。SQL170固定来源证明、原预算和deadline；完整153测试通过，六端构建另见原回执；原专业／生产／固定Codex验收仍开放。
+
+[223 evidence / 证据](quality/development-round-223/README.md) · [Remaining / 未闭合](quality/development-round-223/remaining-work.json)
+
 <!-- development-round-220 -->
 
 220：联系派生姓名／搜索／导出安全投影与用户可见列选择；Admin40＋原生52＝92个不同标题、六端20步骤通过。首轮48／4失败和夹具修正保留。89mandatory仅有界源码切片覆盖，不是全量验收。

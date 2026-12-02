@@ -1,0 +1,93 @@
+{
+  "round": 223,
+  "agent": "r223-client-implementation",
+  "status": "authored-static-review-only",
+  "generated_at": "2026-12-02T19:25:00.479Z",
+  "contract_read_in_full": "analysis/development-223/implementation-contract.json",
+  "review_read_in_full": "analysis/development-223/recovery-client-review.md",
+  "skills_loaded": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "scope": {
+    "modified_existing": [
+      "workmate/desktop/src/local-repair-continuation.ts",
+      "workmate/desktop/src/local-agent.ts"
+    ],
+    "added_test": "workmate/desktop/tests/local-repair-recovered-startup-223.test.ts",
+    "reports": [
+      "analysis/development-223/client-implementation.md",
+      "analysis/development-223/client-implementation.json"
+    ],
+    "existing_tests_modified": false,
+    "backend_sql_modified": false,
+    "native_runtime_modified": false
+  },
+  "changes": [
+    "LocalRepairPublic and LocalRepairJournal retain source startup attempt; source2 hash is projected only into sanitized checkpoint.",
+    "New capture writes op.startup.attempt; attempt2 capture additionally requires op.startup.recovery.state ready.",
+    "Candidate pending outcomes must match the exact sealed source turn.",
+    "parseRepairPublic rejects unknown/coerced/mismatched attempts and absent/malformed source2 recovery hashes; later checkpoints must match the frozen hash.",
+    "Only a legacy journal with missing sourceStartupAttempt may treat omitted public attempt as1; startup2 never falls back.",
+    "startup1 rejects any non-null recovery hash; continuation receipt startup.attempt must match saved source (legacy default1).",
+    "Original deadlines, budgets, contract snapshots, grant checks, source fence and pre-effect consumed flags remain in place."
+  ],
+  "test_titles": [
+    "223 source2 completed first turn freezes the trusted recovery hash in a safe checkpoint without Codex",
+    "223 source2 continuation rotates only its fence and consumes one launch and one admission without Codex",
+    "223 source attempt metadata rejects missing, coerced, foreign and unsupported attempts without source2 fallback",
+    "223 source2 requires exactly 64 lowercase hex characters and freezes every recovery hash position",
+    "223 startup1 rejects recovery hashes and permits omission only for a legacy startup1 journal",
+    "223 repair receipt startup attempt must equal the saved source including legacy default1",
+    "223 candidate rejects exact pending outcomes from a different source turn or thread",
+    "223 unknown, pending, partial and uncovered outcomes never become source2 repair candidates",
+    "223 source2 consumed launch, recovered journal and lost admission ACK never reset the once flags"
+  ],
+  "test_design": "Production helper/coordinator unit fixtures use synthetic receipts and an in-memory runtime stub; deterministic 64-position hash mutation invariant, no added property-testing dependency.",
+  "validation": {
+    "source_review": true,
+    "tests_run": false,
+    "typecheck_run": false,
+    "build_run": false,
+    "app_or_process_run": false,
+    "db_or_api_run": false,
+    "browser_or_network_run": false,
+    "virtualization_run": false,
+    "native_proof": false,
+    "root_batch_required": true
+  },
+  "file_hashes": [
+    {
+      "path": "workmate/desktop/src/local-repair-continuation.ts",
+      "sha256": "dbad3bfa259cd571d5399be74a527aac22c7238343497d87d54272acb5f0e4cc",
+      "bytes": 17865
+    },
+    {
+      "path": "workmate/desktop/src/local-agent.ts",
+      "sha256": "1cec0f6afe7883cf0490a6c5ce5e135515b39e84fb219b57dc06b851b80fd7eb",
+      "bytes": 129863
+    },
+    {
+      "path": "workmate/desktop/tests/local-repair-recovered-startup-223.test.ts",
+      "sha256": "f250f8aeb829903fce37d66b2c62eb9d21983e8ddba6403312b98c91adb97393",
+      "bytes": 14447
+    }
+  ],
+  "actual_source_files_read": [
+    "workmate/desktop/src/local-repair-continuation.ts",
+    "workmate/desktop/src/local-agent.ts",
+    "workmate/desktop/src/local-startup.ts",
+    "workmate/desktop/src/local-codex.ts",
+    "workmate/desktop/src/native-tool-outcomes.ts",
+    "workmate/desktop/tests/local-repair-continuation-208-v1.test.ts",
+    "workmate/desktop/tests/local-repair-recovered-startup-223.test.ts"
+  ],
+  "source_read_cap": 12,
+  "source_read_count": 7,
+  "limitations": [
+    "No execution claims: tests/typecheck/build deferred to root whole-batch validation.",
+    "Existing208 synthetic checkpoint fixture omits source_startup_attempt; strict new source1 capture now requires metadata. Root acknowledged responsibility for metadata-only fixture update preserving original assertions.",
+    "Native resumed checkpoint sourceThread/sourceTurn explicit check was reported before touching ownership; root states it added the hunk in root-owned local-codex.ts. This agent did not modify or re-read that root change.",
+    "Final integrated diff and native/server verification belong to root."
+  ]
+}

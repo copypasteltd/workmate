@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "round": 223,
+  "reviewer": "r223-recovery-backend",
+  "generated_at": "2026-12-02T19:13:53.936Z",
+  "mode": "static_read_only",
+  "read_cap": 7,
+  "actual_file_count": 7,
+  "actual_files": [
+    "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/206-development-gap-closure.md",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-startup-recovery.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/migrations/168-desktop-repair-continuation.sql",
+    "D:/dev/copypaste/企业agent/workmate/backend/tests/desktop-repair-continuation-208.test.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-scope.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts"
+  ],
+  "published_baseline": {
+    "source": "user-provided; not independently verified",
+    "backend": "028445eb",
+    "admin": "a350138c",
+    "main_docs": "b562f37b",
+    "clones_clean": "user-provided",
+    "product_223_modified": false
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "method_limitations": [
+    "User limited scope to seven actual files; no full-codebase claim.",
+    "Nested skill workflow execution/delegation omitted under explicit no-process/read-cap restriction and subagent depth limit.",
+    "No tests/build/DB/API/process/browser/network/virtualization executed.",
+    "desktopStartupAdmissionProof SQL implementation, latest migration definitions, provider-budget raw implementation and desktop trusted first-turn/explicit-correction caller were not inspected.",
+    "Runtime pin exact value and local mismatch were not probed; no exact native execution or fake qualification."
+  ],
+  "conclusion": "最小有条件可行，属于原DEV-01精确repair恢复闭合；不是扩大产品功能或授予新local权限。当前实现不能仅改一个startup_attempt判断。",
+  "findings": [
+    {
+      "id": "R223-B1",
+      "verdict": "partial",
+      "confidence": "source-confirmed",
+      "title": "允许启动恢复2，但原任务首次completed turn的repair被TS与SQL168原始合同挡住",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "id": "R223-B2",
+      "verdict": "design-required",
+      "title": "recovered proof必须按repair生命周期固定在恢复target/source fence，不能始终比较当前task fence",
+      "evidence": [
+        "E2",
+        "E4",
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "id": "R223-B3",
+      "verdict": "scope-limited",
+      "title": "SQL168为历史源定义，7文件cap内未读后续迁移；forward migration必须基于当前有效函数保留既有sequential支持",
+      "evidence": [
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "file": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/206-development-gap-closure.md",
+      "lines": "17",
+      "fact": "DEV-01要求原调用持久outcome、精确repair/原记录对账；新turn/等待/重启不丢义务，unknown不重做。"
+    },
+    {
+      "id": "E2",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-startup-recovery.ts",
+      "lines": "79-159",
+      "fact": "startup recovery先持久更换fence并清原credential，关闭旧调用，读取safe admission proof，再设startup_attempt=2；沿用startup_deadline_at。"
+    },
+    {
+      "id": "E3",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-startup-recovery.ts",
+      "lines": "163-181",
+      "fact": "turn admission使用当前contract/fence，preparing到turn_admitted，按原task重放同一幂等请求；没有startup_attempt=1限制。"
+    },
+    {
+      "id": "E4",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": "99-120",
+      "fact": "checkpoint当前硬要求startup_attempt=1；原task attempt写入repair.attempt；source_fence取当前tasks.fencing_token。"
+    },
+    {
+      "id": "E5",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-scope.ts",
+      "lines": "14-66",
+      "fact": "scope helper还独立限制t.attempt=1和d.startup_attempt=1，既有普通sequential祖先验证不可因本次放宽而删掉。"
+    },
+    {
+      "id": "E6",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/168-desktop-repair-continuation.sql",
+      "lines": "48-79",
+      "fact": "SQL168原始record INSERT guard独立限制startup_attempt=1，冻结identity/hold/proof；已发布迁移不能原地修改。"
+    },
+    {
+      "id": "E7",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": "147-188",
+      "fact": "一次continuation permit与一次repair turn；同key同digest读回，异key拒绝；新fence由capacity取得，原credential expiry不更新。"
+    },
+    {
+      "id": "E8",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+      "lines": "586-648",
+      "fact": "startReceipt重算合同摘要且拒绝变化；启动恢复与repair共用own/authorize/receipt/close；capacity调用既有claim_desktop_repair_capacity。"
+    },
+    {
+      "id": "E9",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+      "lines": "413-442",
+      "fact": "inference再验证request.attempt对tasks.attempt、request.fencingToken对当前tasks.fencing_token，startup attempt不可冒充raw request task attempt。"
+    },
+    {
+      "id": "E10",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+      "lines": "63-68",
+      "fact": "idle proof取taskProviderBudgetReceipt累计收费，同时拒绝uncertain/violation和未完成provider/tool/media/device请求，要求原reserved hold和余额。"
+    },
+    {
+      "id": "E11",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/migrations/168-desktop-repair-continuation.sql",
+      "lines": "105-129",
+      "fact": "repair capacity不增加task attempt、不新reserve；只恢复running并换fence，保留原预算、hold和期限。"
+    },
+    {
+      "id": "E12",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/tests/desktop-repair-continuation-208.test.ts",
+      "lines": "104-148",
+      "fact": "已有attempt1正向和unknown/pending/partial/performed负向源码；未运行，不等于attempt2已覆盖。"
+    }
+  ],
+  "parent_supplied_addendum": {
+    "source": "parent agent lead message; no additional source read by this reviewer",
+    "sql169_scope_gate": "Parent confirms SQL169 guard_scope requires startup_attempt=1 in addition to SQL168 checkpoint gate.",
+    "forward_sql170": "Preserve old functions; derive new scope/guard with unique anchors. Recovered-2 branch must bind same task, ready recovery safe proof, source/target fence chain, original contract and first turn, cumulative budget and unchanged deadline.",
+    "desktop_boundary": "Parent reports local-agent capture lacks attempt1 check; context validator needs evidence review. This reviewer did not inspect desktop caller.",
+    "source_read_count_unchanged": 7
+  },
+  "minimal_proposal": {
+    "typescript": [
+      {
+        "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-scope.ts",
+        "change": "保留普通scope与ancestor锁链；startup_attempt=1保持既有路径；只对ordinary root且tasks.attempt=1新增startup_attempt=2 + durable ready/safe recovery proof分支。no-row时目标fence用t.fencing_token；repair row存在时用不可变row.source_fencing_token，并核对当前fence应为source或target。所有authorize/receipt路径均可重验。"
+      },
+      {
+        "file": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts",
+        "change": "替换checkpoint硬编码startup_attempt=1为上述共享proof；插入冻结source_startup_attempt并保留attempt=t.attempt；不改permit/revision/known-idle/deadline/grant/credential/hold逻辑。"
+      }
+    ],
+    "forward_migration": {
+      "path": "backend/migrations/<next-unused>-desktop-recovered-first-turn-repair.sql (proposed, not created)",
+      "changes": [
+        "不改已发布168；新增不可变source_startup_attempt（既有record回填1，CHECK IN(1,2)）；若当前有效迁移已允许其他来源，回填规则须先核实而不可猜。",
+        "CREATE OR REPLACE当前有效record guard，保留其全部scope/身份/hold/期限/幂等/状态约束；仅允许root ordinary的startup_attempt=2分支，匹配同task/tenant/actor ready recovery、safe proof、target_fence=NEW.source_fencing_token、有效turn_admitted和同contract。",
+        "新snapshot须等于d.startup_attempt，随identity/proof不可变；record.attempt仍是tasks.attempt=1。不可用startup_attempt替换SQL168 capacity的t.attempt=r.attempt。",
+        "沿用既有recovery来源表RLS/privileges，不对cp_app开放写入或新recover authority；proof校验优先在受控SQL函数/trigger内实现，TS使用同一语义，避免两套放宽。",
+        "保留startup最大2及repair一次的独立预算，不改startup/repair执行guard协商时点，不创建新reservation、ledger或新task。"
+      ]
+    }
+  },
+  "legal_sequence": [
+    "start: task.attempt=1, startup_attempt=1, fence=A, credential=K1, contract=H, deadline=D, reservation=R",
+    "startup-recovery before any admitted turn: fence A→B and invalidate K1; close old work; persisted admission proof.safe=true; startup_attempt=2, ready, credential K2 with expiry D",
+    "turn-admission with B/H: preparing→turn_admitted; original first native completed turn reports only exact failed/not_performed/nonpartial repairable refs",
+    "checkpoint: validate recovery proof targeting B; freeze source_startup_attempt=2, task attempt=1 and source fence B; undisclosed credential fence; close/known-idle; waiting revision1 and cumulative charge C1",
+    "explicit correction on exact checkpoint/grant, revision1: one permit; capacity rotates B→C without new attempt/reserve/deadline; fresh K3 same original expiry; revision2 preparing",
+    "repair-turn-admission C/H revision2: one admitted repair turn revision3; recovered proof remains tied to source B; inference request.attempt=1 and fencing=C; finish settles cumulative cost once"
+  ],
+  "test_matrix": [
+    {
+      "id": "P1",
+      "scenario": "合法startup 1→recovery 2→首turn admitted→明确not_performed失败→checkpoint→explicit correction→repair admission",
+      "expected": "同task/hold/budget/contract/deadline，task attempt=1、startup attempt=2，收费累计",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "P2",
+      "scenario": "checkpoint、continuation、repair-turn各同key同body ACK丢失重取",
+      "expected": "读同record/permit/token；不新增turn、reservation或charge",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N1",
+      "scenario": "startup_attempt=2但无ready recovery、proof.safe不为true、proof task/tenant/actor/target fence不匹配",
+      "expected": "scope/SQL均拒绝，零dispatch",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N2",
+      "scenario": "恢复前A fence/旧credential/旧body，恢复后B current fence，repair后C current fence",
+      "expected": "A拒绝；checkpoint只B；repair admission只C；旧permit不得复用",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N3",
+      "scenario": "第二次startup recovery、startup_attempt>2、tasks.attempt!=1、第二repair checkpoint/不同continuation key",
+      "expected": "拒绝；不能把repair记作第三次startup或重置task attempt",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N4",
+      "scenario": "unknown/pending/performed/partial/非repairable/重复ref、ledger改变、额外预算字段",
+      "expected": "schema/ledger binding拒绝；unknown仅对账，不执行repair",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N5",
+      "scenario": "provider admitted/dispatched/unknown或tool/media/device未settled、费用uncertain/violation/耗尽",
+      "expected": "close后也拒绝到stopping/reconcile；不恢复旧credential",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N6",
+      "scenario": "期限/lease过期、hold取消/金额变化、项目权限/内容撤销、credential expiry过期",
+      "expected": "拒绝；heartbeat/repair均不得延长原deadline/credential",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N7",
+      "scenario": "runtime version/hash、device/local-session/native-family/workspace/contract/grant改变",
+      "expected": "拒绝；不以模型文字或新授权覆盖旧边界",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N8",
+      "scenario": "特殊parent/team/workflow/geo/solution/handoff/schedule/revision或未证明ancestor",
+      "expected": "恢复2分支拒绝；既有attempt1 ordinary sequential行为单列回归",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N9",
+      "scenario": "repair已preparing或turn_admitted时再次authorize/receipt检查recovery proof",
+      "expected": "以repair.source_fencing_token=B验证recovery target；不能误拿当前C造成合法续跑自拒绝",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N10",
+      "scenario": "cp_app直接插入/改identity、proof、budget、startup snapshot，倒退repair state/revision",
+      "expected": "SQL immutable/RLS/privileges守卫拒绝",
+      "status": "proposed_not_run"
+    },
+    {
+      "id": "N11",
+      "scenario": "固定Codex pin不匹配/本机无同pin runtime",
+      "expected": "fail closed；不exec、不fake、不用synthetic测试充当真实native验收",
+      "status": "proposed_not_run"
+    }
+  ],
+  "not_claimed": [
+    "Exact failure refs and explicit user correction are not independently server-proven by schema alone; trusted desktop ledger/UI path requires parent review.",
+    "No whole DEV-01 closure, native pin pass, runtime execution pass or current DB trigger verification."
+  ]
+}

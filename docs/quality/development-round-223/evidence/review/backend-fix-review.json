@@ -1,0 +1,160 @@
+{
+  "review_id": "development-223-backend-fix-review",
+  "reviewed_at": "2026-12-02T19:27:02.970Z",
+  "status": "STATIC_REVIEW_COMPLETE_WITH_UNKNOWNS_NOT_RUNTIME_PASS",
+  "objective": "ordinary root task attempt1, verified startup1→2 recovery, one exact original-first-turn repair; preserve startup1 sequential scope",
+  "limits": {
+    "actual_source_file_cap": 7,
+    "actual_source_files": 7,
+    "time_limit_minutes": 7,
+    "source_reads_stopped_at_cap": true,
+    "control_file_excluded_from_cap": "analysis/development-223/implementation-contract.json",
+    "runtime_executed": false,
+    "product_modified": false
+  },
+  "source_inventory": [
+    {
+      "path": "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+      "coverage": "1-119"
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-scope.ts",
+      "coverage": "1-108 read; primary evidence 14-69"
+    },
+    {
+      "path": "workmate/backend/src/desktop-repair-continuation.ts",
+      "coverage": "1-196"
+    },
+    {
+      "path": "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql",
+      "coverage": "1-76"
+    },
+    {
+      "path": "workmate/backend/migrations/133-desktop-startup-recovery.sql",
+      "coverage": "1-157 requested; delivered output omitted part of 99-144; do not infer omitted facts"
+    },
+    {
+      "path": "workmate/backend/migrations/168-desktop-repair-continuation.sql",
+      "coverage": "1-181"
+    },
+    {
+      "path": "workmate/backend/src/desktop-executions.ts",
+      "coverage": "380-514 visible evidence; requested 380-514"
+    }
+  ],
+  "confirmed_candidates": [],
+  "checked_claims": [
+    {
+      "id": "C1",
+      "verdict": "REJECTED_STATIC_SELF_REJECTION_CLAIM",
+      "claim": "BEFORE INSERT sees suspending execution with no repair row and rejects startup2",
+      "evidence": [
+        "desktop-repair-continuation.ts:121-125",
+        "170-desktop-recovered-first-turn-repair.sql:55-68",
+        "168-desktop-repair-continuation.sql:48-59",
+        "169-desktop-repair-sequential-scope.sql:61-67",
+        "170-desktop-recovered-first-turn-repair.sql:98-108"
+      ],
+      "reason": "Execution is changed first; no-row helper explicitly accepts none or suspending. Derived guard checks the NEW source digest independently. No runtime insertion was run."
+    },
+    {
+      "id": "C2",
+      "verdict": "REJECTED_STATIC_FENCE_SELF_REJECTION_CLAIM",
+      "claim": "recovery target B is compared to rotated current C during active repair",
+      "evidence": [
+        "170-desktop-recovered-first-turn-repair.sql:26-30,66-75",
+        "desktop-repair-continuation.ts:164-175",
+        "168-desktop-repair-continuation.sql:128"
+      ],
+      "reason": "With a record, digest validates immutable record.source B, not current C; preparing accepts B or C and admitted requires target C."
+    },
+    {
+      "id": "C3",
+      "verdict": "STATIC_CALLER_COMPATIBILITY_PRESENT_ROLE_MAPPING_UNKNOWN",
+      "claim": "all-path TS helper makes cp_app inference fail for missing EXECUTE",
+      "evidence": [
+        "desktop-repair-scope.ts:57-61",
+        "desktop-executions.ts:417,452-465",
+        "170-desktop-recovered-first-turn-repair.sql:59-61,77-79"
+      ],
+      "reason": "New scoped boolean is executable by cp_app with tenant/actor/private-owner/active gate; digest and broad scope stay control-only. db.ts was outside cap, so control:false role mapping remains unknown."
+    },
+    {
+      "id": "C4",
+      "verdict": "STATIC_CLOSED_NO_TARGET_CASE_SUPPORTED_FULL_FINALIZATION_UNKNOWN",
+      "claim": "closed pre-admission repair with no target always rejects finish/cancel",
+      "evidence": [
+        "170-desktop-recovered-first-turn-repair.sql:75",
+        "168-desktop-repair-continuation.sql:61-81,148-176",
+        "desktop-repair-continuation.ts:80-82"
+      ],
+      "reason": "Closed helper coalesces absent target to source B; old guard exempts closing from live admission scope checks. Complete finish/cancel caller path was not read."
+    }
+  ],
+  "static_controls": [
+    {
+      "id": "proof",
+      "evidence": "170:17-34;133:61-72",
+      "result": "ready+finished, ordinary root identity, exact JSON boolean true/false and JSON numeric 1/0 checks present; missing/string booleans/counters fail closed"
+    },
+    {
+      "id": "boolean",
+      "evidence": "desktop-repair-scope.ts:58-61;170:17-34,56-75",
+      "result": "TS requires actual boolean true. Source2 missing digest rejects. SQL nullable task/fence columns and IF NOT null edge cannot be fully closed without uninspected base schema."
+    },
+    {
+      "id": "digest",
+      "evidence": "170:35-42;desktop-repair-continuation.ts:115-125",
+      "result": "DB computes and stores digest, with epoch timestamps and stable source fence; no JS floating-point digest reconstruction. Cross-session/runtime hash stability unexecuted; proof immutability/representation beyond visible evidence unknown."
+    },
+    {
+      "id": "derivation",
+      "evidence": "170:85-109;169:11-41,53-68;168:49-81",
+      "result": "Unique anchor counts fail closed; new functions preserve original definitions and guard checks apart from scoped substitutions. Startup1 retains original ancestry loop. No historical-byte/git or installed-function runtime verification."
+    },
+    {
+      "id": "permissions_budget",
+      "evidence": "170:44-46,77-79,111-118;168:33-41,105-133",
+      "result": "Private digest/scope control-only; scoped boolean cp_app grant is intentional, not a new repair/data-write grant. No new budget/hold/deadline allocation appears in new SQL; old capacity and transition guards remain derived."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "topic": "Actual transaction DB role mapping",
+      "reason": "db.ts not read; control:false visible but role implementation outside seven-file cap"
+    },
+    {
+      "id": "U2",
+      "topic": "Full authorize and registration / finish / cancel flow",
+      "reason": "Only exact inference admission/revalidation caller excerpt read; no complete route registration or terminal caller trace. Root message is not a substitute for independent source coverage."
+    },
+    {
+      "id": "U3",
+      "topic": "Runtime startup2 insertion, B→C continuation, cancellation and cp_app inference",
+      "reason": "No SQL/HTTP/tests/build/app/DB/process/browser/network/virtualization run was authorized"
+    },
+    {
+      "id": "U4",
+      "topic": "Three-valued SQL under nullable inherited fields",
+      "reason": "New proof fields are checked with IS DISTINCT FROM; inherited task/fence/content nullability and complete SQL source return totality need base schema evidence"
+    },
+    {
+      "id": "U5",
+      "topic": "Migration170 version ledger",
+      "evidence": "170:110-119;168:181;133:157",
+      "reason": "170 ends without explicit INSERT schema_migrations(version) VALUES(170), unlike visible 168/133; migration runner not read. Candidate deployment risk only, not confirmed missing bookkeeping."
+    },
+    {
+      "id": "U6",
+      "topic": "Exact live installed169 definitions, historical bytes, permissions/RLS and hash stability",
+      "reason": "Only current source text reviewed. No git comparison, catalog read or runtime session performed; concurrent author edits may change the reviewed snapshot."
+    }
+  ],
+  "vulnerability_counts": {
+    "confirmed_true_positives": 0,
+    "confirmed_security_false_positives": 0,
+    "note": "Eliminated static self-rejection claims are recorded separately; absence of runtime/caller/schema evidence is UNKNOWN, not PASS."
+  },
+  "recommendation": "Lead freezes the full batch and verifies native SQL/HTTP + desktop suites and builds under its separate authorization; do not expand this review beyond cap."
+}
