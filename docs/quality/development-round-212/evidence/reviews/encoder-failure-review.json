@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "diagnosis_complete_not_remediated",
+  "scope": "read_only_encoder_capability_diagnosis",
+  "raw_evidence": "analysis/development-212/checks/render-regression-v1/stdout.log",
+  "source": "workmate/backend/src/media-effects-render.ts",
+  "probe_directory": "analysis/development-212/encoder-probe-a6e71a94-4937-444f-96cb-b4a1718ce0b4",
+  "actual_root_cause": {
+    "kind": "encoder_capability_mismatch",
+    "capability": "scale.force_divisible_by",
+    "evidence": "analysis/development-212/encoder-probe-a6e71a94-4937-444f-96cb-b4a1718ce0b4/native-encode.stderr.log",
+    "stderr": [
+      "[Parsed_scale_3 @ 000001d343fba440] Option 'force_divisible_by' not found",
+      "[AVFilterGraph @ 000001d343fce180] Error initializing filter 'scale' with args '16:16:force_original_aspect_ratio=decrease:force_divisible_by=2'",
+      "Error initializing complex filters.",
+      "Option not found"
+    ],
+    "native_exit_code": 1,
+    "output_exists": false,
+    "source_line": 412
+  },
+  "additional_observed_gap": {
+    "capability": "xfade",
+    "help_text": "Unknown filter 'xfade'.",
+    "help_exit_code": 0,
+    "evidence": "analysis/development-212/encoder-probe-a6e71a94-4937-444f-96cb-b4a1718ce0b4/xfade-help.stdout.log",
+    "required_by": [
+      "transition.crossfade",
+      "transition.slide-left",
+      "transition.wipe-right"
+    ]
+  },
+  "candidate_options": {
+    "loop": {
+      "listed_in_image2_help": true,
+      "actual_encode_reached_scale": true
+    },
+    "vsync": {
+      "listed_in_full_help": true,
+      "used_in_current_effects_argv": false
+    },
+    "fps_mode": {
+      "listed_in_full_help": false,
+      "used_in_current_effects_argv": false
+    }
+  },
+  "binaries": [
+    {
+      "path": ".tools/media-206/ffmpeg-4.1.0/ffmpeg.exe",
+      "reported_version": "N-92722-gf22fcd4483",
+      "sha256": "c8abc49e7be62dde8e12972af373959e0076a7b8dc8040eb45978e0608f8781e"
+    },
+    {
+      "path": ".tools/media-206/ffprobe-5.1.0/ffprobe.exe",
+      "reported_version": "2023-02-13-git-2296078397-essentials_build-www.gyan.dev",
+      "sha256": "f28c4751e7367205267025aaf0fcfc921e34d9b7edaa46bd9c8abaf367fc9051"
+    }
+  ],
+  "preflight_explanation": {
+    "sources_validated": true,
+    "versions_stdout_hashed": true,
+    "exe_file_hashed_by_product": false,
+    "effect_graph_executed": false,
+    "source_lines": [
+      69,
+      77,
+      78,
+      280,
+      316,
+      319
+    ]
+  },
+  "historical_results": {
+    "effects_fail": 10,
+    "video_pass": 9,
+    "effects_preflight_pass": true,
+    "historical_native_stderr_available": false
+  },
+  "limits": {
+    "native_encode_attempts": 1,
+    "width": 16,
+    "height": 16,
+    "duration_seconds": 1,
+    "max_frames": 24,
+    "timeout_ms_each_native_call": 10000,
+    "services": false,
+    "tests": false,
+    "db": false,
+    "api": false,
+    "browser": false,
+    "virtualization": false,
+    "network": false,
+    "downloads": false,
+    "product_or_test_or_pin_edits": false
+  },
+  "recommendation": {
+    "implemented": false,
+    "preserve_old_pin_and_renderer": true,
+    "independent_versioned_effects_tool": true,
+    "require_trusted_expected_digest_validation": true,
+    "gate_actual_capabilities_before_paid_admission": true,
+    "capability_contract": [
+      "scale.force_original_aspect_ratio",
+      "scale.force_divisible_by",
+      "xfade.fade",
+      "xfade.slideleft",
+      "xfade.wiperight",
+      "trim",
+      "setpts",
+      "fps",
+      "pad",
+      "setsar",
+      "format",
+      "settb",
+      "fade",
+      "concat",
+      "overlay",
+      "colorkey",
+      "color",
+      "hqdn3d",
+      "unsharp",
+      "eq",
+      "image2 PNG loop",
+      "mov/H264 decode",
+      "libx264 encode",
+      "yuv420p",
+      "MP4 faststart",
+      "exact current CLI arguments"
+    ],
+    "future_native_canaries_require_separate_authorization": true
+  },
+  "limitations": [
+    "Actual stderr comes from the isolated reproduction, not recovered historical test stderr.",
+    "Ten failures share common graph and invocation; not rerun individually.",
+    "Removing one unsupported option does not establish subsequent correctness, especially missing xfade.",
+    "Old-version video acceptance remains valid within its own contract.",
+    "Actual executable SHA256 values have not been compared against a company-approved trusted expected digest.",
+    "First JS runner invocation failed parsing before native execution; corrected runner performed the only encode."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "status": "FINAL",
+  "requirement_id": "REQ-029",
+  "reviewer": "r212-req029",
+  "verdict": "partial",
+  "result_label": "partial_0_candidate",
+  "candidate_count": 0,
+  "confirmed_finding_count": 0,
+  "findings": [],
+  "candidates": [],
+  "evidence_scope": "bounded_repository_static_read_only_no_execution",
+  "source_freeze": {
+    "reported_by_lead": "ea2c188...",
+    "independently_verified": false
+  },
+  "authorities": {
+    "srs": {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line": 151,
+      "text": "SEO：在限定网站范围诊断页面与技术问题，报告包含 URL、证据、建议及复查结果；写回另行授权。"
+    },
+    "scope": {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "selection": "requirements.find(r => r.id === \"REQ-029\")"
+    }
+  },
+  "scope": "One selected public-site SEO audit chain: create -> bounded transport/diagnostics -> report -> recheck; no network execution.",
+  "proof_region_count": 8,
+  "proofs": [
+    {
+      "id": "P1",
+      "path": "workmate/backend/src/seo-model.ts",
+      "lines": [
+        136,
+        199
+      ],
+      "claim": "Strict input requires exact hosts and bounded page count; start URLs and transport scope use assertSeoScope; decoded path prefix matching is segment-bounded.",
+      "readCoverage": "Initial bounded read 1–210, then narrowed reread 136–199; one unique source region."
+    },
+    {
+      "id": "P2",
+      "path": "workmate/backend/src/seo-audits.ts",
+      "lines": [
+        113,
+        204
+      ],
+      "claim": "createRun checks project access, rejects connected metrics on this public-HTML crawler, requires artifact tools, creates a frozen checkpoint and enqueues an audit task; this is not a CMS authorization."
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/seo-audits.ts",
+      "lines": [
+        207,
+        249
+      ],
+      "claim": "POST /v1/seo/audits registers requireUser, parses request, checks project write access and creates/replays the scoped run."
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/seo-audits.ts",
+      "lines": [
+        747,
+        825
+      ],
+      "claim": "Worker creates transport and an authority-checking store; authorize/read/cached/commit call crawlAuthority. The body of crawlAuthority was not separately audited."
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/seo-crawl.ts",
+      "lines": [
+        440,
+        573
+      ],
+      "claim": "Durable request reservation precedes transport; authorization checked before/after transport; URL/status/hash/time/raw response retained; redirects checked against confirmed scope and bounded."
+    },
+    {
+      "id": "P6",
+      "path": "workmate/backend/src/seo-http.ts",
+      "lines": [
+        92,
+        267
+      ],
+      "claim": "Transport checks scope before DNS/socket, validates all address answers as public, pins lookup, verifies peer address, and issues GET. Fixture-only simulated mode is separated. publicSeoAddress helper body not independently reviewed."
+    },
+    {
+      "id": "P7",
+      "path": "workmate/backend/src/seo-reports.ts",
+      "lines": [
+        83,
+        178
+      ],
+      "claim": "Report finalization validates known/read evidence IDs, separates observations/hypotheses/next_steps, includes exact URLs/source/quote and optional comparison, preserves not-rechecked unknowns and states separate website-write authorization."
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/src/seo-audits.ts",
+      "lines": [
+        496,
+        573
+      ],
+      "claim": "Recheck route requires user, checks current source via readRun call, expected revision and completed/partial original; creates refreshed-cache run from the original frozen scope with history bound. Callee comparison correctness not independently reviewed."
+    }
+  ],
+  "static_chain": [
+    "registerSeoAudits POST /v1/seo/audits -> createRun -> createSeoCheckpoint + enqueueTask",
+    "advanceSeoAudits creates transport/store -> advanceSeoCrawl (call site located by search, not separately read)",
+    "advanceSeoCrawl -> store.authorize -> transport -> assertSeoScope -> resolveSeoAddress -> GET -> saved response/redirect checks",
+    "finalizeSeoReport -> evidence-bound URL report / next_steps / optional comparison",
+    "POST /v1/seo/audits/:run/recheck -> createRun with original scope and cache_policy=refresh"
+  ],
+  "reachability_limitations": [
+    "Route registration and worker call sites are present statically; no live server, worker, API or customer-site reachability was exercised.",
+    "Helper bodies not read: requireUser/projectAccess/readRun/crawlAuthority/publicSeoAddress and final comparison implementation; no claim of complete authorization or address-policy proof.",
+    "Source grep was limited to backend/src and named SEO modules. Web/Desktop UI paths, CMS executor and all unrelated subsystems were not expanded.",
+    "No existing tests read or executed. Eight unique source evidence regions; initial model region had a narrowed reread."
+  ],
+  "open_unknowns": [
+    "Real authorized site DNS/TLS, retained raw pages and same-basis before/after professional diagnosis acceptance remain open.",
+    "Concrete target CMS and writeback delivery commitment are unconfirmed; absence of CMS capability was not inferred and no missing-code finding is raised.",
+    "Displayed separate-writeback policy and GET-only sampled transport are not a full proof that every other runtime tool path enforces that policy.",
+    "Recheck route preserves scope and refresh intent; compareSeoFindings behavior and actual before/after result correctness remain unverified in this bounded review."
+  ],
+  "preserved_baseline": {
+    "owner": "站点客户＋SEO/GEO负责人",
+    "remaining": "正式站点DNS/TLS、Search Console组合、真实页面原始证据及前后同口径诊断效果签收。\n真实提供方/消费者产品、地区/语言样本与专业业务价值验收，不承诺排名提升。\ninventory保留获授权CMS写回闭环，而SRS仅规定写回另行授权；需产品确认目标CMS和交付承诺。尚未证明此范围缺口等于现有工具违反规格。",
+    "close_criteria": [
+      "真实站点证据/定位/复查与SC范围可追溯，客户接受诊断；GEO同hash配置比较保留采集时间、surface/地区/语言/检索限制与费用；若承诺CMS写回，需另有精确授权、版本冲突、未知结果对账和回滚验收。"
+    ],
+    "original_bounded_acceptance": "open",
+    "full_scope_acceptance": "open",
+    "external_open_item_ids": [
+      "B03",
+      "B05"
+    ],
+    "decision_open_item_ids": [
+      "DEC-04"
+    ]
+  },
+  "preservation": {
+    "original_102_32_89_unchanged": true,
+    "owner_remaining_close_criteria_unchanged": true,
+    "REQ095_bounded_acceptance_unchanged": true,
+    "full_acceptance_closed": false,
+    "catalog_changed": false
+  },
+  "operations": {
+    "product_modified": false,
+    "tests_modified": false,
+    "tests_run": false,
+    "db_api_provider_oauth_vault_network_browser_services_render_virtualization_push": false,
+    "written_files": [
+      "analysis/development-212/supplemental-REQ-029.md",
+      "analysis/development-212/supplemental-REQ-029.json"
+    ]
+  },
+  "methodology": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "notes": [
+    "No legal reachable divergence candidate established in the bounded evidence. No independent refutation requested because candidate_count=0.",
+    "Open external/professional acceptance is not code absence. No security vulnerability conclusion.",
+    "A report-directory glob timed out; direct authorized-output reads confirmed both report files were absent before creation. No operational retry or service was started."
+  ]
+}

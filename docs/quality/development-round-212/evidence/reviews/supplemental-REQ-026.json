@@ -1,0 +1,220 @@
+{
+  "schema": "development-212.supplemental.single-req.v1",
+  "phase": "FINAL",
+  "requirement_id": "REQ-026",
+  "review_result": "partial",
+  "candidate_count": 0,
+  "confirmed_finding_count": 0,
+  "findings": [],
+  "candidates": [],
+  "authoritative_spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 148,
+    "text": "Meta Ads：提供正式广告数据接入及撤销；广告分析与自然内容、发布和私信能力分开管理。"
+  },
+  "scope_record": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selector": "requirements.find(r => r.id === \"REQ-026\")",
+    "owner": "Meta应用管理员＋客户",
+    "remaining": "正式Meta应用与ads_read权限、真实客户广告账户授权。\n真实字段/归因/币种与官方数据对照，限流/过期/撤权和异常恢复；自然内容/私信/其他发布不自动纳入本组。",
+    "close_criteria": [
+      "正式账户scope准确、分页snapshot完整且来源明确，真实指标口径获签收。",
+      "过期/撤权/异常恢复不泄露跨范围数据；声明和实际数据局限一致。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "external_open_item_ids": [
+      "B04"
+    ]
+  },
+  "boundary": {
+    "source_freeze": "ea2c188... (caller supplied; full revision not independently checked)",
+    "single_requirement": true,
+    "read_only_product": true,
+    "max_source_or_assertion_snippets": 8,
+    "actual_evidence_snippets": 8,
+    "executed_tests": false,
+    "external_calls": false,
+    "full_acceptance_closed": false,
+    "original_102_32_89": "unchanged; no recount or catalog write",
+    "REQ095_bounded_acceptance": "unchanged",
+    "other_requirements_read_from_scope_json": false,
+    "only_written_paths": [
+      "analysis/development-212/supplemental-REQ-026.md",
+      "analysis/development-212/supplemental-REQ-026.json"
+    ]
+  },
+  "call_sequences": [
+    {
+      "name": "广告scope及同步",
+      "sequence": [
+        "connectorAuthorizationURL -> connectorProviders.scope (ads_read定位)",
+        "exchangeConnectorCode -> me/permissions -> granted+required scope",
+        "PATCH /v1/connections/:id -> connection(manage,lock) -> current discovery account and project validation -> cancel old jobs -> binding version++",
+        "advanceConnectors -> guardedJob -> readConnectorPage -> Meta act_<account>/insights -> guardedJob before retained-page write",
+        "publishSnapshot -> guardedJob -> asset/snapshot writes"
+      ],
+      "qualification": "静态可见路径，非运行或正式账户验收"
+    },
+    {
+      "name": "本地撤权与提交fence",
+      "sequence": [
+        "DELETE /v1/connections/:id -> requireUser -> connection(manage,lock) -> replay",
+        "UPDATE connections state=revoked,encrypted_secret=NULL -> audit",
+        "later guardedJob requires connected+secret and frozen auth/binding, rejects revoked authority before persistence"
+      ],
+      "qualification": "不宣称远端token删除或所有在途网络请求即时停止"
+    },
+    {
+      "name": "发布分离",
+      "sequence": [
+        "publicationAuthorizationURL -> separate app/settings/callback -> Page/Instagram scopes",
+        "exchangePublicationCode -> debug_token app id, expiry and required publish scope"
+      ],
+      "qualification": "自然内容/私信的完整入口另保留unknown"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "P1",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "lines": [
+        162,
+        272
+      ],
+      "claim": "广告OAuth使用connectorProviders[provider].scope；Meta token交换后只接纳granted权限并强制所需scope存在。定点grep定位35行为ads_read。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P2",
+      "path": "workmate/backend/src/publication-provider.ts",
+      "lines": [
+        1,
+        178
+      ],
+      "claim": "Page/Instagram发布使用独立publicationScopes、META_PUBLICATION_APP_ID/SECRET、publication callback，并校验debug_token app/scope；不是ads_read自动提供的发布权限。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/connectors.ts",
+      "lines": [
+        1078,
+        1222
+      ],
+      "claim": "PATCH需requireUser、connection manage、expected_version、complete catalog；仅当前auth_version发现且readable的账户；项目manage；取消旧job并递增binding。DELETE需同等manage及锁并本地state revoked/清encrypted_secret。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/connectors.ts",
+      "lines": [
+        1736,
+        1833
+      ],
+      "claim": "guardedJob验证lease、锁connection、connected/secret/auth_version/binding_version/config/spec hash、冻结accounts/projects及各project manage；publishSnapshot开始亦复核。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/connectors.ts",
+      "lines": [
+        1834,
+        2249
+      ],
+      "claim": "已读该连续范围：publishSnapshot写资产前1875再guardedJob；worker2100/2129读前及2231读后guardedJob，2222调用readConnectorPage。只说明可见检查点，不声称外部请求可被立即中断。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P6",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "lines": [
+        693,
+        756
+      ],
+      "claim": "Meta只读act_<bound account>/insights，campaign层；返回account/currency不符拒绝，按cursor分页并记录归因限制。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P7",
+      "path": "workmate/backend/src/connectors.ts",
+      "lines": [
+        80,
+        98
+      ],
+      "claim": "connection按id+tenant查询，按需锁c,p并调用projectAccess(home project,action)。projectAccess内部本轮未展开。",
+      "kind": "source_static"
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "lines": [
+        600,
+        664
+      ],
+      "claim": "只读已有断言：google_ads共享binding路径取消旧job且显式重试冻结新account；Meta worker旧lease恢复断言page_count=2,row_count=3。不是本轮执行结果，也不是Meta撤权真实验收。",
+      "kind": "existing_assertions_not_run"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "status": "open",
+      "text": "正式Meta应用/ads_read和真实客户账户未给；正式OAuth、真实字段/归因/币种与官方数据对照、限流/过期/撤权及异常恢复未调用未验收。",
+      "owner": "Meta应用管理员＋客户",
+      "external_open_item_ids": [
+        "B04"
+      ]
+    },
+    {
+      "id": "U2",
+      "status": "unknown",
+      "text": "自然内容读取及私信所有入口/凭证库的独立管理未在8片段预算内穷尽；本轮仅证实广告适配和独立发布配置/权限，不推断全系统隔离或代码absent。"
+    },
+    {
+      "id": "U3",
+      "status": "unknown",
+      "text": "projectAccess内部、撤权DB级触发/所有legacy/admin入口、远端token撤销及并发在途请求完整语义未穷尽；可见本地撤权与同步提交fence不等于远端权限已撤销。"
+    },
+    {
+      "id": "U4",
+      "status": "not_reexecuted",
+      "text": "所有既有断言均只读。主线唯一完整回归仍由lead收集，本agent未启动或干预。"
+    }
+  ],
+  "decision": "No legal-reachability candidate established in the bounded read-only pass. Retain partial / 0 candidate and formal external acceptance open; no security vulnerability classification.",
+  "search_log": [
+    {
+      "path": "workmate/backend/src",
+      "patterns": "ads_management|ads_read|meta_ads",
+      "result": "localized connector-provider, connectors, publication fixture; no whole-root search"
+    },
+    {
+      "path": "workmate/backend/src/connectors.ts",
+      "patterns": "revoke|binding|project_id; guardedJob|readConnectorPage",
+      "result": "bounded enforcement locations read"
+    },
+    {
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "patterns": "revoke|binding|Meta|meta|scope|snapshot",
+      "result": "existing assertions localized, only 600-664 read"
+    }
+  ],
+  "limitations": [
+    "Initial read limit 10000 was rejected; corrected without side effects. Scope JSON read returned truncated text, so local JSON parsed and only assigned requirements.find result retained.",
+    "Two narrow glob calls timed out; backend immediate directories were listed and exact tests path used instead. No global glob or repeated unchanged search.",
+    "No service, provider, DB, API, OAuth, vault, network, browser, render, virtualization, push, product/test/catalog mutation performed."
+  ]
+}

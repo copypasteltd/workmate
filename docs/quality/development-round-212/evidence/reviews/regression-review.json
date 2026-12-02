@@ -1,0 +1,130 @@
+{
+  "schema": "copypaste-regression-review-212-1",
+  "reviewer": "r212-regression-review",
+  "mode": "static-readonly",
+  "verdict": "approve_minimal_fix_no_confirmed_blocking_oracle_mismatch",
+  "tests_run": false,
+  "product_runtime_executed": false,
+  "prohibited_operations_executed": [],
+  "product_or_test_files_modified": [],
+  "inspected": {
+    "draft": "analysis/development-212/prepared-font-fix/editable-design-font-wrap-212.test.ts.draft",
+    "draft_lines": 182,
+    "source_edit": "analysis/development-212/prepared-font-fix/source-edit.json",
+    "integrated_test": "workmate/backend/tests/editable-design-font-wrap-212.test.ts",
+    "renderer": "workmate/backend/src/editable-design-render.ts",
+    "model": "workmate/backend/src/editable-design-model.ts",
+    "glyph_validation": "workmate/backend/src/video-font.ts",
+    "prior_runtime_evidence": "analysis/development-211/font-runtime-probe-before.json"
+  },
+  "prior_evidence": {
+    "i_width": 10.999984741210938,
+    "cjk_width": 39.999969482421875,
+    "box_width": 20,
+    "overwide_second_line_rendered": true,
+    "new_reproduction_run": false
+  },
+  "confirmed_blocking_findings": [],
+  "checks": {
+    "designText_no_trim_or_normalize": true,
+    "CRLF_and_empty_paragraph_schema_valid": true,
+    "svg_layer_id_and_order_match": true,
+    "rejection_status_and_codes_match": true,
+    "measurement_faces_and_weight_match": true,
+    "nextDown_strict_float_boundary_sound": true,
+    "per_emitted_line_measured_width_invariant": true,
+    "negative_kerning_additivity_not_required": true,
+    "pinned_hashes_verified_from_bytes": true,
+    "global_fonts_remove_only_owned_keys": true
+  },
+  "invariant": "Induction: combined<=W assigns combined; overflow rejects if current empty or M(g)>W, else pushes invariant current and assigns bounded g. Does not require additive/monotone measurement. Scope: advance width, not ink bounds/editor acceptance.",
+  "pin_verification": [
+    {
+      "weight": 400,
+      "bytes": 7149244,
+      "sha256": "f12f41d51287b45b636d9b1232e50c1ee03118c1ab65d713f8fe3468e88bf391"
+    },
+    {
+      "weight": 700,
+      "bytes": 7143772,
+      "sha256": "a06b8d91e4211d2a8ed90e70a50425ed3423f154fb691d08451f422b5a80feb1"
+    }
+  ],
+  "bounded_cmap_byte_inspection": {
+    "executed_font_or_renderer": false,
+    "fonts": [
+      "VF",
+      "Regular",
+      "Bold"
+    ],
+    "present": [
+      "U+0065",
+      "U+0301",
+      "U+4E2D"
+    ],
+    "absent": [
+      "U+FE00",
+      "U+263A",
+      "U+FE0F",
+      "U+1F469",
+      "U+200D",
+      "U+1F4BB",
+      "U+10FFFF"
+    ]
+  },
+  "path_check": {
+    "backend_realpath": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+    "data_is_symlink": false,
+    "font_realpaths_within_backend": true,
+    "compiled_test_runner_supported_by_fixture": false
+  },
+  "suggestions": [
+    {
+      "id": "R212-S1",
+      "severity": "medium",
+      "blocking": false,
+      "title": "Make admitted grapheme positive coverage non-vacuous",
+      "location": "workmate/backend/tests/editable-design-font-wrap-212.test.ts:141-157",
+      "evidence": "admitted=0 only diagnostic; bounded pinned cmap contains e and combining acute",
+      "action": "Retain cases; assert supported e+U+0301 positively or admitted>0. Do not force unsupported emoji or skip positive case."
+    },
+    {
+      "id": "R212-S2",
+      "severity": "low",
+      "blocking": false,
+      "title": "Document source-runner fixture root",
+      "location": "workmate/backend/tests/editable-design-font-wrap-212.test.ts:22-65",
+      "evidence": "import.meta parent is backend only from source tests, but dist from dist/tests",
+      "action": "Keep existing source runner or resolve verified project root before compiled execution."
+    },
+    {
+      "id": "R212-S3",
+      "severity": "low",
+      "blocking": false,
+      "title": "Avoid overclaiming global font isolation",
+      "location": "workmate/backend/src/video-font.ts:115-128",
+      "evidence": "VF registration remains cached; own static FontKeys cleaned with finally",
+      "action": "Check owned-alias removal; never removeAll or clear unrelated registrations."
+    },
+    {
+      "id": "R212-S4",
+      "severity": "low",
+      "blocking": false,
+      "title": "Prefer explicit output presence assertions",
+      "location": "workmate/backend/tests/editable-design-font-wrap-212.test.ts:75-82",
+      "evidence": "Nonnull assertions erase only TypeScript undefined checks; missing file fails with TypeError",
+      "action": "Optional assert.ok per expected output without weakening width/error assertions."
+    }
+  ],
+  "limitations": [
+    "No test/typecheck/build/runtime verification",
+    "No full-Unicode or native text-shaping execution",
+    "No claim that any standalone-wide grapheme universally implies whole-text rejection under context shaping",
+    "No ink bounds/editor professional acceptance claim",
+    "No unrelated source A or strict-null changes; unchanged-byte golden not executed"
+  ],
+  "deliverables": [
+    "analysis/development-212/regression-review.md",
+    "analysis/development-212/regression-review.json"
+  ]
+}

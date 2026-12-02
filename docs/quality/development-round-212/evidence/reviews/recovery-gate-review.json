@@ -1,0 +1,181 @@
+{
+  "schema": "r212-source-only-recovery-gate-review-v1",
+  "reviewer": "r212-recovery-gate-review",
+  "observed_at": "2026-12-01T22:51:14.127Z",
+  "verdict": "limited_source_only_no_open_in_scope_gate_blocker",
+  "authorization": "none_no_start_no_DB_no_API_no_tests",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "write_paths": [
+      "analysis/development-212/recovery-gate-review.md",
+      "analysis/development-212/recovery-gate-review.json"
+    ],
+    "reviewed": [
+      "V1/V2 minimal host source diff",
+      "15-to-17-line interruption recovery gate",
+      "read-only proof generator and V1/V2 proof JSON",
+      "adopt/start/current stop block",
+      "pure JSON fixture sources and existing result artifacts",
+      "db-local.ts lines 29-30"
+    ],
+    "not_reviewed": [
+      "Full historical 822-line host re-audit",
+      "Other four V2 orchestration scripts full review",
+      "Current OS identities or PGDATA state",
+      "API transactions, selected suites, build results"
+    ],
+    "executed_processes": [
+      "git diff --no-index (read-only; exit 1 means source differences)"
+    ],
+    "prohibited_operations_performed": [],
+    "tests_executed_by_reviewer": false
+  },
+  "proof": {
+    "recovery_sha256": "da18b816f6b462ee1e49ad67c425adeaa0c064587a76305c9f7de564d994d09e",
+    "old_stamp_sha256": "45323639a3bab4afdca4d336a4c5b7c2f6d11be70ed1c0ea987e42c7cb44a42d",
+    "cluster": "0b9429e4-c9a6-4503-b4fd-f312636aced5",
+    "port": 49889,
+    "original_pids": [
+      102084,
+      131672,
+      118380,
+      127248,
+      137336
+    ],
+    "readback_exit": 3,
+    "readback_stdout": "pg_ctl: no server running",
+    "readback_stderr": "",
+    "short_exe_realpath_and_hash_checked_by_generator": true,
+    "old_v1_warning_proof_not_accepted": true,
+    "db_shutdown": "unknown",
+    "fixture_cleanup": "unknown",
+    "original_job_exit": null,
+    "stamp_preserved": true
+  },
+  "checks": [
+    {
+      "id": "fixed_proof_stale_stamp_cluster_binding",
+      "status": "source_satisfied",
+      "evidence": [
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.mjs:2-14",
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:190-196,400-418,682"
+      ]
+    },
+    {
+      "id": "fresh_current_original_identity_admission_no_action",
+      "status": "source_satisfied",
+      "note": "Every original PID must have one fresh row; gone or strictly later authenticated reuse is read-only admission only, never signal/kill ownership.",
+      "evidence": [
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.mjs:3-8"
+      ]
+    },
+    {
+      "id": "native_stale_recovery_without_unlink",
+      "status": "source_satisfied_not_runtime_proven",
+      "evidence": [
+        "workmate/backend/scripts/db-local.ts:29-30",
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:728-751"
+      ]
+    },
+    {
+      "id": "fresh_start_stamp_and_creation",
+      "status": "source_satisfied",
+      "evidence": [
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:728-751",
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.mjs:17"
+      ]
+    },
+    {
+      "id": "current_exact_stop_no_historical_ownership_promotion",
+      "status": "source_satisfied",
+      "evidence": [
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v1.mjs:780-793",
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:790-808"
+      ]
+    },
+    {
+      "id": "fixture_revision",
+      "status": "existing_artifact_matches_final_gate_not_rerun",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "gate_sha256": "1abb376a3dbddcd3e5e6d0683a2e1c5005960c4fa8daa67c81fb095bffce5988",
+      "evidence": [
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.selftest-v2.mjs:1-5",
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate-selftest-v2.json:1-8",
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:275"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "R212-RG-1",
+      "status": "resolved_in_final_source_read",
+      "title": "Failed adoption could publish stop authority before CreationTime validation",
+      "initial_evidence": "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:736-738 initially assigned pgOwner before checks; finally792-800 consumed it",
+      "final_evidence": [
+        "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs:729-739",
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.mjs:17",
+        "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.selftest-v2.mjs:4"
+      ],
+      "resolution": "candidateStamp/candidate stay local; validated fresh candidate publishes pgStamp and pgOwner only after all checks; four negative fixtures leave pgOwner undefined.",
+      "runtime_reproduction": false
+    }
+  ],
+  "remaining_conditions": [
+    "Lead must freeze the final source identities and all required V2 wrapper/catalog/Type0/selection evidence before any separately authorized execution.",
+    "Do not infer new execute authorization from this review or read-only proof.",
+    "Old interrupted V1 job, selected-suite completion, shutdown and reclamation remain unknown; do not synthesize cleanstop or API pass.",
+    "Source-pending 42-test/build work remains pending; reviewer ran no tests.",
+    "Future per-file fresh DB/reclamation contract belongs to owned runner and future runtime evidence, not proven by this narrow host review."
+  ],
+  "final_readiness": {
+  "path": "analysis/development-212/qa-host/preparation-r212-v2-readback.json",
+  "sha256": "bd1fb7c41b8032be4e3b799fa49cfbaa922f2d61dd4eaa3630cce81b9cb9fc1e",
+  "author_node_check_exit0_count": 7,
+  "author_pure_JSON_pass": 23,
+  "reviewer_recalculated_host_gate_fixture_output_hashes_match": true,
+  "reviewer_re_read_adopt_lines": "735-745",
+  "stale_fixture_revision_condition": "cleared_final_v2_output_matches",
+  "reviewer_executed_checks": false
+},
+  "concurrency": {
+    "author_was_writing": true,
+    "initial_missing_fixture_not_treated_absent": true,
+    "final_re_read_completed": true,
+    "final_fixture_v2_landed": true,
+    "any_later_source_change_requires_delta_review": true
+  },
+  "source_identities": [
+    {
+      "path": "analysis/development-212/qa-host/prepare-native-fixture-212-v2.mjs",
+      "sha256": "bffabc212483b27df11833eecd0c8f0e26c15b8aa0a3d442a5a9896232989bee",
+      "bytes": 98393
+    },
+    {
+      "path": "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.mjs",
+      "sha256": "1abb376a3dbddcd3e5e6d0683a2e1c5005960c4fa8daa67c81fb095bffce5988",
+      "bytes": 4550
+    },
+    {
+      "path": "analysis/development-212/qa-host/recover-readonly-r212-v2.mjs",
+      "sha256": "078af26bb0367bda5205541e8e22629cc1b3033f95fd3b5e9c8b292157354267",
+      "bytes": 5740
+    },
+    {
+      "path": "analysis/development-212/qa-host/recovery-readback-r212-v2.json",
+      "sha256": "da18b816f6b462ee1e49ad67c425adeaa0c064587a76305c9f7de564d994d09e",
+      "bytes": 3722
+    },
+    {
+      "path": "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate.selftest-v2.mjs",
+      "sha256": "4bc28ae7058fce25c84b6e3cc727ac9f868e04a810562c0e10022f3679e50d58",
+      "bytes": 4201
+    },
+    {
+      "path": "analysis/development-212/qa-host/r212-v1-interrupted-recovery-gate-selftest-v2.json",
+      "sha256": "e4c2a97b48d973955e3f686c98078e3a456f1920313f085a2d1d1ccc7f8d70e6",
+      "bytes": 2160
+    }
+  ]
+}

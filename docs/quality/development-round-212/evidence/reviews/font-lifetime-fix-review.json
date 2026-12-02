@@ -1,0 +1,62 @@
+{
+  "schema": "development-212-font-lifetime-fix-static-review-v1",
+  "reviewer": "r212-font-failure-review",
+  "mode": "SOURCE_ONLY_NO_EXECUTION",
+  "verdict": "APPROVE_SCOPED_FIX_WITH_DOCUMENTED_FOREIGN_REMOVAL_LIMIT",
+  "blockingFindings": [],
+  "reviewed": [
+    {
+      "path": "workmate/backend/src/editable-design-render.ts",
+      "lines": "40-68",
+      "facts": [
+        "Only static 400/700 SHA-pinned descriptors are declared.",
+        "Module Map keys are the two weights; family combines pinned SHA and weight.",
+        "Reuse requires retained Map entry plus GlobalFonts.has(family); missing alias causes re-registration and Map replacement.",
+        "Registration failure returns layout error, not fallback replacement."
+      ]
+    },
+    {
+      "path": "workmate/backend/src/editable-design-render.ts",
+      "lines": "489-522",
+      "facts": [
+        "font acquired before synchronous editableFamilies call.",
+        "No per-render FontKey removal remains between registration, wrap, outlining, PNG, and prepared-page construction.",
+        "No await between ensure and measured/native page work in inspected range.",
+        "Output replaces internal stable aliases with existing public font family, preserving external family contract."
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/editable-design-font-wrap-212.test.ts",
+      "lines": "45-67",
+      "facts": [
+        "Independent fixture aliases retained, each from SHA-verified actual font bytes.",
+        "Every measure asserts alias presence immediately before native font/measureText.",
+        "Fixture cleanup still removes only its own keys; same-byte native behavior can invalidate stable product aliases, now recovered by ensure on next call."
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/editable-design-font-wrap-212.test.ts",
+      "lines": "190-207",
+      "facts": [
+        "New regression stores independent mixed/combining native sentinels at both weights before renderer.",
+        "Sequential bootstrap plus three rounds of Promise.all real render calls check independent metrics unchanged.",
+        "Stable production alias inventory asserted exactly two fixed SHA+weight names.",
+        "Test explicitly declines to claim overlap of synchronous native blocks."
+      ]
+    }
+  ],
+  "reasoning": {
+    "rootAddressed": "Old per-render removeBatch deleted shared native typefaces and another alias owner. Removing that cleanup while reusing two static identities prevents the exact production-caused invalidation reproduced by primitive. Independent fixture oracle no longer switches to fallback after production returns.",
+    "boundedness": "Closed two-face descriptor source, Map keyed400|700, stable SHA+weight aliases: no request-derived alias/digest registry and no per-render UUID registrations. The implementation replaces retained keys on recovery instead of appending.",
+    "oracle": "Actual fix keeps an independent SHA-checked alias oracle rather than adopting shared SVG-family oracle. Every native measurement checks has first; new two-weight mixed/combining sentinels detect renderer-caused invalidation. No epsilon/downscoping/mocks/helper-export introduced in inspected changes.",
+    "concurrency": "No new asynchronous gap in inspected ensure-to-native region; async Promise test checks repeated consumer lifetime and bounded aliases, not a proven simultaneous native execution race."
+  },
+  "knownLimits": [
+    "Foreign native same-typeface remove/removeBatch/removeAll can still invalidate process-lifetime aliases. This fix does not promise per-alias isolation or immunity to unrelated global registry mutation.",
+    "Fixture finally can invalidate product stable aliases; has check plus re-registration is the intentional recovery. Independent fixture measurement after its own cleanup remains invalid/outside fixture lifetime.",
+    "GlobalFonts.has verifies alias presence, not byte identity. Stable aliases must remain reserved to this closed producer; hostile in-process alias replacement is outside demonstrated threat model.",
+    "Review only of requested latest source/test regions. Existing editableFontFiles SHA-validation internals and original boundary/grapheme tests were not re-executed or re-reviewed in this follow-up; original exact tests were reviewed during initial diagnosis.",
+    "No full renderer/tests/DB/API/services/browser/network/probe run in this follow-up; no claim of runtime pass."
+  ],
+  "recommendation": "Integrate scoped change; keep exact nextDown, admitted combining positives, both weights, and original output checks. Parent should report its own authorized runtime results separately. Do not add removeAll, per-request UUID cache, arbitrary-font input, tolerance, or promise stronger foreign-owner isolation."
+}

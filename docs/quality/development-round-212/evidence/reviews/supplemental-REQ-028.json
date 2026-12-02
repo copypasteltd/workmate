@@ -1,0 +1,171 @@
+{
+  "schema": "supplemental-single-req-static-review-1",
+  "round": 212,
+  "requirement_id": "REQ-028",
+  "status": "FINAL",
+  "verdict": "partial",
+  "candidate_count": 0,
+  "confirmed_finding_count": 0,
+  "security_finding_count": 0,
+  "summary": "有界静态审查未形成合法可达新增矛盾候选；保留未知与外部验收，不声明完整合规。",
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "authority": {
+    "srs": {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line": 150,
+      "text": "Search Console：查询获准站点的搜索表现，保存查询范围、维度和返回限制，不假定覆盖全部搜索明细。"
+    },
+    "scope": {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "selector": "requirements.find(r => r.id === \"REQ-028\")"
+    }
+  },
+  "baseline_preserved": {
+    "owner": "Google应用管理员＋站点客户",
+    "remaining": "实际Google应用授权、property/site绑定及真实范围/撤权。\nGA4 reporting identity、时区、指标非加和与历史数据完整对照；GSC coverage、授权失效及报告一致性。",
+    "close_criteria": [
+      "正式范围授权与撤权有效，分页/历史读取与UI对账可追溯。",
+      "GA4 identity/时区/采样等限制准确；GSC真实coverage/匿名遗漏/完整报告口径获签收。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "external_open_item_ids": [
+      "B03"
+    ],
+    "original_102_32_89_unchanged": true,
+    "REQ095_bounded_acceptance_unchanged": true
+  },
+  "source_freeze": "ea2c188... (委派方给定；未执行git复验)",
+  "proof_fragment_count": 8,
+  "proofs": [
+    {
+      "id": "P1",
+      "path": "workmate/backend/src/connector-model.ts",
+      "line_ranges": [
+        [
+          98,
+          169
+        ]
+      ],
+      "excerpt": "page_size: z.number().int().min(1).max(25000); account.readable; Select a verified URL-prefix or domain property",
+      "claim": "查询保留账号、日期、profile、page_size；站点格式/readable校验不等于真实授权验收。"
+    },
+    {
+      "id": "P2",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "line_ranges": [
+        [
+          854,
+          923
+        ]
+      ],
+      "excerpt": "dimensions: [\"date\", \"query\", \"page\", \"country\", \"device\"]; startRow: current.offset; rowLimit: q.page_size; GSC_TOP_ROWS_ONLY_NOT_FULL_COVERAGE; GSC_ANONYMIZED_QUERIES_OMITTED",
+      "claim": "站点编码进入searchAnalytics/query，固定web/final/byPage与维度、rowLimit；满页继续，不声称全量。"
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/connectors.ts",
+      "line_ranges": [
+        [
+          273,
+          354
+        ]
+      ],
+      "excerpt": "connector_accounts WHERE connection_id=$1 AND auth_version=$2 AND account_id=ANY($3); page_size: simulated ? 2 : search_console ? 25000; enqueue dates/queries/accounts/auth_version/binding_version",
+      "claim": "当前授权版本的选中可读站点账号、日期和查询被冻结；simulated不是真实coverage证据。"
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/connectors.ts",
+      "line_ranges": [
+        [
+          1818,
+          1902
+        ]
+      ],
+      "excerpt": "source_mode: frozen.job.data_mode; spec_hash; specification: frozen.job.specification; facts; limitations: [...limits]; data_as_of: null",
+      "claim": "校验页hash，快照保存冻结规范、维度事实、来源模式和job限制；页限制至job中间链未全部展开。"
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/connectors.ts",
+      "line_ranges": [
+        [
+          1537,
+          1602
+        ]
+      ],
+      "excerpt": "if (q.format === \"json\") ... send(bytes); source_mode; limitations: body.limitations; specification: body.specification; facts.slice(q.offset, q.offset + q.limit); next_offset",
+      "claim": "API返回规范/限制/来源及有界事实；JSON路径返回完整快照。UI分页不是供应商rowLimit。"
+    },
+    {
+      "id": "P6",
+      "path": "workmate/web/src/connections.tsx",
+      "line_ranges": [
+        [
+          975,
+          1068
+        ]
+      ],
+      "excerpt": "source_mode === \"simulated\" ? \"Synthetic data\" : \"Provider data\"; d.limitations.map(...connectorLimit(v,t)); Object.entries(f.dimensions)",
+      "claim": "Web静态展示来源、限制列表、账号/日期/时区与维度；未运行或审查全部译文。"
+    },
+    {
+      "id": "P7",
+      "path": "workmate/desktop/renderer/src/connections.tsx",
+      "line_ranges": [
+        [
+          975,
+          1068
+        ]
+      ],
+      "excerpt": "source_mode === \"simulated\" ? \"Synthetic data\" : \"Provider data\"; d.limitations.map(...connectorLimit(v,t)); Object.entries(f.dimensions)",
+      "claim": "Desktop同样静态接线到来源、限制与维度；不代表运行验收。"
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/src/web-analytics.ts",
+      "line_ranges": [
+        [
+          178,
+          208
+        ]
+      ],
+      "excerpt": "scope: \"observed_source_rows\"; missing_dates_are_zero: false; GSC_TOP_ROWS_ONLY_NOT_FULL_COVERAGE; GSC_ANONYMIZED_QUERIES_OMITTED",
+      "claim": "派生报告保留站点、日期、来源hash，按已捕获行计算，匿名遗漏/非全量限制继续保留。"
+    }
+  ],
+  "candidates": [],
+  "unknowns": [
+    "正式Google授权、真实站点绑定、授权失效与撤权未执行；B03和原账户外部验收保持open。",
+    "真实coverage、匿名遗漏与完整报告口径未签收；不能从sample/simulated推全量覆盖。",
+    "8片段上限内未展开provider页limitations到job的全部合并链；快照/API/UI接线不是逐页端到端证明。",
+    "page_size保存于冻结specification且API返回，未证明专用UI逐字显示数值rowLimit；不据此判代码absent。",
+    "未运行tests/DB/API/provider/OAuth/vault/网络/browser/服务/渲染/虚拟化/push；不重复或引用lead唯一回归未交付结果。"
+  ],
+  "execution": {
+    "product_tests_catalog_modified": false,
+    "tests_executed": false,
+    "runtime_external_browser_network_executed": false,
+    "writes_only": [
+      "analysis/development-212/supplemental-REQ-028.md",
+      "analysis/development-212/supplemental-REQ-028.json"
+    ]
+  }
+}

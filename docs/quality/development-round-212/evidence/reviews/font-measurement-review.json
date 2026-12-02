@@ -1,0 +1,529 @@
+{
+  "schema": "development-212-font-measurement-review-v1",
+  "verdict": {
+    "aliasRegistrationWrongFace": "NOT_REPRODUCED: A/B active aliases measure identically for both weights",
+    "aliasScopedCleanup": "TRUE_POSITIVE: removing B native keys invalidates live A aliases",
+    "boundaryWrap": "No arithmetic off-by-one proved; failing oracle measures fallback after native cleanup",
+    "securityImpact": "operational layout/global-font ownership; no security exploit claimed"
+  },
+  "rootCause": "Native same-font identity is shared across aliases, not registration-owned; production finally removes shared typefaces, invalidating fixture measurement families. Later exact widths come from fallback; the next render reloads pinned faces and exceeds these widths.",
+  "probe": {
+    "command": "node analysis/development-212/font-measurement-review-probe.cjs",
+    "exitCode": 0,
+    "stderr": "",
+    "evidence": {
+      "runtime": {
+        "node": "v24.21.0",
+        "platform": "win32",
+        "arch": "x64",
+        "canvas": "1.0.13"
+      },
+      "faces": [
+        {
+          "weight": 400,
+          "file": "CopyPasteSansTC-Regular.ttf",
+          "sha256": "f12f41d51287b45b636d9b1232e50c1ee03118c1ab65d713f8fe3468e88bf391",
+          "nominalCjk": {
+            "glyph": 2792,
+            "units": 1000,
+            "advance": 1000,
+            "widthAt40": 40
+          }
+        },
+        {
+          "weight": 700,
+          "file": "CopyPasteSansTC-Bold.ttf",
+          "sha256": "a06b8d91e4211d2a8ed90e70a50425ed3423f154fb691d08451f422b5a80feb1",
+          "nominalCjk": {
+            "glyph": 2792,
+            "units": 1000,
+            "advance": 1000,
+            "widthAt40": 40
+          }
+        }
+      ],
+      "events": [
+        {
+          "label": "before registration / missing aliases",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        },
+        {
+          "label": "A registered / fixture reused",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "A registered / fresh context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after B same bytes / fixture reused",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after B same bytes / fresh context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "B same bytes / production-shaped fresh context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after removing B / fixture reused",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        },
+        {
+          "label": "B after removal / retained context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after removing B / fresh context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        },
+        {
+          "label": "C re-register same bytes / fresh context",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_400",
+              "has": true,
+              "widths": {
+                "i": 10.999984741210938,
+                "中": 39.999969482421875,
+                "W": 35.119964599609375,
+                "文": 39.999969482421875,
+                "i中W文": 126.11988830566406,
+                "é": 22.15997314453125
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_700",
+              "has": true,
+              "widths": {
+                "i": 12.159988403320312,
+                "中": 39.999969482421875,
+                "W": 36.59996032714844,
+                "文": 39.999969482421875,
+                "i中W文": 128.7598876953125,
+                "é": 23.239974975585938
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after C / fixture reused",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        },
+        {
+          "label": "A after all own aliases removed / fresh",
+          "rows": [
+            {
+              "weight": 400,
+              "font": "400 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400\"",
+              "acceptedFont": "40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 37.75390625,
+                "文": 31.11328125,
+                "i中W文": 111.09375,
+                "é": 17.75390625
+              }
+            },
+            {
+              "weight": 700,
+              "font": "700 40px \"Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700\"",
+              "acceptedFont": "bold 40px Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+              "has": false,
+              "widths": {
+                "i": 11.11328125,
+                "中": 31.11328125,
+                "W": 40,
+                "文": 31.11328125,
+                "i中W文": 113.33984375,
+                "é": 17.75390625
+              }
+            }
+          ]
+        }
+      ],
+      "keySnapshots": [
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_400",
+          "weight": 400,
+          "typefaceId": 2097759012,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        },
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_Prepared_700",
+          "weight": 700,
+          "typefaceId": 1685798087,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        },
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_400",
+          "weight": 400,
+          "typefaceId": 2097759012,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        },
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_CPEditable_700",
+          "weight": 700,
+          "typefaceId": 1685798087,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        },
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_400",
+          "weight": 400,
+          "typefaceId": 2097759012,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        },
+        {
+          "alias": "Review212_c97ba2def6f14bc3902f56d78b728305_Repeated_700",
+          "weight": 700,
+          "typefaceId": 1685798087,
+          "ownProperties": [],
+          "prototype": [
+            "typefaceId",
+            "constructor"
+          ]
+        }
+      ],
+      "cleanup": {
+        "remainingOwnedKeys": 0,
+        "onlyOwnedKeysRemoved": true
+      }
+    }
+  },
+  "caseExplanation": {
+    "212-3": "400 w initially pinned and reused; after first render removes both native faces, later 700 w is fallback31.11328125 instead of pinned39.999969482421875.",
+    "212-4": "First 400 left w pinned126.11988830566406; next align measures fallback111.09375 then production pinned126.11988830566406 wraps i中W/文.",
+    "212-6": "First 400 combining width pinned22.15997314453125; later 700 width fallback17.75390625 instead of pinned23.239974975585938, rejects.",
+    "212-1/2/8": "Threshold20 remains between i~11 and 中31/40 under both fonts; widths1/20/80 do not expose switch.",
+    "212-5/7": "Generous widths / newline / explicit glyph / vertical constraints do not distinguish exact width oracle."
+  },
+  "proposal": {
+    "production": "Replace per-render UUID registration/removal of these two fixed faces with process-lifetime SHA-keyed once-only registration under stable weight-specific aliases; remove only at process shutdown after consumers stop. If runtime coexistence cannot be owned, isolate canvas rendering/measurement in a dedicated process. This changes font lifetime, not wrap tolerance.",
+    "test": "Keep exact equality and nextDown boundary assertions. Obtain independent pinned-native measurements in a separate child process (or immutable complete native snapshot built before any renderer invocation), including both weights and emitted-line oracle domain. Do not reuse deleted aliases, and assert font presence at measurement boundary. A test-only change must not close the real global-alias cleanup defect.",
+    "leadPlanReview": { "status": "ACCEPTED_IN_PRINCIPLE_NOT_EXECUTED", "production": "Exactly two fixed SHA-pinned faces; stable reserved weight aliases; process lifetime no per-render unregister; fail closed registration; bounded cache not arbitrary-font registry; has(name) alone does not establish byte identity.", "test": "Use real SVG actual live family without duplicate fixture registrations; retain all exact boundaries and positive domain. Add presence and independent pinned-face sentinel to prevent shared fallback self-validation; font SHA metadata alone does not prove active native selection.", "limit": "Foreign same-byte native removal can still invalidate aliases; document closed ownership or isolate process. Promise concurrency test does not prove overlapping native sections." },
+    "forbidden": "No epsilon, no changed weight/domain/assertion, no mocks, no production/test changes performed."
+  },
+  "limitations": [
+    "Only one analysis-owned primitive script, executed twice (second adds key metadata). No renderer/tests/services/DB/API/browser/network invoked.",
+    "No concurrent renderer failure demonstrated: current register-to-finally section is synchronous. Other live same-byte alias consumer invalidation is directly demonstrated.",
+    "Native CJK width is 39.999969482421875 although scalar hmtx40px nominal is40; this native precision fact is not the cause because active aliases agree exactly."
+  ]
+}

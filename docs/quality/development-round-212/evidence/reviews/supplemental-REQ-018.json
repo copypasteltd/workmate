@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "round": 212,
+  "requirement_id": "REQ-018",
+  "review_kind": "bounded_independent_single_requirement_static_supplement",
+  "time_box": {
+    "started_at": "2026-12-02T06:11:08+08:00",
+    "finished_at": "2026-12-01T22:18:27.122Z",
+    "limit_minutes": 8
+  },
+  "verdict": "partial",
+  "finding_count": 0,
+  "candidate_count": 0,
+  "candidates": [],
+  "findings": [],
+  "whole_requirement_accepted": false,
+  "runtime_reverified_this_review": false,
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 140,
+    "exact_text": "视频基础生产：脚本、分镜和模板工程分别保存，输出可播放成片，含字幕、品牌元素及约定音轨。"
+  },
+  "identity": {
+    "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r => r.id === \"REQ-018\")",
+    "line_start": 6153,
+    "line_end": 6464,
+    "id": "REQ-018",
+    "title": "模板视频",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "owner": "设计/媒体负责人＋客户",
+    "mapping": {
+      "original_group_ids": [
+        "10"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "10"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "close_criteria": [
+      "约定中英字体与版面无溢出，矩阵局部失败/修改保留兄弟完成项；工程在承诺环境恢复并实际重渲染；成片全帧解码、字幕/音轨与品牌合格，全目录效果有样例及专业签收。"
+    ],
+    "remaining": "字体授权/缺字/中英长文与不同纵横比的专业排版质量、跨机器一致性和全约定输入矩阵签收。\n模板工程跨环境恢复重做、成片字幕/音轨/帧率等约定规格及全特效目录专业质量验收。\n‘专业抠像/修复’应先明确是否超出现有色键/确定性清理的承诺能力；不得自动认定需要新AI服务。"
+  },
+  "baseline_preservation": {
+    "all_records": 102,
+    "groups": 32,
+    "confirmed_mandatory": 89,
+    "original_owner_and_close_criteria_retained": true,
+    "req095_original_bounded_acceptance_unchanged": true,
+    "scope_catalog_modified": false,
+    "source1100_hash_freeze": "caller-declared frozen; no source modifications and no rehash claim",
+    "lead_42_render_passes": "not executed by this reviewer; not used as full professional acceptance"
+  },
+  "conclusion": "partial / 0candidate / unknown：在已读 save/frozen versions→production renderer→delivery receipt 有界链内未形成合法 divergence 候选。可见实现与既有断言支持有限工程能力；未执行任何运行验证，专业质量/全部约定规格/跨环境恢复仍保留原 open，不将 open 等同 absent。",
+  "proofs": [
+    {
+      "id": "P1",
+      "path": "workmate/backend/src/video-projects.ts",
+      "line_start": 191,
+      "line_end": 217,
+      "kind": "actual_source_snippet",
+      "claim": "save→insertVersion：定义、来源版本/摘要及 renderer profile 一起冻结后插入独立版本和来源记录。",
+      "snippet": "    inputHash = hash(\n      canonical({\n        definition,\n        sources: [...sources].sort((a, b) =>\n          (a.asset_id + \":\" + a.version).localeCompare(\n            b.asset_id + \":\" + b.version,\n          ),\n        ),\n        renderer_profile: profile,\n      }),\n    );\n  await tx.query(\n    \"INSERT INTO video_project_versions(video_id,tenant_id,project_id,version,definition,input_hash,renderer_profile,actor_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8)\",\n    [\n      p.id,\n      p.tenant_id,\n      p.project_id,\n      p.version,\n      definition,\n      inputHash,\n      profile,\n      actor,\n    ],\n  );\n  for (const s of sources)\n    await tx.query(\n      \"INSERT INTO video_project_sources(video_id,version,tenant_id,project_id,asset_id,asset_version,sha256,mime_type,bytes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)\",",
+      "executed_this_review": false
+    },
+    {
+      "id": "P2",
+      "path": "workmate/backend/migrations/070-template-video-projects.sql",
+      "line_start": 40,
+      "line_end": 64,
+      "kind": "actual_source_snippet",
+      "claim": "SQL guard：版本/来源不可改写，完成 render 记录不可变；此为源码声明，不是本轮数据库执行证明。",
+      "snippet": "CREATE FUNCTION guard_video_history() RETURNS trigger LANGUAGE plpgsql AS $$\nBEGIN\n IF TG_TABLE_NAME='video_project_versions' THEN\n  IF current_user='cp_control' AND current_setting('app.erasing_content',true)='true'\n   AND EXISTS(SELECT 1 FROM creative_projects WHERE id=OLD.video_id AND content_state='deleted')\n   AND TG_OP='UPDATE' AND NEW.definition='{}'::jsonb AND (to_jsonb(NEW)-'definition')=(to_jsonb(OLD)-'definition') THEN RETURN NEW; END IF;\n  RAISE EXCEPTION 'Video project versions are immutable' USING ERRCODE='23514';\n ELSIF TG_TABLE_NAME='video_project_sources' THEN\n  RAISE EXCEPTION 'Fixed video source references are immutable' USING ERRCODE='23514';\n END IF;\n IF current_user='cp_control' AND current_setting('app.erasing_content',true)='true'\n  AND EXISTS(SELECT 1 FROM creative_projects WHERE id=OLD.video_id AND content_state='deleted')\n  AND TG_OP='UPDATE' AND NEW.probe='{}'::jsonb AND (to_jsonb(NEW)-'probe')=(to_jsonb(OLD)-'probe') THEN RETURN NEW; END IF;\n IF TG_OP='DELETE' OR OLD.state NOT IN('queued','rendering') THEN RAISE EXCEPTION 'Finished video renders are immutable' USING ERRCODE='23514'; END IF;\n IF NEW.revision<>OLD.revision+1 OR (OLD.state='queued' AND NEW.state NOT IN('rendering','failed','cancelled'))\n   OR (OLD.state='rendering' AND NEW.state NOT IN('succeeded','failed','cancelled')) THEN RAISE EXCEPTION 'Invalid video state transition' USING ERRCODE='23514'; END IF;\n IF (to_jsonb(NEW)-ARRAY['revision','state','lease_token','lease_until','error_code','mp4_asset_id','project_asset_id','script_asset_id','storyboard_asset_id','subtitles_asset_id','probe_asset_id','probe','elapsed_ms','output_bytes','started_at','finished_at']) IS DISTINCT FROM\n    (to_jsonb(OLD)-ARRAY['revision','state','lease_token','lease_until','error_code','mp4_asset_id','project_asset_id','script_asset_id','storyboard_asset_id','subtitles_asset_id','probe_asset_id','probe','elapsed_ms','output_bytes','started_at','finished_at'])\n  OR (OLD.state='rendering' AND (NEW.lease_token,NEW.lease_until,NEW.started_at) IS DISTINCT FROM (OLD.lease_token,OLD.lease_until,OLD.started_at)) THEN\n  RAISE EXCEPTION 'Video render identity is immutable' USING ERRCODE='23514'; END IF;\n RETURN NEW;\nEND $$;\nCREATE TRIGGER video_version_history BEFORE UPDATE OR DELETE ON video_project_versions FOR EACH ROW EXECUTE FUNCTION guard_video_history();\nCREATE TRIGGER video_source_history BEFORE UPDATE OR DELETE ON video_project_sources FOR EACH ROW EXECUTE FUNCTION guard_video_history();\nCREATE TRIGGER video_render_history BEFORE UPDATE OR DELETE ON video_renders FOR EACH ROW EXECUTE FUNCTION guard_video_history();",
+      "executed_this_review": false
+    },
+    {
+      "id": "P3",
+      "path": "workmate/backend/src/video-projects.ts",
+      "line_start": 1153,
+      "line_end": 1166,
+      "kind": "actual_source_snippet",
+      "claim": "worker claim 按 render.version 读取固定输入，重新验证当前 actor 与输入。",
+      "snippet": "      if (!r) return null;\n      const input = await inputRow(tx, r.video_id, r.version),\n        row = {\n          ...input,\n          ...r,\n          definition: input.definition,\n          renderer_profile: input.renderer_profile,\n        };\n      await tx.query(\"SAVEPOINT video_claim_validation\");\n      try {\n        if (originError) throw originError;\n        await parent(tx, row.tenant_id, row.project_id, row.video_id, db);\n        await currentActor(tx, row);\n        await verifyInput(tx, row);",
+      "executed_this_review": false
+    },
+    {
+      "id": "P4",
+      "path": "workmate/backend/src/video-render.ts",
+      "line_start": 715,
+      "line_end": 752,
+      "kind": "actual_source_snippet",
+      "claim": "生产 renderer 检查冻结帧数/帧率/画幅/音轨并用 -xerror 全量解码，而非仅 metadata。",
+      "snippet": "    if (\n      v?.codec_name !== \"h264\" ||\n      v.pix_fmt !== \"yuv420p\" ||\n      v.width !== definition.width ||\n      v.height !== definition.height ||\n      v.r_frame_rate !== fps ||\n      Number(v.nb_read_frames) !== definition.duration_frames ||\n      Math.abs(Number(v.duration) - duration) >\n        1 / Number(definition.frame_rate.numerator) ||\n      Math.abs(Number(info.format?.duration) - duration) > 0.1 ||\n      !!a !== !!definition.audio ||\n      (a && (a.codec_name !== \"aac\" || a.sample_rate !== \"48000\"))\n    )\n      throw new Problem(\n        422,\n        \"VIDEO_PROBE_MISMATCH\",\n        \"The encoded file does not match the frozen timeline\",\n      );\n    // Probe metadata alone is insufficient: decode every frame and audio packet.\n    await processFile(\n      ffmpeg(),\n      [\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostdin\",\n        \"-xerror\",\n        \"-threads\",\n        \"2\",\n        \"-i\",\n        out,\n        \"-f\",\n        \"null\",\n        \"-\",\n      ],\n      signal,\n      60000,\n    );",
+      "executed_this_review": false
+    },
+    {
+      "id": "P5",
+      "path": "workmate/backend/src/video-projects.ts",
+      "line_start": 1310,
+      "line_end": 1356,
+      "kind": "actual_source_snippet",
+      "claim": "发布前复验输入；六类真实结果分别经 saveAsset 持久化，随后 UPDATE succeeded 绑定六个 ID。",
+      "snippet": "        await verifyInput(tx, claim);\n        const outputs: [string, string, Buffer][] = [\n          [\"mp4\", \"video/mp4\", result.bytes],\n          [\n            \"project.json\",\n            \"application/json\",\n            Buffer.from(canonical(result.manifest)),\n          ],\n          [\"script.md\", \"text/markdown\", Buffer.from(result.script)],\n          [\n            \"storyboard.json\",\n            \"application/json\",\n            Buffer.from(canonical(result.storyboard)),\n          ],\n          [\"subtitles.vtt\", \"text/vtt\", Buffer.from(result.subtitles)],\n          [\n            \"probe.json\",\n            \"application/json\",\n            Buffer.from(canonical(result.probe)),\n          ],\n        ];\n        const ids = [];\n        for (const [extension, mime, bytes] of outputs) {\n          const a = await saveAsset(tx, storage, {\n            tenant: claim.tenant_id,\n            project: claim.project_id,\n            user: claim.actor_id,\n            name: `video-${claim.video_id}-v${claim.version}-${claim.id}.${extension}`,\n            kind: \"video_project_output\",\n            mime,\n            bytes,\n            metadata: {\n              video_project: claim.video_id,\n              video_version: claim.version,\n              render_id: claim.id,\n              input_hash: claim.input_hash,\n              ai_cost_micros: \"0\",\n              cost_source: \"local_composition_no_ai\",\n              ...(claim.origin_task_id\n                ? { task_id: claim.origin_task_id }\n                : {}),\n            },\n          });\n          ids.push(a.id);\n        }\n        await tx.query(\n          \"UPDATE video_renders SET state='succeeded',revision=revision+1,mp4_asset_id=$2,project_asset_id=$3,script_asset_id=$4,storyboard_asset_id=$5,subtitles_asset_id=$6,probe_asset_id=$7,probe=$8,elapsed_ms=$9,output_bytes=$10,finished_at=clock_timestamp() WHERE id=$1\",",
+      "executed_this_review": false
+    },
+    {
+      "id": "P6",
+      "path": "workmate/backend/src/video-projects.ts",
+      "line_start": 540,
+      "line_end": 587,
+      "kind": "actual_source_snippet",
+      "claim": "交付回执必须有六个当前有效、未过期、源可用的 assets；否则 delivery_state unavailable。",
+      "snippet": "    const rows = (\n      await tx.query(\n        `SELECT a.id,a.name,v.id AS version_id,v.version,v.mime_type,v.bytes::text,v.sha256\n       FROM assets a JOIN asset_versions v ON v.asset_id=a.id AND v.version=1\n       WHERE a.id=ANY($1::uuid[]) AND a.project_id=$2 AND a.state='active' AND a.retention_expires_at>clock_timestamp()\n       AND v.erased_at IS NULL AND task_asset_version_sources_available(v.id)`,\n        [ids, project],\n      )\n    ).rows;\n    if (rows.length === 6)\n      assets = ids.map((id) => {\n        const a = rows.find((a) => a.id === id)!;\n        return {\n          id: a.id,\n          name: a.name,\n          version: {\n            id: a.version_id,\n            version: a.version,\n            mime_type: a.mime_type,\n            bytes: a.bytes,\n            sha256: a.sha256,\n          },\n        };\n      });\n  }\n  const pending = [\"queued\", \"rendering\"].includes(r.state);\n  return videoStatus.parse({\n    project: { id: p.id, name: p.name, version: p.version },\n    render: {\n      id: r.id,\n      version: r.version,\n      revision: r.revision,\n      state: r.state,\n      error_code: r.error_code,\n      probe: r.probe,\n    },\n    delivery_state: pending\n      ? r.state\n      : r.state === \"succeeded\"\n        ? assets.length === 6\n          ? \"available\"\n          : \"unavailable\"\n        : r.state,\n    requires_render_completion: pending,\n    retry_after_ms: pending ? 1000 : 0,\n    ai_cost_micros: \"0\",\n    cost_source: \"local_composition_no_ai\",\n    assets,",
+      "executed_this_review": false
+    },
+    {
+      "id": "P7",
+      "path": "workmate/backend/tests/video-render.test.ts",
+      "line_start": 174,
+      "line_end": 188,
+      "kind": "existing_test_assertion_read_only",
+      "claim": "仅阅读现有 TC018 断言：450frames/15s/full decode/AAC/3 cues/非静音/固定来源；本轮未执行。",
+      "snippet": "  assert.equal(result.probe.duration_frames, 450);\n  assert.equal(result.probe.duration_seconds, 15);\n  assert.equal(result.probe.fully_decoded, true);\n  assert.equal(result.probe.audio_codec, \"aac\");\n  assert.equal(result.probe.audio?.generated, false);\n  assert.equal(result.probe.subtitles.cues, 3);\n  assert.equal(result.probe.audio?.silent, false);\n  assert.equal(result.probe.audio?.measured_after_encode, true);\n  assert.ok(result.probe.audio?.mean_volume_db > -50);\n  assert.equal(result.manifest.sources[0].sha256, audio.sha256);\n  assert.equal(result.manifest.definition.audio?.source.version, 1);\n  assert.ok(result.bytes.length > 10000);\n  assert.notEqual(hash(result.firstFrame), hash(result.lastFrame));\n  assert.ok(result.script.includes(\"Narration text is not synthesized audio\"));\n  assert.deepEqual(await readdir(path.join(directory, \"video-render\")), []);",
+      "executed_this_review": false
+    },
+    {
+      "id": "P8",
+      "path": "workmate/backend/tests/video-projects.test.ts",
+      "line_start": 458,
+      "line_end": 470,
+      "kind": "existing_test_assertion_read_only",
+      "claim": "仅阅读现有旧版本冻结断言：当前 v2，in-flight render v1，导出工程仍旧 headline；本轮未执行。",
+      "snippet": "  assert.equal((await pending)?.state, \"succeeded\");\n  const d = await detail(f, id);\n  assert.equal(d.version, 2);\n  assert.equal(d.renders[0].version, 1);\n  assert.equal(d.renders[0].id, q.id);\n  const source = ok(\n    await call(\n      f.owner,\n      \"GET\",\n      `${f.base}/assets/${d.renders[0].project_asset_id}/download`,\n    ),\n  );\n  assert.equal(source.definition.storyboard[0].headline, \"創意開始\");",
+      "executed_this_review": false
+    }
+  ],
+  "coverage": [
+    {
+      "path": "workmate/backend/src/video-projects.ts",
+      "ranges": [
+        [
+          45,
+          152
+        ],
+        [
+          178,
+          240
+        ],
+        [
+          273,
+          445
+        ],
+        [
+          500,
+          588
+        ],
+        [
+          810,
+          905
+        ],
+        [
+          1045,
+          1085
+        ],
+        [
+          1145,
+          1194
+        ],
+        [
+          1260,
+          1385
+        ]
+      ],
+      "summary": "HTTP create/edit/queue → createVideoProject/editVideoProject → insertVersion/fixedSources/source → queued r.version → inputRow/verifyInput → default renderer → saveAsset → six-output receipt."
+    },
+    {
+      "path": "workmate/backend/src/video-render.ts",
+      "ranges": [
+        [
+          129,
+          240
+        ],
+        [
+          275,
+          362
+        ],
+        [
+          453,
+          511
+        ],
+        [
+          580,
+          849
+        ]
+      ],
+      "summary": "品牌背景/颜色/label/optional fixed logo；普通帧与转场字幕 cue；声明 WAV/MP3 音轨、offset/gain/rights；H264/AAC/帧率/帧数/全解码；可恢复 manifest、脚本及分镜输出。"
+    },
+    {
+      "path": "workmate/backend/src/storage.ts",
+      "ranges": [
+        [
+          310,
+          460
+        ]
+      ],
+      "summary": "saveAsset → hash(bytes)/storage.put → saveAssetContent → metadata.data_mode/任务私有owner → assets/asset_versions parameterized INSERT。"
+    },
+    {
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "ranges": [
+        [
+          1110,
+          1234
+        ]
+      ],
+      "summary": "native video specialist 队列工具明确 queued 非 finished；调用 create/enqueue，status 调用 videoRenderToolStatus；只读，没有调用原生API。"
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "ranges": [
+        [
+          280,
+          307
+        ]
+      ],
+      "summary": "生产 worker 使用默认 advanceVideoProjects，不是只有 test injection。"
+    },
+    {
+      "path": "workmate/backend/src/video-project-model.ts",
+      "ranges": [
+        [
+          1,
+          155
+        ]
+      ],
+      "summary": "strict schema，固定 asset/version；字幕/音轨 nullable 或空需结合实际约定，不将合法无音轨配置自动判成缺陷。"
+    },
+    {
+      "path": "workmate/backend/migrations/070-template-video-projects.sql",
+      "ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "summary": "版本、来源和render关联FK、六输出原子状态、immutable guards、RLS声明。"
+    },
+    {
+      "path": "workmate/backend/migrations/093-desktop-video-origin.sql",
+      "ranges": [
+        [
+          79,
+          92
+        ]
+      ],
+      "summary": "最新 check_video_source_scope 声明允许 shared 或与项目相同 private owner，核对摘要/类型/字节/期限。"
+    },
+    {
+      "path": "workmate/backend/migrations/101-internal-audio-production.sql",
+      "ranges": [
+        [
+          271,
+          274
+        ]
+      ],
+      "summary": "当前 video_asset_available wrapper 声明 additional audio availability；未遍历全部迁移依赖，不作完整数据库策略通过结论。"
+    },
+    {
+      "path": "workmate/web/src/video-projects.tsx",
+      "ranges": [
+        [
+          846,
+          893
+        ]
+      ],
+      "summary": "真实客户端队列携 expected_version，编辑项目和工程版本列表。"
+    },
+    {
+      "path": "workmate/desktop/renderer/src/local-video.tsx",
+      "ranges": [
+        [
+          70,
+          87
+        ]
+      ],
+      "summary": "真实桌面端仅在 delivery_state available 才显示播放及版本下载。"
+    },
+    {
+      "path": "workmate/backend/tests/video-render.test.ts",
+      "ranges": [
+        [
+          154,
+          188
+        ]
+      ],
+      "summary": "现有450frames断言 read-only，未run。"
+    },
+    {
+      "path": "workmate/backend/tests/video-projects.test.ts",
+      "ranges": [
+        [
+          380,
+          470
+        ],
+        [
+          928,
+          957
+        ]
+      ],
+      "summary": "六输出下载/90frames，冻结旧版本及control不可改写断言 read-only，未run。"
+    }
+  ],
+  "unknowns": [
+    "本轮没有重新生成、解码、播放或下载任何媒体；450帧测试内容不等于本轮执行结果。",
+    "跨承诺环境恢复/真实重渲染、全约定字幕/音轨/画幅/帧率输入矩阵及专业视觉/听觉质量未验收；保留原owner及close criteria。",
+    "未完整遍历SQL迁移、RLS、asset下载全调用链或做竞态执行；不输出全安全通过。",
+    "未查看外部正式账户、production验收或专业签收；不据此推断代码absent。"
+  ],
+  "candidate_refutation": {
+    "submitted_to_lead": 0,
+    "reason": "0candidate；已向lead发送0candidate状态，无需将不确定或既有open包装成finding。"
+  },
+  "restrictions": {
+    "writes": [
+      "analysis/development-212/supplemental-REQ-018.md",
+      "analysis/development-212/supplemental-REQ-018.json"
+    ],
+    "product_test_script_catalog_changes": 0,
+    "db_runs": 0,
+    "test_runs": 0,
+    "ffmpeg_font_render_runs": 0,
+    "api_service_browser_network_calls": 0,
+    "virtualization_runs": 0,
+    "pushes": 0
+  }
+}

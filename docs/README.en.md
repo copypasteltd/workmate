@@ -1,3 +1,9 @@
+<!-- development-round-212 -->
+
+212: recheck a new-line grapheme against its actual pinned-font box width, preserving original errors and editable copy. Real-font boundary, API and six-component source qualification stay separate from complete original acceptance.
+
+[212 evidence / 证据](quality/development-round-212/README.md) · [Remaining / 未闭合](quality/development-round-212/remaining-work.json)
+
 <!-- development-round-211 -->
 
 211: ordinary sequential native follow-up repair preserves real parent lineage and original task budget/hold/deadline; bounded ancestor identity, settlement and source revalidation precede paid work. Protocol/preflight and actual nativePG qualification are separate from pinned Codex E2E. Original scope remains open.

@@ -1,0 +1,253 @@
+✔ 212-1 single over-wide grapheme remains a 422 layout error, both pinned weights (37109.4389ms)
+✔ 212-2 prefix then over-wide grapheme must reject before any delivery result (645.7918ms)
+✖ 212-3 exact glyph boundary fits; one representable double below rejects without tolerance (10475.3568ms)
+✖ 212-4 fitting ASCII+CJK preserve editable text, complete copy, pinned faces and native PNG (634.6748ms)
+✔ 212-5 CRLF/CR normalization, leading/interior/trailing empty paragraphs and alignment remain intact (904.8303ms)
+✖ 212-6 grapheme clusters only when the shipped font admits them; unsupported emoji never forced (605.5241ms)
+✔ 212-7 unsupported glyph stays explicit VIDEO_GLYPH_MISSING; vertical overflow keeps original details (103.3221ms)
+✔ 212-8 finite domain invariant: schema-valid min-width and fixed-font subsets never return an oversized tspan (3846.0698ms)
+✔ vector delivery has genuine editable text, outline-only appearance, matching PNG/PDF and a complete licensed-font ZIP (2168.5858ms)
+✔ multi-page PPTX retains native text, shapes, custom paths and speaker notes rather than a slide-sized bitmap (425.131ms)
+✔ overflow, off-page strokes, injected arbitrary markup and malformed Unicode fail explicitly (72.2013ms)
+✔ XML-looking text stays literal; actual cubic and quadratic geometry survive in editable PPTX (333.3504ms)
+✔ charts with repeated page-local IDs preserve distinct exact evidence, unknown values and editable native bars (224.2082ms)
+✔ fixed PNG images are embedded as bytes and remain distinct from editable native layers (1864.4836ms)
+✔ PPTX validator rejects broken packages and external relationships (0.983ms)
+✔ ten independently versioned schemas reject arbitrary fields, altered versions, source counts and impossible transition timing (10208.5738ms)
+✖ transition.crossfade produces its actual independently checked temporal/spatial operation and exact silent MP4 (10337.3939ms)
+✖ transition.slide-left produces its actual independently checked temporal/spatial operation and exact silent MP4 (468.7521ms)
+✖ transition.wipe-right produces its actual independently checked temporal/spatial operation and exact silent MP4 (528.6237ms)
+✖ transition.dip-black produces its actual independently checked temporal/spatial operation and exact silent MP4 (533.5137ms)
+✖ text.fade-in animates real licensed Traditional Chinese glyphs from an empty opening frame into the safe area (2549.1147ms)
+✖ text.slide-up animates real licensed Traditional Chinese glyphs from an empty opening frame into the safe area (566.7567ms)
+✖ chroma key removes the green field, preserves the foreground and composites the approved RGB background (538.6037ms)
+✖ cleanup operations measurably reduce flat-field variance, increase edge contrast and adjust actual luminance against neutral encoded controls (518.2673ms)
+✖ malformed, oversized, animated, mismatched and too-short sources fail without emitting a delivery (1291.1636ms)
+✖ aborting an actual in-flight native encode rejects the result and removes its owned temporary media (471.6626ms)
+✔ free preflight checks real media and pins the encoder profile before paid admission; a changed encoder cannot execute the reviewed request (404.2773ms)
+✔ the additive role release preserves the old digest, old tool/Skill bindings and all professionally unqualified states (3086.2626ms)
+(node:128176) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 14)
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ video timeline rejects gaps, overlaps, fractional frames, unsafe bounds and duplicate cues (18.7556ms)
+✔ video sidecar converts rational frames to escaped WebVTT timestamps (0.636ms)
+✔ TC018 15s portrait encodes all 450 frames, provided subtitles, non-silent owned audio and reproducible project (9504.6399ms)
+✔ video refuses missing fixed source, changed source bytes and a short track without publishing fallback (3534.0719ms)
+✔ video refuses unsupported glyphs, unreadable brand contrast, overflow and a changed renderer (444.9073ms)
+✔ minimum landscape video fits its real CTA and preserves the frozen previous renderer boundary (1367.9133ms)
+✔ video supports actual fractional frame rate and explicit absence of audio without silent voice synthesis (2090.2084ms)
+✔ video decodes fixed PNGs and rejects external or disguised image data (2572.6185ms)
+✔ video respects explicit cancellation and removes its owned intermediate directory (29.2956ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 24
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351817.2973
+
+✖ failing tests:
+
+test at tests\editable-design-font-wrap-212.test.ts:1:4900
+✖ 212-3 exact glyph boundary fits; one representable double below rejects without tolerance (10475.3568ms)
+  Error: Text probe contains a glyph wider than its box
+      at unavailable (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:70:3)
+      at wrap (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:166:17)
+      at renderEditableDesign (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:502:48)
+      at async rendered (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:74:18)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:114:18)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:63:5)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:111:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'DESIGN_LAYOUT_INVALID',
+    details: undefined
+  }
+
+test at tests\editable-design-font-wrap-212.test.ts:1:5424
+✖ 212-4 fitting ASCII+CJK preserve editable text, complete copy, pinned faces and native PNG (634.6748ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'i中W',
+  +   '文'
+  -   'i中W文'
+    ]
+  
+      at <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:125:12)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:63:5)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:122:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'i中W', '文' ],
+    expected: [ 'i中W文' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\editable-design-font-wrap-212.test.ts:1:6337
+✖ 212-6 grapheme clusters only when the shipped font admits them; unsupported emoji never forced (605.5241ms)
+  Error: Text probe contains a glyph wider than its box
+      at unavailable (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:70:3)
+      at wrap (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:166:17)
+      at renderEditableDesign (D:\dev\copypaste\企业agent\workmate\backend\src\editable-design-render.ts:502:48)
+      at async rendered (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:74:18)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:154:19)
+      at async fixture (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:63:5)
+      at async TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\editable-design-font-wrap-212.test.ts:142:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'DESIGN_LAYOUT_INVALID',
+    details: undefined
+  }
+
+test at tests\media-effects-render.test.ts:1:3562
+✖ transition.crossfade produces its actual independently checked temporal/spatial operation and exact silent MP4 (10337.3939ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:155:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:3562
+✖ transition.slide-left produces its actual independently checked temporal/spatial operation and exact silent MP4 (468.7521ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:155:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:3562
+✖ transition.wipe-right produces its actual independently checked temporal/spatial operation and exact silent MP4 (528.6237ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:155:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:3562
+✖ transition.dip-black produces its actual independently checked temporal/spatial operation and exact silent MP4 (533.5137ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:155:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:4702
+✖ text.fade-in animates real licensed Traditional Chinese glyphs from an empty opening frame into the safe area (2549.1147ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:214:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:4702
+✖ text.slide-up animates real licensed Traditional Chinese glyphs from an empty opening frame into the safe area (566.7567ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:214:24)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:5303
+✖ chroma key removes the green field, preserves the foreground and composites the approved RGB background (538.6037ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:229:16)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:5800
+✖ cleanup operations measurably reduce flat-field variance, increase edge contrast and adjust actual luminance against neutral encoded controls (518.2673ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:251:21)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:7377
+✖ malformed, oversized, animated, mismatched and too-short sources fail without emitting a delivery (1291.1636ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5)
+      at async <anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:335:19)
+      at async temp (D:\dev\copypaste\企业agent\workmate\backend\tests\media-effects-render.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }
+
+test at tests\media-effects-render.test.ts:1:8799
+✖ aborting an actual in-flight native encode rejects the result and removes its owned temporary media (471.6626ms)
+  Error: The bounded native media operation failed
+      at run (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:59:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async renderMediaEffect (D:\dev\copypaste\企业agent\workmate\backend\src\media-effects-render.ts:517:5) {
+    status: 422,
+    code: 'EFFECT_MEDIA_INVALID',
+    details: { reason: 'media_or_encoder_error' }
+  }

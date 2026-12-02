@@ -1,3 +1,9 @@
+<!-- development-round-212 -->
+
+212：固定字体换行后必须重新核验新grapheme自身宽度，原错误码和可编辑文字保留；真实字体边界回归、API与六端构建统一核查，原完整范围不缩减。
+
+[212 evidence / 证据](quality/development-round-212/README.md) · [Remaining / 未闭合](quality/development-round-212/remaining-work.json)
+
 <!-- development-round-211 -->
 
 211：普通连续本机会话修正保留真实父链及原任务预算／预留／截止，付费准入前核祖先身份、结算与实际来源；合成协议preflight、真实nativePG和固定Codex E2E分开，原始范围不缩减。

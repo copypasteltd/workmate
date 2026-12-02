@@ -1,0 +1,171 @@
+{
+  "status": "FINAL",
+  "requirement_id": "REQ-027",
+  "verdict": "partial",
+  "candidate_count": 0,
+  "candidates": [],
+  "findings": [],
+  "evidence_scope": "bounded_static_review_existing_assertions_not_executed",
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 149,
+    "text": "GA4：查询网站流量、落地页、事件等已开放指标，保存 reporting identity、属性时区及数据限制。"
+  },
+  "scope_source": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r => r.id === \"REQ-027\")"
+  },
+  "source_freeze": {
+    "declared": "ea2c188...",
+    "independently_verified": false
+  },
+  "owner": "Google应用管理员＋站点客户",
+  "remaining": "实际Google应用授权、property/site绑定及真实范围/撤权。\nGA4 reporting identity、时区、指标非加和与历史数据完整对照；GSC coverage、授权失效及报告一致性。",
+  "close_criteria": [
+    "正式范围授权与撤权有效，分页/历史读取与UI对账可追溯。",
+    "GA4 identity/时区/采样等限制准确；GSC真实coverage/匿名遗漏/完整报告口径获签收。"
+  ],
+  "acceptance": {
+    "original_bounded": "open",
+    "full_scope": "open",
+    "formal_real_ga4": "open",
+    "external_open_item_ids": [
+      "B03"
+    ],
+    "closed_this_round": false
+  },
+  "preserved": {
+    "original_102_32_89": true,
+    "owner_remaining_close_criteria": true,
+    "REQ095_bounded_acceptance": true
+  },
+  "evidence_snippet_count": 8,
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "ranges": [
+        [
+          509,
+          602
+        ]
+      ],
+      "claim": "GA4 property metadata identity discovery and bounded fallback"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "ranges": [
+        [
+          757,
+          853
+        ]
+      ],
+      "claim": "GA4 traffic/events offset pagination property checks normalized limitations"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/connectors.ts",
+      "ranges": [
+        [
+          305,
+          348
+        ]
+      ],
+      "claim": "Discovery account persistence and frozen sync query account"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/connectors.ts",
+      "ranges": [
+        [
+          1818,
+          1901
+        ]
+      ],
+      "claim": "Worker page consumption limitations merge frozen snapshot publication"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/src/web-analytics.ts",
+      "ranges": [
+        [
+          164,
+          208
+        ]
+      ],
+      "claim": "Frozen account identity timezone and limitations to report source"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/web/src/web-analytics.tsx",
+      "ranges": [
+        [
+          61,
+          79
+        ]
+      ],
+      "claim": "UI provenance timezone identity limitations and next_offset"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "ranges": [
+        [
+          212,
+          298
+        ]
+      ],
+      "claim": "Existing simulated assertions rows identity thresholding nonadditivity",
+      "executed": false
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "ranges": [
+        [
+          665,
+          680
+        ]
+      ],
+      "claim": "Existing GA4 changing rowCount produces partial assertion",
+      "executed": false
+    }
+  ],
+  "static_sequence": [
+    "discoverConnectorPage -> GA4 property timeZone/currency -> reportingIdentitySettings -> account",
+    "discovery caller persists connector_accounts.body -> createSync freezes account into queries",
+    "readConnectorPage offset pagination -> rowCount/timezone/currency checks -> normalized limitation codes",
+    "worker merges page.limitations -> publishSnapshot freezes specification/facts/limitations",
+    "calculateWebAnalytics derives source.reporting_identity/timezone -> Web analytics UI provenance"
+  ],
+  "unknowns": [
+    "Formal Google authorization actual property binding and revocation remain open",
+    "Real reporting identity timezone sampling restrictions historical completeness and nonadditive metric reconciliation not executed",
+    "Normalized limitation-code propagation observed; precise sampling values and metric-restriction details not established",
+    "Desktop equivalent strings located only; independent full Desktop chain and rendered state not checked",
+    "Mainline unique regression result neither rerun nor asserted by this subagent"
+  ],
+  "not_run": [
+    "tests",
+    "DB",
+    "API",
+    "provider",
+    "OAuth",
+    "vault",
+    "network",
+    "browser",
+    "services",
+    "rendering",
+    "virtualization",
+    "push"
+  ],
+  "search_limitations": [
+    "One backend-local recursive filename glob timed out then narrowed to backend/tests",
+    "One invalid regex corrected before narrowed search; no absence claim based on failed calls"
+  ],
+  "writes_only": [
+    "analysis/development-212/supplemental-REQ-027.md",
+    "analysis/development-212/supplemental-REQ-027.json"
+  ]
+}

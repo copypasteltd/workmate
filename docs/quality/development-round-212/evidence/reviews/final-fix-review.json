@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "review_id": "development-212-final-fix-review",
+  "reviewer": "r212-final-fix-review",
+  "reviewed_at": "2026-12-01T21:57:30.279Z",
+  "workspace": "D:/dev/copypaste/企业agent",
+  "mode": "independent_source_only_read_only",
+  "skills_loaded": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "verdict": "limited_no_open_blocker",
+  "confirmed_blocking_findings": [],
+  "open_findings": [],
+  "product_safe_claim": false,
+  "requirements_reapproved": false,
+  "execution": {
+    "tests": false,
+    "typecheck": false,
+    "build": false,
+    "native_font": false,
+    "ffmpeg": false,
+    "render": false,
+    "db": false,
+    "api": false,
+    "network": false,
+    "browser": false,
+    "virtualization": false,
+    "product_edits": false,
+    "test_edits": false
+  },
+  "reviewed_primary": [
+    {
+      "path": "workmate/backend/src/editable-design-render.ts",
+      "lines": [
+        "40-68",
+        "171-206",
+        "261-286",
+        "489-522"
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/editable-design-font-wrap-212.test.ts",
+      "lines": [
+        "1-207"
+      ],
+      "test_cases_read": 9
+    },
+    {
+      "path": "workmate/backend/src/media-effects-capabilities.ts",
+      "lines": [
+        "1-14"
+      ]
+    },
+    {
+      "path": "workmate/backend/src/media-effects-render.ts",
+      "lines": [
+        "24-94",
+        "290-372",
+        "405-527"
+      ]
+    },
+    {
+      "path": "workmate/backend/tests/media-effects-capabilities-212.test.ts",
+      "lines": [
+        "1-11"
+      ],
+      "test_cases_read": 4
+    }
+  ],
+  "font_assessment": {
+    "status": "no_new_scoped_blocker_static",
+    "prior_failure": "Independent existing evidence confirms same-byte native identity sharing and alias-invalidating cleanup; not a floating-point tolerance defect.",
+    "prior_evidence": "analysis/development-212/font-measurement-review.json",
+    "closed_face_domain": [
+      400,
+      700
+    ],
+    "registration": "stable reserved CPEditable_<full pinned sha256>_<weight>, retained process lifetime; map bounded to two weights",
+    "validation": "Every render still calls editableFontFiles(texts); VF and two static faces are read and SHA-checked before editableFamilies. No user-controlled alias/cache key.",
+    "recovery": "Map key alone is insufficient; GlobalFonts.has(family) is checked and missing aliases are re-registered.",
+    "cleanup": "No per-render GlobalFonts unregister/remove/removeBatch remains in reviewed production path; ensure and synchronous page preparation have no intervening await.",
+    "test_properties": [
+      "Exact native width fits and nextDown of the same representable double rejects, without epsilon.",
+      "Every emitted production tspan is independently measured; joined copy and line breaks checked.",
+      "Supported e+combining-acute is explicitly admitted and admitted>0 prevents all-skipped coverage.",
+      "Finite width/weight/text domain is labeled bounded deterministic enumeration, not whole-Unicode fuzzing.",
+      "Other same-byte pinned consumer measurements survive production calls; repeated calls retain exactly two aliases.",
+      "Fixture asserts alias presence before native oracle measurement; own-key teardown remains shared-native-state cleanup, not isolation."
+    ],
+    "limitations": [
+      "External same-byte remove/removeBatch/removeAll can still invalidate the native registry; not safely preventable within this scope.",
+      "GlobalFonts.has verifies presence, not registered byte identity; the CPEditable_ namespace must remain reserved for trusted code.",
+      "Promise.all tests async lifetime/boundedness, not simultaneous execution of synchronous native drawing."
+    ]
+  },
+  "encoder_assessment": {
+    "status": "no_new_scoped_blocker_static",
+    "names": "Closed fixed filter/encoder/option/transition names; regex never interpolates user input.",
+    "grammar": "Filter inventory regex accepts dot and upper-case flags including T/S/C; encoder regex admits six-character V...../V....D-style flags and requires exact libx264 token. CRLF tolerated. image2 loop permits leading dash; xfade transition rows anchored.",
+    "known_old_failure": "Archived old FFmpeg help lacks force_divisible_by and reports Unknown filter xfade with exit0; current checks fail those conditions before specialized admission.",
+    "old_evidence": "analysis/development-212/encoder-failure-review.json",
+    "six_one_one_evidence": "analysis/development-212/native-media-6.1.1-readback.json",
+    "six_one_one_raw_help_independently_compared": false,
+    "calls": "effectsRendererProfile called by preflightMediaEffect:314 and renderMediaEffect:363; capability assertion occurs before returning the existing profile.",
+    "admission_contract": "Specialized reviewed media-effects/tasks calls preflight before enqueueTask. Generic agent tasks can incur existing LLM fees before later choosing effect_render; that is outside this no-unsupported-encoder-admission promise.",
+    "execution_guard": "Generic effect_render still routes through renderTaskEffect -> renderMediaEffect -> effectsRendererProfile; no native effect-execution bypass found.",
+    "cancellation": "Each help process uses existing signal-aware run wrapper, a 10s timeout, 2MB output cap and close-before-error translation. Parallel Promise.all rejection is not a cancellation/join of siblings; no render/preflight temp directory exists during help checks. No demonstrated new cleanup/cancellation blocker.",
+    "profile_and_graph": "Current profile field set and graph use sites inspected; no product changes made by reviewer. No authenticated before/after Git diff available in selected workspace.",
+    "limits": [
+      "Help/list declarations do not prove working codecs, decoding, muxing, every option, or complete graph execution.",
+      "No retained 6.1.1 raw help text exists according to lead; setup readback is not an independently reviewed raw-text oracle.",
+      "No current runtime pass claimed for the nine font cases, four capability cases, or original regression set."
+    ]
+  },
+  "candidate_triage": [
+    {
+      "id": "R212-FINAL-C1",
+      "title": "Generic task capability preflight occurs after generic task admission",
+      "status": "closed_not_scoped_product_bypass",
+      "severity": "informational_contract_boundary",
+      "evidence": [
+        "workmate/backend/src/tasks.ts:91-150",
+        "workmate/backend/src/task-service.ts:193-220,338",
+        "workmate/backend/src/task-business-tools.ts:216-217,328-344,1857-1865",
+        "workmate/backend/src/media-effects-tools.ts:178-196",
+        "workmate/backend/src/media-effects-model.ts:238-251"
+      ],
+      "reason": "Generic tasks do not have an exact reviewed effect request at admission. The accepted contract is specialized reviewed-effect admission plus all actual effect-execution guards, not preflighting all possible future generic tools. Lead will clarify wording; existing generic LLM fees are not represented as avoided."
+    }
+  ],
+  "evidence_limits": [
+    "Existing independent native evidence was read, not reproduced.",
+    "No whole-root glob, system-wide audit or full requirement reassessment performed.",
+    "Git diff/rev-parse unavailable because selected root and workmate are not Git worktrees; no exact baseline equivalence claim.",
+    "Read-only grep argument error corrected; missing task-runtime.ts was not inferred as behavioral absence.",
+    "Any separately authorized final rerun belongs to integrator, not this review."
+  ],
+  "deliverables": [
+    "analysis/development-212/final-fix-review.md",
+    "analysis/development-212/final-fix-review.json"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "review_id": "development-212-isolated-fixture",
+  "mode": "read-only-static",
+  "verdict": "LIMITED_NO_OPEN_SECURITY_FINDING",
+  "runtime_validation": "NOT_RUN",
+  "workmate_modified": false,
+  "scope": {
+    "new_tool_test": "workmate/backend/tests/editable-design-tools-isolated-212.test.ts",
+    "new_tool_lines": 875,
+    "expanded_tool_cases": 13,
+    "new_http_test": "workmate/backend/tests/editable-project-http-212.test.ts",
+    "new_http_lines": 107,
+    "expanded_http_cases": 2
+  },
+  "claims_contract": {
+    "synthetic": "FixtureRuntime substitutes model execution; fixed tool inputs and usage/thread are synthetic.",
+    "actual_business": "Source asserts real Worker/company tools/file generation, authenticated app.inject handlers, byte/hash/download/replay checks; not executed during this review.",
+    "template_ready": "NOT_CLAIMED; no template preflight/readiness qualification established",
+    "original_native": "NOT_PASSED; original final two native cases retain their own contract",
+    "original_zip_timeout": "OPEN; new HTTP two-case scope does not close original ZIP timeout"
+  },
+  "findings": [
+    {
+      "id": "DOC-212-01",
+      "severity": "low",
+      "category": "claim-wording",
+      "security_bug": false,
+      "file": "workmate/backend/tests/editable-design-tools-isolated-212.test.ts",
+      "line": 410,
+      "expanded_cases": 2,
+      "title": "Case title still says ready template",
+      "evidence": "Prefix and file comments identify isolated synthetic model / real business tools, but the remaining title contains ready template.",
+      "recommendation": "Use selected catalog bindings or isolated agent bindings in the title; preserve all assertion bodies and scope."
+    }
+  ],
+  "binding_review": {
+    "skills": {
+      "status": "STATIC_COMPATIBLE",
+      "direct_evidence": [
+        "agent-templates.ts:94-105 binds skill_key/version/content_hash=skill.sha256/skillVersionId(key,version,sha256)/required",
+        "isolated tool test:138-146 compares preset content_hash to agent.body.skills.sha256, same version/id/required and persisted installation IDs"
+      ],
+      "agent_definition_generation": "lead independently reviewed persistent-work.ts:93-165 agentDefinition (role_hash151, caps146-148, skills156-164), public route850-871 and skill-lifecycle.ts:80-139 provisioning; no mismatch reported; not reread here"
+    },
+    "role_hash": {
+      "status": "STATIC_COMPATIBLE",
+      "direct_evidence": [
+        "agent-templates.ts:157 uses catalog.digest(role)",
+        "isolated tool test:119 checks selected row against current catalog.digest(role), line 133 compares ordinary created agent to row"
+      ],
+      "production_generation_provenance": "lead independently checked ordinary agentDefinition generation"
+    },
+    "capabilities": {
+      "status": "STATIC_COMPATIBLE_WITH_EXECUTION_UNVERIFIED",
+      "direct_evidence": [
+        "catalog.ts:26-60 currentCapabilities combines bootstrap IDs and published heads for current app.data_mode, enforces runtime_profile_id",
+        "isolated tool test:122-137 derives IDs from the same role model profile keys and compares ordinary agent body capability_version_ids/runtime profile/runtime version"
+      ],
+      "generation_provenance": "lead independently checked agentDefinition capability generation"
+    },
+    "auth_sql": {
+      "status": "NO_CONFIRMED_REGRESSION_IN_INSPECTED_FIXTURE",
+      "evidence": [
+        "tool test:73-95 real challenge/verify cookie and CSRF acquisition; 38-49 authenticated app.inject request construction",
+        "tool test:117 template_id+version and 144 agent_id+agent_version queries are parameterized and tenant transaction supplied",
+        "db.ts:40 defaults missing actor to empty string; new fixture's read-only inspections omit actor, so these SQL reads are not actor/RLS validation proof",
+        "HTTP test:43-44 fixture saveAsset transaction explicitly passes tenant,false,user.id; test public requests include cookie/CSRF/tenant",
+        "inherited control-pool mutations are privileged fixture setup/withdrawal, not evidence of a public authorization bypass"
+      ]
+    }
+  },
+  "preservation": {
+    "independent_byte_comparison": false,
+    "provenance": "lead reports original byte preservation, original assertion-body inverse preservation and FixtureRuntime literal preservation already checked",
+    "original_tool_file": "workmate/backend/tests/editable-design-tools.test.ts",
+    "original_tool_lines_reported": 926,
+    "original_project_file": "workmate/backend/tests/editable-projects-143-v6.test.ts",
+    "original_project_lines_reported": 275,
+    "body_contract": "Original 13 body region 165-881 and FixtureRuntime preservation are lead-verified, not independently byte-checked by this reviewer."
+  },
+  "limitations": [
+    "No tests, DB connections, API requests, native commands, model, network or browser were run.",
+    "Only these Markdown/JSON reports were written; no product/test changes.",
+    "No claim of whole original suite passing, template ready, native qualification or ZIP timeout closure.",
+    "Full text reviewed for the two new tests, relevant catalog sections and template seed; targeted path/content lookups also consulted server/business/project-configuration/workspaces/db without a broad root glob.",
+    "Ordinary agentDefinition generation and original byte/body preservation rely on explicitly attributed lead evidence."
+  ]
+}

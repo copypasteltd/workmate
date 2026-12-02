@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "requirement_id": "REQ-017",
+  "round": 212,
+  "reviewer": "r212-req017",
+  "review_window": {
+    "started_at": "2026-12-02T06:11:08+08:00",
+    "closed_at": "2026-12-01T22:18:54.867Z",
+    "mode": "bounded_read_only_static"
+  },
+  "verdict": "partial",
+  "finding_count": 0,
+  "candidate_count": 0,
+  "findings": [],
+  "candidates": [],
+  "summary": "Bounded actual-cell/edit-replay/current-permissions/source/budget caller-to-callee and SQL review found no legal new divergence candidate. Existing implementation and assertions support the scoped path; whole REQ-017 and professional matrix acceptance remain open/unknown.",
+  "specification": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 139,
+    "exact": "批量适配：按创意、语言和尺寸生成矩阵，重新布局并保留局部完成状态；修改单元格不强制重做整批。"
+  },
+  "identity": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r => r.id === \"REQ-017\")",
+    "extraction": "Only own REQ-017 object extracted from a bounded line slice and selected with requirements.find; unrelated requirements not enumerated.",
+    "id": "REQ-017",
+    "title": "创意批量适配",
+    "priority": "P0",
+    "mandatory": true,
+    "scope_identity": "confirmed_mandatory",
+    "owner": "设计/媒体负责人＋客户",
+    "original_bounded_status": "open",
+    "full_scope_status": "open",
+    "close_criteria": [
+      "约定中英字体与版面无溢出，矩阵局部失败/修改保留兄弟完成项；工程在承诺环境恢复并实际重渲染；成片全帧解码、字幕/音轨与品牌合格，全目录效果有样例及专业签收。"
+    ]
+  },
+  "chains": [
+    {
+      "caller": "web cell submit 615-623",
+      "callee": "web api.post 259-264 -> server registration 558 -> creative-matrices edit route 370-483 -> projectAccess/replay -> single-unit SQL -> worker -> renderMatrixUnit/saveAsset",
+      "status": "read_only_static"
+    },
+    {
+      "caller": "desktop cell submit 614-622",
+      "callee": "desktop api.post 187-192 -> same backend cell route, independently inspected caller",
+      "status": "read_only_static"
+    },
+    {
+      "caller": "worker maintenance 282",
+      "callee": "advanceCreativeMatrices -> currentActor -> projectAccess/tenantAccess -> sourceBytes/source -> renderMatrixUnit -> currentActor/source -> saveAsset -> assertStorageCapacity -> SQL capacity",
+      "status": "read_only_static"
+    }
+  ],
+  "proof_count": 8,
+  "proof": [
+    {
+      "id": "P1",
+      "kind": "actualsnippet",
+      "path": "workmate/web/src/creative-matrices.tsx",
+      "lines": [
+        615,
+        623
+      ],
+      "claim": "Web actual cell edit binds batch/unit, expected revision and a retained request key.",
+      "snippet": "              const body = { expected_revision: unit.revision, copy, image },\n                signature = JSON.stringify(body);\n              if (saved.current?.signature !== signature)\n                saved.current = { signature, key: crypto.randomUUID() };\n              await post(\n                `${base}/creative-batches/${batch.id}/units/${unit.id}/edit`,\n                body,\n                saved.current.key,\n              );"
+    },
+    {
+      "id": "P2",
+      "kind": "actualsnippet",
+      "path": "workmate/desktop/renderer/src/creative-matrices.tsx",
+      "lines": [
+        614,
+        622
+      ],
+      "claim": "Desktop actual cell edit uses the same independently read per-unit revision and request-key binding.",
+      "snippet": "              const body = { expected_revision: unit.revision, copy, image },\n                signature = JSON.stringify(body);\n              if (saved.current?.signature !== signature)\n                saved.current = { signature, key: crypto.randomUUID() };\n              await post(\n                `${base}/creative-batches/${batch.id}/units/${unit.id}/edit`,\n                body,\n                saved.current.key,\n              );"
+    },
+    {
+      "id": "P3",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/creative-matrices.ts",
+      "lines": [
+        470,
+        473
+      ],
+      "claim": "Editing queues exactly the selected unit rather than all siblings.",
+      "snippet": "              await tx.query(\n                \"UPDATE creative_matrix_units SET revision=$2,state='queued',current_attempt=NULL,error_code=NULL,actor_id=$3,actor_auth_version=$4,updated_at=clock_timestamp() WHERE id=$1\",\n                [unit, revision, req.principal.id, req.principal.authVersion],\n              );"
+    },
+    {
+      "id": "P4",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/access.ts",
+      "lines": [
+        124,
+        130
+      ],
+      "claim": "Replay returns an exact-content prior response and rejects changed content under the same key.",
+      "snippet": "    if (previous.input_hash !== digest)\n      throw new Problem(\n        409,\n        \"IDEMPOTENCY_CONFLICT\",\n        \"This request key was used with different content\",\n      );\n    return previous.response as T;"
+    },
+    {
+      "id": "P5",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/creative-matrices.ts",
+      "lines": [
+        119,
+        147
+      ],
+      "claim": "Worker currentActor locks authority and rechecks active user, auth version and project write access.",
+      "snippet": "async function currentActor(tx: Tx, row: any): Promise<Principal> {\n  await lockUserAuthorities(tx, [row.actor_id]);\n  const user = (\n    await tx.query(\n      \"SELECT id,email,name,auth_version,status FROM users WHERE id=$1\",\n      [row.actor_id],\n    )\n  ).rows[0];\n  if (\n    !user ||\n    user.status !== \"active\" ||\n    user.auth_version !== row.actor_auth_version\n  )\n    throw new Problem(\n      403,\n      \"AUTHORIZATION_CHANGED\",\n      \"The execution owner's authorization changed\",\n    );\n  const principal: Principal = {\n    id: user.id,\n    name: user.name,\n    email: user.email,\n    authVersion: user.auth_version,\n    audience: \"user\",\n    sessionId: \"\",\n    sessionHash: \"\",\n  };\n  await projectAccess(tx, principal, row.tenant_id, row.project_id, \"write\");\n  return principal;"
+    },
+    {
+      "id": "P6",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/creative-matrices.ts",
+      "lines": [
+        817,
+        825
+      ],
+      "claim": "Publication fences stale revision/current attempt/state and revalidates the fixed source.",
+      "snippet": "        if (\n          !a ||\n          u.revision !== claim.revision ||\n          u.current_attempt !== a.id ||\n          u.state !== \"rendering\"\n        )\n          return { stale: true, unit_id: claim.id };\n        if (claim.input.image)\n          await source(tx, claim.project_id, claim.input.image, true);"
+    },
+    {
+      "id": "P7",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/migrations/069-creative-production-matrices.sql",
+      "lines": [
+        26,
+        26
+      ],
+      "claim": "This matrix path is explicitly local composition with enforced zero AI charge; this is not a claim about paid AI services.",
+      "snippet": " ai_cost_micros bigint NOT NULL DEFAULT 0 CHECK(ai_cost_micros=0), cost_source text NOT NULL DEFAULT 'local_composition_no_ai' CHECK(cost_source='local_composition_no_ai'),"
+    },
+    {
+      "id": "P8",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/creative-matrices.test.ts",
+      "lines": [
+        370,
+        387
+      ],
+      "claim": "Existing TC-017 asserts unchanged sibling objects, only selected-cell extra attempts and zero local AI cost; source read only, not run.",
+      "snippet": "  assert.equal(final.state, \"succeeded\");\n  for (const sibling of siblings)\n    assert.deepEqual(\n      final.units.find((u: any) => u.id === sibling.id),\n      sibling,\n    );\n  assert.equal(\n    final.units.find((u: any) => u.id === changed.id).attempts.length,\n    2,\n  );\n  assert.equal(\n    final.units.find((u: any) => u.id === bad.id).attempts.length,\n    2,\n  );\n  for (const unit of final.units) {\n    const attempt = unit.attempts.at(-1);\n    assert.equal(attempt.ai_cost_micros, \"0\");\n    assert.equal(attempt.cost_source, \"local_composition_no_ai\");"
+    }
+  ],
+  "coverage": [
+    {
+      "path": "workmate/backend/src/creative-matrix-model.ts",
+      "ranges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "observed": "Axes enforce zh-HK/en, unique creative/locale/size keys, exact language copy, <=60 cells; edit/retry strict expected_revision."
+    },
+    {
+      "path": "workmate/backend/src/creative-matrices.ts",
+      "ranges": [
+        [
+          1,
+          938
+        ]
+      ],
+      "observed": "Read route, helpers and worker. Create enumerates creative x locale x size; locks project queue admission at 240; edit locks parent+one unit; revision guard; retry failed/cancelled only; immutable new input revision; cancellation changes queued/rendering only. Worker current permissions checked at claim/pre-render/publication, source rechecked and exact hash/size validated, token/lease/revision fences; failures mutate only current unit/attempt."
+    },
+    {
+      "path": "workmate/backend/src/creative-matrix-layout.ts",
+      "ranges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "observed": "Read layout through box/block calls, not entire output implementation. Aspect ratios select square/portrait/landscape, distinct text/image boxes; measured Unicode wrap/minimum size and TEXT_OVERFLOW rejection. Did not load fonts or render."
+    },
+    {
+      "path": "workmate/web/src/creative-matrices.tsx",
+      "ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          520,
+          644
+        ]
+      ],
+      "observed": "Actual cell edit+retry callers, stale-draft preservation, per-unit path/revision/key."
+    },
+    {
+      "path": "workmate/desktop/renderer/src/creative-matrices.tsx",
+      "ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          599,
+          632
+        ]
+      ],
+      "observed": "Second actual cell edit caller independently read, not assumed from web copy; retry locations found but full retry body not read."
+    },
+    {
+      "path": "workmate/web/src/api.ts",
+      "ranges": [
+        [
+          255,
+          270
+        ]
+      ],
+      "observed": "post serializes body and forwards caller Idempotency-Key."
+    },
+    {
+      "path": "workmate/desktop/renderer/src/api.ts",
+      "ranges": [
+        [
+          183,
+          198
+        ]
+      ],
+      "observed": "post serializes body and forwards caller Idempotency-Key."
+    },
+    {
+      "path": "workmate/backend/src/access.ts",
+      "ranges": [
+        [
+          1,
+          160
+        ]
+      ],
+      "observed": "tenant status/auth version, project membership/write role, actor+action+key advisory lock, canonical input digest, replay tombstone/conflict and saved response."
+    },
+    {
+      "path": "workmate/backend/src/user-authority.ts",
+      "ranges": [
+        [
+          1,
+          22
+        ]
+      ],
+      "observed": "Sorted authority advisory locks; current active user/auth version helper."
+    },
+    {
+      "path": "workmate/backend/src/storage.ts",
+      "ranges": [
+        [
+          255,
+          452
+        ]
+      ],
+      "observed": "saveAsset -> saveAssetContent -> assertStorageCapacity before immutable object put; output refs remain in enclosing transaction."
+    },
+    {
+      "path": "workmate/backend/src/resource-quotas.ts",
+      "ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "observed": "assertStorageCapacity calls SQL assert_tenant_storage_capacity with explicit tenant/bytes."
+    },
+    {
+      "path": "workmate/backend/migrations/058-enterprise-seat-and-storage-quotas.sql",
+      "ranges": [
+        [
+          100,
+          150
+        ]
+      ],
+      "observed": "Capacity function locks tenant quota/resource keys, accounts upload reservation, rejects PLAN_STORAGE_LIMIT; asset version insert guard repeats check."
+    },
+    {
+      "path": "workmate/backend/migrations/069-creative-production-matrices.sql",
+      "ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "observed": "Axis uniqueness and tenant/project composite FK; immutable revision/finished attempt triggers, one active attempt, 0 local AI cost, source/parent availability and RLS."
+    },
+    {
+      "path": "workmate/backend/src/db.ts",
+      "ranges": [
+        [
+          24,
+          67
+        ]
+      ],
+      "observed": "Tenant/actor transaction settings, commit and rollback."
+    },
+    {
+      "path": "workmate/backend/src/server.ts",
+      "ranges": [
+        [
+          553,
+          561
+        ]
+      ],
+      "observed": "Actual registerCreativeMatrices(app, db, storage) wiring."
+    },
+    {
+      "path": "workmate/backend/src/worker.ts",
+      "ranges": [
+        [
+          271,
+          293
+        ]
+      ],
+      "observed": "Actual worker caller invokes advanceCreativeMatrices with independent bounded maintenance promise."
+    },
+    {
+      "path": "workmate/backend/tests/creative-matrices.test.ts",
+      "ranges": [
+        [
+          1,
+          240
+        ],
+        [
+          317,
+          388
+        ],
+        [
+          467,
+          561
+        ],
+        [
+          610,
+          691
+        ],
+        [
+          723,
+          814
+        ]
+      ],
+      "observed": "Existing test bodies/actual assertions read; no test executed. TC017 sibling deep equality; concurrency revision [200,409]; layout geometry/overflow; fixed source/quarantine download denial; cancel late finish preserves sibling; authorization loss leaves 0 assets; storage partial write leaves 0 refs then failed/succeeded history."
+    }
+  ],
+  "unknowns": [
+    "No runtime/API/DB/test/font/render execution: persistence, concurrency and actual outputs were not reverified by this reviewer.",
+    "Professional full-input matrix, fonts/rights/missing glyphs, cross-machine and marketing delivery quality remain open; open is not code absence.",
+    "Coverage is bounded to this path; no conclusion of whole-REQ acceptance or complete security assurance.",
+    "Parent reported separate 212 builds/renders; this reviewer did not execute or independently verify them and does not use them as own proof.",
+    "Source1100hash freeze was caller-provided context; this reviewer did not recompute it. No product/test/script/catalog file was written."
+  ],
+  "preserved_boundaries": {
+    "whole_requirement_accepted": false,
+    "professional_matrix_status": "open",
+    "formal_account_or_production_open_not_absent": true,
+    "REQ102_32_89_owner_close_criteria": "Unchanged; not reinterpreted or written by this single-REQ review.",
+    "REQ095_bounded_accept": "Unchanged; no identity/acceptance overwrite."
+  },
+  "execution": {
+    "tests_run": false,
+    "db_run": false,
+    "render_run": false,
+    "font_run": false,
+    "ffmpeg_run": false,
+    "api_run": false,
+    "services_started": false,
+    "browser_or_network_used": false,
+    "virtualization_used": false,
+    "push": false,
+    "product_test_script_catalog_writes": false,
+    "source_freeze_changed": false
+  },
+  "refutation": {
+    "required_for_candidate": false,
+    "status": "not_applicable_zero_candidate",
+    "lead_notified": "Bounded zero-candidate status sent to lead; no suspected finding asserted."
+  },
+  "writes": [
+    "analysis/development-212/supplemental-REQ-017.md",
+    "analysis/development-212/supplemental-REQ-017.json"
+  ],
+  "search_limitations": [
+    "No root glob. Scoped creative-file discovery only under named source trees and backend/tests/migrations; initial broad backend filename glob timed out and was not used as absence evidence.",
+    "Missing backend/test path corrected to backend/tests; no inference from missing guessed path.",
+    "Initial full-file identity parse failed because tool line delivery was bounded; recovered with exact own-object slice and requirements.find."
+  ]
+}

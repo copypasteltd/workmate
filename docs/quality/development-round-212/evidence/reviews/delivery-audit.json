@@ -1,0 +1,99 @@
+{
+  "schema": "development-212-delivery-audit/v1",
+  "round": 212,
+  "reviewer": "r212-delivery-audit",
+  "review_mode": "source-only independent bounded final-diff/evidence review",
+  "created_at": "2026-12-01T22:39:36.897Z",
+  "verdict": "limited_review_with_one_static_capability_coverage_candidate_and_one_documentation_divergence",
+  "confirmed_new_runtime_regressions": 0,
+  "full_audit": false,
+  "objective_complete": false,
+  "limits": {
+    "no_execution": true,
+    "no_tests_db_services_browser_ffmpeg": true,
+    "product_or_test_edits": false,
+    "written_only": [
+      "analysis/development-212/delivery-audit.md",
+      "analysis/development-212/delivery-audit.json"
+    ],
+    "subdelegation_unavailable": true,
+    "baseline": "80c46b78614b4338bd79ce5a6c60d8ecb656e871",
+    "git_repo": "D:/dev/copypaste/企业agent/workmate/backend",
+    "source_catalog": "1100 frozen; 28437f... caller supplied; untouched, not independently rehashed"
+  },
+  "findings": [
+    {
+      "id": "D212-C1",
+      "classification": "static capability-coverage candidate; not a demonstrated runtime failure",
+      "summary": "The new all-required-filter predicate omits select, although every successful effect requires select for preview extraction.",
+      "proof": [
+        "workmate/backend/src/media-effects-capabilities.ts:7-13",
+        "workmate/backend/src/media-effects-render.ts:567-586",
+        "workmate/backend/tests/media-effects-capabilities-212.test.ts:5-10"
+      ],
+      "reason": "The complete help fixture contains no select and is expected to pass. An encoder with the listed capabilities but without select can pass profile checks and fail later during preview creation. Existing 42/42 success establishes the selected encoder works; it does not cover this missing-capability input.",
+      "recommendation": "Lead should decide whether select belongs in this bounded pre-admission contract and its missing-name cases; no patch or test was run by this reviewer."
+    },
+    {
+      "id": "D212-D1",
+      "classification": "current documentation divergence at read time; not code regression",
+      "summary": "Current 212 contract still says 33 local source records / 55 without slice while current remaining-work says 37 / 51; remaining-work font scope still says eight cases while actual font test has nine.",
+      "proof": [
+        "workmate/main/docs/development/212-grapheme-width-invariant.md:19-23",
+        "workmate/main/docs/quality/development-round-212/remaining-work.json:32-44,95-108",
+        "workmate/backend/tests/editable-design-font-wrap-212.test.ts:190-207"
+      ],
+      "recommendation": "Synchronize final published scope/counts without converting local slices into whole-requirement acceptance; retain pending API status."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "P1",
+      "kind": "exact source diff",
+      "path": "workmate/backend/src/editable-design-render.ts:52-68,171-206,493-520",
+      "observation": "Exact git -C backend baseline diff adds stable SHA/weight keyed two-face process registrations and the standalone overflow-grapheme width guard; removes per-render removeBatch. This is not a claim of zero persistent font state or third-party removeAll isolation."
+    },
+    {
+      "id": "P2",
+      "kind": "new predicate and actual callers",
+      "path": "workmate/backend/src/media-effects-capabilities.ts:1-14; workmate/backend/src/media-effects-render.ts:70-94,311-315,359-369; workmate/backend/src/media-effects.ts:114-125",
+      "observation": "Fixed help calls precede dedicated enqueueTask and every render; existing profile fields retained. Generic prior model fees not independently audited here; current backend README and contract expressly do not promise zero generic fees. New predicate and two tests are untracked in scoped git status and therefore absent from ordinary tracked diff; all three were read directly."
+    },
+    {
+      "id": "P3",
+      "kind": "actual retained logs",
+      "path": "analysis/development-212/checks/render-regression-v1/stdout.log:40-46; analysis/development-212/checks/render-regression-v1/result.json:1-23; analysis/development-212/checks/render-regression-v2/stdout.log:47-54; analysis/development-212/checks/render-regression-v2/result.json:1-24",
+      "observation": "v1 remains failed exit1:37 tests /24 pass /13 fail /0 skipped. v2 passed exit0:42 /42 /0 fail /0 skipped, full five named files. No rerun performed."
+    },
+    {
+      "id": "P4",
+      "kind": "test source and log scope",
+      "path": "workmate/backend/tests/editable-design-font-wrap-212.test.ts:98-207; workmate/backend/tests/media-effects-capabilities-212.test.ts:1-11; analysis/development-212/checks/render-regression-v2/stdout.log:1-13",
+      "observation": "Nine font cases, four parser cases; admitted combining-grapheme count1; stable two-alias repeated/concurrent async-call test. Not full Unicode, overlapping native draw blocks or external editor/pixel acceptance."
+    },
+    {
+      "id": "P5",
+      "kind": "retained six-component build receipt",
+      "path": ".workmate-native-206/runs/2026-12-01T21-57-57-367Z-735b28bb-bd98-4fe5-be5b-1bdcf4a7d8b8/receipt.json",
+      "observation": "Parsed actual receipt:20 completed entries, all status passed and exit0; six components backend/web/admin/desktop/extension/delivery, selected typecheck/build scope. tests not requested; fullProductAcceptance=false, productionDeployment=false, packaging not performed. Receipt alone does not bind every later mutable source byte."
+    },
+    {
+      "id": "P6",
+      "kind": "API manifest and owner update",
+      "path": "analysis/development-212/backend-integration-tests.json:1-4",
+      "observation": "Two complete files:tests/editable-design-tools.test.ts and tests/editable-projects-143-v6.test.ts. Latest lead handoff says host session interrupted, exact PG host runner gone, stale stamp remains and no summary; API incomplete, no16-pass/cleanup claim. Owner remains r212-qa-host; no process/job/DB inspection or action by reviewer."
+    },
+    {
+      "id": "P7",
+      "kind": "current public scope",
+      "path": "workmate/backend/README.md:1-7; workmate/main/docs/quality/development-round-212/remaining-work.json:1-14,95-108",
+      "observation": "Current backend prose accurately limits dedicated pre-admission vs generic prior fees and two persistent static faces. Objective false;102 requirements/32 groups/89 mandatory,37 bounded local slices+1spec-only+51 unread. Unicode/professional/nativeCodexE2E/powerloss/production remain open."
+    }
+  ],
+  "review_limitations": [
+    "One scoped analysis glob timed out and was not repeated; no absence inference. Direct known paths supplied evidence.",
+    "Historical regression-review and source-delta-readback describe earlier snapshots; they are not treated as current-code defects.",
+    "No full source catalog, deployment, external editor, real Codex or powerloss review.",
+    "No stage/commit/push was run; final API result and cleanup remain prerequisites per lead."
+  ]
+}

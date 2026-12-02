@@ -1,0 +1,302 @@
+{
+  "schema": "workmate.supplemental-requirement-static-review/1",
+  "development_round": 212,
+  "requirement_id": "REQ-025",
+  "auditor": "r212-req025",
+  "mode": "read_only_bounded_single_requirement",
+  "scope_identity": {
+    "title": "Google Ads",
+    "priority": "P0",
+    "mandatory": true,
+    "confirmed_scope": true,
+    "identity_file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "identity_line": 8390,
+    "selection": "requirements.find(r => r.id === \"REQ-025\")",
+    "spec_path": "workmate/main/docs/requirements/01-srs.md",
+    "spec_line": 147,
+    "spec_exact": "| REQ-025 | P0 | Google Ads：完成至少一类获准账户的正式授权、同步、分页、限流、失效和数据新鲜度展示。 |"
+  },
+  "result": {
+    "verdict": "partial",
+    "finding_count": 0,
+    "candidate_count": 0,
+    "status": "partial_0_candidate_unknown",
+    "whole_requirement_accepted": false,
+    "formal_external_acceptance": "open",
+    "runtime_reverified": false,
+    "summary": "Bounded static caller/callee/SQL and existing assertion review found implemented account scope, Google cursor handling, shared rate retry, expiry and freshness projection on the inspected chain; no defensible divergence candidate was established. Formal external Google authorization/account/pagination/limits/recovery acceptance remains open."
+  },
+  "authority_chain": [
+    {
+      "path": "workmate/backend/src/connectors.ts",
+      "ranges": [
+        [
+          82,
+          98
+        ],
+        [
+          1291,
+          1316
+        ],
+        [
+          273,
+          355
+        ]
+      ],
+      "role": "requireUser route -> tenant-scoped connection SQL -> projectAccess/manage -> discovered selected accounts -> frozen enqueue"
+    },
+    {
+      "path": "workmate/backend/src/access.ts",
+      "ranges": [
+        [
+          7,
+          42
+        ],
+        [
+          44,
+          78
+        ]
+      ],
+      "role": "tenant/user active status and authVersion; project tenant+ID binding and manage authorization"
+    },
+    {
+      "path": "workmate/backend/src/connectors.ts",
+      "ranges": [
+        [
+          1736,
+          1816
+        ],
+        [
+          2057,
+          2135
+        ],
+        [
+          2213,
+          2335
+        ],
+        [
+          2344,
+          2372
+        ]
+      ],
+      "role": "leased worker -> current actor/connection/binding/config/spec guards before fetch and commit -> frozen Google page -> bounded cursor/retry state"
+    },
+    {
+      "path": "workmate/backend/src/connector-provider.ts",
+      "ranges": [
+        [
+          620,
+          689
+        ]
+      ],
+      "role": "Google frozen account endpoint, opaque token paging and returned customer/currency/timezone checks"
+    },
+    {
+      "path": "workmate/backend/src/connector-http.ts",
+      "ranges": [
+        [
+          27,
+          30
+        ],
+        [
+          127,
+          151
+        ]
+      ],
+      "role": "HTTP401/invalid_grant -> reauth;429/5xx -> retry; bounded Retry-After parsing"
+    },
+    {
+      "path": "workmate/backend/src/connectors.ts",
+      "ranges": [
+        [
+          2025,
+          2036
+        ],
+        [
+          1023,
+          1049
+        ]
+      ],
+      "role": "snapshot finish SQL records last_sync_at -> authorized connection detail returns it"
+    },
+    {
+      "path": "workmate/web/src/connections.tsx",
+      "ranges": [
+        [
+          744,
+          757
+        ]
+      ],
+      "role": "Last sync displayed separately from unknown provider cutoff"
+    },
+    {
+      "path": "workmate/desktop/renderer/src/connections.tsx",
+      "ranges": [
+        [
+          744,
+          757
+        ]
+      ],
+      "role": "Same freshness presentation verified in actual desktop renderer source"
+    }
+  ],
+  "proof_count": 8,
+  "proofs": [
+    {
+      "id": "P1",
+      "topic": "Selected discovered accounts and projects before sync",
+      "path": "workmate/backend/src/connectors.ts",
+      "start": 297,
+      "end": 319,
+      "claim": "createSync checks nonempty binding, manage access for each bound project and current auth-version account catalog; rejects unreadable/manager accounts.",
+      "snippet": "  if (!c.account_ids.length || !c.project_ids.length)\n    throw new Problem(\n      409,\n      \"CONNECTOR_SCOPE_REQUIRED\",\n      \"Confirm the accounts and projects first\",\n    );\n  for (const project of c.project_ids)\n    await projectAccess(tx, actor, c.tenant_id, project, \"manage\");\n  const accounts = (\n    await tx.query(\n      \"SELECT body FROM connector_accounts WHERE connection_id=$1 AND auth_version=$2 AND account_id=ANY($3) ORDER BY account_id\",\n      [c.id, c.auth_version, c.account_ids],\n    )\n  ).rows.map((v) => connectorAccount.parse(v.body));\n  if (\n    accounts.length !== c.account_ids.length ||\n    accounts.some((a) => !a.readable || a.kind === \"manager\")\n  )\n    throw new Problem(\n      409,\n      \"CONNECTOR_ACCOUNT_UNAVAILABLE\",\n      \"Select currently authorized reporting accounts\",\n    );",
+      "evidence_kind": "actual_source_snippet"
+    },
+    {
+      "id": "P2",
+      "topic": "Google request and returned-account scoping",
+      "path": "workmate/backend/src/connector-provider.ts",
+      "start": 639,
+      "end": 665,
+      "claim": "Google read uses frozen account ID and optional pageToken; validates returned customer ID, currency and timezone.",
+      "snippet": "  if (q.provider === \"google_ads\") {\n    const page = tokenCursor(cursor);\n    response = await connectorJSON(\n      c,\n      `https://googleads.googleapis.com/${q.api_version}/customers/${q.account.account_id}/googleAds:search`,\n      {\n        method: \"POST\",\n        headers: adsHeaders(c, credential, q.account.login_customer_id),\n        body: JSON.stringify({\n          query: `SELECT segments.date,campaign.id,campaign.name,metrics.impressions,metrics.clicks,metrics.cost_micros,metrics.conversions,metrics.conversions_value,customer.id,customer.currency_code,customer.time_zone FROM campaign WHERE segments.date BETWEEN '${q.date_from}' AND '${q.date_to}' ORDER BY segments.date,campaign.id`,\n          ...(page ? { pageToken: page } : {}),\n        }),\n      },\n      signal,\n    );\n    if (\n      response.body.results === undefined &&\n      typeof response.body.fieldMask !== \"string\"\n    )\n      invalid();\n    facts = rows(response.body.results).map((r) => {\n      if (\n        numericID(r.customer?.id) !== q.account.account_id ||\n        r.customer.currencyCode !== q.account.currency ||\n        r.customer.timeZone !== q.account.timezone\n      )\n        invalid();",
+      "evidence_kind": "actual_source_snippet"
+    },
+    {
+      "id": "P3",
+      "topic": "Cursor continuation and bounded loop termination",
+      "path": "workmate/backend/src/connectors.ts",
+      "start": 2290,
+      "end": 2321,
+      "claim": "Next cursor hash is checked against frozen job history; cursor is sealed and persisted; loop/resource limits terminate as partial.",
+      "snippet": "        const loop = !!nextHash && job.cursor_hashes.includes(nextHash);\n        const segment = page.next ? job.segment : job.segment + 1;\n        const finish =\n          segment >= queries.length ||\n          loop ||\n          (job.page_count + 1 >= connectorLimits.pages &&\n            (page.next || segment < queries.length));\n        const limits = [...new Set([...job.limitations, ...page.limitations])];\n        await tx.query(\n          \"UPDATE connector_jobs SET segment=$2,ordinal=ordinal+1,page_count=page_count+1,row_count=row_count+$3,raw_bytes=raw_bytes+$4,attempts=0,encrypted_cursor=$5,cursor_hashes=$6,limitations=$7,revision=revision+1,state=$8,lease_token=CASE WHEN $9 THEN lease_token END,lease_until=CASE WHEN $9 THEN lease_until END WHERE id=$1\",\n          [\n            job.id,\n            segment,\n            page.facts.length,\n            page.raw_bytes,\n            page.next\n              ? seal(db.config.MASTER_KEY!, JSON.stringify(page.next))\n              : null,\n            nextHash ? [...job.cursor_hashes, nextHash] : job.cursor_hashes,\n            limits,\n            finish ? \"running\" : \"queued\",\n            finish,\n          ],\n        );\n        return {\n          finish,\n          partial: loop || segment < queries.length,\n          reason: loop\n            ? \"CONNECTOR_CURSOR_LOOP\"\n            : segment < queries.length && finish\n              ? \"CONNECTOR_RESOURCE_LIMIT\"\n              : undefined,",
+      "evidence_kind": "actual_source_snippet"
+    },
+    {
+      "id": "P4",
+      "topic": "Bounded persistent rate/transient retry",
+      "path": "workmate/backend/src/connectors.ts",
+      "start": 2353,
+      "end": 2366,
+      "claim": "Shared connector retry honors retryAfterMs with exponential delay, attempts and lifetime bounds, without advancing the frozen page.",
+      "snippet": "    if (\n      transient &&\n      current.attempts + 1 < connectorLimits.attemptsPerPage &&\n      current.expires_at.valueOf() > Date.now()\n    ) {\n      const delay = Math.max(\n        (e as ConnectorFailure).retryAfterMs,\n        Math.min(300000, 1000 * 2 ** current.attempts),\n      );\n      await db.control.query(\n        \"UPDATE connector_jobs SET state='queued',attempts=attempts+1,next_attempt_at=clock_timestamp()+make_interval(secs=>$3),lease_token=NULL,lease_until=NULL,revision=revision+1,error_code=$4 WHERE id=$1 AND lease_token=$2\",\n        [claimed.id, lease, delay / 1000, code],\n      );\n      return;",
+      "evidence_kind": "actual_source_snippet"
+    },
+    {
+      "id": "P5",
+      "topic": "Existing shared 429 assertions; Meta fixture only",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "start": 500,
+      "end": 522,
+      "claim": "Existing assertions expect queued state, attempts=1, future next_attempt_at, page_count=0, then complete with three rows. Provider is Meta, not Google; read only, not rerun.",
+      "snippet": "test(\"429 persists Retry-After and continues the frozen page without duplicate facts\", async () => {\n  const f = await fixture(),\n    c = await connected(f, \"meta_ads\"),\n    job = await sync(f, c);\n  s.connectorFixture!.setFaults(\"meta_ads\", [\"rate_limit\"]);\n  await advanceConnectors(s.db, s.storage);\n  let row = (\n    await s.db.control.query(\"SELECT * FROM connector_jobs WHERE id=$1\", [\n      job.id,\n    ])\n  ).rows[0];\n  assert.equal(row.state, \"queued\");\n  assert.equal(row.attempts, 1);\n  assert.ok(row.next_attempt_at.valueOf() > Date.now());\n  assert.equal(row.page_count, 0);\n  await s.db.control.query(\n    \"UPDATE connector_jobs SET next_attempt_at=clock_timestamp(),revision=revision+1 WHERE id=$1\",\n    [job.id],\n  );\n  const end = await drain(f, c.id);\n  assert.equal(end.jobs[0].status, \"complete\");\n  assert.equal(end.jobs[0].row_count, 3);\n});",
+      "evidence_kind": "existing_test_assertions_not_executed"
+    },
+    {
+      "id": "P6",
+      "topic": "Existing Google expired-credential assertions",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "start": 548,
+      "end": 558,
+      "claim": "Existing Google fixture assertion expects reauth_required, failed job and exactly one provider request; read only, not rerun.",
+      "snippet": "test(\"expired credentials require reauthorization and no later page is requested\", async () => {\n  const f = await fixture(),\n    c = await connected(f, \"google_ads\");\n  await sync(f, c);\n  s.connectorFixture!.setFaults(\"google_ads\", [\"expired\"]);\n  const start = s.connectorFixture!.calls.length;\n  const end = await drain(f, c.id);\n  assert.equal(end.connection.state, \"reauth_required\");\n  assert.equal(end.jobs[0].status, \"failed\");\n  assert.equal(s.connectorFixture!.calls.length - start, 1);\n});",
+      "evidence_kind": "existing_test_assertions_not_executed"
+    },
+    {
+      "id": "P7",
+      "topic": "Existing pagination uniqueness and unknown data cutoff assertions",
+      "path": "workmate/backend/tests/connectors.test.ts",
+      "start": 238,
+      "end": 244,
+      "claim": "Provider loop includes Google at lines212-217; existing simulated snapshot assertion expects null data_as_of, expected row count and unique fact keys; read only, not rerun.",
+      "snippet": "    assert.equal(snapshot.source_mode, \"simulated\");\n    assert.equal(snapshot.data_as_of, null);\n    assert.equal(snapshot.row_count, provider === \"ga4\" ? 6 : 3 * c.ids.length);\n    assert.equal(\n      new Set(snapshot.facts.map((v: any) => v.key)).size,\n      snapshot.row_count,\n    );",
+      "evidence_kind": "existing_test_assertions_not_executed"
+    },
+    {
+      "id": "P8",
+      "topic": "Freshness display does not invent provider cutoff",
+      "path": "workmate/web/src/connections.tsx",
+      "start": 744,
+      "end": 757,
+      "also_verified_path": "workmate/desktop/renderer/src/connections.tsx",
+      "claim": "Both actual UI source files show last_sync_at separately from provider cutoff labeled Not supplied. Static JSX only; not rendered.",
+      "snippet": "                  <div className=\"connector-freshness\">\n                    <div>\n                      <span>{t(\"最近同步\", \"Last sync\")}</span>\n                      <strong>\n                        {d.last_sync_at\n                          ? new Date(d.last_sync_at).toLocaleString()\n                          : \"—\"}\n                      </strong>\n                    </div>\n                    <div>\n                      <span>\n                        {t(\"供應商數據截止時間\", \"Provider data cutoff\")}\n                      </span>\n                      <strong>{t(\"供應商未提供\", \"Not supplied\")}</strong>",
+      "evidence_kind": "actual_source_snippet"
+    }
+  ],
+  "existing_assertions_context": {
+    "path": "workmate/backend/tests/connectors.test.ts",
+    "ranges": [
+      [
+        28,
+        46
+      ],
+      [
+        212,
+        244
+      ],
+      [
+        387,
+        452
+      ],
+      [
+        500,
+        558
+      ]
+    ],
+    "execution": "not_run",
+    "limitations": "DEMO_MODE=true; generated fixture HTTP/assertions are not formal Google service evidence.429 test is Meta and supports shared scheduler behavior only."
+  },
+  "unknowns": [
+    "No approved real Google Ads account, official OAuth application/developer token or real credentials supplied; no OAuth/vault/network requests attempted.",
+    "Formal Google pagination completeness, rate quota semantics, revocation/recovery behavior, metric/currency/timezone/attribution/cost reconciliation require authorized external acceptance; not established by this review.",
+    "Existing tests were read, not run; no new assertion that the suite currently passes.",
+    "Google-specific 429 runtime behavior not directly asserted by inspected rate test (Meta fixture); shared static transport/scheduler code was traced.",
+    "last_sync_at is a local snapshot completion timestamp, not supplier data-as-of; UI explicitly says provider cutoff is not supplied. End-to-end rendered freshness acceptance not assessed.",
+    "No whole-REQ, exhaustive route/SQL/RLS/migration coverage, production or professional acceptance conclusion."
+  ],
+  "retained_acceptance": {
+    "owner": "Google应用管理员＋客户＋连接器QA",
+    "external_open_item_ids": [
+      "B03"
+    ],
+    "original_bounded": {
+      "status": "open",
+      "scope": "original_requirement",
+      "reexecuted_this_round": false,
+      "revoked": false
+    },
+    "full_scope": {
+      "status": "open",
+      "closed_this_round": false,
+      "original_TC095_acceptance_retained": false,
+      "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+    },
+    "close_criteria": [
+      "正式授权账户可发现且仅选定项目可读，分页无重复/缺页且明确局限。",
+      "指标/币种/时区/归因及成本对照签收；撤权/限流/恢复无越权、无重复外部写入。"
+    ],
+    "cross_requirement_preservation": "REQ-102/REQ-032/REQ-089 owner and close criteria, and REQ-095 original bounded acceptance remain unchanged; no cross-requirement write or conclusion."
+  },
+  "constraints": {
+    "only_written": [
+      "analysis/development-212/supplemental-REQ-025.md",
+      "analysis/development-212/supplemental-REQ-025.json"
+    ],
+    "product_tests_scripts_catalog_modified": false,
+    "source1100hash_frozen_untouched": true,
+    "native_api_execution_untouched": true,
+    "db_tests_ffmpeg_font_render_api_services_browser_network_virtualization_push_executed": false,
+    "credentials_or_vault_accessed": false
+  },
+  "search_limitations": [
+    "Initial broad backend src grep timed out; replaced with exact connector files. No absence claim is based on timeout.",
+    "Initial overly large identity read was truncated; complete identity JSON was subsequently read in bounded300-line pages and only requirements.find for REQ-025 was emitted.",
+    "Initial backend test path probe was nonexistent; actual backend/tests/connectors.test.ts was then located and read."
+  ],
+  "independent_refutation": {
+    "required_for_any_future_candidate": true,
+    "candidate_sent": false,
+    "parent_notified": "0 candidate and exact existing assertion limits reported to lead; no confirmed finding to independently refute."
+  }
+}

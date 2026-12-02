@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "review_id": "development-212-variant-review",
+  "review_date": "2026-12-02",
+  "workspace": "D:/dev/copypaste/企业agent",
+  "skills_loaded": [
+    "variant-analysis",
+    "audit-context-building",
+    "security-review"
+  ],
+  "status": "partial",
+  "summary": {
+    "confirmed_new_noneditable_variants": 0,
+    "noneditable_implementations_ruled_out_for_exact_root": 3,
+    "source_files_read": 4,
+    "all_safe_claim": false,
+    "runtime_validation_performed": false
+  },
+  "known_issue": {
+    "location": "workmate/backend/src/editable-design-render.ts:155-173",
+    "root_cause": "On an overflowing concatenation with a nonempty narrow current line, the old branch emitted current and assigned an oversized next grapheme to current without rechecking that grapheme's own width. The emitted next/final line could exceed layer.w.",
+    "baseline_context_supplied_by_parent": {
+      "backend": "80c46b7",
+      "main_docs": "e419d22",
+      "desktop": "3580944",
+      "verification": "Context supplied by parent; commits were not queried or independently verified in this review."
+    },
+    "observed_working_tree": {
+      "lines": "164-170",
+      "guard": "if (!current || context.measureText(part.segment).width > layer.w)",
+      "assessment": "Expected 212 single-condition fix is present at observation time; reviewer did not edit it."
+    }
+  },
+  "scope": {
+    "source_root": "workmate/backend/src",
+    "search_pattern": "measureText|Segmenter|wrapText",
+    "search_include": "*.ts",
+    "source_files_read": [
+      "workmate/backend/src/editable-design-render.ts",
+      "workmate/backend/src/creative-matrix-layout.ts",
+      "workmate/backend/src/video-render.ts",
+      "workmate/backend/src/media-effects-render.ts"
+    ],
+    "file_limit": 6,
+    "source_file_limit_respected": true,
+    "method": "Bounded source-only comparison of actual intra-file callers, wrapping callees and render sinks; no runtime/font execution.",
+    "context_building_limit": "Further subdelegation unavailable at delegation-depth limit; used compact function/caller records directly and preserved external reachability as unknown."
+  },
+  "findings": [],
+  "triage": [
+    {
+      "id": "R212-V01",
+      "file": "workmate/backend/src/creative-matrix-layout.ts",
+      "verdict": "ruled_out_for_exact_root",
+      "severity": "informational",
+      "confidence": "high_static",
+      "caller_chain": [
+        "renderMatrixUnit:150-152 parses matrixInput",
+        "renderMatrixUnit:221-262 -> block for brand_line/headline/body/action",
+        "block:106-114 -> wrap",
+        "block:115-140 -> validated TextNode[]",
+        "renderMatrixUnit:288-297 -> canvas fillText and SVG serialization of same nodes"
+      ],
+      "evidence": [
+        {
+          "lines": "53-58",
+          "fact": "fits uses max(advance width, actual bounding width) <= width - 2."
+        },
+        {
+          "lines": "70-85",
+          "fact": "Overflow flushes current line, then checks word fit; grapheme fallback rejects every !fits(segment) before append."
+        },
+        {
+          "lines": "108-140",
+          "fact": "Null wrap output retries font size; node actual bounds are checked before nodes are returned."
+        },
+        {
+          "lines": "288-297",
+          "fact": "SVG serializes already checked nodes, not a second unvalidated wrapper."
+        }
+      ],
+      "sequence_reasoning": "For the known narrow-prefix + oversized-grapheme sequence in fallback, any flush at 81-84 is followed by !fits(segment) return null at 85. The oversized segment cannot become an unchecked line. No executable reproducer was run.",
+      "limitations": [
+        "No independent external callers or input model body read beyond parse call; no font/render execution."
+      ]
+    },
+    {
+      "id": "R212-V02",
+      "file": "workmate/backend/src/video-render.ts",
+      "verdict": "ruled_out_for_exact_root",
+      "severity": "informational",
+      "confidence": "high_static",
+      "caller_chain": [
+        "drawStill:222-298 -> drawText for brand, headline, body, CTA and caption",
+        "drawText:163-177 -> textLines -> fillText"
+      ],
+      "evidence": [
+        {
+          "lines": "129-148",
+          "fact": "textLines flushes a full nonempty line and assigns segment, then always measures resulting line and throws VIDEO_TEXT_OVERFLOW when wider than width."
+        },
+        {
+          "lines": "163-177",
+          "fact": "drawText invokes textLines before height admission and drawing."
+        }
+      ],
+      "sequence_reasoning": "For a narrow current line followed by a grapheme wider than the box, 135-137 assigns that grapheme to line, but 139-144 immediately rejects it. With an empty current line, append is also followed by the same unconditional check.",
+      "limitations": [
+        "The wrapper throws rather than retrying an oversized grapheme at smaller fonts; policy/UX and all other render properties are outside this root-cause review.",
+        "External export/route reachability not completed."
+      ]
+    },
+    {
+      "id": "R212-V03",
+      "file": "workmate/backend/src/media-effects-render.ts",
+      "verdict": "ruled_out_for_exact_root",
+      "severity": "informational",
+      "confidence": "high_static",
+      "caller_chain": [
+        "preflightMediaEffect:301-305 -> caption",
+        "render overlay invocation at 433 found by grep; full enclosing external chain not read",
+        "caption:238-269 -> lines aggregate validation -> fillText -> PNG buffer"
+      ],
+      "evidence": [
+        {
+          "lines": "238-249",
+          "fact": "The loop uses code points rather than grapheme segmentation. Although overflow assigns character to a new line, the aggregate validator rejects empty or oversized lines before drawing."
+        },
+        {
+          "lines": "251-269",
+          "fact": "EFFECT_TEXT_OVERFLOW throw precedes fillText and PNG return."
+        },
+        {
+          "lines": "301-305",
+          "fact": "Preflight calls caption with parsed request, actual output dimensions and selected font family."
+        }
+      ],
+      "sequence_reasoning": "An oversized code point assigned after a narrow prefix is either flushed into lines by the following iteration or appended at loop end, then rejected by lines.some(s => !s || measureText(s).width > width * 0.86). This refutes unchecked oversized-line emission for this root only.",
+      "limitations": [
+        "Grapheme preservation and combining/ZWJ behavior are not equivalent to grapheme segmentation and were not assessed as a separate bug.",
+        "No media/model/provider execution."
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "step": "cwd",
+      "outcome": "working_directory and native pwd confirmed selected workspace."
+    },
+    {
+      "step": "initial relative path",
+      "outcome": "backend/src and root AGENTS.md not found; corrected using immediate directory listing and parent's explicit workmate/backend/src path. No recursive root glob."
+    },
+    {
+      "step": "token inventory",
+      "path": "workmate/backend/src",
+      "pattern": "measureText|Segmenter|wrapText",
+      "include": "*.ts",
+      "outcome": "14 matching lines in four source files, all four read. wrapText itself yielded no matching lines in this inventory."
+    },
+    {
+      "step": "scoped caller and SVG grep",
+      "pattern": "wrapText|textLines[(]|drawText[(]|caption[(]|renderMatrixUnit[(]|media-text-layout|svg",
+      "include": "{media-*,creative-matrix-*,video-*,editable-design-render}.ts",
+      "outcome": "Returned intra-file caller/sink references used above. Earlier escaped-parenthesis attempt was rejected; corrected to character-class syntax."
+    },
+    {
+      "step": "named media-text-layout",
+      "path": "workmate/backend/src/media-text-layout.ts",
+      "outcome": "Direct read not found. A src-scoped **/*text*layout* glob returned empty. Does not establish repository-wide absence."
+    },
+    {
+      "step": "SVG filename discovery",
+      "path": "workmate/backend/src",
+      "pattern": "**/*svg*.ts",
+      "outcome": "Tool timed out after 30 seconds; not repeated."
+    },
+    {
+      "step": "external callers",
+      "path": "workmate/backend/src",
+      "pattern": "renderMatrixUnit|renderVideo|preflightMediaEffect|media-text-layout",
+      "include": "*.ts",
+      "outcome": "Tool timed out after 30 seconds; external entrypoint coverage remains partial. Not repeated."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "R212-U01",
+      "subject": "Requested media-text-layout.ts",
+      "status": "unresolved_location",
+      "reason": "Not found at requested src location or bounded name glob; no repository-wide discovery authorized/performed."
+    },
+    {
+      "id": "R212-U02",
+      "subject": "Independent SVG wrappers and external callers",
+      "status": "partial",
+      "reason": "SVG-name glob and external-call grep timed out. Creative SVG node serialization was inspected; no claim about all SVG logic."
+    },
+    {
+      "id": "R212-U03",
+      "subject": "Runtime and fonts",
+      "status": "not_performed_by_instruction",
+      "reason": "No fonts loaded, no text measurement or rendering executed. Static guard ordering is the evidence authority."
+    }
+  ],
+  "recommendations": {
+    "current_round": "Retain the single-condition editable fix as owned by lead; no additional product/test changes proposed from these three rejected variants.",
+    "follow_up": "If separately authorized, locate media-text-layout.ts precisely and complete external caller/SVG reachability with bounded file paths. Keep current status partial until then.",
+    "regression_rule_spec_only": "On a wrap overflow, assigning the next segment to a fresh line must be dominated by a segment-fit check, followed by unconditional resulting-line validation, or followed by aggregate all-lines validation before drawing/export. Specification only; no CI rule or tests installed."
+  },
+  "constraints": {
+    "writes_only": [
+      "analysis/development-212/variant-review.md",
+      "analysis/development-212/variant-review.json"
+    ],
+    "product_or_tests_modified": false,
+    "tests_run": false,
+    "database_access": false,
+    "api_calls": false,
+    "provider_calls": false,
+    "services_started": false,
+    "browser_used": false,
+    "virtualization_used": false,
+    "fonts_or_rendering_executed": false,
+    "push_performed": false
+  }
+}

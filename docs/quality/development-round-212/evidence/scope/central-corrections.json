@@ -1,0 +1,38 @@
+{
+  "round": 212,
+  "first_renderer_run": {
+    "tests": 37,
+    "pass": 24,
+    "fail": 13,
+    "evidence": "checks/render-regression-v1/stdout.log"
+  },
+  "corrections": [
+    {
+      "id": "line-start-width",
+      "kind": "correctness",
+      "status": "implemented",
+      "scope": "Recheck incoming grapheme after line flush, original422 exact contract retained"
+    },
+    {
+      "id": "native-font-lifetime",
+      "kind": "confirmed_product_side_effect",
+      "status": "implemented",
+      "scope": "Only two SHA-fixed production aliases retained for process lifetime; do not remove another same-byte font consumer on every render; exactmeasurement tests retained and newlifetimecase"
+    },
+    {
+      "id": "effects-encoder-capability",
+      "kind": "operational_correctness",
+      "status": "implemented",
+      "scope": "Dedicated reviewed requests preflight before reservation, all effect calls before native execution; generic model charges remain. Actual graph unchanged, missing filter/option/libx264/image2 returns503."
+    }
+  ],
+  "qa_tools": {
+    "new_version": "6.1.1",
+    "verification": "native-media-6.1.1-readback.json",
+    "old206bytes_unchanged": true,
+    "new_system_install": false,
+    "codex_pin_changed": false
+  },
+  "professional_full_acceptance": false,
+  "tests_dropped": 0
+}

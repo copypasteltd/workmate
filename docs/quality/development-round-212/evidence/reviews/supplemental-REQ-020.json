@@ -1,0 +1,263 @@
+{
+  "schema": "workmate.supplemental-requirement-static-review.v1",
+  "requirement_id": "REQ-020",
+  "round": 212,
+  "reviewer": "r212-req020",
+  "recorded_at": "2026-12-01T22:18:53.275Z",
+  "verdict": "partial",
+  "finding_count": 0,
+  "candidate_count": 0,
+  "candidates": [],
+  "confirmed_findings": [],
+  "coverage": "bounded_static_only",
+  "runtime_executed": false,
+  "whole_requirement_accepted": false,
+  "requirement": {
+    "srs_path": "workmate/main/docs/requirements/01-srs.md",
+    "srs_line": 142,
+    "exact_text": "特效目录：把转场、文字动效、抠像、修复等按独立能力与输入规格开放；每个效果有示例及验收口径。",
+    "identity_path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "identity_lines": [
+      6756,
+      7067
+    ],
+    "identity_selection": "requirements.find(r => r.id === \"REQ-020\")",
+    "scope_identity": "confirmed_mandatory",
+    "priority": "P1",
+    "owner": "设计/媒体负责人＋客户",
+    "close_criteria": [
+      "约定中英字体与版面无溢出，矩阵局部失败/修改保留兄弟完成项；工程在承诺环境恢复并实际重渲染；成片全帧解码、字幕/音轨与品牌合格，全目录效果有样例及专业签收。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    }
+  },
+  "constraints": {
+    "write_allowlist": [
+      "analysis/development-212/supplemental-REQ-020.md",
+      "analysis/development-212/supplemental-REQ-020.json"
+    ],
+    "product_tests_scripts_catalog_modified": false,
+    "root_glob": false,
+    "git_root_assumed": false,
+    "commands_executed": [],
+    "db_tests_ffmpeg_font_render_api_services_browser_network_virtualization_push": false,
+    "source_freeze": "Caller-provided round212 source1100hash freeze respected; not independently recomputed.",
+    "external_receipts": "Lead-reported fixed-capability preflight/42 render and six-client20build results are not this reviewer's runs and were not used as personal runtime evidence.",
+    "unrelated_acceptance": "REQ-102/032/089 owner/close criteria and REQ-095 bounded acceptance untouched; retained exactly under lead baseline, no reassessment."
+  },
+  "traces": [
+    {
+      "topic": "catalog version and bounded params",
+      "chain": [
+        "workmate/backend/src/media-effects-model.ts:4-94",
+        "workmate/backend/src/media-effects-model.ts:184-251",
+        "workmate/backend/src/media-effects.ts:77-124",
+        "workmate/backend/src/task-business-tools.ts:297-344"
+      ],
+      "observed": "10 discriminated effect IDs across transition/text/key/cleanup. Literal 1.0.0, strict objects, source count, bounded durations/sizes/colors/text; definition/catalog hashes; frozenEffect revalidates request and current catalog.",
+      "proof_ids": [
+        "P01",
+        "P02",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "topic": "source authority",
+      "chain": [
+        "workmate/backend/src/media-effects.ts:77-118",
+        "workmate/backend/src/access.ts:7-78",
+        "workmate/backend/src/media-effects-tools.ts:74-127",
+        "workmate/backend/src/task-private-asset-scope.ts:8-88",
+        "workmate/backend/src/media-effects-render.ts:290-334"
+      ],
+      "observed": "Authenticated write-project entry; tenant/project/private-owner/liveness exact-version SQL. Then saved digest, allowed MIME/size and stored bytes length/hash checks. Static helper parameter numbers only. Preflight source ordering checked before admission. SQL/function execution and all RLS internals not independently verified.",
+      "proof_ids": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "topic": "approved budget/review mapping",
+      "chain": [
+        "workmate/web/src/media-effects.tsx:177-239,631-705",
+        "workmate/backend/src/media-effects.ts:85-143",
+        "workmate/backend/src/access.ts:99-137",
+        "workmate/backend/src/task-service.ts:242-338",
+        "workmate/backend/src/plans.ts:72-90",
+        "workmate/backend/src/billing.ts:81-170",
+        "workmate/backend/src/task-business-tools.ts:1919-1924",
+        "workmate/backend/src/media-effects-tools.ts:170-197"
+      ],
+      "observed": "UI confirms sources/params/silent output and Agent budget; exact attempt persisted before dispatch. Server replay hashes body including budget/payer; frozen request/catalog/profile stored in input_context, budget and plan passed to task admission and reservation. Approved task exposes catalog plus execute-only effect_render and compares exact digest. Current receipt database protections remain runtime unknown.",
+      "proof_ids": [
+        "P04",
+        "P05",
+        "P06",
+        "P08"
+      ]
+    },
+    {
+      "topic": "UI demo labels and acceptance mapping",
+      "chain": [
+        "workmate/web/src/main.tsx:890",
+        "workmate/web/src/media-effects.tsx:60-72,302-387,551-655",
+        "workmate/backend/src/media-effects-model.ts:150-181",
+        "workmate/backend/src/media-effects-demo.ts:57-77",
+        "workmate/backend/tests/media-effects-render.test.ts:105-220",
+        "workmate/backend/tests/media-effects-tools.test.ts:281-440",
+        "workmate/backend/src/media-effects-tools.ts:154-168",
+        "workmate/backend/src/worker.ts:974-990"
+      ],
+      "observed": "Web route points to actual component. Example URL is pinned to /effects/1.0.0/, uses original-test-artwork label, Silent MP4/24fps/version and honest chroma/cleanup captions. Existing tests encode temporal/spatial assertions and reviewed mismatch behavior, but read-only asserts are not test pass receipts or signed professional acceptance. Desktop renderer entry slice and bounded search are insufficient to conclude native workflow coverage or absence.",
+      "proof_ids": [
+        "P07",
+        "P08"
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "id": "P01",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/media-effects-model.ts",
+      "lines": [
+        32,
+        41
+      ],
+      "claim": "每个 effect_id 的输入独立判别，固定版本和 schema，来源数量与参数对象严格约束。",
+      "snippet": "  return z\n    .object({\n      schema: z.literal(effectsSchema),\n      effect_id: z.literal(id),\n      version: z.literal(effectsVersion),\n      sources: z.array(source).length(count),\n      output,\n      parameters: z.object(parameters).strict(),\n    })\n    .strict();"
+    },
+    {
+      "id": "P02",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/media-effects-model.ts",
+      "lines": [
+        65,
+        77
+      ],
+      "claim": "抠像与修复开放的是有界色键和确定性 cleanup，不等同专业 AI 抠像/重建承诺。",
+      "snippet": "  base(\"key.chroma\", {\n    key_color: color,\n    similarity: z.number().min(0.05).max(0.5),\n    blend: z.number().min(0).max(0.25),\n    background: color,\n  }),\n  base(\"cleanup.denoise\", { strength: z.number().min(0.5).max(8) }),\n  base(\"cleanup.sharpen\", { amount: z.number().min(0.1).max(1.5) }),\n  base(\"cleanup.exposure\", {\n    brightness: z.number().min(-0.25).max(0.25),\n    contrast: z.number().min(0.5).max(1.5),\n    gamma: z.number().min(0.5).max(2),\n  }),"
+    },
+    {
+      "id": "P03",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/media-effects-tools.ts",
+      "lines": [
+        84,
+        96
+      ],
+      "claim": "精确版本查询含 tenant/project、存续、私有拥有者和固定 scope 条件；调用参数绑定而非用户 SQL。",
+      "snippet": "        `SELECT v.* FROM asset_versions v JOIN assets a ON a.id=v.asset_id\n      WHERE v.id=$1 AND a.tenant_id=$2 AND a.project_id=$3 AND a.state='active' AND a.retention_expires_at>clock_timestamp() AND v.erased_at IS NULL\n        AND (a.private_owner IS NULL OR (a.private_owner=$4 AND a.private_owner=$5 AND ${taskPrivateAssetScopeSQL(6, 7)}))\n        AND task_asset_version_sources_available(v.id) FOR SHARE OF a NOWAIT`,\n        [\n          ref.asset_version_id,\n          t.tenant_id,\n          t.project_id,\n          t.created_by,\n          t.private_owner ?? null,\n          t.conversation_id ?? null,\n          t.id ?? null,\n        ],"
+    },
+    {
+      "id": "P04",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/media-effects.ts",
+      "lines": [
+        119,
+        142
+      ],
+      "claim": "任务 admission 将 request/catalog/profile 固定并将同次预算送入 enqueueTask；不是只依赖 UI 标签。",
+      "snippet": "            const binding = {\n              request,\n              request_sha256: effectDigest(request),\n              catalog_sha256: effectsCatalog().catalog_sha256,\n              renderer_profile,\n            };\n            const task = await enqueueTask(\n              tx,\n              db,\n              catalog,\n              req.principal,\n              tenant,\n              project,\n              {\n                title: b.title,\n                role_key: role.role_key,\n                budget_micros: b.budget_micros,\n                mode: \"execute\",\n                prompt:\n                  \"Run the exact reviewed media effect with effects_catalog followed by effect_render. Do not change any parameters or sources. Deliver the actual MP4, preview, source JSON and ZIP; audio is omitted.\\n\\n\" +\n                  canonical(binding),\n              },\n              key(req),\n              { media_effect: binding, billing_account_id: payer },"
+    },
+    {
+      "id": "P05",
+      "kind": "actualsnippet",
+      "path": "workmate/backend/src/media-effects-tools.ts",
+      "lines": [
+        178,
+        186
+      ],
+      "claim": "执行时对批准请求重新取 frozenEffect 并比较整个请求 digest，参数/来源变更拒绝。",
+      "snippet": "  const input = parseEffect(value),\n    digest = effectDigest(input),\n    approved = frozenEffect(t);\n  if (approved && digest !== effectDigest(approved))\n    throw new Problem(\n      409,\n      \"EFFECT_APPROVAL_MISMATCH\",\n      \"Use exactly the customer's reviewed effect parameters and source versions\",\n    );"
+    },
+    {
+      "id": "P06",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/media-effects-tools.test.ts",
+      "lines": [
+        294,
+        307
+      ],
+      "claim": "已有测试源码断言：相同 key 重试保持任务 ID，修改预算且重用 key 返回409。只读，未执行。",
+      "snippet": "  const a = await ok(f.owner, \"POST\", f.base + \"/effects/tasks\", f.body, key),\n    b = await ok(f.owner, \"POST\", f.base + \"/effects/tasks\", f.body, key);\n  assert.equal(a.id, b.id);\n  assert.equal(\n    (\n      await call(\n        f.owner,\n        \"POST\",\n        f.base + \"/effects/tasks\",\n        { ...f.body, budget_micros: 2_000_000 },\n        key,\n      )\n    ).status,\n    409,"
+    },
+    {
+      "id": "P07",
+      "kind": "actualsnippet",
+      "path": "workmate/web/src/media-effects.tsx",
+      "lines": [
+        366,
+        387
+      ],
+      "claim": "实际 Web 组件声明可播放示例、原創測試圖形标签、24fps/静音和效果版本；不冒认浏览器或示例媒体成功。",
+      "snippet": "                  <video\n                    key={definition.id}\n                    controls\n                    playsInline\n                    preload=\"metadata\"\n                    poster={sample(definition.id, \"png\")}\n                    src={sample(definition.id, \"mp4\")}\n                    aria-label={name(definition) + t(\"示例\", \" example\")}\n                  />\n                  <p>\n                    {t(\n                      \"示例使用原創測試圖形。你的成果將由下方選定的素材製作。\",\n                      \"This example uses original test artwork. Your result will use the materials selected below.\",\n                    )}\n                  </p>\n                  <div className=\"effect-spec\">\n                    <span>\n                      <Film size={16} />\n                      24 fps\n                    </span>\n                    <span>{t(\"無音訊 MP4\", \"Silent MP4\")}</span>\n                    <span>v{definition.version}</span>"
+    },
+    {
+      "id": "P08",
+      "kind": "testassert",
+      "path": "workmate/backend/tests/media-effects-tools.test.ts",
+      "lines": [
+        389,
+        397
+      ],
+      "claim": "已有测试源码断言更改 transition_seconds 后执行拒绝 EFFECT_APPROVAL_MISMATCH。只读，未执行。",
+      "snippet": "    await assert.rejects(\n      tool(ctx, \"effect_render\").run(\n        {\n          request: { ...f.request, parameters: { transition_seconds: \"0.5\" } },\n        },\n        randomUUID(),\n      ),\n      (e: any) => e.code === \"EFFECT_APPROVAL_MISMATCH\",\n    );"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "topic": "runtime and actual example delivery",
+      "detail": "No browser or network, media playback, DB execution, test, font loading, render or capability invocation performed. Actual example media existence/content/availability and full effect matrix not validated here."
+    },
+    {
+      "id": "U2",
+      "topic": "professional/input/environment acceptance",
+      "detail": "Original owner and full-scope close criteria remain open. Professional keying/repair beyond existing chroma-key/deterministic cleanup must first be agreed; no missing AI service inferred."
+    },
+    {
+      "id": "U3",
+      "topic": "review-to-acceptance mapping",
+      "detail": "Read request/catalog/profile freezing and existing machine-test assertions, not an independent signed full-catalog customer/professional acceptance record. No whole-REQ accepted verdict."
+    },
+    {
+      "id": "U4",
+      "topic": "bounded chain coverage",
+      "detail": "Not an exhaustive security audit. DB RLS/content-source functions, budget settlement internals, native/Desktop behavior and every source-lifecycle branch are not fully proved by these slices."
+    }
+  ],
+  "search_limits": {
+    "roots": [
+      "workmate/backend/src",
+      "workmate/web/src",
+      "workmate/desktop/renderer/src",
+      "workmate/backend/tests"
+    ],
+    "patterns": [
+      "*capabilit*",
+      "*effect*",
+      "effect|特效|转场|抠像",
+      "effect_render|effects_catalog|media_effect",
+      "budget|reserve|review"
+    ],
+    "notes": [
+      "Only supplied exact SRS and own scope object selected. Initial whole-scope read was truncated and not parsed; final own object slice6756-7067 was parsed through requirements.find for REQ-020 only.",
+      "One broad legacy grep timed out, switched to bounded OPS search. No missing-code conclusion from it.",
+      "Stopped source/SQL expansion at lead instruction; no extra work scheduled."
+    ]
+  }
+}

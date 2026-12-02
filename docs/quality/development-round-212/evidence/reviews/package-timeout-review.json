@@ -1,0 +1,222 @@
+{
+  "status": "FINAL",
+  "review_type": "bounded read-only source observations; no runtime root-cause confirmation",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "production_files_read": [
+      "workmate/backend/src/creative-packages.ts",
+      "workmate/backend/src/creative-package-reader.ts",
+      "workmate/backend/src/creative-package-editable.ts",
+      "workmate/backend/src/delivery-package.ts"
+    ],
+    "test_files_read": [
+      "workmate/backend/tests/editable-projects-143-v6.test.ts"
+    ],
+    "unique_product_and_test_files_read": 5,
+    "max_files": 6,
+    "writes_only": [
+      "D:/dev/copypaste/企业agent/analysis/development-212/package-timeout-review.md",
+      "D:/dev/copypaste/企业agent/analysis/development-212/package-timeout-review.json"
+    ],
+    "forbidden_actions_performed": false,
+    "untouched_job": "a11f5357b281470d",
+    "constraints": [
+      "No DB access",
+      "No tests/QA execution or changes",
+      "No FFmpeg/font/render execution",
+      "No API/browser/network",
+      "No virtualization",
+      "No compression/performance benchmark",
+      "No product edits or deadline/hash/business-scope changes"
+    ]
+  },
+  "skills_loaded": [
+    "security-review",
+    "audit-context-building"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "file": "analysis/development-212/qa-host/newr212-batch-v2/resume-newr212-batch-v2-tests.stdout.log",
+      "lines": [
+        355,
+        360
+      ],
+      "observation": "Real initial vector/presentation render tests pass; vector portable test fails after 221308.5632ms, log code INTERNAL_ERROR/error_type DOMException; presentation logs INTERNAL_ERROR/AbortError, line 360 is truncated. These are test-level, not individual route-phase timings."
+    },
+    {
+      "id": "E2",
+      "file": "workmate/backend/tests/editable-projects-143-v6.test.ts",
+      "lines": [
+        107,
+        129
+      ],
+      "observation": "Portable test sequence: archive -> prepare/preview -> restore -> idempotent restore -> edit/render -> archive again. The failing phase is not identified by the cited raw log."
+    },
+    {
+      "id": "E3",
+      "file": "workmate/backend/src/creative-packages.ts",
+      "lines": [
+        493,
+        597
+      ],
+      "observation": "Export creates AbortSignal.any(disconnect controller,180000ms); selectProject occurs before writeDeliveryArchive and again after writer, then canonical manifest comparison. Only writer receives signal; final throwIfAborted occurs at 577."
+    },
+    {
+      "id": "E4",
+      "file": "workmate/backend/src/creative-packages.ts",
+      "lines": [
+        110,
+        136
+      ],
+      "observation": "Selector enforces project access, tenant/project, active/retained project and expected version; vector/presentation dispatch to selectEditablePackage."
+    },
+    {
+      "id": "E5",
+      "file": "workmate/backend/src/creative-package-editable.ts",
+      "lines": [
+        98,
+        131
+      ],
+      "observation": "Each selectEditablePackage checks mode/profile, loads editable resources, includes pinned VF/static fonts/license, calls renderEditableDesign and keeps PNG previews. No signal parameter. Therefore the successful export path invokes this renderer twice, once for initial selection and once for final manifest recheck."
+    },
+    {
+      "id": "E6",
+      "file": "workmate/backend/src/delivery-package.ts",
+      "lines": [
+        99,
+        139
+      ],
+      "observation": "Writer explicitly sets compress:false, uses disk-backed streaming, hashes output and stored sources, and passes signal to pipelines. Entry check throwIfAborted plus abort listener destroy active streams/output; cancellation is effective at these asynchronous stream boundaries."
+    },
+    {
+      "id": "E7",
+      "file": "workmate/backend/src/creative-package-reader.ts",
+      "lines": [
+        19,
+        99
+      ],
+      "observation": "Reader only accepts compressionMethod=0 and equal compressed/uncompressed size; bounds entries/member/total size; hashes each extracted member once via signal-bearing pipeline. Later manifest and SHA256SUMS checks compare existing digests, not another full hash pass. Signal checked on entries and after extraction."
+    },
+    {
+      "id": "E8",
+      "file": "workmate/backend/src/creative-package-editable.ts",
+      "lines": [
+        133,
+        140
+      ],
+      "observation": "Font verification checks current renderer profile and hash of each pinned runtime font/license, then reads the extracted member for byte equality. This repeats font work but also verifies exact pinned bytes; no signal parameter."
+    },
+    {
+      "id": "E9",
+      "file": "workmate/backend/src/creative-packages.ts",
+      "lines": [
+        611,
+        728
+      ],
+      "observation": "openUploaded verifies archive stream size/hash with signal, calls reader, then font verifier without signal. Preview/brand-preview/restore share own 180000ms signal; transaction locks user authorities and reselects archive before check at 728."
+    },
+    {
+      "id": "E10",
+      "file": "workmate/backend/src/creative-packages.ts",
+      "lines": [
+        835,
+        880
+      ],
+      "observation": "Restore requires destination brand review fields where applicable, checks rebound review hash and checks signal per media at 880. These authority/integrity gates must remain intact."
+    },
+    {
+      "id": "E11",
+      "file": "workmate/backend/src/creative-packages.ts",
+      "lines": [
+        1039,
+        1062
+      ],
+      "observation": "Restore returns source package hash and cleans up in finally; viewed route has no local catch translating cancellation into an explicit timeout Problem."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C1",
+      "classification": "source-confirmed duplicate renderer invocation; runtime attribution unconfirmed",
+      "sequence": [
+        "Export authority-scoped selectProject",
+        "selectEditablePackage materializes fonts/resources and invokes renderEditableDesign",
+        "writeDeliveryArchive(compress:false, signal)",
+        "authority-scoped selectProject again",
+        "selectEditablePackage repeats materialization/render",
+        "canonical current/selected manifest comparison",
+        "signal.throwIfAborted before response"
+      ],
+      "citations": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "implication": "Avoidable repeated renderer work is a concrete candidate for excess time. The second selector may continue after route abort because no signal is passed or checked before it. Actual phase/duration and renderer internals unknown."
+    },
+    {
+      "id": "C2",
+      "classification": "partial cancellation coverage observed; hard wall deadline not established",
+      "citations": [
+        "E3",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "implication": "180000ms timers and stream cancellation exist. Selection/render/font verification are not cancellable through the inspected signatures. Synchronous CPU starvation is a possibility only, not observed."
+    },
+    {
+      "id": "C3",
+      "classification": "error categorization observation; shared mapper not inspected",
+      "citations": [
+        "E1",
+        "E3",
+        "E11"
+      ],
+      "implication": "Raw log emits INTERNAL_ERROR/DOMException and INTERNAL_ERROR/AbortError; parent supplied actual HTTP500. No local timeout-specific conversion in viewed routes. Without fullstack/shared error handler the cause and global mapping cannot be confirmed."
+    }
+  ],
+  "negative_or_limited_findings": [
+    "Portable outer ZIP is stored, not deflated: writer compress:false and reader rejects compressed entries. Do not blame outer font compression.",
+    "Fixed inclusion of VF,Regular,Bold and OFL is contractual in inspected portable test; byte sizes not measured and cannot be called excessive from this review.",
+    "Reader's manifest and SHA256SUMS loops compare a digest already computed during extraction. They do not themselves hash font bytes twice.",
+    "Preview/restore re-read each request rather than trust previous preview; removing that would change integrity/authority semantics.",
+    "No source read of renderEditableDesign implementation: nested ZIP/PDF/PPTX generation, sync CPU, font caching and inner compression remain unknown."
+  ],
+  "minimal_proposals": [
+    {
+      "id": "P1",
+      "proposal": "Separate authority/integrity revalidation from materialization. Keep initial materialization, archive, and live final access/active-retention/version/resource/profile/brand checks; compare the same complete canonical manifest and exact content digests. Reuse verified preview/font artifacts only after final source/resource/profile identity matches. Do not call full renderer again only to validate current manifest.",
+      "constraints": "Retain tenant/project/private-owner/availability and exact version/hash checks, brand requirements, rollback/cleanup and existing manifest semantics. Preserve 180000ms deadline. A shallow project-version-only recheck is insufficient."
+    },
+    {
+      "id": "P2",
+      "proposal": "Propagate existing signal to selector/resource/font/render boundaries; check before and after every expensive stage and before post-export revalidation. Use genuinely interruptible worker/native boundaries only if implementation supports them; a Promise race cannot stop synchronous CPU.",
+      "constraints": "Do not lengthen timeout or drop required fonts/previews/digests. Preserve final authority check and existing cleanup."
+    },
+    {
+      "id": "P3",
+      "proposal": "Classify known deadline expiration separately from disconnect cancellation using the originating deadline signal/reason. Translate deadline expiration to a deliberate timeout Problem/code (e.g. 504 CREATIVE_PACKAGE_TIMEOUT), retain sanitized public message/request_id and internal phase/error cause.",
+      "constraints": "Do not relabel all DOMException/AbortError as timeout or mask unrelated integrity/authority errors. Shared error mapper/fullstack must be checked later within separately authorized scope."
+    }
+  ],
+  "parent_runtime_evidence_status": "Parent reports both original QA jobs lost; original Node tail/fullstack permanently unavailable. This report does not wait or infer success/fix from the missing output.",
+  "future_validation_plan_not_executed": [
+    "Once execution freeze is explicitly lifted, diagnose one portable request using the same fixed source/hash. Record request_id, endpoint, monotonic phase times for materialization/writer/live-revalidation/input-copy/reader/font-check/restore, byte counts and exact abort source/reason. Retain 180000ms and authority/manifest/hash semantics.",
+    "Validate deadline expiry, disconnect and ordinary integrity/authority errors separately; only known deadline expiry receives a specific timeout code. Check cleanup and that work actually stops at supported cancellation boundaries.",
+    "If materialization is separated from revalidation, verify one required preview materialization per export, with unchanged live authority/resource/profile/hash checks and complete final canonical manifest comparison. Do not benchmark or alter source during this review."
+  ],
+  "unknowns": [
+    "Exact failed endpoint/phase and Node fullstack/cause; vector elapsed is whole test.",
+    "Actual font byte counts, memory/CPU/time breakdown and output ZIP sizes.",
+    "Whether renderer builds disposable nested ZIP/PDF/PPTX on package-preview path.",
+    "Whether any synchronous CPU delays signal timer dispatch and by how much.",
+    "Whether error is deadline, disconnect, storage/render/resource failure or another abort source.",
+    "Global error mapper and any external request deadlines not inspected.",
+    "Current eventual state/results of running QA job; no job control/poll/retry performed."
+  ],
+  "conclusion": "Concrete duplicate renderer invocation and incomplete signal propagation merit a minimal code proposal; actual portable HTTP500 root cause remains UNKNOWN. No benchmark, implementation, retest or timeout extension authorized/performed."
+}
