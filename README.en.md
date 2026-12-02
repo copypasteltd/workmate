@@ -1,3 +1,15 @@
+<!-- development-round-220 -->
+
+## 220 · 0.5.5 · User-list visible column choices
+
+The user table provides native keyboard-accessible visible-column choices and a reset. User identity stays visible. This changes the current view only, not server fields, permissions, selected rows or exports. Contact-safe aliases come from the server; full visual, OS and professional acceptance remain separate.
+
+[220 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-220/README.md)
+
+![Actual user table with synthetic data; fixture Logo mapping unavailable / 实际用户表合成数据，夹具Logo未映射](docs/quality/development-round-220/users-en-five-columns-fixture-no-logo.png)
+
+[Screenshot limitations and original provenance / 截图限制与来源](docs/quality/development-round-220/screenshot-provenance.json)
+
 <!-- development-round-215 -->
 
 ## 215 · 0.5.4 · Do not label known configuration drift currently ready

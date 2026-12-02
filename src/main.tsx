@@ -1,6 +1,8 @@
 import { NativeTaskNotice } from "./native-task-notice";
 import { AdminCloudComputers } from "./cloud-computers";
 import { AdminUsageReports } from "./usage-reports";
+import { userDirectoryColumns, normalizeUserColumns } from "./directory-columns";
+import { DirectoryColumnPicker } from "./directory-column-picker";
 import { resourceUser, userResourceLink, userResourceReturn } from "./user-resources";
 import { QualitySummary } from "./quality-summary";
 import {OperationalReadiness} from "./operational-readiness";
@@ -794,16 +796,7 @@ function Overview() {
   );
 }
 const columns: Record<string, string[]> = {
-  users: [
-    "display_name",
-    "masked_contact",
-    "state",
-    "tenant_ids",
-    "confirmed_customer_charges",
-    "vip_summary",
-    "registered_at",
-    "last_active_at",
-  ],
+  users: [...userDirectoryColumns],
   tenants: ["name", "state", "version", "billing_account_id"],
   usage: [
     "name",
@@ -1052,6 +1045,7 @@ function SectionContent({ section }: { section: string }) {
   const subjectId = resourceUser(section, location.search);
   const hasSubject = subjectId !== null;
   const [cursors, setCursors] = useState<(string | null)[]>([null]);
+  const [userColumns, setUserColumns] = useState<string[]>([...userDirectoryColumns]);
   const [directoryAction, setDirectoryAction] = useState<DirectoryAction | null>(null);
   const [selection, setSelection] = useState<{ context: string; ids: string[] }>({ context: "", ids: [] });
   const filters: DirectoryFilters =
@@ -1097,6 +1091,7 @@ function SectionContent({ section }: { section: string }) {
       : section === "connections" && sub === "devices"
         ? "devices"
         : section;
+  const tableColumns = active === "users" ? normalizeUserColumns(userColumns) : columns[active];
   const directory = active === "users" || active === "tenants";
   const cursorPaged =
     directory || active === "approvals" || active === "connections";
@@ -1419,6 +1414,7 @@ function SectionContent({ section }: { section: string }) {
           }}
         />
       )}
+      {active === "users" && <DirectoryColumnPicker value={userColumns} onChange={setUserColumns} label={column => headers[column] ? t(...headers[column]) : column} text={t} />}
       <ErrorNotice error={error ?? err} />
       {directory && <div className="directory-batch-bar" aria-label={t("列表批次操作", "List bulk actions")}>
         <span>{t("已選", "Selected")} <strong>{selected.length}</strong> {t("項（僅當前頁）", "(current page only)")}</span>
@@ -1437,7 +1433,7 @@ function SectionContent({ section }: { section: string }) {
               <thead>
                 <tr>
                   {directory && <th><input type="checkbox" aria-label={t("全選當前頁", "Select current page")} checked={!!selectable.length && selected.length === selectable.length} ref={el => { if (el) el.indeterminate = selected.length > 0 && selected.length < selectable.length; }} disabled={loading || !selectable.length} onChange={e => chooseRows(e.target.checked ? selectable.map((r: any) => r.id) : [])} /></th>}
-                  {columns[active].map((f) => (
+                  {tableColumns.map((f) => (
                     <th key={f}>{headers[f] ? t(...headers[f]) : f}</th>
                   ))}
                   <th>{t("操作", "Actions")}</th>
@@ -1447,7 +1443,7 @@ function SectionContent({ section }: { section: string }) {
                 {data.items.map((r: any, i: number) => (
                   <tr key={r.id ?? i}>
                     {directory && <td><input type="checkbox" aria-label={t("選取", "Select") + " " + (r.display_name ?? r.name)} checked={selected.some((s: any) => s.id === r.id)} disabled={loading || !Number.isInteger(r.version)} onChange={e => chooseRows(e.target.checked ? [...selected.map((s: any) => s.id), r.id] : selected.filter((s: any) => s.id !== r.id).map((s: any) => s.id))} /></td>}
-                    {columns[active].map((f, j) => (
+                    {tableColumns.map((f, j) => (
                       <td key={f}>
                         {active === "users" && f === "display_name" ? (
                           <Link

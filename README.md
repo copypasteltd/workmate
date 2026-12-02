@@ -1,3 +1,15 @@
+<!-- development-round-220 -->
+
+## 220 · 0.5.5 · 用户列表可选显示列
+
+用户主表提供原生键盘可操作的可见列选择与还原默认，名称列固定保留以定位用户。只影响当前页面展示，不扩展响应字段、改变权限、选取对象或导出内容。联系字段采用服务端安全别名，完整视觉、OS与专业验收仍单独保留。
+
+[220 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-220/README.md)
+
+![Actual user table with synthetic data; fixture Logo mapping unavailable / 实际用户表合成数据，夹具Logo未映射](docs/quality/development-round-220/users-en-five-columns-fixture-no-logo.png)
+
+[Screenshot limitations and original provenance / 截图限制与来源](docs/quality/development-round-220/screenshot-provenance.json)
+
 <!-- development-round-215 -->
 
 ## 215 · 0.5.4 · 已知配置变更不再冒称当前就绪
