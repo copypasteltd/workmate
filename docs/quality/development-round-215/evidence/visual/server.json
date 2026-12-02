@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-02T12:45:37.058Z",
+  "url": "http://127.0.0.1:56370",
+  "host": "127.0.0.1",
+  "pid": 133524,
+  "scope": "Actual current OperationalReadiness component bundle with explicitly synthetic same-origin API data; no auth/DB/payment/model/backend proof",
+  "sources": [
+    {
+      "path": "workmate/admin/src/ui.tsx",
+      "sha256": "dcb2cfa88d4ee4396d5491562766a62b8ebe283c8d6bea8d746d69c3ab8f5d11"
+    },
+    {
+      "path": "workmate/admin/src/operational-readiness.tsx",
+      "sha256": "f67067ac5c476d1b20126bce1e01f703ea9461718bc9a52aaba67d21b3eaf329"
+    },
+    {
+      "path": "workmate/backend/src/operational-readiness.ts",
+      "sha256": "67cf7f0c0e1972f00431613e5d3edd375ed931179d992a9e17be7c7fb9c55ba1"
+    },
+    {
+      "path": "workmate/backend/src/capability-configuration.ts",
+      "sha256": "1b10b69d787fb7907768f6ecdcc54513a4ccc218bf75e3ac196af24e93c785d2"
+    }
+  ],
+  "report": {
+    "checked_at": "2026-12-02T12:45:00Z",
+    "data_mode": "configured_services",
+    "kernel": "codex",
+    "codex_version": "synthetic-fixture-display-only",
+    "checks": [
+      {
+        "key": "text",
+        "state": "ready",
+        "configured": true,
+        "message": "Current configuration identity matches.",
+        "configure_url": "/catalog?view=capabilities"
+      },
+      {
+        "key": "image",
+        "state": "setup_required",
+        "configured": false,
+        "message": "A verified model capability matching the current gateway and data mode is required. Changed configuration requires current verification.",
+        "configure_url": "/catalog?view=capabilities"
+      },
+      {
+        "key": "speech",
+        "state": "setup_required",
+        "configured": false,
+        "message": "A verified, non-revoked model capability is required.",
+        "configure_url": "/catalog?view=capabilities"
+      },
+      {
+        "key": "mail",
+        "state": "test_only",
+        "configured": false,
+        "message": "Test inbox retained.",
+        "configure_url": "/catalog?view=capabilities"
+      },
+      {
+        "key": "production_profile",
+        "state": "test_only",
+        "configured": false,
+        "message": "Production requires separate acceptance.",
+        "configure_url": "/catalog?view=capabilities"
+      }
+    ],
+    "capabilities": [
+      {
+        "profile_key": "internal-text-v1",
+        "model": "synthetic-text-215",
+        "ready": true,
+        "verified_ready": true,
+        "configuration_issue": null,
+        "version_id": "synthetic-text-215"
+      },
+      {
+        "profile_key": "internal-image2-v1",
+        "model": "synthetic-image-215",
+        "ready": false,
+        "verified_ready": true,
+        "configuration_issue": "CAPABILITY_GATEWAY_CHANGED",
+        "version_id": "synthetic-image-215"
+      },
+      {
+        "profile_key": "internal-speech-v1",
+        "model": "synthetic-speech-215",
+        "ready": false,
+        "verified_ready": false,
+        "configuration_issue": "CAPABILITY_REVOKED",
+        "version_id": "synthetic-speech-215"
+      }
+    ],
+    "storage": {
+      "kind": "synthetic_fixture",
+      "state": "not_live"
+    },
+    "configuration_file": "synthetic-fixture-only",
+    "acceptance_policy": "Configuration is not professional acceptance."
+  },
+  "detail": {}
+}

@@ -1,0 +1,1518 @@
+{
+  "round": 217,
+  "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+  "requirements": [
+    {
+      "id": "REQ-080",
+      "title": "角色发布资格",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "角色发布资格：每个可用角色须有完整任务、产物修改和依赖/越权异常的运行证据，包含内核/模板/Skill/模型版本、实际交付及费用；首个角色版至少 12 个合格角色并含开发、设计及指定设计师，设计记录不算运行通过。",
+      "spec_line": 202,
+      "mapping": {
+        "original_group_ids": [
+          "08",
+          "28"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "08",
+          "28"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "客户专业签收人＋产品/角色负责人；产品研究＋真实marketing客户",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。",
+          "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "模板/Skill/能力状态与版本化证据框架",
+        "historical_remaining_scope": "至少十二个角色的真实专业任务、修改、越权/依赖异常及费用证据。",
+        "current_194_overlay": "三方审查确认12专业角色完整资格证据未齐；不强制名为qualified的专用API，也不将0静态资格误写为0实际成功任务。",
+        "current_group_references": [
+          "08",
+          "28"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "08",
+            "status": "已补验收管理，专业验收仍开放",
+            "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+          },
+          {
+            "group": "28",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "08",
+            "status": "新增实际角色交付指引，专业验收开放",
+            "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+          },
+          {
+            "group": "28",
+            "status": "沿用195状态和开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "08",
+            "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "08",
+            "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "08",
+            "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "08",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "08",
+            "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "08",
+            "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "status": "已补验收管理，专业验收仍开放",
+              "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+            },
+            {
+              "group": "28",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "status": "新增实际角色交付指引，专业验收开放",
+              "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+            },
+            {
+              "group": "28",
+              "status": "沿用195状态和开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              7842,
+              7957
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L7842-L7957"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              202,
+              202
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L202"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "08",
+        "28"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-081",
+      "title": "CopyPaste 品牌",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "CopyPaste 品牌一致性：最终产品对标 copypaste.hk，沿用核查后的品牌浅/深配色、真实 Logo、衬线展示标题与无衬线正文、胶囊按钮、圆角细边卡片和轻阴影；Web、扩展、Desktop 及管理页复用版本化 token/组件，客户作品使用客户品牌。",
+      "spec_line": 203,
+      "mapping": {
+        "original_group_ids": [
+          "30",
+          "31"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "30",
+          "31"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "工作区负责人＋产品研究/QA；无障碍/视觉/客户端QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证；品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。",
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "既有品牌 token、两主题和多端页面实现",
+        "historical_remaining_scope": "全端组件单源、所有新增页面与官网品牌一致性核查。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "30",
+          "31"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "30",
+            "status": "主要输入与成果工作区已补齐，全面对标开放",
+            "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+          },
+          {
+            "group": "31",
+            "status": "新增页面有实际验证，全面体验矩阵开放",
+            "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "30",
+            "status": "统一七标签及文字审阅已交付，完整交互开放",
+            "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+          },
+          {
+            "group": "31",
+            "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+            "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "30",
+            "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "30",
+            "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "30",
+            "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "30",
+            "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "status": "主要输入与成果工作区已补齐，全面对标开放",
+              "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+            },
+            {
+              "group": "31",
+              "status": "新增页面有实际验证，全面体验矩阵开放",
+              "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "status": "统一七标签及文字审阅已交付，完整交互开放",
+              "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+            },
+            {
+              "group": "31",
+              "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+              "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              7959,
+              8085
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L7959-L8085"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              203,
+              203
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L203"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "desktop",
+          "path": "renderer/src/ui.tsx",
+          "line_ranges": [
+            [
+              209,
+              230
+            ]
+          ],
+          "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+          "claim": "Modal焦点/ARIA",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "desktop",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/ui.tsx#L209-L230"
+          ],
+          "repository_relative": null
+        }
+      ],
+      "group_evidence_ids": [
+        "30",
+        "31"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-082",
+      "title": "品牌设计验收",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "品牌设计验收：保存官网 CSS/截图与颜色来源，覆盖两主题、关键组件/状态、繁中英文、375/768/1024/1440px、缩放及键盘/对比检查；官网装饰边框按需要增强，主题切换不改变任务或客户交付，静态样板与产品验收分别记录。",
+      "spec_line": 204,
+      "mapping": {
+        "original_group_ids": [
+          "30",
+          "31"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "30",
+          "31"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "工作区负责人＋产品研究/QA；无障碍/视觉/客户端QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "拖贴/@和七标签已实现，不再缺从零开发；全格式/三端恢复/成本语义仍需客户验证；品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。",
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B05",
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "局部双语、主题、宽度及实际截图",
+        "historical_remaining_scope": "既有定向检查实际Desktop完整父子流程中，1000/1240/1440原生窗口均无边框、默认菜单、可见滚动条和横向溢出；全部组件状态、缩放、键盘、读屏、对比及动画设置继续开放。",
+        "current_194_overlay": "下载页选定320/390/1440、双语/深色已测；不等于所有页面和缩放/无障碍矩阵。",
+        "current_group_references": [
+          "30",
+          "31"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "30",
+            "status": "主要输入与成果工作区已补齐，全面对标开放",
+            "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+          },
+          {
+            "group": "31",
+            "status": "新增页面有实际验证，全面体验矩阵开放",
+            "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "30",
+            "status": "统一七标签及文字审阅已交付，完整交互开放",
+            "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+          },
+          {
+            "group": "31",
+            "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+            "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "30",
+            "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "30",
+            "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "30",
+            "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "30",
+            "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "30",
+            "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "31",
+            "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "status": "主要输入与成果工作区已补齐，全面对标开放",
+              "update": "Web 拖入/粘贴/@固定文件、任务成果/文件/活动/费用；Desktop 本机引用及原生修改；浏览器与终端全面统一体验仍待更多实测。"
+            },
+            {
+              "group": "31",
+              "status": "新增页面有实际验证，全面体验矩阵开放",
+              "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "status": "统一七标签及文字审阅已交付，完整交互开放",
+              "update": "成果/文件/变更/执行/网页/活动/费用；云端按类型分页，本机按真实任务事件绑定。完整设计编辑器、全部角色业务和网页/应用矩阵继续开放。"
+            },
+            {
+              "group": "31",
+              "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+              "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "独立完整任务目录、超过100条后端分页、筛选返回、准确原会话和本机打开进一步完善统一工作区；完整专业设计／应用工作流继续开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop统一画布、服务器真实未保存预览、版本与交付接续；并发旧版本拒绝，恢复需明确确认。与WorkBuddy的完整交互同任务盲测尚未完成。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "统一Web／Desktop的模板→素材→页面→草稿→不可变版本→实际交付，原本机Agent和云端执行位置保留。完整WorkBuddy体验差距仍按真实样本评估。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop共享编辑与原工程接续，撤销／恢复／不确定保存复用同键贯通；其他工作区专业交互保持原范围。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web／Desktop完整复核／免费证据导出／付费确认／未知结果锁定及明确同键继续闭环；其他专业工作区交互保持完整范围。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "Web默认助手／专业角色新工作接入明确附件、拖放、图片粘贴与当前共享版本；草稿范围隔离、未知付费恢复及专业交付说明接入，全部成果工作区矩阵仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "30",
+              "update": "任务／成果区保留关键工具结果，长回复不冲掉失败，真实同工具成功才解除提示；当前任务共用活动连接。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "31",
+              "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              8087,
+              8213
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8087-L8213"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              204,
+              204
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L204"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "desktop",
+          "path": "renderer/src/ui.tsx",
+          "line_ranges": [
+            [
+              209,
+              230
+            ]
+          ],
+          "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+          "claim": "Modal焦点/ARIA",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "desktop",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/ui.tsx#L209-L230"
+          ],
+          "repository_relative": null
+        }
+      ],
+      "group_evidence_ids": [
+        "30",
+        "31"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    {
+      "id": "REQ-083",
+      "title": "后台独立身份",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "后台独立身份：平台管理员与企业管理员分离，后台采用独立会话、MFA、CSRF 和权限版本；普通用户、设备令牌和企业 Owner 不可进入平台后台，撤销后旧会话与排队操作失效。",
+      "spec_line": 205,
+      "mapping": {
+        "original_group_ids": [
+          "20"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "20"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "安全QA＋各领域维护者",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证",
+        "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收",
+        "close_criteria": [
+          "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+          "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "独立管理员会话、MFA、CSRF、权限版本和撤销",
+        "historical_remaining_scope": "所有设备令牌、旧异步作业和撤销竞争的完整拒绝矩阵。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "20"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "20",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "20",
+            "status": "新增读写边界回归通过，全业务矩阵开放",
+            "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "20",
+            "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "20",
+            "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "20",
+            "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "20",
+            "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "20",
+            "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "20",
+            "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "20",
+            "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "status": "新增读写边界回归通过，全业务矩阵开放",
+              "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "20",
+              "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              8215,
+              8295
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8215-L8295"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              205,
+              205
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L205"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "20"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  ],
+  "whole_acceptance_delta": 0
+}

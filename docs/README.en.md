@@ -1,3 +1,9 @@
+<!-- development-round-215 -->
+
+215: current readiness reuses the catalog identity gate; after legitimate B restart, published A is no longer currently Ready while historical validation remains.54 distinct test titles,20 six-component build steps and actual component screenshots with synthetic data are recorded. REQ084 conditional static TP remains for the next batch; the full objective stays open.
+
+[215 evidence / 证据](quality/development-round-215/README.md) · [Remaining / 未闭合](quality/development-round-215/remaining-work.json) · [Behavior / 实现](development/215-current-readiness.md)
+
 <!-- development-round-214 -->
 
 214: usage reports explicitly display frozen Hong Kong time without changing other date defaults.68test executions/59distinct titles and20six-component build steps passed; historical fixture failures and original acceptance remain visible.

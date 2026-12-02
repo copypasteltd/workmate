@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "review_id": "development-215-review-snapshot-code-refutation",
+  "candidate": "REQ-056 reviewer candidate: headerless legacy review may snapshot B after reviewer observed A",
+  "role": "independent static code refuter",
+  "verdict": "INCONCLUSIVE",
+  "vulnerability_confirmed": false,
+  "true_positive_count": 0,
+  "false_positive_count": 0,
+  "inconclusive_count": 1,
+  "contract_refutation": {
+    "conditional_verdict": "FALSE_POSITIVE_IF_PEER_REPORTED_LEGACY_CONTRACT_IS_VERIFIED",
+    "evidence": {
+      "status": "secondhand_report_not_independently_read",
+      "origin": "lead relaying independent spec-refuter",
+      "claims": [
+        {
+          "path": "workmate/main/docs/technical/78-business-delivery-quality.md",
+          "line": 13,
+          "claim": "legacy If-Match and X-Delivery-SHA256 optional; omitted means review the current delivery at submission"
+        },
+        {
+          "path": "contracts/business-quality-openapi.json",
+          "line": 89,
+          "claim": "same optional legacy compatibility semantics (path reported by parent as contracts/business-quality-openapi.json; full parent path not independently verified)"
+        }
+      ],
+      "effect": "If these reported contract statements are verified by their direct reader, the alleged reviewed-A/headerless-current-B mismatch is intended legacy behavior and this candidate is FALSE POSITIVE on contract grounds. They are not promoted to directly inspected evidence in this report."
+    }
+  },
+  "summary": "Direct code proves optional legacy freshness checks and current-snapshot DB validation, but does not prove a legitimate same-task version-publication sequence or stale legacy product caller. The read Web form sends both expected fields. Parent supplies explicit legacy current-at-submission contract counterevidence as secondhand evidence. Do not upgrade candidate to confirmed vulnerability; do not treat uninspected reachability or intent as absent.",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent/",
+    "mode": "static_only",
+    "actual_source_spec_file_count": 7,
+    "max_actual_source_spec_files": 7,
+    "source_evidence": [
+      {
+        "id": "E1",
+        "path": "workmate/backend/src/business-quality.ts",
+        "coverage": "direct read; lines 1-220 delivered, focused rereads",
+        "facts": [
+          "12-18 scoped schema requires expected_version and expected_delivery_hash",
+          "28-35 task access locks task and calls tenant/project/source checks",
+          "37-42 snapshot locks asset heads FOR SHARE and reads business_delivery_snapshot",
+          "45-65 expected version/hash checks conditional; selected IDs checked against current delivery; insert snapshots current delivery",
+          "141-169 GET quality returns version/hash; scoped POST parses required conditions",
+          "171-182 legacy POST accepts absent If-Match and x-delivery-sha256"
+        ]
+      },
+      {
+        "id": "E2",
+        "path": "workmate/backend/migrations/095-business-delivery-quality.sql",
+        "coverage": "direct read; lines 1-127",
+        "facts": [
+          "38-44 delivery uses current asset version metadata.task_id and output digest",
+          "46-54 review_state matches exact current delivery snapshot",
+          "59-68 RLS declared for quality tables",
+          "81-93 insert guard requires current task/version/customer/snapshot and valid selected IDs",
+          "102-103 guard trigger attached to delivery_reviews"
+        ]
+      },
+      {
+        "id": "E3",
+        "path": "workmate/backend/src/assets.ts",
+        "coverage": "direct read lines 1-244; grep of publication/current_version markers",
+        "facts": [
+          "58-99 publish checks project write/private ownership/expected version/provenance",
+          "113-143 publish calls saveAsset without asset and without ordinary task_id metadata",
+          "159-206 normal version upload calls saveAsset with asset and expectedVersion, without metadata or task_id"
+        ]
+      },
+      {
+        "id": "E4",
+        "path": "workmate/web/src/delivery-quality.tsx",
+        "coverage": "direct read lines 1-74",
+        "facts": [
+          "21-35 component receives base and constructs task path; body sent through api",
+          "42 UI promises review retains reviewed version",
+          "54 form includes expected_version and expected_delivery_hash in JSON body"
+        ]
+      },
+      {
+        "id": "E5",
+        "path": "workmate/backend/src/storage.ts",
+        "coverage": "grep plus direct read lines 293-467",
+        "facts": [
+          "310-317 saveAsset derives byte hash and calls saveAssetContent",
+          "344-354 new metadata defaults to {}; sourceTask is running app.task_id or metadata.task_id",
+          "370-382 sourceTask validates task and writes task_id metadata",
+          "385-430 existing asset locked and current_version incremented after expectedVersion check",
+          "393-412 private asset copies conversation_id only; no prior task_id inheritance here",
+          "431-455 no asset input creates new asset and version; supplied metadata stored"
+        ]
+      },
+      {
+        "id": "E6",
+        "path": "workmate/backend/src/editable-project-source.ts",
+        "coverage": "narrow grep only; not full source read",
+        "facts": [
+          "Matched parse/read/load helpers; no inspected publication writer; counted against 7-file cap"
+        ]
+      },
+      {
+        "id": "E7",
+        "path": "workmate/docs/docs/changes/2026-10-23-business-delivery-quality.md",
+        "coverage": "direct read lines 1-25",
+        "facts": [
+          "3/19 versioned review and product forms check task version plus digest",
+          "7/21 original task contract unchanged; additive quality operations",
+          "15/23 real TC-056 representative tasks/baselines/blind review, professional/production acceptance remain unproven"
+        ]
+      }
+    ],
+    "instruction_reads_excluded_from_source_spec_cap": [
+      "C:/dsh/data/skills/fp-check/SKILL.md and referenced guidance",
+      "C:/dsh/data/skills/security-review/SKILL.md",
+      "workmate/docs/AGENTS.md"
+    ],
+    "time_budget_minutes": 10,
+    "writes": [
+      "analysis/development-215/review-snapshot-code-refutation.md",
+      "analysis/development-215/review-snapshot-code-refutation.json"
+    ],
+    "no_app_test_db_api_process_network_browser_virtual_execution": true,
+    "no_production_or_test_changes": true
+  },
+  "claim": {
+    "preconditions": [
+      "Reviewing principal has valid tenant/project approve rights and active source lineage",
+      "Completed non-plan task T has a current deliverable with asset ID a",
+      "Customer observed snapshot A",
+      "A separate authorized action commits B for the same task/current artifact ID before review transaction",
+      "Fresh idempotency key; legacy body selects IDs still current in B; omit both headers"
+    ],
+    "alleged_impact": "Customer acceptance of unseen B attributed to reviewer who observed A",
+    "bug_class": "business logic / review intent binding; not proven auth bypass or intra-transaction TOCTOU"
+  },
+  "direct_findings": [
+    {
+      "status": "proven_from_read_code",
+      "finding": "Legacy route does not require expected version or digest. recordDeliveryReview only compares provided conditions; it inserts current snapshot."
+    },
+    {
+      "status": "proven_from_read_code",
+      "finding": "SQL095 guard is current-at-insert consistency, not evidence that the reviewer previously viewed that snapshot. It cannot recover omitted expected values."
+    },
+    {
+      "status": "counterevidence",
+      "finding": "Inspected actual Web component sends both expected fields in body; legacy strict schema rejects those fields, while scoped schema requires them. Upstream base and global route mounting were not inspected."
+    },
+    {
+      "status": "counterevidence",
+      "finding": "Inspected publish-to-project route passes no asset ID, so saveAsset creates a new asset; publication metadata does not bind ordinary task_id. It is not evidence of same-ID task deliverable A becoming B."
+    },
+    {
+      "status": "counterevidence",
+      "finding": "Inspected normal asset-version upload increments same ID but passes no task metadata. In an ordinary session without injected app.task_id, the new current version lacks prior task_id; only conversation_id is inherited. SQL095 excludes that version from the task snapshot and legacy selection of the old ID fails. Database task-context setup and other writers remain uninspected."
+    }
+  ],
+  "conditional_sequence": {
+    "status": "pseudocode_only_not_complete_legal_reproducer",
+    "steps": [
+      "GET scoped quality(T) => A, vA, hA",
+      "UNPROVEN authorized writer publishes same-task, same-asset-ID B with valid task lineage, then commits",
+      "POST legacy review(T), fresh Idempotency-Key and valid tenant/user, body {artifact_ids:[a],decision:'accepted'}, both expected headers absent",
+      "If authorization/source checks pass and a remains selected in B, function snapshots B and SQL095 verifies B=current; can insert acceptance of B"
+    ],
+    "missing_link": "No directly inspected caller proves step 2 for the same task and surviving asset ID, and no directly inspected headerless stale UI caller or authoritative legacy contract was available within cap",
+    "contract_caveat": "Even a complete legal sequence does not establish a bug if the legacy contract intentionally reviews current-at-submit, as explicitly reported by the peer."
+  },
+  "negative_cases": [
+    "Scoped body missing either expected condition fails reviewInput.parse.",
+    "Stale expected_delivery_hash compared to B fails DELIVERY_VERSION_CONFLICT; expected_version alone only catches changes to task.version.",
+    "When selected asset ID no longer appears in current delivery, application check and SQL095 selected-ID guard reject it.",
+    "Asset head locks plus task lock counter the within-transaction concurrent-update framing; A seen in a prior request is outside those locks.",
+    "Publish-to-project creates a new copy rather than the claimed same-ID head replacement."
+  ],
+  "gates": [
+    {
+      "id": 1,
+      "name": "process",
+      "status": "limited",
+      "reason": "All requested bounded static phases considered; executable proof barred and multiple source dependencies intentionally uninspected."
+    },
+    {
+      "id": 2,
+      "name": "reachability",
+      "status": "inconclusive",
+      "reason": "Route handler declared with requireUser and task/project checks; full registration/auth helpers and legal same-task publication writer not inspected."
+    },
+    {
+      "id": 3,
+      "name": "real impact",
+      "status": "inconclusive",
+      "reason": "Intent misbinding depends on legacy contract; peer reports explicit submit-current semantics. No privilege or confidentiality violation shown."
+    },
+    {
+      "id": 4,
+      "name": "PoC",
+      "status": "not_passed",
+      "reason": "Pseudocode conditionally explains sink, lacks fully source-proven lawful B publication; no execution performed."
+    },
+    {
+      "id": 5,
+      "name": "state/bounds",
+      "status": "conditional",
+      "reason": "Undefined expected fields skip checks, but artifact must survive same-task snapshot selection. No numeric-memory claim."
+    },
+    {
+      "id": 6,
+      "name": "environment",
+      "status": "partial",
+      "reason": "SQL095 current consistency and locking inspected; effective later migrations/deployment/global middleware unknown."
+    }
+  ],
+  "unread_not_absent": [
+    "Global route registration and actual deployed revision",
+    "requireUser/projectAccess/replay/db task-context implementations",
+    "A real task-bound same-ID content publication writer and source availability propagation",
+    "All other Web/Desktop/Extension callers",
+    "Original legacy OpenAPI and technical specification directly (peer report preserved separately)",
+    "Later migrations/redefinitions of SQL095 functions/triggers"
+  ],
+  "open_acceptance": [
+    "All original customer professional acceptance remains open",
+    "REQ-056 real representative tasks, human baselines, blind review and continued-use evidence remain open",
+    "18 roles / 29 Skills complete professional delivery remains open",
+    "Formal models, OS parity and production gates remain open"
+  ],
+  "method_notes": [
+    "User instruction to keep intent/reachability gaps inconclusive overrides fp-check binary-only verdict wording.",
+    "Independent verification completed solo; no nested delegation, test/PoC execution, shell process, network or browser used.",
+    "Two broad root-level path-only glob calls timed out; no contents read and no inference from those timeouts.",
+    "A path-only SQL095 glob exposed irrelevant runtime artifact names; none of their contents were read."
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "schema": "workmate-skill-event-refutation-1",
+  "status": "FINAL",
+  "verdict": "partial_unknown",
+  "finding_status": "inconclusive",
+  "generated_at": "2026-12-02T12:29:36.909Z",
+  "reviewer": "r216-skill-event-refuter",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "maximum_actual_files": 6,
+    "actual_files_read": 6,
+    "time_cap_minutes": 8,
+    "skills_loaded": [
+      "fp-check",
+      "spec-to-code-compliance",
+      "security-review"
+    ],
+    "mode": "bounded static independent refutation; one requirement; no nested delegation",
+    "product_or_qa_changes": false,
+    "executed": {
+      "tests": false,
+      "database": false,
+      "application": false,
+      "process": false,
+      "network": false,
+      "browser": false,
+      "virtualization": false
+    },
+    "coverage_note": "Six source/spec files were read. Locator-only grep searches also returned other paths; these were not opened or semantically qualified. Skill reference documents and these generated reports are not product source files. No full repository/client completeness claim."
+  },
+  "candidate": {
+    "claim": "skills.loaded is emitted before native Skill materialization and typed turn admission; a subsequent failure could make the record misleading if its contract or consumer treats it as native kernel loading.",
+    "alleged_root": "Conflating server package-read success with native kernel load success.",
+    "threat_model": "Potential evidence/state-label error. No attacker-controlled input path, privilege escalation, code execution or disclosure was established."
+  },
+  "counts": {
+    "confirmed_true_positives": 0,
+    "confirmed_false_positives": 0,
+    "unresolved_candidates": 1
+  },
+  "evidence_files": [
+    {
+      "id": "F1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+      "anchors": [
+        457,
+        478,
+        497,
+        556,
+        645,
+        683,
+        685,
+        692,
+        731,
+        781,
+        803,
+        852,
+        1063,
+        1075
+      ]
+    },
+    {
+      "id": "F2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/runtime.ts",
+      "anchors": [
+        94,
+        100,
+        108,
+        132,
+        183,
+        187,
+        192,
+        255,
+        265,
+        266,
+        672,
+        675,
+        682,
+        726
+      ]
+    },
+    {
+      "id": "F3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "anchors": [
+        621,
+        634,
+        642,
+        643,
+        649,
+        671,
+        741,
+        753,
+        755
+      ]
+    },
+    {
+      "id": "F4",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "anchors": [
+        186,
+        197,
+        201,
+        202
+      ]
+    },
+    {
+      "id": "F5",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-codex.ts",
+      "anchors": [
+        253,
+        273,
+        276,
+        299,
+        301,
+        315,
+        392,
+        493,
+        497,
+        968,
+        977,
+        981,
+        985,
+        998
+      ]
+    },
+    {
+      "id": "F6",
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/task-tool-state.ts",
+      "anchors": [
+        3,
+        5,
+        12,
+        15,
+        29,
+        37
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "E1",
+      "authority": "code",
+      "source": "F3",
+      "lines": [
+        621,
+        634,
+        642,
+        643,
+        649,
+        741,
+        753,
+        755
+      ],
+      "fact": "boundSkills resolves each exact key/version, throws if missing, invokes verifySkill, verifies permitted and real package path plus SHA-256, and returns content. Emission is after all boundSkills work succeeds.",
+      "limit": "Package integrity and reading do not establish current authorization, native installation, native parsing or execution."
+    },
+    {
+      "id": "E2",
+      "authority": "code",
+      "source": "F1",
+      "lines": [
+        645,
+        654,
+        655,
+        656,
+        657,
+        668,
+        683,
+        684,
+        685,
+        692,
+        695,
+        731,
+        738
+      ],
+      "fact": "Worker emits packages key/version/sha256 after boundSkills; emit fences the running task and checks source/dedicated-computer conditions. It then resolves context/dependencies and starts runtime with bound content.",
+      "limit": "event() and db.tx implementations were not read; no live persistence observation. The event payload has no phase, native acknowledgement or turn ID."
+    },
+    {
+      "id": "E3",
+      "authority": "code",
+      "source": "F2",
+      "lines": [
+        94,
+        100,
+        103,
+        108,
+        112,
+        114,
+        183,
+        187,
+        192,
+        255,
+        265,
+        266,
+        675,
+        679,
+        682
+      ],
+      "fact": "version mismatch throws Problem before workspace mkdir, Skill writes, typed skill input construction and turn/start. start only retries RecoverableStartupFailure.",
+      "limit": "Conditional static path; installed binary, stdout, filesystem state and a real run were not observed. Prior files may already exist."
+    },
+    {
+      "id": "E4",
+      "authority": "code",
+      "source": "F1",
+      "lines": [
+        781,
+        783,
+        787,
+        796,
+        823,
+        852,
+        878,
+        880,
+        1063,
+        1075
+      ],
+      "fact": "A non-RuntimeFailure startup exception is passed to finish as failed/RUNTIME_UNAVAILABLE; finish can override status on cancellation/revocation and emits task.finished after its checks and settlement.",
+      "limit": "Do not claim CODEX_VERSION_MISMATCH is the persisted task code. Helpers and DB commit/settlement were not executed or fully inspected."
+    },
+    {
+      "id": "E5",
+      "authority": "spec",
+      "source": "F4",
+      "lines": [
+        197
+      ],
+      "fact": "REQ-075 requires Codex discovery/loading of bound Skills, version/digest pinning and records of actual loading/tool calls.",
+      "limit": "This line does not define the event name skills.loaded, its precise phase, native acknowledgement semantics or an every-event-to-kernel-load equivalence."
+    },
+    {
+      "id": "E6",
+      "authority": "consumer_code",
+      "source": "F6",
+      "lines": [
+        3,
+        5,
+        12,
+        15,
+        37
+      ],
+      "fact": "The inspected web helper recognizes tool outcome kinds only; toolActivityLabel returns null for skills.loaded and the outcome state does not consume it as a tool success.",
+      "limit": "One helper is not a complete caller or UI consumer trace. No complete bilingual display/transport contract was proved."
+    },
+    {
+      "id": "E7",
+      "authority": "desktop_code",
+      "source": "F5",
+      "lines": [
+        273,
+        299,
+        301,
+        315,
+        392,
+        493,
+        977,
+        981,
+        985,
+        998
+      ],
+      "fact": "Desktop separately authorizes and verifies profile before Skill writes, emits local.runtime.ready after thread validation, then reauthorizes and checks hashes before typed turn/start. It does not emit skills.loaded in the inspected file.",
+      "limit": "Worker.run explicitly selects cloud tasks, so the cloud event order cannot be applied to Desktop. Desktop callers/hook consumers and native per-Skill acknowledgements remain unreviewed."
+    }
+  ],
+  "semantic_layers": [
+    {
+      "layer": "server_package_read_verified",
+      "proved": "yes in code after successful boundSkills",
+      "does_event_prove": "bounded implementation fact only"
+    },
+    {
+      "layer": "current_authorization_or_dependency",
+      "proved": "checks exist before and after event; helper semantics partial",
+      "does_event_prove": "no"
+    },
+    {
+      "layer": "skill_materialized_for_this_attempt",
+      "proved": "runtime write path exists after version check",
+      "does_event_prove": "no"
+    },
+    {
+      "layer": "typed_skill_input_submitted",
+      "proved": "runtime turn/start includes typed skill descriptors",
+      "does_event_prove": "no"
+    },
+    {
+      "layer": "native_per_skill_load_ack",
+      "proved": "unknown",
+      "does_event_prove": "no"
+    },
+    {
+      "layer": "tool_call_or_business_success",
+      "proved": "distinct tool result events exist; not inferred from skills.loaded",
+      "does_event_prove": "no"
+    }
+  ],
+  "failure_sequence": {
+    "id": "S1",
+    "classification": "source-feasible conditional version-mismatch sequence; not an executed PoC",
+    "preconditions": [
+      "Cloud task is queued, owned, active and in current data mode; initial access, role, plan, capabilities and dependency checks pass; capacity claim succeeds.",
+      "boundSkills and emit callback succeed, including package hashes and live task fence. event transaction commit/persistence is a boundary assumption, not independently inspected.",
+      "Subsequent context, pending outcome read and tool construction succeed; runtime selection and request authority are valid; signal remains un-aborted.",
+      "version() obtains stdout whose normalized version differs from the configured lock; no earlier runtime branch fails.",
+      "For the stated final task.failed path, task remains running/active and no finish override occurs; its DB helpers and settlement succeed."
+    ],
+    "calls": [
+      "Worker.run -> initial authorization/context checks -> claimCapacity -> event(task.started).",
+      "catalog.forTask -> catalog.boundSkills -> verifySkill for every binding -> exact version/content/hash result.",
+      "emit(skills.loaded) -> db.tx callback -> running/fence/source/dedicated checks -> event(tx, tenant, task, kind, packages).",
+      "db.tx context -> projectAccess -> assertInputDependencies -> taskCapabilities -> resolveWorkContext -> source/dedicated checks -> inputDependencyContext.",
+      "runtime.start argument evaluation -> readPendingToolOutcomes and tools construction -> start -> startAttempt.",
+      "startAttempt validates selection/authority/signal/deadline -> await version -> execFile(CODEX_BIN,--version) -> normalized mismatch -> Problem(CODEX_VERSION_MISMATCH).",
+      "start catch rethrows because not RecoverableStartupFailure -> Worker catch -> stopHeartbeat -> f=null -> finish(failed,empty,0,0,false,RUNTIME_UNAVAILABLE).",
+      "finish rechecks running task and current context, updates task, settles and calls event(task.finished,{status:failed,error_code:RUNTIME_UNAVAILABLE}) if assumptions hold."
+    ],
+    "effects": [
+      "No Skill write or typed turn/start is reached by this attempt.",
+      "No claim that a prior workspace contains no Skill files.",
+      "No claim that the mismatch code itself is persisted as task error.",
+      "No security impact or incorrect consumer belief follows from the order alone."
+    ]
+  },
+  "dependency_revocation": {
+    "status": "unknown",
+    "known": "assertInputDependencies runs after skills.loaded; heartbeat and finish also have revocation checks. A post-emission rejection is syntactically possible at these awaited boundaries.",
+    "unproved": "The dependency/revocation helper implementation, exact legal mutation and transaction interleaving were outside the six-file budget. Do not report a complete dependency-revocation counterexample or global trust failure."
+  },
+  "spec_compliance": {
+    "requirement": "REQ-075",
+    "verdict": "undecidable",
+    "reason": "Actual loading/tool-call record requirement is broad; no inspected normative definition binds the original loaded label to native kernel loading, and no complete consumer contract is in scope.",
+    "code_matches": [
+      "Exact server package/version/hash read checks",
+      "Cloud and Desktop typed skill inputs",
+      "Separate native thread/turn/tool evidence paths"
+    ],
+    "unresolved": [
+      "Original event-label contract",
+      "Actual native per-Skill acknowledgement requirements",
+      "All caller/consumer semantics and translations",
+      "Full SRS execution compliance"
+    ]
+  },
+  "refutation": {
+    "strongest_counterargument": "The event truthfully records completion of a server read and integrity-check stage; subsequent cancellation/setup failure does not retroactively invalidate that stage.",
+    "answer": "This interpretation is compatible with the code, but its status as the original contract is unproved. Equally, early emission is insufficient to prove a false native-load statement without that contract or a consuming inference.",
+    "proposed_parent_boundary": "Phase metadata may make the already-proved server stage precise. Do not rename/describe it as native per-Skill acknowledgement or claim that metadata closes REQ-075."
+  },
+  "fp_check": {
+    "route": "deep, bounded by user cap and delegated depth; full automated multiagent workflow not executed",
+    "gates": {
+      "process": "partial",
+      "reachability": "conditional call path only; attacker path unproved",
+      "real_impact": "unproved",
+      "poc_validation": "static sequence only; no execution authorized",
+      "math_bounds": "not_applicable",
+      "environment": "not_observed"
+    },
+    "checklist": {
+      "validation_chain": "Initial checks, emit fence and post-event checks traced in Worker; helper internals unknown.",
+      "conditional_flow": "Cloud-only task boundary and valid-start assumptions explicit.",
+      "defensive_patterns": "Version and context failures are protective checks.",
+      "exploitable_data_path": "No attacker-controlled path proved.",
+      "data_source_context": "Bound content comes from server catalog, not established arbitrary external input.",
+      "bounds": "Not an arithmetic/memory claim.",
+      "toctou": "Dependency mutation/interleaving not proved.",
+      "api_contract": "Original event label contract unresolved.",
+      "internal_vs_external": "No global trust assumption adopted.",
+      "pattern_recognition": "Early event ordering alone rejected as proof.",
+      "concurrency": "Heartbeat exists; no specific revocation interleaving established.",
+      "impact": "Misleading label possibility is not demonstrated security impact.",
+      "primary_controls": "Version/authorization checks continue after the event; no bypass proved."
+    }
+  },
+  "qualifications": {
+    "original_loaded_contract": "open",
+    "cloud_actual_runtime": "open",
+    "desktop_actual_runtime": "open",
+    "native_per_skill_ack": "open",
+    "bilingual_consumer_contract": "open",
+    "dependency_revocation_sequence": "open",
+    "role_skill_capability_release": "open",
+    "security_exploitability": "open",
+    "full_req_075_compliance": "open"
+  },
+  "limitations": [
+    "Static local file tools only. No product, tests or QA edits.",
+    "No tests, DB, app, process, network, browser or virtualization activity.",
+    "Six source/spec file reads reached the cap; stopped on lead request.",
+    "Some independent locator glob calls timed out; no absence inference was drawn. Two grep patterns were rejected and corrected before use.",
+    "No code hashes/commit identity were acquired; cited evidence is the line-numbered source read during this review."
+  ]
+}

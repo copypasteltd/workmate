@@ -1,0 +1,223 @@
+{
+  "status": "FINAL",
+  "review_type": "bounded_static_fix_review",
+  "generated_at": "2026-12-02T12:35:34.910Z",
+  "workspace_root": "D:/dev/copypaste/企业agent",
+  "project_root": "D:/dev/copypaste/企业agent/workmate",
+  "skills": [
+    "security-review",
+    "fp-check"
+  ],
+  "verdict": "No confirmed new finding in the five-file static scope. This is not qualification or a complete security verdict.",
+  "counts": {
+    "confirmed_findings": 0,
+    "true_positives": 0,
+    "false_positives_bounded": 5,
+    "unresolved_questions": 4
+  },
+  "scope": {
+    "actual_source_files_read": 5,
+    "files": [
+      "D:/dev/copypaste/企业agent/workmate/backend/src/capability-configuration.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/operational-readiness.tsx",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts"
+    ],
+    "catalog_ranges": [
+      [
+        1,
+        70
+      ],
+      [
+        700,
+        864
+      ]
+    ],
+    "bindings_range": [
+      1,
+      200
+    ],
+    "other_source_reads": "none",
+    "permitted_writes": [
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-fix-review.md",
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-fix-review.json"
+    ],
+    "not_performed": [
+      "git/diff process",
+      "tests",
+      "types",
+      "build",
+      "DB access",
+      "app execution",
+      "process inspection or execution",
+      "network",
+      "browser",
+      "virtualization"
+    ]
+  },
+  "prior_context": {
+    "provenance": "Provided by lead/user, not independently re-read in this review",
+    "claims": [
+      "Config URL line 39 and allowed-host check line 268 permit legal A -> B.",
+      "Runtime profile fingerprint does not include gateway; seed does not delete published A.",
+      "SQL view around 15860 does not filter by gateway; catalog published heads override fallback.",
+      "Original catalog usable checked ready, revoked, body data_mode and gateway SHA. Original missing-body case could throw."
+    ],
+    "treatment": "Accepted review premises for the narrowly requested fix; uninspected refuters remain unknown, never invented."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-configuration.ts",
+      "lines": [
+        1,
+        16
+      ],
+      "observed": "New helper checks ready, revoked, body data_mode and SHA-256 of DEMO_MODE sentinel or full AI_BASE_URL. Only runtime import is node:crypto; Config import is type-only."
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "lines": [
+        758,
+        850
+      ],
+      "observed": "usable delegates to capabilityConfiguredFor at 770; publication/verification conditions, rates, video protocol and role/setup requirements remain separate at 776-849."
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "lines": [
+        1,
+        41
+      ],
+      "observed": "Admin route and authority calls visible at 13-15; 16-17 project current capability with shared configuration issue, historical verified_ready and fixed issue code; acceptance policy remains separate at 39."
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/operational-readiness.tsx",
+      "lines": [
+        1,
+        23
+      ],
+      "observed": "Current readiness / changed configuration labels and prior verification retained at 20."
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts",
+      "lines": [
+        101,
+        105
+      ],
+      "observed": "gatewayFingerprint passes the same DEMO_MODE sentinel or full AI_BASE_URL expression to imported hash; the hash implementation was not read."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The extracted configuration helper introduces a runtime import cycle.",
+      "verdict": "FALSE POSITIVE (bounded)",
+      "evidence": [
+        "E1"
+      ],
+      "reason": "The helper has only a runtime edge to node:crypto; Config is type-only. Neither catalog nor bindings is imported by this helper. A full pre-existing graph was not reviewed."
+    },
+    {
+      "id": "C2",
+      "claim": "A ready non-revoked record from gateway A can still make current readiness true after a legal AI_BASE_URL change to B with a different SHA-256.",
+      "verdict": "FALSE POSITIVE (bounded, conditional premises)",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "reason": "At helper 11 the fingerprint mismatch returns CAPABILITY_GATEWAY_CHANGED; readiness 17 compares this result to null, so ready=false. Historical verified_ready can remain true without overriding ready."
+    },
+    {
+      "id": "C3",
+      "claim": "The fix drops historical verification or exposes raw gateway URL/secrets in configuration_issue.",
+      "verdict": "FALSE POSITIVE (bounded)",
+      "evidence": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "reason": "verified_ready retains !!v.ready&&!v.revoked; configuration_issue is null or one of four fixed literals. UI 20 separately shows current configuration state and retained prior verification. No URL or secret is included in these issue values."
+    },
+    {
+      "id": "C4",
+      "claim": "The shared helper newly removes the separate catalog rate, publication or role checks.",
+      "verdict": "FALSE POSITIVE (bounded)",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Current catalog still applies publication_id-or-existing-verified conditions, rates and model/setup requirements after usable. Readiness remains a configuration signal, not catalog execution availability; admin and authority calls are visibly present. Full no-change proof requires a baseline diff that was not run."
+    },
+    {
+      "id": "C5",
+      "claim": "Independent per-model upstreams are newly rejected because this fix added the whole AI_BASE_URL fingerprint gate.",
+      "verdict": "FALSE POSITIVE as a new-fix regression (baseline supplied)",
+      "evidence": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "reason": "The helper has no model_connection_id exemption, consistent with the supplied old catalog predicate. It preserves that global gate rather than removing it. An expectation of independent upstream exemption would be separate pre-existing policy scope, not an observed new regression."
+    }
+  ],
+  "manual_reasoning": [
+    {
+      "case": "unchanged gateway/mode, ready=true, revoked=false, matching body",
+      "result": "issue=null and helper=true; readiness ready=true. Catalog still independently decides publication/rate/setup eligibility."
+    },
+    {
+      "case": "gateway A -> B with differing digest and matching mode",
+      "result": "issue=CAPABILITY_GATEWAY_CHANGED; readiness false; historical verified_ready stays true if previously ready and not revoked; UI changed label."
+    },
+    {
+      "case": "data-mode mismatch",
+      "result": "issue=CAPABILITY_DATA_MODE_CHANGED before gateway comparison; current ready=false."
+    },
+    {
+      "case": "revoked or not ready",
+      "result": "returns CAPABILITY_REVOKED or CAPABILITY_NOT_VERIFIED before gateway comparison; no positive readiness override."
+    },
+    {
+      "case": "ready non-revoked malformed record missing body",
+      "result": "helper returns DATA_MODE_CHANGED through optional chaining, which is stricter than supplied old throwing predicate. Catalog earlier body.model_alias/body.rates and readiness body.model accesses can still throw; no whole-endpoint crash-freedom claim."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "question": "Exact implementation/encoding of imported hash()",
+      "status": "unknown",
+      "reason": "lib.ts is outside five-file scope. Same gateway input expression is visible, but hash implementation parity is not independently proven."
+    },
+    {
+      "id": "U2",
+      "question": "Full baseline diff including rate/publication/authority invariance",
+      "status": "unknown",
+      "reason": "Only current source was read and process/git was prohibited; existing-baseline details rely on lead/user context."
+    },
+    {
+      "id": "U3",
+      "question": "Uninspected config/runtime-profile/seed/SQL caller protections and full import graph",
+      "status": "unknown",
+      "reason": "Explicit no-full-graph expansion. Supplied facts are premises; other refuters cannot be assumed."
+    },
+    {
+      "id": "U4",
+      "question": "Runtime behavior, actual deployment, full legacy compatibility and qualification",
+      "status": "not exercised",
+      "reason": "No tests, types, build, DB, app, process, network, browser or virtualization. Text/image/speech preserve the visible current separate conditions under the supplied baseline; not an executed compatibility result."
+    }
+  ],
+  "limitations": [
+    "Five source files only; skill reference documents do not expand project source scope.",
+    "FP-check deep reasoning applied manually because this is a cross-module state claim; further delegation is unavailable and executable checks are explicitly prohibited.",
+    "No security attacker reachability, exploit or authorization bypass has been demonstrated; configuration/readiness is not itself professional or production qualification.",
+    "Initial shorthand paths lacked the workmate component, so direct reads failed and file-name glob attempts timed out; exact paths supplied by lead were then read directly. No full graph was read."
+  ]
+}

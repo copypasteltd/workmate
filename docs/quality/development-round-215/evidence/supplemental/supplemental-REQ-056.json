@@ -1,0 +1,933 @@
+{
+  "schema_version": 1,
+  "report": "supplemental-REQ-056",
+  "round": 215,
+  "status": "FINAL",
+  "requirement_id": "REQ-056",
+  "verdict": "partial",
+  "candidate_count": 1,
+  "confirmed_candidate_count": 0,
+  "candidates": [
+    {
+      "id": "REQ-056-C01",
+      "status": "unconfirmed_pending_independent_spec_and_code_refutation",
+      "confirmed": false,
+      "severity": "unassigned",
+      "entry": "POST /v1/tasks/:task_id/reviews",
+      "exact_lines": [
+        {
+          "path": "workmate/backend/src/business-quality.ts",
+          "ranges": [
+            [
+              11,
+              18
+            ],
+            [
+              37,
+              65
+            ],
+            [
+              109,
+              117
+            ],
+            [
+              141,
+              180
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/migrations/095-business-delivery-quality.sql",
+          "ranges": [
+            [
+              38,
+              55
+            ],
+            [
+              70,
+              103
+            ]
+          ]
+        }
+      ],
+      "legal_input": "Project-approve customer, valid session and tenant UUID, unique valid 16–128-character Idempotency-Key; current asset UUID in artifact_ids, decision accepted; omit If-Match and x-delivery-sha256.",
+      "conditional_sequence": [
+        "Customer GET quality reads delivery A/version/hash (141–160).",
+        "Same asset id legitimately changes to B before POST; actual publication route/caller UNREAD so reachability UNKNOWN.",
+        "Legacy POST171–180 permits omitted expected headers; callee48/51 checks only supplied expected values.",
+        "snapshot37–42/SQL09538–45 derives B; INSERT59–62 records B and summary113 may count accepted."
+      ],
+      "suspected_missing_gate": "Required binding to customer-observed delivery/version on legacy route; exact legacy contract interpretation unverified.",
+      "counterevidence": [
+        "Scoped review11–18/163–169 mandates version+hash.",
+        "FOR UPDATE/FOR SHARE plus SQL095 current snapshot/actor/target/append-only enforcement constrain handler concurrency and illegal selection.",
+        "Actual publication and real caller/header behavior unread; optional header alone does not establish defect."
+      ],
+      "independent_refutation": "Lead will arrange separate specification and code refuters.",
+      "full_acceptance_closed": false
+    }
+  ],
+  "wholepass": false,
+  "full_acceptance_closed": false,
+  "root": "D:/dev/copypaste/企业agent",
+  "method": "bounded_read_only_static_review",
+  "skills": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "budget": {
+    "actual_source_spec_files": 8,
+    "max_actual_source_spec_files": 8,
+    "stop_reason": "Reached eight actual source/spec files; closed partial without expanding qualification graph",
+    "authority_and_skill_material_excluded_from_source_spec_budget": true
+  },
+  "authority": {
+    "path": "analysis/development-215/authority-bindings.json",
+    "start_line": 1014,
+    "end_line": 1420,
+    "mode": "Only REQ-056 original row read and preserved; no authority edits"
+  },
+  "originalrow": {
+    "id": "REQ-056",
+    "title": "客户业务质量",
+    "priority": "P0",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "质量评估：以客户接受的交付物、人工时间、返工、成本与复用率评估；区分技术成功和业务接受。",
+    "spec_line": 178,
+    "mapping": {
+      "original_group_ids": [
+        "27",
+        "28"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "27",
+        "28"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "owner": "发布QA＋各组件维护者；产品研究＋真实marketing客户",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+      "remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+      "close_criteria": [
+        "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+        "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "development_round_206": {
+      "status": "documentation_implemented_pending_unified_verification",
+      "work_item_ids": [],
+      "does_not_close_full_acceptance": true
+    },
+    "external_open_item_ids": [
+      "B05",
+      "B09",
+      "B10"
+    ],
+    "decision_open_item_ids": [],
+    "historical": {
+      "historical_167_assessment": "completion_not_proven",
+      "historical_167_acceptance": "open",
+      "implemented_scope_at_167": "交付接受/返工/人工投入记录及后台统计",
+      "historical_remaining_scope": "三类各十个真实代表任务、人工基线/盲审、成本返工与持续使用证据。",
+      "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+      "current_group_references": [
+        "27",
+        "28"
+      ],
+      "full_acceptance_reclassified_this_round": false,
+      "round195_overlay": [
+        {
+          "group": "27",
+          "status": "本轮相关统一回归通过，全产品矩阵开放",
+          "update": "六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。"
+        },
+        {
+          "group": "28",
+          "status": "保留194开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        }
+      ],
+      "round196_overlay": [
+        {
+          "group": "27",
+          "status": "六构建及476最终相关测试通过，全产品矩阵开放",
+          "update": "另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。"
+        },
+        {
+          "group": "28",
+          "status": "沿用195状态和开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        }
+      ],
+      "round198_overlay": [
+        {
+          "group": "27",
+          "update": "本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round199_overlay": [
+        {
+          "group": "27",
+          "update": "六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round200_overlay": [
+        {
+          "group": "27",
+          "update": "六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round201_overlay": [
+        {
+          "group": "27",
+          "update": "624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round202_overlay": [
+        {
+          "group": "27",
+          "update": "677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round203_overlay": [
+        {
+          "group": "27",
+          "update": "829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round204_overlay": [
+        {
+          "group": "27",
+          "update": "842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round205_overlay": {
+        "full_acceptance_closed": false,
+        "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+      }
+    },
+    "updates": [
+      {
+        "round": 195,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "status": "本轮相关统一回归通过，全产品矩阵开放",
+            "update": "六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。"
+          },
+          {
+            "group": "28",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ]
+      },
+      {
+        "round": 196,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "status": "六构建及476最终相关测试通过，全产品矩阵开放",
+            "update": "另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。"
+          },
+          {
+            "group": "28",
+            "status": "沿用195状态和开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ]
+      },
+      {
+        "round": 198,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 199,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 200,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 201,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 202,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 203,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 204,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "27",
+            "update": "842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+        "line_ranges": [
+          [
+            6484,
+            6605
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+        "evidence_scope": "repository_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6484-L6605"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+      },
+      {
+        "branch": "main",
+        "path": "docs/requirements/01-srs.md",
+        "line_ranges": [
+          [
+            178,
+            178
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+        "evidence_scope": "specification_not_acceptance",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L178"
+        ],
+        "repository_relative": "docs/requirements/01-srs.md"
+      },
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/README.md",
+        "line_ranges": [
+          [
+            11,
+            21
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "844源码/166迁移、790证据=675当前轮+未变Admin/Extension；真实/受控和生产边界分别列出。",
+        "evidence_scope": "repository_source_or_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/README.md#L11-L21"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/README.md"
+      }
+    ],
+    "group_evidence_ids": [
+      "27",
+      "28"
+    ],
+    "latest_updates": [
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      {
+        "round": 206,
+        "status": "documentation_implemented_pending_unified_verification",
+        "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+        "evidence_scope": "new_documentation_implementation_not_acceptance"
+      }
+    ]
+  },
+  "originalrow_verbatim": "    {\n      \"id\": \"REQ-056\",\n      \"title\": \"客户业务质量\",\n      \"priority\": \"P0\",\n      \"origin\": \"existing_requirement\",\n      \"optional\": false,\n      \"mandatory\": true,\n      \"confirmed_scope\": true,\n      \"scope_identity\": \"confirmed_mandatory\",\n      \"scope_decision\": \"confirmed_requirement\",\n      \"spec\": \"质量评估：以客户接受的交付物、人工时间、返工、成本与复用率评估；区分技术成功和业务接受。\",\n      \"spec_line\": 178,\n      \"mapping\": {\n        \"original_group_ids\": [\n          \"27\",\n          \"28\"\n        ],\n        \"suggested_group_ids\": [],\n        \"view_group_ids\": [\n          \"27\",\n          \"28\"\n        ],\n        \"status\": \"original\",\n        \"note\": \"沿用205原有组映射。\"\n      },\n      \"owner\": \"发布QA＋各组件维护者；产品研究＋真实marketing客户\",\n      \"acceptance\": {\n        \"original_bounded\": {\n          \"status\": \"open\",\n          \"scope\": \"original_requirement\",\n          \"reexecuted_this_round\": false,\n          \"revoked\": false\n        },\n        \"full_scope\": {\n          \"status\": \"open\",\n          \"closed_this_round\": false,\n          \"original_TC095_acceptance_retained\": false,\n          \"scope\": \"original_full_acceptance_or_conditional_scope_not_signed_off\"\n        }\n      },\n      \"current\": {\n        \"status\": \"已有实现/证据；原完整验收未全部闭合\",\n        \"implemented\": \"675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成\",\n        \"remaining\": \"对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。\",\n        \"close_criteria\": [\n          \"最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。\",\n          \"原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。\"\n        ],\n        \"evidence_scope\": \"repository_static_review_and_historical_receipts\",\n        \"runtime_reverified_this_round\": false\n      },\n      \"development_round_206\": {\n        \"status\": \"documentation_implemented_pending_unified_verification\",\n        \"work_item_ids\": [],\n        \"does_not_close_full_acceptance\": true\n      },\n      \"external_open_item_ids\": [\n        \"B05\",\n        \"B09\",\n        \"B10\"\n      ],\n      \"decision_open_item_ids\": [],\n      \"historical\": {\n        \"historical_167_assessment\": \"completion_not_proven\",\n        \"historical_167_acceptance\": \"open\",\n        \"implemented_scope_at_167\": \"交付接受/返工/人工投入记录及后台统计\",\n        \"historical_remaining_scope\": \"三类各十个真实代表任务、人工基线/盲审、成本返工与持续使用证据。\",\n        \"current_194_overlay\": \"本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。\",\n        \"current_group_references\": [\n          \"27\",\n          \"28\"\n        ],\n        \"full_acceptance_reclassified_this_round\": false,\n        \"round195_overlay\": [\n          {\n            \"group\": \"27\",\n            \"status\": \"本轮相关统一回归通过，全产品矩阵开放\",\n            \"update\": \"六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。\"\n          },\n          {\n            \"group\": \"28\",\n            \"status\": \"保留194开放范围\",\n            \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n          }\n        ],\n        \"round196_overlay\": [\n          {\n            \"group\": \"27\",\n            \"status\": \"六构建及476最终相关测试通过，全产品矩阵开放\",\n            \"update\": \"另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。\"\n          },\n          {\n            \"group\": \"28\",\n            \"status\": \"沿用195状态和开放范围\",\n            \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n          }\n        ],\n        \"round198_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round199_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round200_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round201_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round202_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round203_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round204_overlay\": [\n          {\n            \"group\": \"27\",\n            \"update\": \"842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          },\n          {\n            \"group\": \"28\",\n            \"update\": \"保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round205_overlay\": {\n          \"full_acceptance_closed\": false,\n          \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n        }\n      },\n      \"updates\": [\n        {\n          \"round\": 195,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"status\": \"本轮相关统一回归通过，全产品矩阵开放\",\n              \"update\": \"六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。\"\n            },\n            {\n              \"group\": \"28\",\n              \"status\": \"保留194开放范围\",\n              \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n            }\n          ]\n        },\n        {\n          \"round\": 196,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"status\": \"六构建及476最终相关测试通过，全产品矩阵开放\",\n              \"update\": \"另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。\"\n            },\n            {\n              \"group\": \"28\",\n              \"status\": \"沿用195状态和开放范围\",\n              \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n            }\n          ]\n        },\n        {\n          \"round\": 198,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 199,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 200,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 201,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 202,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 203,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 204,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"27\",\n              \"update\": \"842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            },\n            {\n              \"group\": \"28\",\n              \"update\": \"保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        }\n      ],\n      \"evidence\": [\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/quality/integrated-round-205/requirements-overlay.json\",\n          \"line_ranges\": [\n            [\n              6484,\n              6605\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"205原需求身份、原文历史、映射及逐轮updates（历史不改写）\",\n          \"evidence_scope\": \"repository_record_not_reexecuted\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6484-L6605\"\n          ],\n          \"repository_relative\": \"docs/quality/integrated-round-205/requirements-overlay.json\"\n        },\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/requirements/01-srs.md\",\n          \"line_ranges\": [\n            [\n              178,\n              178\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"原始需求与完成条件；来源身份另见SRS第113行\",\n          \"evidence_scope\": \"specification_not_acceptance\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L178\"\n          ],\n          \"repository_relative\": \"docs/requirements/01-srs.md\"\n        },\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/quality/integrated-round-205/README.md\",\n          \"line_ranges\": [\n            [\n              11,\n              21\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"844源码/166迁移、790证据=675当前轮+未变Admin/Extension；真实/受控和生产边界分别列出。\",\n          \"evidence_scope\": \"repository_source_or_record_not_reexecuted\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/README.md#L11-L21\"\n          ],\n          \"repository_relative\": \"docs/quality/integrated-round-205/README.md\"\n        }\n      ],\n      \"group_evidence_ids\": [\n        \"27\",\n        \"28\"\n      ],\n      \"latest_updates\": [\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        },\n        {\n          \"round\": 206,\n          \"status\": \"documentation_implemented_pending_unified_verification\",\n          \"update\": \"叠加205原记录与206开发状态；工程开发状态不等同完整验收。\",\n          \"evidence_scope\": \"new_documentation_implementation_not_acceptance\"\n        }\n      ]\n    },",
+  "scope_preservation": {
+    "owner": "发布QA＋各组件维护者；产品研究＋真实marketing客户",
+    "remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+    "close_criteria": [
+      "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+      "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "counts_102_32_89_unchanged": true,
+    "req061_072_undecided_unchanged": true,
+    "req059_optional_unchanged": true,
+    "req095_original_12_accepted_unchanged": true,
+    "freeze": "Round 214 archive/publication only; backend0.5.21/admin0.5.3 products unchanged; release labels supplied by task, not reverified"
+  },
+  "files_read": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "kind": "specification",
+      "read_ranges": [
+        [
+          174,
+          182
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          178,
+          178
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/business-quality.ts",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          220
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          11,
+          65
+        ],
+        [
+          81,
+          137
+        ],
+        [
+          140,
+          220
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/095-business-delivery-quality.sql",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          27,
+          57
+        ],
+        [
+          59,
+          103
+        ],
+        [
+          105,
+          126
+        ]
+      ]
+    },
+    {
+      "path": "workmate/admin/src/quality-summary.tsx",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          4,
+          8
+        ],
+        [
+          16,
+          32
+        ]
+      ]
+    },
+    {
+      "path": "workmate/admin/src/main.tsx",
+      "kind": "source",
+      "read_ranges": [
+        [
+          562,
+          595
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          573,
+          581
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/role-acceptance.ts",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          15,
+          31
+        ],
+        [
+          44,
+          86
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/access.ts",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          7,
+          78
+        ],
+        [
+          89,
+          138
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/migrations/163-role-acceptance-evidence.sql",
+      "kind": "source",
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "evidence_ranges": [
+        [
+          14,
+          30
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "claim": "公开客户验收写入口与读取入口真实存在，明确解析决定及预期版本/交付hash；scoped POST在写入前要求approve访问。",
+      "refs": [
+        [
+          "workmate/backend/src/business-quality.ts",
+          11,
+          18
+        ],
+        [
+          "workmate/backend/src/business-quality.ts",
+          140,
+          169
+        ]
+      ]
+    },
+    {
+      "id": "E02",
+      "claim": "taskAccess锁定同tenant任务并核验project；已读projectAccess核验活跃tenant/user/authVersion、项目及approve角色。requireUser实现未读，不据名称宣称完整认证通过。",
+      "refs": [
+        [
+          "workmate/backend/src/business-quality.ts",
+          28,
+          35
+        ],
+        [
+          "workmate/backend/src/access.ts",
+          7,
+          78
+        ]
+      ]
+    },
+    {
+      "id": "E03",
+      "claim": "recordDeliveryReview拒绝非succeeded、plan、已提交的版本/hash不匹配、重复/外来artifact及无交付；写入review并重新计算acceptance，而非把succeeded直接赋给accepted。",
+      "refs": [
+        [
+          "workmate/backend/src/business-quality.ts",
+          45,
+          65
+        ]
+      ]
+    },
+    {
+      "id": "E04",
+      "claim": "deliverySnapshot先对当前asset heads FOR SHARE，再调用已读business_delivery_snapshot；快照含output_sha256、asset id、version_id、version、sha256，并受active/retention/erased/source条件约束。source callee的下游未读，范围内不判absence。",
+      "refs": [
+        [
+          "workmate/backend/src/business-quality.ts",
+          37,
+          42
+        ],
+        [
+          "workmate/backend/migrations/095-business-delivery-quality.sql",
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "E05",
+      "claim": "business_review_state对当前快照中每个目标挑最新未擦除review；旧快照不匹配、缺少评价、changes_requested、discarded分别阻止accepted。immutable_business_quality校验当前task/status/actor/snapshot与选中目标并禁止一般UPDATE/DELETE，仅允许受控擦除。",
+      "refs": [
+        [
+          "workmate/backend/migrations/095-business-delivery-quality.sql",
+          46,
+          55
+        ],
+        [
+          "workmate/backend/migrations/095-business-delivery-quality.sql",
+          59,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "E06",
+      "claim": "summary分开technical_successes与accepted/reviewable；failed/cancelled仍在任务创建cohort及已知费用中；成本未完整时均摊null，人工字段可空并给coverage，复用为同tenant/project固定asset_version实际读取，不等同留存/收益。",
+      "refs": [
+        [
+          "workmate/backend/src/business-quality.ts",
+          81,
+          137
+        ]
+      ]
+    },
+    {
+      "id": "E07",
+      "claim": "admin真实路由caller将/v1/admin/quality传入QualitySummary；后端admin路由调用同一summary，UI分列技术成功/接受/修改/弃用/失败取消、人工覆盖及成本缺口并显示error。useData、Money、Loading实现未读，不能声称端到端UI已实测。",
+      "refs": [
+        [
+          "workmate/admin/src/main.tsx",
+          573,
+          581
+        ],
+        [
+          "workmate/backend/src/business-quality.ts",
+          209,
+          218
+        ],
+        [
+          "workmate/admin/src/quality-summary.tsx",
+          4,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "E08",
+      "claim": "删除任务/asset触发质量字段擦除；review_state排除erased记录且summary只统计active任务。replay对已撤销结果410、同key不同input409，只在effect成功后保存响应；未执行DB，事务部署和运行结果未知。",
+      "refs": [
+        [
+          "workmate/backend/migrations/095-business-delivery-quality.sql",
+          105,
+          126
+        ],
+        [
+          "workmate/backend/migrations/095-business-delivery-quality.sql",
+          50,
+          54
+        ],
+        [
+          "workmate/backend/src/business-quality.ts",
+          93,
+          98
+        ],
+        [
+          "workmate/backend/src/access.ts",
+          99,
+          137
+        ]
+      ]
+    },
+    {
+      "id": "E09",
+      "claim": "角色正常/修改通过需configured_services、succeeded、execute和business_review_state accepted；boundary通过则需failed及明确匹配error code，故失败边界证据不冒充客户成功。role API明确manual_acceptance_required及counts不认证专业质量。",
+      "refs": [
+        [
+          "workmate/backend/src/role-acceptance.ts",
+          15,
+          31
+        ],
+        [
+          "workmate/backend/src/role-acceptance.ts",
+          50,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "E10",
+      "claim": "role revoke要求活跃记录、原因和能力权限调用，写revoked_at并audit；已读role_acceptance_counts排除revoked_at非空，immutable trigger限制内容改写；未读capabilityAuthority，权限完备性unknown。",
+      "refs": [
+        [
+          "workmate/backend/src/role-acceptance.ts",
+          78,
+          86
+        ],
+        [
+          "workmate/backend/migrations/163-role-acceptance-evidence.sql",
+          14,
+          30
+        ]
+      ]
+    }
+  ],
+  "legal_static_chain": [
+    "Authenticated scoped POST /v1/tenants/:tenant/projects/:project/tasks/:task/reviews (business-quality.ts163–169)",
+    "taskAccess 28–35 -> tenantAccess/projectAccess (access.ts7–78) -> replay (access.ts99–137)",
+    "recordDeliveryReview 45–65 -> deliverySnapshot37–42 -> SQL095business_delivery_snapshot38–45 -> immutable_business_quality70–103",
+    "business_review_state46–55 -> summary81–137 -> admin GET209–218",
+    "admin main.tsx573–581 -> QualitySummary4–32"
+  ],
+  "negative_and_revocation_chain": [
+    "failed/cancelled/plan/stale/changed-delivery/wrong-artifact/no-delivery review rejection before INSERT (business-quality.ts48–58)",
+    "latest per-target decision and current snapshot matching excludes prior/replaced/erased acceptance (SQL09546–55)",
+    "task/asset deletion -> erase_business_quality -> erased_at and cleared evidence -> no accepted count from erased record (SQL095105–126)",
+    "revoked replay result410/input mismatch409 (access.ts118–130)",
+    "role normal/revision require business accepted; boundary expected failed stays separate (role-acceptance.ts57–64)",
+    "role revoke78–86 -> role_acceptance_counts revocation filter (SQL16326–30)"
+  ],
+  "unknowns": [
+    {
+      "id": "U01",
+      "topic": "legacy_optional_precondition",
+      "status": "unconfirmed_candidate_reachability_unknown",
+      "detail": "Per updated lead instruction record candidate1 unconfirmed. Publication route and real caller reachability unknown; exact legacy spec not read; mandatory scoped preconditions and current snapshot/actor/append-only constraints are counterevidence. Requires separate spec/code refutation; optional header alone is not confirmed defect."
+    },
+    {
+      "id": "U02",
+      "topic": "authentication_transaction_lineage_helpers",
+      "status": "unknown",
+      "detail": "requireUser/requireAdmin、Database.tx、assertReportSources、assertTaskContentSources、task_content_sources_available、content_source_manifest、scopePredicate及capabilityAuthority实现未读；不主张认证、事务、完整来源撤销或admin授权wholepass。"
+    },
+    {
+      "id": "U03",
+      "topic": "runtime_wiring_and_schema",
+      "status": "unknown",
+      "detail": "未读app启动注册、迁移执行器或真实DB状态；静态函数声明及调用不代表当前已部署或DB应用成功。"
+    },
+    {
+      "id": "U04",
+      "topic": "customer_professional_acceptance",
+      "status": "open_retained",
+      "detail": "三类各10真实任务、客户人工基线、独立盲审、完整费用/返工/持续复用、至少12角色专业签收及同题WorkBuddy结论沿用originalrow.remaining与close_criteria，未运行、未重裁。manual evidence row及技术成功数都不关闭这些原门禁。"
+    },
+    {
+      "id": "U05",
+      "topic": "ui_and_user_producer",
+      "status": "unknown",
+      "detail": "只读admin QualitySummary真实caller；useData与Money实现、实际用户提交者及浏览器错误态未验证。未选择缺失delivery-quality.ts作为absence依据，已定位并读实际business-quality.ts。"
+    },
+    {
+      "id": "U06",
+      "topic": "whole_product_security",
+      "status": "not_checked",
+      "detail": "未扩展到其他REQ、全局路由、全部migration、完整安全清单、全历史测试或生产矩阵。"
+    }
+  ],
+  "counterevidence": [
+    "A functioning customer review and metrics pipeline exists; no absent verdict based on a missing table/path/name.",
+    "Technical succeeded and customer accepted are distinct in aggregation and UI.",
+    "Snapshot equality, per-artifact latest review, actor/version/current-delivery trigger and append-only policy provide concrete enforcement.",
+    "Scoped review preconditions are mandatory; legacy optionality alone lacks proven real caller/update sequence and is not confirmed.",
+    "Role evidence counters and manual_acceptance_required expressly do not establish real customer professional signoff."
+  ],
+  "execution": {
+    "tests": false,
+    "build": false,
+    "database": false,
+    "api": false,
+    "application": false,
+    "process_inspection_or_launch": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false,
+    "whole_tree_hash": false,
+    "product_changes": false,
+    "test_changes": false,
+    "qa_changes": false,
+    "remote_sha_dependency": false,
+    "actual_hashes_collected": [],
+    "hash_limit_note": "No hashes collected; evidence binds to local files and exact read line ranges; no remote-SHA claim"
+  },
+  "writes": [
+    "analysis/development-215/supplemental-REQ-056.md",
+    "analysis/development-215/supplemental-REQ-056.json"
+  ]
+}

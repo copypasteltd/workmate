@@ -1,0 +1,188 @@
+{
+  "schema_version": "supplemental-REQ-review/v1",
+  "report_status": "FINAL",
+  "review_round": 215,
+  "requirement_id": "REQ-054",
+  "scope_source": "analysis/development-215/authority-bindings.json original REQ-054 row; workmate/main/docs/requirements/01-srs.md:176",
+  "verdict": "partial",
+  "candidate_count": 0,
+  "candidate_findings": [],
+  "strong_candidate": false,
+  "unknown_count": 4,
+  "bounded_scope": true,
+  "actual_files_read": 8,
+  "actual_file_limit": 8,
+  "read_only": true,
+  "product_changes": false,
+  "no_tests_build_db_api_app_process_browser_network_virtualization": true,
+  "authority_original_row": {
+    "id": "REQ-054",
+    "title": "发布维护",
+    "priority": "P0",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "可维护发布：版本、迁移、灰度、回滚和客户端兼容有明确策略；旧客户端拒绝不兼容命令。",
+    "spec_line": 176,
+    "owner": "客户端发布QA＋运维；产品＋SRE/安全；DBA/SRE＋财务/隐私＋QA；发布QA＋各组件维护者；SRE＋支持运营",
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "remaining": "干净Windows首次安装/覆盖/卸载、默认浏览器、DPI/安全软件/权限降级及旧客户端兼容。\\n默认直接出口、正常DNS故障转移与下载体验另行运维验收。；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。；在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。；对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+      "close_criteria": [
+        "固定包SHA的干净机矩阵通过；下载完整性、下载体验、OS安装升级分别签收；签名排除保留。",
+        "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。",
+        "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。",
+        "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+        "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+        "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+        "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    }
+  },
+  "preserved_fields": {
+    "owner": "客户端发布QA＋运维；产品＋SRE/安全；DBA/SRE＋财务/隐私＋QA；发布QA＋各组件维护者；SRE＋支持运营",
+    "current_remaining": "干净Windows首次安装/覆盖/卸载、默认浏览器、DPI/安全软件/权限降级及旧客户端兼容。\\n默认直接出口、正常DNS故障转移与下载体验另行运维验收。；生产准入决策：requirements185明确用户保留测试收件箱，该模式不需SMTP；确认现有测试配置可接受的场景与正式production profile的边界，不能未经决策将SMTP或删除测试邮箱列为必修开发。\\n若正式外部邮件/生产profile获准，再由运营配置并验收邮件投递、凭证轮换、依赖变更、容量与故障处置；当前凭证保持不变只证明发布保全，不证明轮换已验收。\\n本地文件存储合法可选，需证实持久卷容量、备份耐久性、告警与故障处置；S3不是唯一合格方案。\\n已有能力注册/依赖提示不替代全部工具/媒体/账号/离线设备及数据流向验收；本次未发现可确认的新代码缺口。；在获授权隔离环境用真实生产数据规模/对象/费用/权限与删除日志演练，量化故障时刻至快照/日志间隙、完整服务恢复时间、异地/独立故障域耐久与35天轮换。\\n205 fallback需实测业务兼容与切回后的权限/删除/费用/未知外部副作用一致性；备份清单可列、单次dump存在、历史195回退健康均不能替代当前schema166完整恢复/回退签收。\\n多节点/灰度及旧客户端兼容的生产发布矩阵仍开放；现有恢复刻意quarantined，不是自动上线缺陷，应由运维授权/核对后切换。没有证据确认需新增代码。；对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；面向关键业务成功/失败/未知/积压/费用与依赖的端到端监控指标、阈值和真正触发的告警回执\\n明确告警接收人、值班/升级、限时处置与客户沟通，完成真实故障/恢复演练\\n长期SLA/可用性/恢复时效与生产留存验收；不得用日志入口或REQ095有界通过替代",
+    "current_close_criteria": [
+      "固定包SHA的干净机矩阵通过；下载完整性、下载体验、OS安装升级分别签收；签名排除保留。",
+      "选定配置模式有产品签认；生产场景对应受限身份、真实邮件/依赖、存储容量、轮换/故障/告警和数据流向证据齐全，明确版本、日期、负责人；就绪页面不再混淆配置就绪与完整生产资格。",
+      "真实规模数据、独立删除账本及对象恢复可核验，RPO≤15分钟/RTO≤4小时有端到端计时；权限/删除/财务/未知外部操作核对通过、无自动重放，备份耐久轮换及正式切换/应用兼容回退/多节点策略签收。",
+      "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+      "关键业务故障确有告警触发/投递/接收/工单/责任人和恢复回执，含未知费用/副作用不盲重放",
+      "达到约定SLA观察期与恢复演练目标，支持读取保持限时只读与原身份审计",
+      "REQ095原十二条accepted保持；全平台REQ094/055及生产运营SLA分别验收、不重复扩大TC095"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    }
+  },
+  "srs": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 176,
+    "text": "| REQ-054 | P0 | 可维护发布：版本、迁移、灰度、回滚和客户端兼容有明确策略；旧客户端拒绝不兼容命令。 |"
+  },
+  "actual_positive_chain": {
+    "caller": "workmate/desktop/src/desktop-updates.ts:256-287",
+    "callee": "workmate/desktop/src/desktop-update-contract.ts:212-240",
+    "enforcement": "withdrawn/minimum_version/version direction/rollout decisions",
+    "status": "implemented_positive_path_not_candidate"
+  },
+  "actual_negative_revoke_rollback_chain": [
+    "workmate/desktop/src/desktop-updates.ts:233-254",
+    "workmate/desktop/src/desktop-updates.ts:446-483",
+    "workmate/backend/src/desktop-update-routes.ts:467-555"
+  ],
+  "unknown_not_absence": [
+    "server-side old Desktop/Extension version report -> compat gate -> incompatible command rejection chain not read/established",
+    "migration execution mapping not read/established",
+    "real OS install/overwrite/uninstall/rollback and gray rollout runtime evidence not read/established",
+    "production signing/full OS/release qualification not read/established"
+  ],
+  "false_positive_guard": "Observed standard three-part version comparison and minimum_version manual-upgrade rejection are normal enforcement; they are not a code-gap candidate.",
+  "evidence": [
+    {
+      "file": "workmate/desktop/src/desktop-updates.ts",
+      "lines": "256-287",
+      "kind": "positive_caller",
+      "candidate": false,
+      "fact": "DesktopUpdateController.check() 获取签名 envelope 后调用 releaseForInstallation(e, this.io.version, installationId)。"
+    },
+    {
+      "file": "workmate/desktop/src/desktop-update-contract.ts",
+      "lines": "212-240",
+      "kind": "positive_callee_enforcement",
+      "candidate": false,
+      "fact": "releaseForInstallation 对 withdrawn、current_version < minimum_version、同版本/方向错误和 deterministic rollout bucket 做明确处理。"
+    },
+    {
+      "file": "workmate/desktop/src/desktop-updates.ts",
+      "lines": "233-254",
+      "kind": "negative_revoke_replay",
+      "candidate": false,
+      "fact": "withdraw 且本地已有 channel journal 时拒绝；同 sequence 不同 envelope hash 时拒绝；通过的 sequence/hash 写入 journal。"
+    },
+    {
+      "file": "workmate/desktop/src/desktop-updates.ts",
+      "lines": "446-483",
+      "kind": "negative_install_recheck",
+      "candidate": false,
+      "fact": "install 前再次拉取 latest，发布包变化/撤回则 UPDATE_RELEASE_CHANGED，不进入 verify/install。"
+    },
+    {
+      "file": "workmate/backend/src/desktop-update-schema.ts",
+      "lines": "35-59",
+      "kind": "protocol_schema",
+      "candidate": false,
+      "fact": "服务端 schema 仅允许 install/rollback/withdraw；rollback rollout=10000，withdraw release=null。"
+    },
+    {
+      "file": "workmate/backend/src/desktop-update-routes.ts",
+      "lines": "467-555",
+      "kind": "publication_rollback_history",
+      "candidate": false,
+      "fact": "要求 admin/authority、expected_revision、递增 sequence/hash；rollback 只能选 exact previously published artifact；publication append previous_release_id 后更新 head/release，不篡改历史。"
+    },
+    {
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "lines": "498-547",
+      "kind": "adjacent_not_equivalent",
+      "candidate": false,
+      "fact": "role/version 与 native_method_tools_version 是工具能力过滤，不是客户端发行版本 compat gate 违规证据。"
+    },
+    {
+      "file": "workmate/backend/src/desktop-executions.ts",
+      "lines": "317-343",
+      "kind": "adjacent_authorization",
+      "candidate": false,
+      "fact": "读取 session revocation、role hash 与授权；未证明旧 Desktop/Extension 版本上报到 server compat gate 的命令拒绝链。"
+    }
+  ],
+  "unchanged": [
+    "REQ-102",
+    "REQ-032",
+    "REQ-089",
+    "REQ-061..072",
+    "optional REQ-059",
+    "REQ-095 original 12 accepted"
+  ],
+  "baseline_note": "214 only archive/publication; backend 0.5.21 and admin 0.5.3 source frozen; conclusion does not depend on remoteSHA.",
+  "source_hashes": {
+    "analysis/development-215/authority-bindings.json": "7b566db388c1c5e1c03454c143d07b1fcfa8984f03de259bf1fb7d65ef5edd98",
+    "workmate/main/docs/requirements/01-srs.md": "e764c03f02f3cc0d5de5620ce14c20c6a3d46b5cc8ccbcbc7ae59e08aa5c810f",
+    "workmate/desktop/src/desktop-updates.ts": "2e75e106d9eb2a632899fa88849c7893cd6ff068e26a8854868f187d91d9f675",
+    "workmate/desktop/src/desktop-update-contract.ts": "68df90fe16752d065e50e12b6fe7f2244375b548ce75a05c8a490800eaed125d",
+    "workmate/backend/src/desktop-update-contract.ts": "68df90fe16752d065e50e12b6fe7f2244375b548ce75a05c8a490800eaed125d",
+    "workmate/backend/src/desktop-update-routes.ts": "b2dc3cee550e22ebd483fb07ca5bdcf3ac78a710809223a988acc548096b25b9",
+    "workmate/backend/src/desktop-update-schema.ts": "aa2916ca8c1c378ffd4cf200c8a9c140f66a6440ecf1a351fb1aabe9ee19d1f8",
+    "workmate/backend/src/desktop-executions.ts": "b886c210272e5c4bc766b82565297ca5a4d1466460afced82f3ec7311d0cbbab"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "review_id": "development-215-readiness-spec-refutation",
+  "agent": "r215-readiness-spec-refuter",
+  "created_at": "2026-12-02T12:25:55.718Z",
+  "status": "FINAL",
+  "verdict": "INCONCLUSIVE",
+  "lead_handoff": {"provenance":"Message from lead after report generation; not independently read by this spec-refuter","reported_facts":["Lead read SQL view 158: no gateway filtering","Lead reports seed only fingerprints runtime version and makes new fallback without deleting published heads","Independent code-refuter inspected seed for integration"],"effect":"Supports lifecycle premise for lead integration, but does not widen this five-file review or convert the display-contract conclusion into an unconditional TRUE POSITIVE"},
+  "decision": "Conditional current-readiness mismatch survives blanket disclaimer refutation; post-restart lifecycle reachability and binding display semantics remain unconfirmed.",
+  "qualification": {
+    "state": "OPEN",
+    "changed": false,
+    "scope": "Original professional/production qualification remains open; no readiness or acceptance certification issued."
+  },
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "mode": "static read-only specification refutation",
+    "actual_spec_source_file_count": 5,
+    "actual_spec_source_files": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/operational-readiness.tsx",
+      "D:/dev/copypaste/企业agent/workmate/main/docs/contracts/openapi.json"
+    ],
+    "writes": [
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-spec-refutation.md",
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-spec-refutation.json"
+    ],
+    "not_performed": [
+      "production/source/test/QA modification",
+      "test execution",
+      "application execution",
+      "database inspection or mutation",
+      "API calls",
+      "process operations",
+      "browser operations",
+      "network operations",
+      "virtualization"
+    ],
+    "methods": [
+      "fp-check",
+      "security-review",
+      "spec-to-code-compliance"
+    ],
+    "delegation_limit": "This is the independent spec-refutation leg. No nested agent was started; lifecycle validation is assigned by lead to a separate code-refuter."
+  },
+  "claim": {
+    "class": "Operational current-configuration display accuracy / REQ058 compliance",
+    "trigger": "A ready, unrevoked published shared-gateway capability has gateway_fingerprint=sha256(A); authorized operator changes AI_BASE_URL to B and restarts; sha256(A) differs from sha256(B).",
+    "threat_model": "Authorized operator changing configuration; no malicious input or privilege escalation alleged.",
+    "alleged_impact": "If the old head survives, Admin can show Ready while Catalog.availableFor rejects the current configuration.",
+    "excluded_impacts": [
+      "fabricated task completion not shown",
+      "unauthorized model use not shown",
+      "RCE/privilege escalation/data disclosure not shown",
+      "professional or production qualification not claimed"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        180
+      ],
+      "quote": "能力可用性：未接入媒体、未授权账户及离线设备准确标识；失败或未开放的能力不生成虚假的完成结果。",
+      "meaning": "REQ058 first limb requires accurate capability identification; second limb separately prohibits fabricated completion."
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "lines": [
+        12,
+        14,
+        15,
+        16,
+        22,
+        23,
+        24,
+        25,
+        37,
+        38
+      ],
+      "quote": "ready:!!v.ready&&!v.revoked; matched.some(v=>v.ready); A published, verified model capability is required.",
+      "meaning": "Admin-guarded route computes current check timestamp but readiness uses persisted flags; acceptance_policy excludes professional quality, continuous availability and backup recovery."
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "lines": [
+        24,
+        25,
+        26,
+        39,
+        41,
+        44,
+        45,
+        51,
+        53,
+        59,
+        60,
+        68
+      ],
+      "quote": "Published heads are read per transaction, never cached in a Worker.",
+      "meaning": "Returned current heads overwrite fallback; runtime mismatch throws 409; deletion removes profiles. Startup/view definitions were not inspected."
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "lines": [
+        769,
+        770,
+        771,
+        772,
+        774,
+        779,
+        781,
+        787,
+        791,
+        797,
+        806,
+        812,
+        839,
+        840,
+        843,
+        845,
+        860
+      ],
+      "quote": "v.body.gateway_fingerprint === createHash(\"sha256\").update(c.DEMO_MODE ? \"synthetic-local-gateway-v1\" : (c.AI_BASE_URL ?? \"\")).digest(\"hex\")",
+      "meaning": "Catalog.available/availableFor require current identity in addition to flags and data mode; false usable clears relevant verification and fails availability closed. No configurationAvailable identifier was found in this file."
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/operational-readiness.tsx",
+      "lines": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        20
+      ],
+      "quote": "Review real service configuration. Readiness, professional delivery acceptance and production qualification are recorded separately. / services configured and ready / Verified and published",
+      "meaning": "Actual source binds to readiness route, displays Ready and current Last checked, but per-model label is historical verification/publication language."
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/contracts/openapi.json",
+      "lines": [],
+      "quote": null,
+      "meaning": "Bounded exact-file content search returned no matches for /v1/admin/operational-readiness|OperationalReadiness|operational-readiness|acceptance_policy|configurationAvailable. Does not establish project-wide contract absence."
+    }
+  ],
+  "static_predicates": {
+    "readiness": "R(v) = Boolean(v.ready) && !v.revoked; R_group = exists v in matched : R(v)",
+    "catalog": "U(v,c) = v.ready && !v.revoked && body.data_mode==current_mode && body.gateway_fingerprint==sha256(current_gateway_identity)",
+    "conditional_result": "Assuming unchanged current row, same data mode/runtime, ready=true, revoked=false, fingerprint=sha256(A)!=sha256(B), and no alternative usable matched capability: R(v)=true, U(v,c_B)=false. Catalog verification flags become false, yielding setup-required availability."
+  },
+  "refutation_matrix": [
+    {
+      "claim": "Readiness means every media model is ready",
+      "verdict": "REFUTED",
+      "reason": "matched.some is existential; multiple matched profiles do not imply per-item availability. A usable alternative can legitimately satisfy summary readiness."
+    },
+    {
+      "claim": "Ready guarantees professional quality or continuous upstream availability",
+      "verdict": "REFUTED",
+      "reason": "Backend acceptance_policy explicitly disclaims those guarantees; UI records separate qualification."
+    },
+    {
+      "claim": "Per-model Verified and published is necessarily false after gateway drift",
+      "verdict": "INCONCLUSIVE",
+      "reason": "Historical verification/publication may remain true. Actual per-model UI does not literally say current executable availability."
+    },
+    {
+      "claim": "Known configured identity mismatch can always be waived by the professional-quality disclaimer",
+      "verdict": "REFUTED",
+      "reason": "Identity is a deterministic current configuration prerequisite, separate from fluctuating availability or professional outcomes. UI says review real service configuration, services configured and ready, and Last checked; REQ058 requires accurate availability identification."
+    },
+    {
+      "claim": "Post-restart stale Ready is an established REQ058 violation",
+      "verdict": "INCONCLUSIVE",
+      "reason": "Startup seed, SQL view, revocation/revalidation and runtime-profile evolution were not read in this bounded leg. No explicit drift-specific display contract was established; OpenAPI search is local only."
+    }
+  ],
+  "pseudocode_poc": {
+    "executed": false,
+    "preconditions": [
+      "DEMO_MODE=false and same data_mode",
+      "shared-gateway capability, no independent model_connection_id",
+      "published head ready=true, revoked=false and same runtime_profile_id",
+      "stored fingerprint sha256(A) differs from sha256(B)",
+      "old head survives restart and currentCapabilities returns it (unverified)",
+      "no usable alternative matched row for category"
+    ],
+    "steps": [
+      "Treat old published row as v_A; take current config c_B after authorized restart.",
+      "Readiness maps v_A to ready=true and returns checked_at=now; someReady=true.",
+      "Catalog.availableFor obtains same v_A and usable(v_A,c_B)=false from fingerprint mismatch.",
+      "Relevant *_VERIFIED becomes false; availability returns setup-required.",
+      "UI would show Ready in service summary and Verified and published in model history."
+    ],
+    "negative_controls": [
+      "No fingerprint drift: this predicate mismatch disappears.",
+      "Revoked/not-ready/deleted record: readiness does not satisfy the candidate.",
+      "Startup revalidation/revocation/removal or runtime mismatch: alleged stale Ready path may disappear.",
+      "Usable alternative matched profile: any-ready summary can remain correct.",
+      "Historical-only explicit display contract: may refute stronger current-execution interpretation."
+    ]
+  },
+  "fp_check_gates": {
+    "process": "PARTIAL: bounded spec/source leg complete; lifecycle chain deliberately not inspected",
+    "reachability": "UNCONFIRMED: requires retained published head after authorized restart; no attacker path claimed",
+    "real_security_impact": "NOT_ESTABLISHED: operational accuracy candidate only",
+    "poc_validation": "CONDITIONAL_STATIC_ONLY: no runtime or test performed",
+    "math_bounds": "NOT_APPLICABLE: Boolean implication mismatch shown under preconditions",
+    "environment": "UNCONFIRMED: seed/view/runtime/revalidation may prevent stale row"
+  },
+  "limitations": [
+    "Exactly five distinct actual spec/source files inspected; repeated ranges and bounded grep stay within those files. Skill instructions are not counted as target files.",
+    "Initial backend paths under workmate/main did not exist; corrected to workmate/backend using supplied workspace guidance.",
+    "One broad Admin path glob timed out; narrower src glob located actual UI. No timeout was treated as absence.",
+    "OpenAPI exact-file no-match is not evidence that the endpoint lacks a contract elsewhere.",
+    "Source-rendered wording inspected; no browser, compiled UI, deployment or current database observed.",
+    "Catalog.available/availableFor are the actual names read; user shorthand configurationAvailable was not assumed to be an additional function."
+  ],
+  "remaining_evidence_needed": [
+    "Independent code-refuter must establish whether a validated shared-gateway head can remain ready and unrevoked after authorized AI_BASE_URL change and restart, including seed, view, revocation and runtime-profile handling.",
+    "Determine authoritative meaning of current operational Ready under known configuration mismatch; do not infer an absence or bind per-model history label to an unstated execution guarantee."
+  ],
+  "recommendation": "Keep candidate and original qualification OPEN. Do not classify the full claim TRUE POSITIVE or FALSE POSITIVE based on this leg alone. If lifecycle is confirmed, use narrow current-configuration mismatch wording; do not claim every item, security bypass, fabricated completion, or professional acceptance."
+}

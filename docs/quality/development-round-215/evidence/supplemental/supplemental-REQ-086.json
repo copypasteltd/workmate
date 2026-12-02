@@ -1,0 +1,288 @@
+{
+  "schema": "development-218.supplemental-static-review.v1",
+  "requirement_id": "REQ-086",
+  "status": "FINAL",
+  "verdict": "partial",
+  "evidence_scope": "bounded_repository_static_review_only",
+  "full_acceptance": false,
+  "original_acceptance_changed": false,
+  "new_confirmed_findings": 0,
+  "legal_candidate_count": 0,
+  "runtime_reverified": false,
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "authority_binding": {
+    "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+    "row_identity": {
+      "id": "REQ-086"
+    },
+    "row_lines": [
+      587,
+      877
+    ],
+    "binding_mode": "source_reference_only_for_complete_raw_row",
+    "complete_raw_row_read": true,
+    "raw_row_embedded": false,
+    "lead_exact_binding_required": true,
+    "instruction": "Lead must bind the complete original row directly from this source; this supplemental does not reconstruct or replace the raw row.",
+    "preserved_fields": {
+      "owner": "财务＋供应商＋计费QA",
+      "current_remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+      "current_close_criteria": [
+        "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+        "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+      ],
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      }
+    }
+  },
+  "spec": {
+    "source": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 208,
+    "text": "用户消耗分析：按用户、付费主体、企业、项目、时间、能力、任务和来源钻取；分别显示确认扣费、预留、对账中及内部成本，去重归属且不将未知金额当作零。"
+  },
+  "budget": {
+    "maximum_minutes": 6,
+    "actual_spec_source_files": 7,
+    "file_cap": 7,
+    "stop_reason": "Seven distinct spec/source files reached; stopped source acquisition and wrote FINAL.",
+    "authority_reads_excluded_from_spec_source_count": true,
+    "executed_tests": 0,
+    "executed_builds": 0,
+    "product_writes": 0,
+    "tests_QA_writes": 0,
+    "db_api_app_process_network_browser_virtual_calls": 0,
+    "tree_hashing": false
+  },
+  "actual_spec_source_files": [
+    "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-reports.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-report-query.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-report-model.ts",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/usage-reports.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/financial-money.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts"
+  ],
+  "selected_projection": {
+    "name": "One selected user/payer work projection through snapshot query, aggregation and actual UI",
+    "caller": {
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-reports.ts",
+      "lines": [
+        30,
+        39,
+        49,
+        52,
+        55,
+        56
+      ],
+      "facts": "POST validates filters, obtains admin.usage.read scope and optional user-directory scope, then calls captureUsageReport with a new ReadScope. GET selects report works before summary and pagination; group navigation retains snapshot-wide groups intentionally."
+    },
+    "callee": {
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-report-query.ts",
+      "lines": [
+        14,
+        19,
+        23,
+        25,
+        31,
+        33,
+        39,
+        48,
+        65,
+        68,
+        70,
+        75,
+        77,
+        82,
+        83,
+        93,
+        98
+      ],
+      "facts": "Candidate work scope is admin.usage.read plus user-directory scope when filtering user_id. Payer is original billing account and its wallet user/tenant identity. Ledger charges match work kind/id, billing account and data_mode. Refunds follow source_entry_id -> original consume journal -> raw charge, match billing account and refund operation. Unknown internal cost is null/not_recorded only for readable works."
+    },
+    "aggregation": {
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-report-model.ts",
+      "lines": [
+        19,
+        28,
+        29,
+        35,
+        36,
+        37,
+        40,
+        43,
+        44,
+        45,
+        47,
+        48,
+        51,
+        53,
+        54,
+        57,
+        61,
+        63,
+        65,
+        67,
+        70,
+        72
+      ],
+      "facts": "BigInt sum/net use decimal strings. Null units increment unknown_operations. Posting-day projection filters actual ledger/refund entries before sum. Capability groups have distinct capability ids and confirmed_micros=null; they do not allocate whole-work charges to each capability. Internal cost summary remains null/not_recorded."
+    },
+    "actual_ui": {
+      "source": "D:/dev/copypaste/企业agent/workmate/admin/src/usage-reports.tsx",
+      "lines": [
+        7,
+        36,
+        40,
+        42,
+        55,
+        65,
+        82,
+        85,
+        86,
+        87,
+        96,
+        100,
+        102,
+        105,
+        108,
+        114,
+        118,
+        122
+      ],
+      "facts": "Actual UI calls the report endpoints with selected group query, shows separate charge/refund/net/reserved/reconciliation values, explicit Unknown internal cost, counts unknown units, and displays original charge as reference only. Work detail carries the same selection."
+    },
+    "money": {
+      "source": "D:/dev/copypaste/企业agent/workmate/admin/src/financial-money.ts",
+      "lines": [
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ],
+      "facts": "formatHKD uses BigInt division/remainder on micro strings, supports negative net with a sign, and does not convert money to Number."
+    }
+  },
+  "negative_and_revocation": [
+    {
+      "id": "N1",
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-reports.ts",
+      "lines": [
+        34,
+        35,
+        36
+      ],
+      "condition": "user_id selected without admin.users.read, or target user outside directory scope",
+      "enforcement": "403 ADMIN_FORBIDDEN / 404 NOT_FOUND before report capture",
+      "static_only": true
+    },
+    {
+      "id": "N2",
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        46,
+        49,
+        53,
+        57,
+        58,
+        61,
+        75,
+        76,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        94,
+        95,
+        97,
+        98
+      ],
+      "condition": "absent allow, global deny, tenant/project deny, or directory identity not in allowed membership",
+      "enforcement": "ReadScope parameterizes arguments and constructs allow scope minus tenant/project deny predicates; userField guards personal name visibility.",
+      "static_only": true,
+      "coverage_limit": "readScope body, binding loader, expiry/revocation writer and auth middleware implementations were not model-visible in bounded output. No independent assertion of their race/expiry correctness."
+    },
+    {
+      "id": "N3",
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-reports.ts",
+      "lines": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        22
+      ],
+      "condition": "different principal/session, changed auth_version/access hash, expired snapshot, payload mismatch, or changed mode",
+      "enforcement": "404 / 409 USAGE_REPORT_ACCESS_CHANGED / 410 USAGE_REPORT_EXPIRED / 409 SNAPSHOT_INTEGRITY / 409 USAGE_REPORT_MODE_CHANGED. Hash includes role/scope/effect/limits/expiry/permissions from model lines 28-29.",
+      "static_only": true
+    },
+    {
+      "id": "N4",
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-reports.ts",
+      "lines": [
+        65,
+        66,
+        74,
+        75
+      ],
+      "condition": "work outside selection or incomplete export scope",
+      "enforcement": "404 selected work exclusion; 403 export refusal if either export permission missing or any selected work is non-exportable",
+      "static_only": true
+    },
+    {
+      "id": "N5",
+      "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-usage-report-query.ts",
+      "lines": [
+        90,
+        91,
+        95,
+        96,
+        98
+      ],
+      "condition": "too many works/operations; posted-activity view; missing supplier cost",
+      "enforcement": "413 instead of silent truncation; current holds separately retained while period holds become null; supplier cost remains null/not_recorded.",
+      "static_only": true
+    }
+  ],
+  "refutation_and_limits": {
+    "candidate_result": "No confirmed new legal counterexample identified in this bounded projection; legal_candidate_count=0. This is partial evidence with explicit unknowns, not a clean-bill or full acceptance.",
+    "double_charge_refutation": "The query does not join charge rows to all operation rows before summing. Each work receives separate charge and refund subqueries. groupUsage groups work rows per dimension; capability amounts are null. Posting days sum only day-projected entries. Original refund charge fields are metadata, not added by summarizeUsage or UI net.",
+    "dedup_unknown": "No schema or constraints were read. Uniqueness of task_runtime_bindings, cloud_runtime_holds, journal raw/source references, ledger idempotency and concurrent write correctness remain unknown. The reducer itself does not deduplicate duplicate input rows, so existing code alone cannot prove global de-duplication.",
+    "revocation_unknown": "Static denial branches and fingerprint comparison were read. Current-binding refresh and locking are called but their implementation was not model-visible; actual expiry, session invalidation and concurrent revocation were not executed.",
+    "supplier_unknown": "Three historical unknown requests remain open. No invoices, supplier usage receipts, reviewers or final accounting outcomes acquired.",
+    "full_scope_unknown": "Full refund/correction/delta/reservation/plan-change/personal-enterprise entitlement/media-team/concurrency matrix and historical credit-source reconciliation not independently verified.",
+    "time_scope": "214 display-time fix treated as prior supplied context; no new claim of re-verifying its separate helper."
+  },
+  "findings": [],
+  "scope_preservation": {
+    "original_102_32_89": "unchanged",
+    "REQ_061_072": "undecided unchanged",
+    "REQ_059": "optional unchanged",
+    "REQ_095": "12 accepted retained unchanged",
+    "readiness_gate_215": "unified gate remains with lead; no product modifications"
+  },
+  "method_note": "Direct single-REQ delegation and user static-only restrictions take precedence over skill fan-out or executable workflows. Failed locator regex produced no source evidence; subsequent bounded read supplied ReadScope lines. No broader source search or repeated analysis after cap."
+}

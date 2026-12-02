@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "round": 216,
+  "review_id": "create-retry-refutation",
+  "status": "FINAL",
+  "completed_at": "2026-12-02T12:30:31.190Z",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent/",
+    "mode": "read_only_static_analysis_with_report_writes",
+    "actual_spec_source_file_cap": 7,
+    "actual_spec_source_files_read": 7,
+    "elapsed_limit_minutes": 8,
+    "additional_authority_file": "D:/dev/copypaste/企业agent/analysis/development-216/authority-bindings.json",
+    "skills": [
+      "fp-check",
+      "spec-to-code-compliance",
+      "security-review"
+    ],
+    "no_tests": true,
+    "no_application_execution": true,
+    "no_db_api_process_network_browser_or_virtualization": true,
+    "mutations": [
+      "analysis/development-216/create-retry-refutation.md",
+      "analysis/development-216/create-retry-refutation.json"
+    ]
+  },
+  "claim": {
+    "requirement": "REQ-076",
+    "text": "Committed instance POST loses response; catch preserves key only in component ref; closing/reopening same template with same body generates a new key and can call new-instance effect.",
+    "alleged_impact": "An unintended duplicate specialist if second submission is intended to recover the first operation.",
+    "required_intent_evidence": "An exact source-backed user interaction that labels/defines the second submission as retry/recover of the original unresolved creation, rather than a deliberate new instance."
+  },
+  "verdict": {
+    "candidate": "UNCONFIRMED_PARTIAL_UNKNOWN",
+    "spec_compliance": "partial_for_bounded_duplicate_operation_subclaim",
+    "confirmed_true_positives": 0,
+    "conclusively_refuted_whole_candidates": 0,
+    "reason": "Ref lifetime loss and new-key path are real source facts; same-mounted retry is protected, POST failure explicitly warns to check outcome, and backend list access exists. Exact retry-original-intent interaction and cross-remount durability contract are not established within seven files. Close/reopen plus identical body alone cannot prove REQ-076 violation.",
+    "not_a_full_req076_acceptance": true,
+    "security_vulnerability": "not_demonstrated"
+  },
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-216/authority-bindings.json",
+    "ranges": [
+      [
+        297,
+        343
+      ],
+      [
+        354,
+        359
+      ],
+      [
+        529,
+        565
+      ]
+    ],
+    "requirement_text": "角色选择与创建：首页、Agent 页面、能力中心共用分类/搜索目录，展示能力、示例、产物及缺口；使用已发布版本时实例化并绑定允许依赖，缺资料在原会话补齐，重复操作不重复创建。",
+    "original_and_full_acceptance": "open; runtime_reverified_this_round false",
+    "historical_baseline": "Shared catalog/search/preflight/idempotent instantiation recorded at line 357; historical record is not a new execution receipt.",
+    "same_key_unknown_recovery_baseline": "Preserved as task-provided premise. REQ076 entry itself does not specify a durable client key across modal remount/refresh; referenced historical receipts were not opened."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/role-templates.tsx",
+      "ranges": [
+        [
+          114,
+          121
+        ],
+        [
+          168,
+          240
+        ],
+        [
+          289,
+          294
+        ],
+        [
+          372,
+          488
+        ],
+        [
+          563,
+          663
+        ]
+      ],
+      "facts": [
+        "Selection mounts TemplateSetup conditionally; onClose clears selected",
+        "Component refs retain body/key only for mounted component",
+        "Same-body instance retry retains key except prerequisite failure reset",
+        "Form submit chooses preflight versus instances; primary label is Create this specialist",
+        "Catch renders ErrorNotice, no direct list query or result-location branch in this component"
+      ]
+    },
+    {
+      "id": "S2",
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/api.ts",
+      "ranges": [
+        [
+          137,
+          257
+        ]
+      ],
+      "facts": [
+        "Supplied Idempotency-Key is forwarded to native bridge and HTTP",
+        "Native rejection maps to connectionFailure(method); HTTP uses clientFetch/clientJson",
+        "No extra result-recovery branch for this template request"
+      ]
+    },
+    {
+      "id": "S3",
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/client-failure.ts",
+      "ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "facts": [
+        "POST connection failure and invalid response map to CLIENT_RESULT_UNCONFIRMED",
+        "Message says request may have been received; check result before deciding to retry",
+        "Automatic retry only for failed body-free read; writes never replayed automatically"
+      ]
+    },
+    {
+      "id": "S4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/agent-templates.ts",
+      "ranges": [
+        [
+          24,
+          43
+        ],
+        [
+          578,
+          737
+        ]
+      ],
+      "facts": [
+        "Strict request schema has project, version and overrides; no prior-operation ID/new-instance flag",
+        "Instances route uses project access, db.tx, replay(actor, template.instantiate:id, key, input)",
+        "Preflight has separate action; new instance effect calls createSpecialist"
+      ]
+    },
+    {
+      "id": "S5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+      "ranges": [
+        [
+          89,
+          138
+        ]
+      ],
+      "facts": [
+        "Key validation and transaction advisory lock keyed by actor/action/key",
+        "Stored replay input hash checked; same key returns previous response",
+        "New key selects a different replay record; same-body global dedupe not implemented here"
+      ]
+    },
+    {
+      "id": "S6",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/persistent-work.ts",
+      "ranges": [
+        [
+          167,
+          231
+        ],
+        [
+          836,
+          873
+        ]
+      ],
+      "facts": [
+        "Creation requires project write access, project creation lock and limit below 200, then agents/agent_versions insertion",
+        "Agent list endpoint exists and returns current version body for up to 200 project agents"
+      ]
+    },
+    {
+      "id": "S7",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          113,
+          119
+        ],
+        [
+          183,
+          206
+        ]
+      ],
+      "additionalSearchLines": [
+        67,
+        79,
+        131,
+        156,
+        191,
+        198
+      ],
+      "facts": [
+        "REQ-076 requires duplicate operation not to create duplicate instance",
+        "Read requirement does not explicitly define close/reopen as retry or require persistence across refresh",
+        "Other same-body/key recovery sentences are in Desktop conversation/solution contexts, not demonstrated as a role-create durability contract"
+      ]
+    }
+  ],
+  "answers": {
+    "actual_api_failure": {
+      "result": "CLIENT_RESULT_UNCONFIRMED",
+      "unknown_semantics": true,
+      "literal_UNKNOWN_or_requires_check_field": false,
+      "message": "Your request may have been received. Check its result before retrying.",
+      "automatic_write_retry": false,
+      "evidence": [
+        "S2:197-229",
+        "S3:7-9,41-78"
+      ]
+    },
+    "same_mounted_form_retry": {
+      "result": "same key retained for same body and unchanged revision, assuming same project/session context and no prerequisite reset",
+      "evidence": [
+        "S1:449-488",
+        "S5:107-130"
+      ]
+    },
+    "close_reopen": {
+      "ref_loss": "source_supported_when_onClose_invoked_then_same_template_selected",
+      "new_key": "generated on new instance submit after preflight",
+      "semantic_identity": "unknown",
+      "explicit_recovery_original_intent": "not established",
+      "explicit_new_instance_intent": "generic Create this specialist submit is evidenced; a separate new-versus-resume decision is not evidenced"
+    },
+    "recovery_or_existing_agent_location": {
+      "template_component": "No dedicated query/recovery/result-ID link in inspected TemplateSetup; successful creation navigates to /app/specialists. ErrorNotice and Modal are external imports.",
+      "backend_existing_agent_list": "implemented in S6:836-849",
+      "actual_specialists_page_and_generic_error_ui": "unknown_due_to_file_cap",
+      "global_absence_claim": false
+    },
+    "contract": {
+      "same_key_replay": "source_supported",
+      "cross_remount_or_refresh_key_durability": "not explicitly required in inspected REQ076 text; not globally disproved",
+      "body_global_dedupe": "not required; same role/body may be a legitimate independent creation"
+    }
+  },
+  "conditional_trace": [
+    {
+      "step": 1,
+      "statement": "Select role card; preflight succeeds; submit Create this specialist with body B and key K1.",
+      "evidence": "S1:289-294,435-468,563-649"
+    },
+    {
+      "step": 2,
+      "statement": "Assume server transaction commits agent A and replay response under K1, but delivery is lost/unreadable. This fault placement was not executed.",
+      "evidence": "S4:654-734; S5:132-137; S3:42-46"
+    },
+    {
+      "step": 3,
+      "statement": "Catch displays the ClientFailure and retains K1. Re-submit in same mounted, unchanged form uses K1 and returns prior response.",
+      "evidence": "S1:457-488; S5:117-130"
+    },
+    {
+      "step": 4,
+      "statement": "If onClose clears selection and same template is selected later, component remount starts null refs/check; repeat preflight then Create generates K2.",
+      "evidence": "S1:372-420,449-458,563-649"
+    },
+    {
+      "step": 5,
+      "statement": "K2 has different replay identity. If authorized/prerequisites ready/project count below cap and no uninspected DB constraint blocks it, creation effect can insert agent B. This is not duplicate-operation proof without evidence step 4 expresses recovery of operation K1.",
+      "evidence": "S4:669-729; S5:111-134; S6:193-221"
+    }
+  ],
+  "refutations": [
+    {
+      "claim": "API treats a write connection error as a definitely failed request or blindly retries it.",
+      "result": "REFUTED",
+      "evidence": "S3 explicitly marks unconfirmed result and retries only reads."
+    },
+    {
+      "claim": "Repeating Create in the same unmodified mounted form always allocates another key.",
+      "result": "REFUTED",
+      "evidence": "S1 keeps key for equal serialized body and catch does not clear it for ClientFailure."
+    },
+    {
+      "claim": "There is no way anywhere to read already-created agents.",
+      "result": "REFUTED_as_backend_absence_claim",
+      "evidence": "S6 has authorized GET agent list. Actual UI recovery remains unverified."
+    },
+    {
+      "claim": "Every close/reopen with equal body must be the same operation.",
+      "result": "NOT_JUSTIFIED",
+      "evidence": "Generic Create label and different request key are compatible with independent instance creation; no exact resume-original interaction established."
+    },
+    {
+      "claim": "REQ076 necessarily requires browser-refresh durable keys.",
+      "result": "NOT_ESTABLISHED",
+      "evidence": "Inspected requirement defines duplicate operations but not this persistence boundary."
+    }
+  ],
+  "cut_edges": [
+    {
+      "edge": "ErrorNotice presentation and Modal concrete close controls",
+      "reason": "7 actual spec/source files consumed; imports inspected only",
+      "status": "unknown"
+    },
+    {
+      "edge": "Actual specialists page list, search, direct existing-agent location and possible recovery navigation",
+      "reason": "7-file cap",
+      "status": "unknown"
+    },
+    {
+      "edge": "Database transaction implementation, migrations, uniqueness/default agent ID and replay retention policy",
+      "reason": "7-file cap and DB prohibited",
+      "status": "unknown"
+    },
+    {
+      "edge": "Historical unknown-result same-key recovery receipts beyond authority entry",
+      "reason": "additional document excluded by budget; preserve premise without revalidation",
+      "status": "unknown"
+    },
+    {
+      "edge": "Whether a real user choosing the second generic Create intended recovery or a new instance",
+      "reason": "no exact source-backed retry-original interaction in allowed files",
+      "status": "unknown"
+    },
+    {
+      "edge": "Runtime loss-after-commit trace",
+      "reason": "tests/API/application/network/browser prohibited",
+      "status": "not_executed"
+    }
+  ],
+  "method_limits": [
+    "Independent refutation of provided candidate; no new vulnerability hunt.",
+    "Seven actual spec/source files plus authority entry. Skill references are methodology, not product evidence.",
+    "Full-tree discovery timed out early and mistaken candidate paths were not found; all cited source facts subsequently read from exact paths. No absence conclusion derives from discovery failures.",
+    "No nested agents were used; current delegated depth is exhausted. Skill fan-out and executable PoCs were omitted under direct scope constraints.",
+    "No unrelated roots or referenced spec documents followed after precise roots received.",
+    "No product code changes; only final report files created."
+  ],
+  "gate_review": [
+    {
+      "gate": "Process",
+      "result": "bounded_partial",
+      "reason": "Static path documented; runtime/DB/outer UI and independent fan-out unavailable under constraints."
+    },
+    {
+      "gate": "Reachability",
+      "result": "partial",
+      "reason": "Generic create and remount source-backed; exact retry-original-intent interaction unproven."
+    },
+    {
+      "gate": "Real security impact",
+      "result": "not_demonstrated",
+      "reason": "Only conditional unintended extra specialist alleged; no privilege escalation, disclosure or code execution established."
+    },
+    {
+      "gate": "PoC",
+      "result": "conditional_pseudotrace_only",
+      "reason": "No execution permitted and intent premise unresolved."
+    },
+    {
+      "gate": "Mathematical bounds",
+      "result": "not_applicable_to_identity_claim",
+      "reason": "Below-200 agent prerequisite identified; no arithmetic exploit alleged."
+    },
+    {
+      "gate": "Environment protections",
+      "result": "partial",
+      "reason": "Auth/project access, replay lock and project create lock visible; DB schema/commit semantics uninspected."
+    }
+  ],
+  "next_confirmation_needed": "A source-backed original-operation Retry/Recover path across modal lifecycle or an authoritative requirement explicitly binding this close/reopen flow to the previous unresolved create; then correlate original and second request identity. Do not globally dedupe identical request bodies."
+}

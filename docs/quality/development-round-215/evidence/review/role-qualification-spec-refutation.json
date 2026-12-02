@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "round": 215,
+  "candidate_id": "REQ073-C1",
+  "role": "independent_spec_refuter",
+  "status": "partial",
+  "actual": {
+    "status": "unknownactual",
+    "live_db_list_inspected": false,
+    "live_usable_role_count": null,
+    "live_qualified_role_count": null,
+    "asserts_at_least_12_qualified": false,
+    "asserts_zero_qualified": false,
+    "runtime_reverified": false
+  },
+  "finding_disposition": "not_confirmed",
+  "confirmed_new_code_gap": false,
+  "requirement_full_scope_closed": false,
+  "started_at": "2026-12-02T12:11:38Z",
+  "completed_at": "2026-12-02T12:19:50.857Z",
+  "elapsed_seconds": 493,
+  "limits": {
+    "minutes": 8,
+    "max_actual_spec_source_files": 7,
+    "actual_spec_source_files_read": 4,
+    "analysis_authority_files_read": 1,
+    "conservative_distinct_evidence_file_count": 5,
+    "cap_reached": true,
+    "time_cap_seconds": 480,
+    "report_generation_overrun_seconds": 13,
+    "stop_reason": "time_cap_reached_partial_unknownactual_no_further_source_reads"
+  },
+  "skills_loaded": [
+    "fp-check",
+    "security-review",
+    "spec-to-code-compliance"
+  ],
+  "authority": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        184,
+        195,
+        196,
+        197,
+        198,
+        202
+      ],
+      "observed": "REQ073 excludes unverified/disabled/renamed duplicates from the >=12 usable professional-role count. REQ080 requires complete task/revision/dependency/overreach evidence for usable roles. REQ062/076 describe template selection and creation. These read clauses do not explicitly prohibit creating evaluation instances with unverified professional qualification."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/analysis/development-215/additional-authority-bindings.json",
+      "lines": [
+        829,
+        838,
+        851,
+        854,
+        860,
+        868,
+        869,
+        871,
+        872,
+        891,
+        900,
+        907
+      ],
+      "observed": "Original mandatory scope and professional signoff retained; catalog, dependency, sample, professional counts must remain separate; controlled samples and selectable templates do not close professional acceptance."
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/agent-templates.ts",
+      "ranges": [
+        [
+          135,
+          159
+        ],
+        [
+          240,
+          310
+        ],
+        [
+          329,
+          465
+        ],
+        [
+          493,
+          549
+        ],
+        [
+          647,
+          737
+        ]
+      ],
+      "facts": [
+        "Seed qualification_state=unverified at153.",
+        "present includes qualification_evidence at297 and availability from configured dependency/version/disable checks at284-307, without a qualification predicate in that availability expression.",
+        "assessTemplate returns readiness based on missing dependencies at452-456 and separately qualification_state=unverified at464.",
+        "Pinned runtime and role hash checked at329-347; verified skill state/hash checked at410-416. These are configuration checks, not professional signoff.",
+        "GET /v1/agent-templates maps selected rows through present at545.",
+        "POST instances gates on assessTemplate.state=ready at683-699 then hands off to createSpecialist at708-729. createSpecialist implementation not inspected; do not assert end-to-end absence of another gate.",
+        "role_acceptance_counts() queried at242 and displayed as evidence; SQL implementation and any normative >=12 aggregation not inspected."
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "ranges": [
+        [
+          750,
+          875
+        ]
+      ],
+      "facts": [
+        "available checks current capability/configuration/pricing at757-861.",
+        "public emits qualification=pending_live_validation at870 alongside configuration availability at872; does not claim qualified."
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/role-templates.tsx",
+      "ranges": [
+        [
+          1,
+          663
+        ]
+      ],
+      "facts": [
+        "Actual consumer fetches /v1/agent-templates at220-228.",
+        "available label at315-325 is Check availability / 可檢查選用 or simulated trial, not a professional-qualified declaration.",
+        "qualification_state != qualified displays explicit evaluation/professional-acceptance-pending notice at513-519.",
+        "ready/fresh at426 controls preflight or instance action at567;620-626 labels ready as current dependencies ready.",
+        "File-local search for qualification|qualif|合格|簽收|12|十二|available|\\.length found no >=12 professional-count calculation in this consumer. This is not a repository-wide absence assertion."
+      ]
+    }
+  ],
+  "complete_static_chain": {
+    "established": true,
+    "kind": "qualification_disclosure_and_dependency_label",
+    "steps": [
+      "seed qualification_state=unverified (agent-templates.ts153)",
+      "present spreads body; attaches evidence; computes configuration available (296-307)",
+      "GET items=selected.map(present) (545)",
+      "Web fetch stores items (220-228)",
+      "Web available label=Check availability (315-325)",
+      "Web non-qualified notice=under evaluation/professional acceptance pending (513-519)",
+      "Web ready notice=current dependencies ready (620-626)"
+    ],
+    "normative_12_qualified_role_count_consumer_established": false
+  },
+  "refutation": {
+    "valid_observation": "Dependency/configuration readiness can coexist with unverified qualification in the inspected producer and consumer.",
+    "invalid_inference": "This coexistence alone does not establish a missing professional-qualification create admission requirement or an incorrect >=12 count.",
+    "normative_interpretation": "REQ073 and original authority establish an exclusion from the >=12 count. REQ080 establishes release qualification evidence. Inspected clauses do not explicitly make professional signoff a prerequisite for all trial instance creation.",
+    "current_candidate": "Unconfirmed for a code defect. Stronger mandatory-ban-on-create reading is not supported by the inspected authority.",
+    "security_verdict": "No TRUE POSITIVE security claim established; no global FALSE POSITIVE/compliance closure claimed.",
+    "professional_acceptance": "Remains open; no user/customer professional signoff or qualification fabricated; fixed Codex pin checks cannot substitute for professional qualification."
+  },
+  "not_checked": [
+    "Live DB/API/UI and deployed role lists/counts",
+    "Professional signoff records and actual acceptance ledger contents",
+    "role_acceptance_counts SQL implementation and >=12 qualification count consumers outside these files",
+    "createSpecialist downstream implementation and any other admission controls",
+    "All other repo files, tests, QA, builds and full 19-role/50-Skill acceptance scope"
+  ],
+  "execution": {
+    "tests": false,
+    "build": false,
+    "app": false,
+    "db": false,
+    "api": false,
+    "browser": false,
+    "network": false,
+    "process": false,
+    "virtualization": false,
+    "prod_changes": false,
+    "test_changes": false,
+    "qa_changes": false,
+    "only_report_files_written": true,
+    "lookup_limitations": "Initial path discovery included a root pattern lookup that hit a 10000-file scan budget and two workmate-level glob timeouts; no source content or absence verdict was derived. Further lookup stopped; final evidence uses exact files only. No complete-repository scan claimed."
+  },
+  "next_evidence_needed": "To confirm REQ073 miscount, provide one actual normative professional-role count consumer or professional-qualified declaration that includes unverified entries, with its exact producer path. This report does not authorize further traversal or execution."
+}

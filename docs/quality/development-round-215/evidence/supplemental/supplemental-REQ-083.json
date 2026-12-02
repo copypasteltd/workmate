@@ -1,0 +1,623 @@
+{
+  "round": 217,
+  "requirement_id": "REQ-083",
+  "title": "后台独立身份",
+  "verdict": "partial",
+  "new_confirmed_findings": 0,
+  "candidate_count": 0,
+  "whole_acceptance_delta": 0,
+  "full_acceptance_closed": false,
+  "runtime_reverified_this_round": false,
+  "professional_qualification": "open_not_assessed_by_static_review",
+  "scope": "bounded_static_admin_identity_and_one_legacy_queued_approval_chain",
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-217/authority-bindings.json",
+    "selector": "requirements.find(id === \"REQ-083\")",
+    "line_ranges": [
+      [
+        1213,
+        1515
+      ]
+    ],
+    "preservation": "Complete selected row read via read tool, parsed using JSON.parse, and programmatically embedded; JSON field values preserved, not a byte-for-byte disk serialization claim."
+  },
+  "authority_row": {
+    "id": "REQ-083",
+    "title": "后台独立身份",
+    "priority": "P0",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "后台独立身份：平台管理员与企业管理员分离，后台采用独立会话、MFA、CSRF 和权限版本；普通用户、设备令牌和企业 Owner 不可进入平台后台，撤销后旧会话与排队操作失效。",
+    "spec_line": 205,
+    "mapping": {
+      "original_group_ids": [
+        "20"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "20"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "owner": "安全QA＋各领域维护者",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证",
+      "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收",
+      "close_criteria": [
+        "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+        "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "development_round_206": {
+      "status": "documentation_implemented_pending_unified_verification",
+      "work_item_ids": [],
+      "does_not_close_full_acceptance": true
+    },
+    "external_open_item_ids": [
+      "B09"
+    ],
+    "decision_open_item_ids": [],
+    "historical": {
+      "historical_167_assessment": "partial_verified",
+      "historical_167_acceptance": "open",
+      "implemented_scope_at_167": "独立管理员会话、MFA、CSRF、权限版本和撤销",
+      "historical_remaining_scope": "所有设备令牌、旧异步作业和撤销竞争的完整拒绝矩阵。",
+      "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+      "current_group_references": [
+        "20"
+      ],
+      "full_acceptance_reclassified_this_round": false,
+      "round195_overlay": [
+        {
+          "group": "20",
+          "status": "保留194开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        }
+      ],
+      "round196_overlay": [
+        {
+          "group": "20",
+          "status": "新增读写边界回归通过，全业务矩阵开放",
+          "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+        }
+      ],
+      "round198_overlay": [
+        {
+          "group": "20",
+          "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round199_overlay": [
+        {
+          "group": "20",
+          "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round200_overlay": [
+        {
+          "group": "20",
+          "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round201_overlay": [
+        {
+          "group": "20",
+          "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round202_overlay": [
+        {
+          "group": "20",
+          "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round203_overlay": [
+        {
+          "group": "20",
+          "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round204_overlay": [
+        {
+          "group": "20",
+          "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round205_overlay": {
+        "full_acceptance_closed": false,
+        "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+      }
+    },
+    "updates": [
+      {
+        "round": 195,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ]
+      },
+      {
+        "round": 196,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "status": "新增读写边界回归通过，全业务矩阵开放",
+            "update": "对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。"
+          }
+        ]
+      },
+      {
+        "round": 198,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 199,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 200,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 201,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 202,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 203,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 204,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "20",
+            "update": "当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+        "line_ranges": [
+          [
+            8215,
+            8295
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+        "evidence_scope": "repository_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8215-L8295"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+      },
+      {
+        "branch": "main",
+        "path": "docs/requirements/01-srs.md",
+        "line_ranges": [
+          [
+            205,
+            205
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+        "evidence_scope": "specification_not_acceptance",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L205"
+        ],
+        "repository_relative": "docs/requirements/01-srs.md"
+      }
+    ],
+    "group_evidence_ids": [
+      "20"
+    ],
+    "latest_updates": [
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      {
+        "round": 206,
+        "status": "documentation_implemented_pending_unified_verification",
+        "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+        "evidence_scope": "new_documentation_implementation_not_acceptance"
+      }
+    ]
+  },
+  "authority_row_reader_text": "    {\n      \"id\": \"REQ-083\",\n      \"title\": \"后台独立身份\",\n      \"priority\": \"P0\",\n      \"origin\": \"existing_requirement\",\n      \"optional\": false,\n      \"mandatory\": true,\n      \"confirmed_scope\": true,\n      \"scope_identity\": \"confirmed_mandatory\",\n      \"scope_decision\": \"confirmed_requirement\",\n      \"spec\": \"后台独立身份：平台管理员与企业管理员分离，后台采用独立会话、MFA、CSRF 和权限版本；普通用户、设备令牌和企业 Owner 不可进入平台后台，撤销后旧会话与排队操作失效。\",\n      \"spec_line\": 205,\n      \"mapping\": {\n        \"original_group_ids\": [\n          \"20\"\n        ],\n        \"suggested_group_ids\": [],\n        \"view_group_ids\": [\n          \"20\"\n        ],\n        \"status\": \"original\",\n        \"note\": \"沿用205原有组映射。\"\n      },\n      \"owner\": \"安全QA＋各领域维护者\",\n      \"acceptance\": {\n        \"original_bounded\": {\n          \"status\": \"open\",\n          \"scope\": \"original_requirement\",\n          \"reexecuted_this_round\": false,\n          \"revoked\": false\n        },\n        \"full_scope\": {\n          \"status\": \"open\",\n          \"closed_this_round\": false,\n          \"original_TC095_acceptance_retained\": false,\n          \"scope\": \"original_full_acceptance_or_conditional_scope_not_signed_off\"\n        }\n      },\n      \"current\": {\n        \"status\": \"已有实现/证据；原完整验收未全部闭合\",\n        \"implemented\": \"RBAC/RLS/来源撤销已有；连接器/媒体/团队/导出/在途撤权负向矩阵待完整验证\",\n        \"remaining\": \"连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收\",\n        \"close_criteria\": [\n          \"每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验\",\n          \"在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致\"\n        ],\n        \"evidence_scope\": \"repository_static_review_and_historical_receipts\",\n        \"runtime_reverified_this_round\": false\n      },\n      \"development_round_206\": {\n        \"status\": \"documentation_implemented_pending_unified_verification\",\n        \"work_item_ids\": [],\n        \"does_not_close_full_acceptance\": true\n      },\n      \"external_open_item_ids\": [\n        \"B09\"\n      ],\n      \"decision_open_item_ids\": [],\n      \"historical\": {\n        \"historical_167_assessment\": \"partial_verified\",\n        \"historical_167_acceptance\": \"open\",\n        \"implemented_scope_at_167\": \"独立管理员会话、MFA、CSRF、权限版本和撤销\",\n        \"historical_remaining_scope\": \"所有设备令牌、旧异步作业和撤销竞争的完整拒绝矩阵。\",\n        \"current_194_overlay\": \"本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。\",\n        \"current_group_references\": [\n          \"20\"\n        ],\n        \"full_acceptance_reclassified_this_round\": false,\n        \"round195_overlay\": [\n          {\n            \"group\": \"20\",\n            \"status\": \"保留194开放范围\",\n            \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n          }\n        ],\n        \"round196_overlay\": [\n          {\n            \"group\": \"20\",\n            \"status\": \"新增读写边界回归通过，全业务矩阵开放\",\n            \"update\": \"对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。\"\n          }\n        ],\n        \"round198_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round199_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round200_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round201_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round202_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round203_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round204_overlay\": [\n          {\n            \"group\": \"20\",\n            \"update\": \"当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round205_overlay\": {\n          \"full_acceptance_closed\": false,\n          \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n        }\n      },\n      \"updates\": [\n        {\n          \"round\": 195,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"status\": \"保留194开放范围\",\n              \"update\": \"本轮不以已有代码替代真实外部接入、专业或生产验收。\"\n            }\n          ]\n        },\n        {\n          \"round\": 196,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"status\": \"新增读写边界回归通过，全业务矩阵开放\",\n              \"update\": \"对任务/文件/来源/历史版本重新授权，项目只读、私有任务、并发头版本、回放权限及原生撤权有对应回归。\"\n            }\n          ]\n        },\n        {\n          \"round\": 198,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"新目录每次核对当前项目权限、私有RLS和源撤销；游标绑定用户／会话／范围／筛选；旧账户导航状态失效。完整跨业务隐私矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 199,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"草稿预览每次核对项目／原版本／最新头／共享固定素材及来源；私人源只有明确发布后可被工程选择。发布只复制已验证类型，不转移私人任务会话绑定。完整业务隐私矩阵保留。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 200,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"素材列表只查当前项目／当前环境共用有效版本；详情按精确SHA重新查权，私人分析必须明确发布且只复制可验证分类，不转移私人执行绑定。完整后台权限／内容矩阵保留。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 201,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"素材选择与预览重新核对当前项目权限、固定版本、私人范围、环境、来源可用性与SHA；完整渗透矩阵不扩称。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 202,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"复核及导出重核当前项目／来源／私人权限与固定摘要；原生保存核验当前会话代次。完整安全矩阵不扩称。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 203,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"来源版本与角色输入不授予权限；当前共享范围及服务端权限保持，真实跨范围输入重挂载验证通过；完整安全／多企业矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 204,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"20\",\n              \"update\": \"当前来源／身份／fence／撤权围栏保留，云端与Desktop分开管理存活期限；未增加权限绕过。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        }\n      ],\n      \"evidence\": [\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/quality/integrated-round-205/requirements-overlay.json\",\n          \"line_ranges\": [\n            [\n              8215,\n              8295\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"205原需求身份、原文历史、映射及逐轮updates（历史不改写）\",\n          \"evidence_scope\": \"repository_record_not_reexecuted\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8215-L8295\"\n          ],\n          \"repository_relative\": \"docs/quality/integrated-round-205/requirements-overlay.json\"\n        },\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/requirements/01-srs.md\",\n          \"line_ranges\": [\n            [\n              205,\n              205\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"原始需求与完成条件；来源身份另见SRS第113行\",\n          \"evidence_scope\": \"specification_not_acceptance\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L205\"\n          ],\n          \"repository_relative\": \"docs/requirements/01-srs.md\"\n        }\n      ],\n      \"group_evidence_ids\": [\n        \"20\"\n      ],\n      \"latest_updates\": [\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        },\n        {\n          \"round\": 206,\n          \"status\": \"documentation_implemented_pending_unified_verification\",\n          \"update\": \"叠加205原记录与206开发状态；工程开发状态不等同完整验收。\",\n          \"evidence_scope\": \"new_documentation_implementation_not_acceptance\"\n        }\n      ]\n    }",
+  "owner": "安全QA＋各领域维护者",
+  "remaining": "连接器、导出、异步任务、媒体、团队及在途撤权的所有承诺路径负向组合\n角色/动作/字段/导出/异步/旧设备令牌/离线重连完整矩阵及实际区域流向核验\n真实外部账户、媒体服务等就绪后补齐同一矩阵，不用受控fixture宣称真实外部安全已验收",
+  "close_criteria": [
+    "每条承诺路径有跨企业/项目/私人/字段负向证据与当前范围重验",
+    "在途撤权及离线重连不能继续旧授权业务动作；审计、错误码与跨端可见状态一致"
+  ],
+  "acceptance": {
+    "original_bounded": {
+      "status": "open",
+      "scope": "original_requirement",
+      "reexecuted_this_round": false,
+      "revoked": false
+    },
+    "full_scope": {
+      "status": "open",
+      "closed_this_round": false,
+      "original_TC095_acceptance_retained": false,
+      "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "line_ranges": [
+        [
+          205,
+          205
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "独立管理员身份、MFA/CSRF/权限版本，以及撤销旧会话和排队操作要求。"
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/server.ts",
+      "line_ranges": [
+        [
+          498,
+          498
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "服务实际调用 registerAuth(app, db)；578、586、587 注册管理员操作、审批与身份路由。",
+      "additional_line_ranges": [
+        [
+          578,
+          578
+        ],
+        [
+          586,
+          587
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "line_ranges": [
+        [
+          68,
+          107
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "requireAdmin 138–141 调 principal(admin)：cp_admin_session、拒Bearer、admin_principals JOIN、admin audience/enrolled/active/auth_version、revoked/expiry、变更方法CSRF。",
+      "additional_line_ranges": [
+        [
+          138,
+          141
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "line_ranges": [
+        [
+          356,
+          404
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "管理员登录检查已登记主体、TOTP、时间步防重放，成功才创建 admin session/mfa_at。独立cookie 190–202；verify 实调createSession 453。",
+      "additional_line_ranges": [
+        [
+          190,
+          202
+        ],
+        [
+          213,
+          215
+        ],
+        [
+          430,
+          453
+        ]
+      ]
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-identities.ts",
+      "line_ranges": [
+        [
+          656,
+          695
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "撤销路由 requireAdmin→lockAdminAccess→permit→requireRecentMfa→revokeAdminSessions。"
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "line_ranges": [
+        [
+          50,
+          73
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "撤销增加管理员 auth_version/version 并标记其 sessions.revoked_at。"
+    },
+    {
+      "id": "E7",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "line_ranges": [
+        [
+          259,
+          308
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "permit→bindings 重查active/enrolled/auth_version，按动作/范围匹配，显式deny优先、缺allow拒绝。"
+    },
+    {
+      "id": "E8",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "line_ranges": [
+        [
+          358,
+          378
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "requireSensitiveAdmin 行锁定具体session/principal，再 requireRecentMfa 检查admin audience、auth_version、状态、enrollment、未撤销、未过期及10分钟MFA。"
+    },
+    {
+      "id": "E9",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-operations.ts",
+      "line_ranges": [
+        [
+          249,
+          264
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "validate 实际调用 permit 与 requireSensitiveAdmin；创建操作700再validate、723–724保存原actor session/authVersion。",
+      "additional_line_ranges": [
+        [
+          699,
+          731
+        ]
+      ]
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-operations.ts",
+      "line_ranges": [
+        [
+          796,
+          849
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "decideLegacyOperation 从保存的原actor session/authVersion 构造actor，819先validate，再核policy/target/payload，848重查reviewer后849 execute。"
+    },
+    {
+      "id": "E11",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-approvals.ts",
+      "line_ranges": [
+        [
+          337,
+          388
+        ]
+      ],
+      "evidence_scope": "static_source_read_not_runtime_verification",
+      "claim": "审批路径实际fallback调用decideLegacyOperation(tx, req.principal, op, b) 于387；外层commitApprovalDecision未在本次进入其callee。requireAdmin守卫163和app.post(path,auth...)284为定向grep观察。"
+    }
+  ],
+  "legal_sequence": [
+    "Active enrolled platform admin receives audience-bound email OTP; supplies valid unused TOTP to /v1/admin/auth/verify; admin session and separate cookie are minted.",
+    "Admin request enters requireAdmin→principal(admin); session audience/status/enrollment/authVersion/revocation/expiry and write-CSRF are checked.",
+    "An authorized action enters validate→permit and requireSensitiveAdmin; enqueue records actor_session_id and actor_auth_version in pending_approval payload.",
+    "Independent authorized reviewer approves; admin-approvals actual fallback→decideLegacyOperation reconstructs original actor and validates original actor and reviewer before execute.",
+    "If revokeAdminSessions commits before approval validation, old version has no effective bindings and/or revoked session fails live recent-MFA gate; old cookie also fails principal on subsequent request."
+  ],
+  "refutations": [
+    {
+      "hypothesis": "普通用户/企业Owner/设备Bearer可直接作为平台管理员",
+      "result": "not_supported_on_inspected_chain",
+      "basis": [
+        "E3",
+        "E4"
+      ],
+      "detail": "检查的是独立admin_principals与admin会话，不查询tenant owner角色；普通cookie不参与admin取值，Bearer显式拒绝。不是所有端/所有设备矩阵的运行证明。"
+    },
+    {
+      "hypothesis": "排队审批仅信任入队时管理员权限，不重查原actor",
+      "result": "refuted_on_inspected_legacy_fallback",
+      "basis": [
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11"
+      ],
+      "detail": "原actor sessionId/authVersion被持久化，审批先validate原actor→permit及live session/MFA，再validate reviewer，之后才execute。"
+    },
+    {
+      "hypothesis": "撤销只改UI/绑定，不使旧会话和队列凭据失效",
+      "result": "refuted_on_inspected_revocation_chain",
+      "basis": [
+        "E3",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "detail": "撤销实际更新authVersion且标revoked_at；旧会话与审批原actor均被当前版本及会话门禁约束。未声称覆盖所有竞争序列。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "scope": "complete_original_acceptance",
+      "detail": "authority 原完整拒绝矩阵、连接器/导出/异步/媒体/团队、旧设备令牌/离线重连与实际区域流向仍open。"
+    },
+    {
+      "id": "U2",
+      "scope": "runtime_mfa_session_qualification",
+      "detail": "未启动DB/API/app/browser，不执行真实MFA/登录/撤销竞争；本次静态审查不构成session真实MFA资格。"
+    },
+    {
+      "id": "U3",
+      "scope": "all_queued_operation_families",
+      "detail": "仅追到legacy审批fallback；其余typed operation authority/decide callees与commitApprovalDecision未读，不推断这些路径全通过或缺失。"
+    },
+    {
+      "id": "U4",
+      "scope": "deployment_config_and_concurrency",
+      "detail": "未读cookie-policy/db/migrations，未核部署origin/安全cookie或事务隔离实际值；在途撤销和锁竞争仅有有界静态证据。"
+    },
+    {
+      "id": "U5",
+      "scope": "cross_end_roles",
+      "detail": "不将企业Owner/device视为admin；所有端的完整负向组合未实跑。"
+    }
+  ],
+  "constraints": {
+    "actual_source_or_spec_file_count": 7,
+    "actual_source_or_spec_file_cap": 7,
+    "actual_files": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/server.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-identities.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-operations.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-approvals.ts"
+    ],
+    "read_only_product": true,
+    "product_test_qa_files_modified": false,
+    "tests_build_app_db_api_process_network_browser_virtualization_run": false,
+    "root_glob": false,
+    "full_tree_hash": false,
+    "source_cap_stop": true,
+    "readiness_215_not_professional_qualification": true,
+    "published_214_not_reverified": true
+  },
+  "search_limitations": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-operation-auth.ts",
+      "result": "exact path missing; not treated as absent enforcement"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/known-admin-identities.ts",
+      "result": "exact path missing; narrow src glob resolved actual admin-identities.ts"
+    },
+    {
+      "detail": "Initial whole-authority read delivery was not a complete parseable JSON string; complete REQ-083 object lines1213–1515 independently read and parsed successfully. No hand transcription of authority row."
+    }
+  ],
+  "no_new_finding_reason": "Inspected caller→callee→enforcement chains contain current gates; no legal, evidence-backed bypass sequence survived refutation within cap."
+}

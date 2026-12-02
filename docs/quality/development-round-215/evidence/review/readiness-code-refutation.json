@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "task": "development-215 REQ-058 readiness-code independent refutation",
+  "reviewer": "r215-readiness-code-refuter",
+  "mode": "bounded_static_read_only",
+  "verdict": "PARTIAL_UNKNOWN",
+  "confirmed": false,
+  "security_vulnerability_confirmed": false,
+  "false_positive_confirmed": false,
+  "claim_status": "Conditional mismatch supported independently; seed does not explicitly repair published gateway identity. Parent S1 reports real SQL view has no gateway filter (secondary only); accepted A-to-B config/resolver and DB side effects remain unverified.",
+  "candidate": {
+    "trigger": "Authorized configuration management changes internal company gateway AI_BASE_URL from A to B and restarts, with sha256(A) != sha256(B).",
+    "prestate": "Existing published internal-image2-v1 capability has body.gateway_fingerprint=sha256(A), ready=true, revoked=false, matching data_mode and runtime_profile_id, and is not deleted.",
+    "conditional_outcome": "IF real current SQL view still returns published A after restart, catalog.currentCapabilities overlays A over bootstrap B; readiness image card reports ready while Catalog.available usable(image)=false.",
+    "scope": "REQ-058 service availability identity accuracy; not absence of professional/production acceptance.",
+    "side_effects_demonstrated": "none; no product execution, provider request or completion result was produced"
+  },
+  "budget": {
+    "actual_source_spec_limit": 6,
+    "actual_source_spec_read": 6,
+    "actual_source_spec_paths": [
+      "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/server.ts",
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/runtime-profiles.ts"
+    ],
+    "root_glob_calls": 0,
+    "glob_calls": 0,
+    "successful_content_searches": 3,
+    "rejected_content_searches": 2,
+    "graph_expanded_after_cap": false,
+    "time_limit_minutes": 8,
+    "stop_reason": "actual_source_spec_cap_reached",
+    "skills_and_existing_report_reads_excluded_from_source_spec_count": true
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/operational-readiness.ts",
+      "ranges": [
+        [
+          11,
+          17
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          34,
+          38
+        ]
+      ],
+      "finding": "真实 readiness 路由调用 catalog.currentCapabilities，ready 仅 !!v.ready&&!v.revoked；image 卡以 profile_key 含 image 的任一 ready 项配置为 ready。acceptance_policy 仅说明专业质量、连续可用和恢复不获认证。"
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/catalog.ts",
+      "ranges": [
+        [
+          24,
+          69
+        ],
+        [
+          769,
+          794
+        ],
+        [
+          840,
+          860
+        ]
+      ],
+      "finding": "先载入 bootstrap，再由同 data_mode current_internal_capabilities 覆盖；published 行仅在 runtime id 不同时报错，本函数不比较 gateway。执行 usable 要求 body.gateway_fingerprint === sha256(c.AI_BASE_URL)（非 demo）；旧 A 与 B 指纹不等令 AI_IMAGE_VERIFIED=false。"
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/server.ts",
+      "ranges": [
+        [
+          123,
+          175
+        ],
+        [
+          573,
+          575
+        ],
+        [
+          615,
+          621
+        ]
+      ],
+      "finding": "最强实际重初始化 caller：直接启动入口 loadConfig()->buildApp(c)，建立 Database(c)、安装 model connection resolver、catalog.load 后调用 seedRuntimeProfile(db,catalog)，再注册 readiness。仅阅读源码，未启动。"
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          180,
+          180
+        ]
+      ],
+      "finding": "REQ-058 要求准确标识未接入媒体、未授权账户、离线设备；失败或未开放能力不生成虚假完成。此候选只涉及能力 readiness 标识，不证明虚假任务完成。"
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "ranges": [
+        [
+          279,
+          327
+        ],
+        [
+          388,
+          419
+        ],
+        [
+          1686,
+          1743
+        ]
+      ],
+      "finding": "发布/回滚检查当前 gateway、runtime 和验证；显式发布才写 capability_heads。公开 capability 接口在读取相同 currentCapabilities 后，对 gatewayFingerprint(db.config) 不匹配单独标 degraded；此处 helper 定义未读。"
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/runtime-profiles.ts",
+      "ranges": [
+        [
+          7,
+          25
+        ],
+        [
+          43,
+          54
+        ],
+        [
+          77,
+          154
+        ]
+      ],
+      "finding": "seed runtime 定义不包含 AI_BASE_URL；capability body 的 gateway_fingerprint 使用 hash(当前 AI_BASE_URL)，body digest 用于 INSERT ... ON CONFLICT DO NOTHING，再选择该 digest 保存 bootstrap map。整个 seed 函数没有显式 UPDATE/DELETE published head、旧 capability body 或 revoked。未读 DDL/trigger，不能排除数据库侧行为。"
+    }
+  ],
+  "refutations": [
+    {
+      "hypothesis": "Restart seed revokes/updates published head or overwrites old gateway body",
+      "result": "Not present as explicit writes in fully read seedRuntimeProfile; seed is additive with fingerprint lookup. Database triggers and other seed functions remain unverified."
+    },
+    {
+      "hypothesis": "currentCapabilities itself filters gateway mismatch",
+      "result": "Catalog.currentCapabilities itself has no gateway filter. Parent-supplied actual-read summary S1 says the real SQL view also has no gateway filter; secondary evidence only, not an independent source read by this reviewer."
+    },
+    {
+      "hypothesis": "Publication-time gateway check removes old heads on later gateway change",
+      "result": "Publication checks are actual but occur during publish/rollback; the read path shown does not invoke them. Other automatic invalidation unverified."
+    },
+    {
+      "hypothesis": "acceptance_policy permits known wrong gateway identity",
+      "result": "Not supported: policy excludes professional quality, continuous availability and recovery certification, while REQ-058 independently requires accurate availability marking."
+    },
+    {
+      "hypothesis": "Public capability degraded state prevents admin readiness discrepancy",
+      "result": "Separate endpoint computes degraded; readiness uses raw ready/revoked and never calls that projection. SQL view input is corroborated by parent S1, not independently read here."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "blocking": false,
+      "topic": "current_internal_capabilities SQL definition and dependencies",
+      "reason": "Parent lead supplied exact migration path/lines 60-67 and actual-read summary S1 reporting no gateway/data_mode/ready filter and exclusion of deleted models only. This opposes upstream-gateway-filter FP at secondary-evidence level; this child did not independently read the view and stops at its six-file cap."
+    },
+    {
+      "id": "U2",
+      "blocking": true,
+      "topic": "AI_BASE_URL A-to-B origin/config legality",
+      "reason": "config.ts grep was rejected before any source content returned; config validation, accepted origins and model-connection-resolver effects uninspected. The scenario remains a conditional authorized configuration premise."
+    },
+    {
+      "id": "U3",
+      "blocking": false,
+      "topic": "Bounded review coverage, not an additional blocker",
+      "reason": "Complete seedRuntimeProfile was independently read and does not revoke/update published heads, old body or revoked flags; parent S1 reports no gateway filter in the actual view. Unread code is not presumed to repair the observed display predicate. No expansion for full-production qualification."
+    },
+    {
+      "id": "U4",
+      "blocking": false,
+      "topic": "Published capabilityBody and gatewayFingerprint helper",
+      "reason": "Existing body.sha(A) is provided precondition. Helper implementations not read; Catalog.available direct SHA256 comparison is verified."
+    },
+    {
+      "id": "U5",
+      "blocking": false,
+      "topic": "Runtime observation and impact",
+      "reason": "Application, tests, DB, APIs, network, browsers, process and virtualization are prohibited. No real deployment state, UI behavior or security exploitation is claimed."
+    }
+  ],
+  "gates": {
+    "process": "PARTIAL: bounded static phases only",
+    "reachability": "UNKNOWN: authorized operator scenario, not attacker path; config/view unclosed",
+    "real_impact": "Availability-reporting accuracy candidate only; no RCE/privesc/disclosure shown",
+    "poc": "UNEXECUTED conditional pseudocode only",
+    "math": "Predicate implication holds if sha(A)!=sha(B) and stale A reaches map",
+    "environment": "PARTIAL: SQL view covered by parent S1 only; startup DB triggers and other seed functions uninspected independently"
+  },
+  "actions": {
+    "product_edits": 0,
+    "test_edits": 0,
+    "app_runs": 0,
+    "test_runs": 0,
+    "db_calls": 0,
+    "api_calls": 0,
+    "network_calls": 0,
+    "browser_calls": 0,
+    "process_calls": 0,
+    "virtualization_calls": 0,
+    "codex_or_provider_executions": 0,
+    "write_allowlist": [
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-code-refutation.md",
+      "D:/dev/copypaste/企业agent/analysis/development-215/readiness-code-refutation.json"
+    ]
+  },
+  "followup": "FINAL bounded pass: parent S1 view evidence is secondary only. Sixth source closes the explicit restart seed question: bootstrap B is inserted/reused without rewriting/revoking published A. Under supplied accepted-config/published-state preconditions, stale A overlays B and readiness true conflicts with availability false. Unread config/resolver legality remains U2; no further source expansion or full-production investigation.",
+  "secondary_evidence": [
+    {
+      "id": "S1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/158-model-entry-management.sql",
+      "ranges": [
+        [
+          60,
+          67
+        ]
+      ],
+      "provenance": "Parent agent lead reported actual source read; not independently read by r215-readiness-code-refuter",
+      "finding": "Lead reports current_internal_capabilities joins heads/publications/releases/validation/capability, with WHERE excluding deleted models only; no gateway/data_mode/ready filter in view (caller filters mode).",
+      "authority": "SECONDARY_AGENT_EVIDENCE",
+      "independently_verified": false
+    }
+  ]
+}

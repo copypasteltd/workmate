@@ -1,0 +1,412 @@
+{
+  "requirement_id": "REQ-085",
+  "round": 218,
+  "title": "用户与企业控制",
+  "status": "partial",
+  "confirmed_new_candidate_count": 0,
+  "full_acceptance": false,
+  "full_acceptance_closed": false,
+  "runtime_reverified": false,
+  "scope": "Only REQ-085 SRS line 207; static bounded original-requirement supplement",
+  "authority_binding": {
+    "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+    "selection": {
+      "id": "REQ-085",
+      "complete_row_lines": [
+        296,
+        586
+      ]
+    },
+    "binding_mode": "source_reference_for_lead_exact_binding",
+    "entire_row_reconstructed": false,
+    "owner": {
+      "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+      "lines": [
+        319,
+        319
+      ]
+    },
+    "current.remaining": {
+      "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+      "lines": [
+        337,
+        337
+      ]
+    },
+    "current.close_criteria": {
+      "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+      "lines": [
+        338,
+        341
+      ]
+    },
+    "acceptance": {
+      "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+      "lines": [
+        320,
+        333
+      ]
+    },
+    "preservation": "Lead must bind exact source row; no owner/current/acceptance rewrite or closure is made."
+  },
+  "spec": {
+    "source": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 207,
+    "text": "账号与企业控制：可按权限冻结或恢复用户、停用成员关系、限制企业和撤销会话，冻结范围及在途任务策略明确；恢复不自动恢复旧会话、已撤销授权或旧公开链接。"
+  },
+  "read_budget": {
+    "maximum_actual_spec_source_reads": 7,
+    "actual_spec_source_reads": 7,
+    "distinct_spec_source_files": 6,
+    "cap_reached": true,
+    "stopped_source_reads": true,
+    "counting_rule": "Each tools.read invocation on actual spec or product source counts, including the second lifecycle excerpt. Discovery grep is recorded separately.",
+    "reads": [
+      {
+        "sequence": 1,
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+        "lines": [
+          203,
+          210
+        ]
+      },
+      {
+        "sequence": 2,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+        "requested_lines": [
+          1,
+          1600
+        ],
+        "file_lines": 213,
+        "delivery_limitation": "console object rendering elided lines after 100; no claims rely on elided lines 101-109 or undelivered tail"
+      },
+      {
+        "sequence": 3,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+        "lines": [
+          110,
+          213
+        ],
+        "delivery": "complete JSON excerpt"
+      },
+      {
+        "sequence": 4,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+        "lines": [
+          1,
+          700
+        ],
+        "file_lines": 787
+      },
+      {
+        "sequence": 5,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+        "lines": [
+          1,
+          700
+        ],
+        "file_lines": 993
+      },
+      {
+        "sequence": 6,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-control.ts",
+        "lines": [
+          1,
+          249
+        ]
+      },
+      {
+        "sequence": 7,
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+        "lines": [
+          1,
+          157
+        ]
+      }
+    ],
+    "authority_read": "Only target row is bound; initial/final context included adjacent row fragments, not analyzed.",
+    "discovery": [
+      {
+        "tool": "grep",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src",
+        "include": "server.ts",
+        "pattern": "admin-directory-lifecycle|admin-account-controls",
+        "result": {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/server.ts",
+          "line": 71,
+          "text": "import { registerAdminDirectoryLifecycle } from \"./admin-directory-lifecycle.js\";"
+        },
+        "coverage": "Import only; registration call not read."
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": 1,
+      "role": "caller",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+      "lines": [
+        20,
+        31
+      ],
+      "observation": "Strict users.status active/frozen and tenants.status active/suspended commands use explicit unique target ids and positive versions; permission derived per action."
+    },
+    {
+      "step": 2,
+      "role": "transaction_scope_and_version",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+      "lines": [
+        35,
+        57
+      ],
+      "observation": "directoryAuthority calls lockAdminAccess, requireSensitiveAdmin and per-target user or tenant authority; user batch count checked. Bodies of imported admin access/membership helpers not read."
+    },
+    {
+      "step": 3,
+      "role": "target_version",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+      "lines": [
+        82,
+        92
+      ],
+      "observation": "Sorted target locks, exact cardinality, selected record version equality and closed/deleted fences are visible."
+    },
+    {
+      "step": 4,
+      "role": "commit",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+      "lines": [
+        184,
+        211
+      ],
+      "observation": "commands runs db.tx with control flag true; checks preview ownership/hash, rechecks authority, expiry/consumption, policy and before snapshot before execute. Database tx implementation not read."
+    },
+    {
+      "step": 5,
+      "role": "callee",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+      "lines": [
+        123,
+        127
+      ],
+      "observation": "Status directory execute calls changeAccountStatus(tx, entity(c), id, state, stop_new); this entry does not request cancellation."
+    },
+    {
+      "step": 6,
+      "role": "revocation_and_restore",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+      "lines": [
+        278,
+        335
+      ],
+      "observation": "User status change always increments auth_version and revokes sessions/refresh/native codes, including state active. Non-active changes revoke invitations and cancel invitation deliveries. request_cancel selects scoped active/inflight tasks under row locks and calls requestTaskCancellation."
+    },
+    {
+      "step": 7,
+      "role": "negative_enforcement",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        68,
+        103
+      ],
+      "observation": "principal uses the same supplied cookie/bearer digest, selects only unrevoked unexpired sessions, checks active user and matching auth_version; otherwise SESSION_EXPIRED 401. No new login is substituted for old-cookie verification."
+    },
+    {
+      "step": 8,
+      "role": "tenant_fence",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+      "lines": [
+        7,
+        27
+      ],
+      "observation": "tenantAccess checks active membership, tenant status, user status and actor auth version. This read does not establish durable tenant revocation across suspended-to-active restoration."
+    },
+    {
+      "step": 9,
+      "role": "task_cancel",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-control.ts",
+      "lines": [
+        16,
+        49
+      ],
+      "observation": "Cancellation is a request. Running/reconciling tasks keep status here, set cancel_requested, version and event; idle paths depend on unread settleIdleTask and can enter reconciling."
+    },
+    {
+      "step": 10,
+      "role": "resume_negative",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-control.ts",
+      "lines": [
+        124,
+        178
+      ],
+      "observation": "Resume rejects cancel_requested or wrong task status/content and authorizes original task.actor_auth_version through projectAccess/tenantAccess; user auth version increments remain incompatible after restoration."
+    }
+  ],
+  "negative_sequences": [
+    {
+      "id": "N1-user-old-cookie",
+      "kind": "static_supported",
+      "legal_sequence": [
+        "Authorized admin previews users.status frozen with current id/version, then submits matching preview/hash and idempotency key.",
+        "Status change commits: user auth_version increments and old session/refresh/native codes are revoked.",
+        "Authorized admin previews active with updated id/version and commits recovery; auth_version increments again, credentials remain revoked.",
+        "Present the ORIGINAL cp_session value to /v1/me after recovery."
+      ],
+      "expected_static_result": "401 SESSION_EXPIRED. auth.ts:520 wires requireUser; auth.ts:86 excludes revoked rows and 91-103 rejects missing/mismatching session. This is static branch reasoning only.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+          "lines": [
+            184,
+            211
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            278,
+            290
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            317,
+            325
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+          "lines": [
+            68,
+            103
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+          "lines": [
+            520,
+            525
+          ]
+        }
+      ],
+      "counterevidence": "A fresh OTP login inserts a new token/session at auth.ts:389-405; that independent login cannot establish acceptance or successful reuse of the old cookie."
+    },
+    {
+      "id": "N2-stale-target",
+      "kind": "static_supported",
+      "legal_sequence": [
+        "Preview status change with target version v.",
+        "A different permitted status command commits and changes target version.",
+        "Submit old preview/hash."
+      ],
+      "expected_static_result": "409 PREVIEW_CHANGED through inspect target version check or before/policy snapshot mismatch.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+          "lines": [
+            88,
+            92
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-lifecycle.ts",
+          "lines": [
+            194,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3-cancelled-task-resume",
+      "kind": "static_partial",
+      "legal_sequence": [
+        "A separately supported single-account status command explicitly selects inflight_policy=request_cancel.",
+        "requestTaskCancellation sets cancel_requested.",
+        "Attempt resume or restore user, then resume original task."
+      ],
+      "expected_static_result": "Visible resume path rejects cancel_requested; even without cancellation, original actor_auth_version remains invalid after user status changes.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            40,
+            54
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            326,
+            333
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-control.ts",
+          "lines": [
+            124,
+            178
+          ]
+        }
+      ],
+      "limitation": "Directory lifecycle entry hardcodes stop_new; running worker/queue consumption and external settlement are unread."
+    }
+  ],
+  "candidates": [],
+  "unknowns": [
+    {
+      "id": "U1",
+      "boundary": "tenant_restore_old_cookie",
+      "reason": "Tenant state changes at admin-accounts.ts:317-325 do not increment users.auth_version or call revokeUserCredentials for tenant type. tenantAccess rejects suspended then sees active after restore. This alone cannot prove whether intended tenant-specific revocation is provided elsewhere. Do not claim tenant restore rejects old cookie, and do not promote a fresh login to old-cookie evidence."
+    },
+    {
+      "id": "U2",
+      "boundary": "current_unread_queue",
+      "reason": "worker, task claim, outbox delivery, task event implementation and settleIdleTask are unread. stop_new fencing and request_cancel delivery under freeze/restore races remain unknown."
+    },
+    {
+      "id": "U3",
+      "boundary": "membership_disable_and_revoked_authorizations",
+      "reason": "membershipAdminAuthority implementation and member lifecycle commands are unread; tenantAccess does not by itself establish all admin_suspended/grant revocation semantics. No absence or bypass finding is asserted."
+    },
+    {
+      "id": "U4",
+      "boundary": "public_links",
+      "reason": "Public link token/version/revocation readers and recovery behavior unread; old links staying revoked after restore not established."
+    },
+    {
+      "id": "U5",
+      "boundary": "permissions_and_mfa",
+      "reason": "Admin imported helper implementations are unread; call sites are evidence of calls, not proof of all scope/deny/MFA policy outcomes. Existing policies unchanged."
+    },
+    {
+      "id": "U6",
+      "boundary": "runtime_and_full_matrix",
+      "reason": "No tests, build, DB, API, app, process, network, browser or virtualization execution. Static branch evidence does not close original cross-client/concurrency/production acceptance."
+    }
+  ],
+  "invariants": {
+    "original_102_32_89": "unchanged",
+    "undecided_061_072": "unchanged",
+    "optional_059": "unchanged",
+    "REQ095_12_accepted": "retained unchanged",
+    "round_215_readiness_gate": "owned by unified execution; untouched"
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "skill_application": "Applied inside this already delegated single-requirement worker. No extra delegation, script execution, tests, or default skill report outputs; direct user scope and two output paths take precedence.",
+  "mutations": {
+    "product": false,
+    "tests": false,
+    "qa": false,
+    "authority": false,
+    "outputs_only": [
+      "D:/dev/copypaste/企业agent/analysis/development-218/supplemental-REQ-085.md",
+      "D:/dev/copypaste/企业agent/analysis/development-218/supplemental-REQ-085.json"
+    ]
+  }
+}

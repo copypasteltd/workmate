@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "report_status": "FINAL",
+  "requirement_id": "REQ-055",
+  "development_round": 215,
+  "reviewer": "r215-req055",
+  "completed_at": "2026-12-02T12:00:47.766Z",
+  "verdict": "partial",
+  "summary": "有界Admin使用报告弹窗静态链有支持；确认candidate为0，其余unknown；不关闭原完整验收。",
+  "confirmed_candidate_count": 0,
+  "candidates": [],
+  "wholepass": false,
+  "full_acceptance_closed": false,
+  "authority": {
+    "path": "analysis/development-215/authority-bindings.json",
+    "lines": [
+      694,
+      1013
+    ],
+    "originalrow": {
+      "id": "REQ-055",
+      "title": "可访问性",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "可访问交互：键盘完成主要流程，焦点可见，状态非纯颜色表达，错误可定位；缩放及窄屏可用。",
+      "spec_line": 177,
+      "mapping": {
+        "original_group_ids": [
+          "31"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "31"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "无障碍/视觉/客户端QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收",
+        "remaining": "全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+        "close_criteria": [
+          "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B06"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "部分键盘、焦点、错误定位和窄屏检查",
+        "historical_remaining_scope": "当前支持页面键盘、Web／Admin CSS200%及Desktop原生200%通过，并验证原生右侧栏无横向溢出；全部关键路径浏览器缩放、读屏、对比及reduced-motion仍开放。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "31"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "31",
+            "status": "新增页面有实际验证，全面体验矩阵开放",
+            "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "31",
+            "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+            "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "31",
+            "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "31",
+            "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "31",
+            "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "31",
+            "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "31",
+            "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "31",
+            "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "31",
+            "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "status": "新增页面有实际验证，全面体验矩阵开放",
+              "update": "弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "status": "新工作区键盘/主题/指定宽度通过，完整体验开放",
+              "update": "实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "31",
+              "update": "明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              6402,
+              6482
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6402-L6482"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              177,
+              177
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L177"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "desktop",
+          "path": "renderer/src/ui.tsx",
+          "line_ranges": [
+            [
+              209,
+              230
+            ]
+          ],
+          "revision": "d1dc548fc23d137b5e32cde1fa501438118515e0",
+          "claim": "Modal焦点/ARIA",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "desktop",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/ui.tsx#L209-L230"
+          ],
+          "repository_relative": null
+        }
+      ],
+      "group_evidence_ids": [
+        "31"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    "originalrow_raw": "    {\n      \"id\": \"REQ-055\",\n      \"title\": \"可访问性\",\n      \"priority\": \"P0\",\n      \"origin\": \"existing_requirement\",\n      \"optional\": false,\n      \"mandatory\": true,\n      \"confirmed_scope\": true,\n      \"scope_identity\": \"confirmed_mandatory\",\n      \"scope_decision\": \"confirmed_requirement\",\n      \"spec\": \"可访问交互：键盘完成主要流程，焦点可见，状态非纯颜色表达，错误可定位；缩放及窄屏可用。\",\n      \"spec_line\": 177,\n      \"mapping\": {\n        \"original_group_ids\": [\n          \"31\"\n        ],\n        \"suggested_group_ids\": [],\n        \"view_group_ids\": [\n          \"31\"\n        ],\n        \"status\": \"original\",\n        \"note\": \"沿用205原有组映射。\"\n      },\n      \"owner\": \"无障碍/视觉/客户端QA\",\n      \"acceptance\": {\n        \"original_bounded\": {\n          \"status\": \"open\",\n          \"scope\": \"original_requirement\",\n          \"reexecuted_this_round\": false,\n          \"revoked\": false\n        },\n        \"full_scope\": {\n          \"status\": \"open\",\n          \"closed_this_round\": false,\n          \"original_TC095_acceptance_retained\": false,\n          \"scope\": \"original_full_acceptance_or_conditional_scope_not_signed_off\"\n        }\n      },\n      \"current\": {\n        \"status\": \"已有实现/证据；原完整验收未全部闭合\",\n        \"implemented\": \"品牌/双语主题/焦点/减弱动画已有；全页读屏/IME/缩放/对比/状态矩阵待验收\",\n        \"remaining\": \"全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。\",\n        \"close_criteria\": [\n          \"关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。\"\n        ],\n        \"evidence_scope\": \"repository_static_review_and_historical_receipts\",\n        \"runtime_reverified_this_round\": false\n      },\n      \"development_round_206\": {\n        \"status\": \"documentation_implemented_pending_unified_verification\",\n        \"work_item_ids\": [],\n        \"does_not_close_full_acceptance\": true\n      },\n      \"external_open_item_ids\": [\n        \"B06\"\n      ],\n      \"decision_open_item_ids\": [],\n      \"historical\": {\n        \"historical_167_assessment\": \"partial_verified\",\n        \"historical_167_acceptance\": \"open\",\n        \"implemented_scope_at_167\": \"部分键盘、焦点、错误定位和窄屏检查\",\n        \"historical_remaining_scope\": \"当前支持页面键盘、Web／Admin CSS200%及Desktop原生200%通过，并验证原生右侧栏无横向溢出；全部关键路径浏览器缩放、读屏、对比及reduced-motion仍开放。\",\n        \"current_194_overlay\": \"本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。\",\n        \"current_group_references\": [\n          \"31\"\n        ],\n        \"full_acceptance_reclassified_this_round\": false,\n        \"round195_overlay\": [\n          {\n            \"group\": \"31\",\n            \"status\": \"新增页面有实际验证，全面体验矩阵开放\",\n            \"update\": \"弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。\"\n          }\n        ],\n        \"round196_overlay\": [\n          {\n            \"group\": \"31\",\n            \"status\": \"新工作区键盘/主题/指定宽度通过，完整体验开放\",\n            \"update\": \"实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。\"\n          }\n        ],\n        \"round198_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round199_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round200_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round201_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round202_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round203_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round204_overlay\": [\n          {\n            \"group\": \"31\",\n            \"update\": \"明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。\",\n            \"full_acceptance_closed\": false\n          }\n        ],\n        \"round205_overlay\": {\n          \"full_acceptance_closed\": false,\n          \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n        }\n      },\n      \"updates\": [\n        {\n          \"round\": 195,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"status\": \"新增页面有实际验证，全面体验矩阵开放\",\n              \"update\": \"弹层焦点、任务结果键盘、指定宽度和暗色实测；全部页面/双语/读屏/缩放/错误状态矩阵未完成。\"\n            }\n          ]\n        },\n        {\n          \"round\": 196,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"status\": \"新工作区键盘/主题/指定宽度通过，完整体验开放\",\n              \"update\": \"实际375/768/1024/1440宽度无横向页溢出，七标签Home/End及暗色通过；旧详情仍有重复执行区块，纳入下一整批布局精简。\"\n            }\n          ]\n        },\n        {\n          \"round\": 198,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"真实Web375/768/1024/1440明确断言、浅深主题及键盘检查；原生桌面和插件无横向溢出有实测，完整无障碍和交互矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 199,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"新版画布键盘操作、浅深色及375／768／1024／1440宽度检查；保留品牌样式，无页面横向溢出。完整可访问性／操作系统／跨应用矩阵继续开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 200,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"新模板和素材面板沿用品牌、浅深色及可折叠工具结构，375／768／1024／1440无页面横向溢出；完整可访问性与跨机器矩阵保留。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 201,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"CopyPaste蓝／墨／浅底、四宽度无横向溢出，Desktop无根滚动条；全部主题／辅助功能矩阵不冒称完成。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 202,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"沿用CopyPaste色系；四精确宽度无横向溢出，明暗页面及最终Desktop无根滚动条有证据；实际Desktop复核仍沿用通用弹窗宽度，比较标签存在窄列换行；这一布局打磨及完整辅助功能／专业视觉矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 203,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"品牌色、宽弹窗、容器重排与Comparison标签完整显示；实际双语／双主题／多宽度及无水平溢出通过；完整操作系统缩放／键盘／专业体验仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 204,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": [\n            {\n              \"group\": \"31\",\n              \"update\": \"明确标注受控与实际线上界面，窄屏提示按可读纵向排列，双语／双主题／多宽度及无横向溢出通过；完整可访问性／体验矩阵仍开放。\",\n              \"full_acceptance_closed\": false\n            }\n          ]\n        },\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        }\n      ],\n      \"evidence\": [\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/quality/integrated-round-205/requirements-overlay.json\",\n          \"line_ranges\": [\n            [\n              6402,\n              6482\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"205原需求身份、原文历史、映射及逐轮updates（历史不改写）\",\n          \"evidence_scope\": \"repository_record_not_reexecuted\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6402-L6482\"\n          ],\n          \"repository_relative\": \"docs/quality/integrated-round-205/requirements-overlay.json\"\n        },\n        {\n          \"branch\": \"main\",\n          \"path\": \"docs/requirements/01-srs.md\",\n          \"line_ranges\": [\n            [\n              177,\n              177\n            ]\n          ],\n          \"revision\": \"5bfcc568b1313484ce51182bd81229eed4376d30\",\n          \"claim\": \"原始需求与完成条件；来源身份另见SRS第113行\",\n          \"evidence_scope\": \"specification_not_acceptance\",\n          \"github_branch\": \"main\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L177\"\n          ],\n          \"repository_relative\": \"docs/requirements/01-srs.md\"\n        },\n        {\n          \"branch\": \"desktop\",\n          \"path\": \"renderer/src/ui.tsx\",\n          \"line_ranges\": [\n            [\n              209,\n              230\n            ]\n          ],\n          \"revision\": \"d1dc548fc23d137b5e32cde1fa501438118515e0\",\n          \"claim\": \"Modal焦点/ARIA\",\n          \"evidence_scope\": \"repository_source_or_record_not_reexecuted\",\n          \"github_branch\": \"desktop\",\n          \"github_urls\": [\n            \"https://github.com/copypasteltd/workmate/blob/d1dc548fc23d137b5e32cde1fa501438118515e0/renderer/src/ui.tsx#L209-L230\"\n          ],\n          \"repository_relative\": null\n        }\n      ],\n      \"group_evidence_ids\": [\n        \"31\"\n      ],\n      \"latest_updates\": [\n        {\n          \"round\": 205,\n          \"evidence_scope\": \"historical_repository_overlay_not_rerun\",\n          \"data\": {\n            \"full_acceptance_closed\": false,\n            \"update\": \"See205 exact-call delivery evidence and retained original professional/external/production scope.\"\n          }\n        },\n        {\n          \"round\": 206,\n          \"status\": \"documentation_implemented_pending_unified_verification\",\n          \"update\": \"叠加205原记录与206开发状态；工程开发状态不等同完整验收。\",\n          \"evidence_scope\": \"new_documentation_implementation_not_acceptance\"\n        }\n      ]\n    },",
+    "preservation": "Entire REQ-055 row retained verbatim in originalrow_raw; parsed originalrow preserves all values. No authority file write."
+  },
+  "srs": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 177,
+    "text": "| REQ-055 | P0 | 可访问交互：键盘完成主要流程，焦点可见，状态非纯颜色表达，错误可定位；缩放及窄屏可用。 |"
+  },
+  "constraints": {
+    "actual_file_limit": 8,
+    "actual_files_read": 8,
+    "stop_reason": "8 actual source/spec files reached; partial closeout without expanding graph",
+    "scope": "single REQ-055; AdminUsageReports View details → WorkDetail → ui.Modal/local focus scope → close/cleanup return focus, with error and narrow-style support",
+    "native_windows_only": true,
+    "read_only_product": true,
+    "only_writes": [
+      "analysis/development-215/supplemental-REQ-055.md",
+      "analysis/development-215/supplemental-REQ-055.json"
+    ],
+    "prohibited_operations_executed": [],
+    "runtime_checks_executed": [],
+    "tests_build_db_api_app_process_browser_network_virtualization_executed": false,
+    "whole_tree_hash_executed": false,
+    "actualhash_recorded": false,
+    "remote_sha_dependency": false,
+    "release_freeze_user_declared": {
+      "round214": "archive/publication only; no product changes",
+      "backend": "0.5.21",
+      "admin": "0.5.3"
+    },
+    "baseline_preservation": {
+      "totals": "102/32/89 unchanged",
+      "req061_072": "undecided; unchanged",
+      "req059": "optional; unchanged",
+      "req095": "original 12 accepted retained; not re-audited or reclassified"
+    }
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "method_limits": [
+    "Applied source/spec trace and callee reading directly inside this existing delegated single-REQ worker. Skill default fan-out/new directories/tests are superseded by explicit user scope and no further delegation depth.",
+    "Security-review used only for bounded error/input observation, not a broader authentication/security audit. No checklist implies runtime approval."
+  ],
+  "actual_files": [
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "read_lines": [
+        "177"
+      ],
+      "purpose": "normative requirement"
+    },
+    {
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "read_lines": [
+        "1-124"
+      ],
+      "purpose": "actual caller, conditional mount/unmount, negative/error branch"
+    },
+    {
+      "path": "workmate/admin/src/ui.tsx",
+      "read_lines": [
+        "1-24",
+        "126-167",
+        "185-218",
+        "345-378"
+      ],
+      "purpose": "Modal and local focus scope enforcement; ErrorNotice/Loading/Field callees"
+    },
+    {
+      "path": "workmate/admin/src/usage-reports.css",
+      "read_lines": [
+        "1-19"
+      ],
+      "purpose": "imported usage layout, long content and responsive rules"
+    },
+    {
+      "path": "workmate/admin/src/client-failure.ts",
+      "read_lines": [
+        "1-78"
+      ],
+      "purpose": "ErrorNotice clientFailureMessage callee"
+    },
+    {
+      "path": "workmate/admin/src/main.tsx",
+      "read_lines": [
+        "1-85",
+        "135 (grep)",
+        "137 (grep)",
+        "583 (grep)"
+      ],
+      "purpose": "actual AdminUsageReports import/render and stylesheet imports"
+    },
+    {
+      "path": "workmate/admin/src/style.css",
+      "read_lines": [
+        "100-121",
+        "1559-1610",
+        "2087-2088",
+        "2248-2267"
+      ],
+      "purpose": "focus-visible outline and modal scrolling/narrow layout rules"
+    },
+    {
+      "path": "workmate/admin/src/admin.css",
+      "read_lines": [
+        "280-291",
+        "974-985"
+      ],
+      "purpose": "targeted override countercheck; these selectors belong to other controls"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E055-01",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        177,
+        177
+      ],
+      "claim": "REQ-055 demands keyboard primary flows, visible focus, non-color-only state, locatable errors, scaling/narrow usability."
+    },
+    {
+      "id": "E055-02",
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": [
+        105,
+        110
+      ],
+      "claim": "Native View details button sets work; report id guard mounts WorkDetail; onClose sets work null."
+    },
+    {
+      "id": "E055-03",
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": [
+        113,
+        123
+      ],
+      "claim": "Read WorkDetail callee: imports ui Modal at line 6, passes title/onClose; error/loading remain within modal, mismatch suppresses data."
+    },
+    {
+      "id": "E055-04",
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": [
+        191,
+        215
+      ],
+      "claim": "Read complete Modal callee and local focus-scope functions: saved prior focus, stack lock, focusable filtering, top-stack guard, Escape, bidirectional Tab, first focus, cleanup and conditional return focus."
+    },
+    {
+      "id": "E055-05",
+      "path": "workmate/admin/src/usage-reports.tsx",
+      "lines": [
+        30,
+        33
+      ],
+      "claim": "filters rejects invalid basis/date interval with readable messages; create catches at line70 and ErrorNotice renders at line91."
+    },
+    {
+      "id": "E055-06",
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": [
+        132,
+        165
+      ],
+      "claim": "ErrorNotice no-error returns null, renders alert icon/text/details.path; Loading is role=status with text."
+    },
+    {
+      "id": "E055-07",
+      "path": "workmate/admin/src/client-failure.ts",
+      "lines": [
+        29,
+        33
+      ],
+      "claim": "Read clientFailureMessage callee: known own code maps to locale copy, unknown code returns null."
+    },
+    {
+      "id": "E055-08",
+      "path": "workmate/admin/src/ui.tsx",
+      "lines": [
+        349,
+        378
+      ],
+      "claim": "Read Field callee: cloned control gets aria-label; optional hint uses aria-describedby; native wrapping label."
+    },
+    {
+      "id": "E055-09",
+      "path": "workmate/admin/src/style.css",
+      "lines": [
+        108,
+        117
+      ],
+      "claim": "After actual main.tsx stylesheet import at135, native action controls have outline-offset and :focus-visible outline; source support only."
+    },
+    {
+      "id": "E055-10",
+      "path": "workmate/admin/src/style.css",
+      "lines": [
+        1559,
+        1578
+      ],
+      "claim": "Modal backdrop overflow:auto; modal width:100%, max-width:580px. Narrow media at2087 modifies padding at2254-2262."
+    },
+    {
+      "id": "E055-11",
+      "path": "workmate/admin/src/usage-reports.css",
+      "lines": [
+        12,
+        14
+      ],
+      "claim": "Actual usage-reports.tsx import at10; detail overflow-wrap:anywhere; responsive grids. Not a computed layout verdict."
+    },
+    {
+      "id": "E055-12",
+      "path": "workmate/admin/src/admin.css",
+      "lines": [
+        286,
+        288
+      ],
+      "claim": "Targeted focus/outline override search found scoped deletion/plan focus rules (plan979-981); cannot be used to assert complete cascade coverage."
+    }
+  ],
+  "legal_sequence": [
+    {
+      "step": 1,
+      "operation": "Precondition: report already present; native View details button activation",
+      "refs": [
+        "E055-02"
+      ]
+    },
+    {
+      "step": 2,
+      "operation": "setWork → matching report conditional mount → WorkDetail → imported ui.Modal",
+      "refs": [
+        "E055-02",
+        "E055-03"
+      ]
+    },
+    {
+      "step": 3,
+      "operation": "Effect captures previous activeElement; push/sort focus stack; lock body; RAF focuses first eligible close button or dialog",
+      "refs": [
+        "E055-04"
+      ]
+    },
+    {
+      "step": 4,
+      "operation": "Unprevented key on top dialog only: Shift+Tab wraps first→last; Tab wraps last→first; no focusables falls back to dialog",
+      "refs": [
+        "E055-04"
+      ]
+    },
+    {
+      "step": 5,
+      "operation": "Escape or explicit Close → onClose → setWork(null) → Modal unmount → remove listener/stack/lock → restore connected valid prior focus or remaining modal",
+      "refs": [
+        "E055-02",
+        "E055-04"
+      ]
+    }
+  ],
+  "negative_and_revocation_chain": [
+    {
+      "branch": "not top modal / defaultPrevented event",
+      "enforcement": "ui.tsx:203 returns; does not steal handling from another dialog/child",
+      "counterevidence": "Top-stack guard and callback refs are read, so no claim that Escape always closes all dialogs."
+    },
+    {
+      "branch": "disabled/aria-hidden/invisible element or empty focus set",
+      "enforcement": "ui.tsx:201 filters;206 fallback and207-208 wrap",
+      "counterevidence": "Selector and guards exist; richer widgets, ancestor inert, positive tabindex and programmatic focus are not exercised or globally classified."
+    },
+    {
+      "branch": "report change / details close",
+      "enforcement": "usage-reports.tsx:52 resets work;110 guards report id/onClose; ui.tsx:213 removes listeners and restores only connected allowable prior element",
+      "counterevidence": "Cannot claim unconditional invalid focus restoration. Exact activeElement capture and removed-trigger fallback are runtime unknown."
+    },
+    {
+      "branch": "invalid period",
+      "enforcement": "usage-reports.tsx:32 throws →70 sets error →91 ErrorNotice →ui.tsx:134-157 readable role alert →client-failure.ts:29-33 maps known codes/falls back",
+      "counterevidence": "Readable end/start location text, native required fields at80-81 and Field labels are existing mitigation. Missing autofocus alone does not establish a definite compliance defect."
+    },
+    {
+      "branch": "detail timezone mismatch",
+      "enforcement": "usage-reports.tsx:116-118 received data suppressed and error passed to ErrorNotice; Modal remains closable",
+      "counterevidence": "usageReportTimeZoneMatches and useData transport internals were not added to scope; no timezone or data-security verdict follows."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U055-01",
+      "scope": "实际键盘/还焦",
+      "reason": "Static handlers support the selected path; no real keyboard run, asynchronous commit ordering, activeElement timing, pointer-close return, or assistive-technology behavior was executed."
+    },
+    {
+      "id": "U055-02",
+      "scope": "焦点可见/对比",
+      "reason": "Imported :focus-visible outline is source support only. Actual computed cascade, theme contrast, high contrast, clipped outline and OS rendering were not observed."
+    },
+    {
+      "id": "U055-03",
+      "scope": "错误可定位",
+      "reason": "Invalid period has explicit end/start text and role=alert; Field provides labels. This bounded chain does not independently prove runtime announcement or actual focus/scroll localization; no confirmed failure is inferred from missing autofocus alone."
+    },
+    {
+      "id": "U055-04",
+      "scope": "缩放/窄屏",
+      "reason": "Backdrop scrolling, width constraints, wrapping and breakpoints are read, but 375/768/1024/1440 × 100/200% browser/OS scaling and long content were not run."
+    },
+    {
+      "id": "U055-05",
+      "scope": "真实客户/辅助技术矩阵",
+      "reason": "Screen readers, touch, OS, actual customer machines, bilingual/theme/state matrix, reduced-motion and all critical pages remain outside this static exercise."
+    },
+    {
+      "id": "U055-06",
+      "scope": "独立反证/完整图",
+      "reason": "No independent subagent refutation was performed: this is already one delegated requirement, depth exhausted, and user fixed an 8-file cap. Unread dependencies and other CSS remain unknown; no whole-repository absence or wholepass is asserted."
+    }
+  ],
+  "absence_verdict": "none; no whole-scope absence claims; failed lookup/timeouts are tooling limitations, not evidence of missing functionality",
+  "tool_limitations": [
+    "Root-wide AGENTS glob timed out once; no repeat or absence inference. Supplied main/DSH AGENTS guidance applied.",
+    "Exact root/admin AGENTS read returned not-found; no behavior inference.",
+    "styles.css and src/styles targets were invalid paths; discovered actual style.css and admin.css read instead.",
+    "One main regex escaped parenthesis incorrectly; corrected bounded pattern succeeded."
+  ],
+  "lead_notified": true
+}

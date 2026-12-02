@@ -1,0 +1,894 @@
+{
+  "schema": "development-216-supplemental-static-review-1",
+  "round": 216,
+  "requirement_id": "REQ-078",
+  "report_status": "FINAL",
+  "verdict": "partial_unknown",
+  "candidate_count": 0,
+  "candidates": [],
+  "confirmed_findings": [],
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "allowed_product_roots": [
+      "workmate/backend",
+      "workmate/web",
+      "workmate/admin"
+    ],
+    "selected_role": "marketing-analyst@1.1.0",
+    "selected_role_status": "design_only",
+    "actual_spec_source_file_cap": 7,
+    "actual_spec_source_file_count": 7,
+    "actual_spec_source_files": [
+      "workmate/main/docs/requirements/01-srs.md",
+      "workmate/backend/catalog/role-preset-catalog.json",
+      "workmate/backend/src/worker.ts",
+      "workmate/backend/src/runtime.ts",
+      "workmate/backend/src/analysis-role-tools.ts",
+      "workmate/backend/src/analysis-role-delivery.ts",
+      "workmate/backend/src/delivery-package.ts"
+    ],
+    "authority_admin_file_excluded_from_cap": "analysis/development-216/authority-bindings.json",
+    "source_expansion_stopped_at_cap": true,
+    "coverage": "bounded analyst chain with cut edges; no global coverage",
+    "runtime_reverified_this_round": false,
+    "product_tests_read_or_changed": false,
+    "tests_build_app_db_api_process_network_browser_virtualization_executed": false,
+    "writes_only": [
+      "analysis/development-216/supplemental-REQ-078.md",
+      "analysis/development-216/supplemental-REQ-078.json"
+    ]
+  },
+  "timing": {
+    "started_at": "2026-12-02T12:19:13.098Z",
+    "finished_at": "2026-12-02T12:26:56.183Z",
+    "elapsed_seconds": 463.085,
+    "initial_instruction_verbatim": "6minactual报告FINAL",
+    "parent_steering_verbatim": "已达7actualfile请现在收口actual双reportFINAL，不需要工作至>=6min，这应是上限不是最少时长。已读chain和cutedges足够partial0；不要再核任何新片段为allgreen。语义validatednarrative未读必须unknown。",
+    "reason": "cap_reached_and_parent_immediate_close",
+    "minimum_six_minutes_claimed": false
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "authority": {
+    "path": "analysis/development-216/authority-bindings.json",
+    "row_lines": [
+      881,
+      1345
+    ],
+    "requirement_row": {
+      "id": "REQ-078",
+      "title": "角色交付约定",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "角色工作与交付约定：逐角色明确输入、步骤、工具、实际文件、编辑范围、继续修改及异常；Web、扩展、Desktop 复用同一模板版本和业务约定，本地依赖按端能力准确显示。",
+      "spec_line": 200,
+      "mapping": {
+        "original_group_ids": [
+          "08",
+          "09",
+          "28"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "08",
+          "09",
+          "28"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "客户专业签收人＋产品/角色负责人；设计业务负责人＋客户；产品研究＋真实marketing客户",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格；画布/六模板/版本/源工程已有；完整客户brief、品牌与修改质量待签收；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+        "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。；按真实客户brief完成成套设计、品牌一致性、至少一次真实修改及可恢复源工程的客户签收。\n明确‘全部生产格式/全部专业输入’的承诺清单后进行跨机器恢复、字体、Office编辑器与导出质量验收；不能从宽泛remaining倒推出某一格式必然缺实现。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+        "close_criteria": [
+          "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+          "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。",
+          "真实configured_services任务绑定固定角色/Skills/runtime及不可变交付hash；客户接受成套文件与修改，工程在约定目标机器可恢复重导出，按角色验收记录签收。",
+          "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [
+          "DEC-01"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B05"
+      ],
+      "decision_open_item_ids": [
+        "DEC-01"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "角色/Skill 合同、多类真实文件和本机/云端工具接入",
+        "historical_remaining_scope": "普通画布、影片、矢量及演示文稿已有相应工程恢复子流程证据；本轮增加矢量／演示稿实际手动编辑、PPTX/PNG/PDF/SVG、页面／备注／图表／图片／固定字型与重新导出。全部专业输入、所有格式、实际Office编辑器、跨机器一致性及原完整验收条件继续开放。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "08",
+          "09",
+          "28"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "08",
+            "status": "已补验收管理，专业验收仍开放",
+            "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+          },
+          {
+            "group": "09",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "28",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "08",
+            "status": "新增实际角色交付指引，专业验收开放",
+            "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+          },
+          {
+            "group": "09",
+            "status": "沿用195状态和开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          },
+          {
+            "group": "28",
+            "status": "沿用195状态和开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "08",
+            "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "Web与最终Desktop0.7.11可直接编辑真实云端来源：画布选择／拖动／缩放／微调／对齐／复制／撤销重做、不可变保存及实际ZIP交付；补齐私人来源发布类型丢失。完整专业设计业务仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "08",
+            "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "Web与Desktop补齐六种模板开工、共享PNG加入／替换、同口径图表证据选择、新增空白页、全部页面原子尺寸适配；真实版本／预览／交付协议接续。完整专业设计业务仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "08",
+            "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "视频起步版面、镜头／字幕／音轨引用、固定来源、真实预览、不可变工程与成片下载接续；完整专业设计效果仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "08",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "08",
+            "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "新工作明确选择设计角色、固定共享原文件及预算；真实样例结果单列，完整客户设计简报、修改、专业签收和全部生产格式继续开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "08",
+            "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "09",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "status": "已补验收管理，专业验收仍开放",
+              "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+            },
+            {
+              "group": "09",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "28",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "status": "新增实际角色交付指引，专业验收开放",
+              "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+            },
+            {
+              "group": "09",
+              "status": "沿用195状态和开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            },
+            {
+              "group": "28",
+              "status": "沿用195状态和开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "Web与最终Desktop0.7.11可直接编辑真实云端来源：画布选择／拖动／缩放／微调／对齐／复制／撤销重做、不可变保存及实际ZIP交付；补齐私人来源发布类型丢失。完整专业设计业务仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "Web与Desktop补齐六种模板开工、共享PNG加入／替换、同口径图表证据选择、新增空白页、全部页面原子尺寸适配；真实版本／预览／交付协议接续。完整专业设计业务仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "视频起步版面、镜头／字幕／音轨引用、固定来源、真实预览、不可变工程与成片下载接续；完整专业设计效果仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "新工作明确选择设计角色、固定共享原文件及预算；真实样例结果单列，完整客户设计简报、修改、专业签收和全部生产格式继续开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "08",
+              "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "09",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "28",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              7658,
+              7814
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L7658-L7814"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              200,
+              200
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L200"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "08",
+        "09",
+        "28"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    "preserved_fields": [
+      "owner",
+      "acceptance",
+      "current.remaining",
+      "current.close_criteria"
+    ],
+    "srs_path": "workmate/main/docs/requirements/01-srs.md",
+    "srs_line": 200,
+    "srs_line_verbatim": "| REQ-078 | P0 | 角色工作与交付约定：逐角色明确输入、步骤、工具、实际文件、编辑范围、继续修改及异常；Web、扩展、Desktop 复用同一模板版本和业务约定，本地依赖按端能力准确显示。 |"
+  },
+  "bounded_chain": [
+    {
+      "stage": "bound deliverables",
+      "evidence": [
+        "E02"
+      ],
+      "status": "metadata_only"
+    },
+    {
+      "stage": "runtime context",
+      "evidence": [
+        "E03",
+        "E04"
+      ],
+      "status": "caller_adapter_observed_callee_gap"
+    },
+    {
+      "stage": "actualtool/output",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "status": "source_function_and_bytes_construction_observed_dispatch_unknown"
+    },
+    {
+      "stage": "delivery contract + partial failure",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "status": "local_gates_observed_full_role_semantics_unknown"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "file": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        [
+          200,
+          200
+        ]
+      ],
+      "kind": "authoritative_spec",
+      "observation": "REQ-078要求逐角色输入、步骤、工具、实际文件、编辑范围、修改、异常，以及三端同模板版本/业务约定和按端依赖显示。"
+    },
+    {
+      "id": "E02",
+      "file": "workmate/backend/catalog/role-preset-catalog.json",
+      "lines": [
+        [
+          1,
+          20
+        ],
+        [
+          2733,
+          2840
+        ]
+      ],
+      "kind": "metadata_not_semantics",
+      "observation": "marketing-analyst R17@1.1.0，输入data_source/date_range/currency/conversion_definition，四步流程，sheet.calculate/chart.render，HTML/CSV/MD交付及修订/依赖异常条件；status=design_only、execution_status=not_run；目录runtime pin=null/unverified仅为本目录声明。"
+    },
+    {
+      "id": "E03",
+      "file": "workmate/backend/src/worker.ts",
+      "lines": [
+        [
+          496,
+          524
+        ],
+        [
+          683,
+          760
+        ],
+        [
+          764,
+          779
+        ],
+        [
+          835,
+          880
+        ],
+        [
+          996,
+          1021
+        ],
+        [
+          1057,
+          1074
+        ],
+        [
+          1131,
+          1176
+        ],
+        [
+          1241,
+          1257
+        ]
+      ],
+      "kind": "runtime_caller_and_final_gate",
+      "observation": "检查role_hash/skills/权限/依赖；boundSkills版本和sha记录后连同context.instructions、effectiveRole工具交集及runtimeSelection送进runtime.start；调用未读TaskBusinessTools.build；最终重核上下文和持久outstanding，未解决交付阻止succeeded。"
+    },
+    {
+      "id": "E04",
+      "file": "workmate/backend/src/runtime.ts",
+      "lines": [
+        [
+          94,
+          106
+        ],
+        [
+          137,
+          182
+        ],
+        [
+          195,
+          267
+        ],
+        [
+          479,
+          516
+        ],
+        [
+          637,
+          685
+        ],
+        [
+          694,
+          723
+        ],
+        [
+          832,
+          854
+        ]
+      ],
+      "kind": "adapter_and_local_failure_gate",
+      "observation": "配置Codex版本/selection检查，恢复fingerprint含skills/tools；typed skill input；当前thread/turn/call下tool.run后assertDeliveredToolResult，失败记账；unresolved把completed降failed；未知usage不当作已知0。ledger/validator内部未读。"
+    },
+    {
+      "id": "E05",
+      "file": "workmate/backend/src/analysis-role-tools.ts",
+      "lines": [
+        [
+          170,
+          222
+        ],
+        [
+          254,
+          348
+        ],
+        [
+          350,
+          424
+        ],
+        [
+          427,
+          526
+        ]
+      ],
+      "kind": "actual_tool_functions",
+      "observation": "固定version/sha和storage字节hash后计算，重算后render文件；revision_of exact version/hash，复用回执时查输出可用性，失效报错不自动重生；saveAsset后返回版本/hash与editable_source。tool注册、receipt INSERT和saveAsset内部未读。"
+    },
+    {
+      "id": "E06",
+      "file": "workmate/backend/src/analysis-role-delivery.ts",
+      "lines": [
+        [
+          17,
+          79
+        ],
+        [
+          96,
+          139
+        ],
+        [
+          160,
+          186
+        ],
+        [
+          347,
+          405
+        ],
+        [
+          451,
+          508
+        ],
+        [
+          603,
+          696
+        ]
+      ],
+      "kind": "actual_output_construction_and_local_contract",
+      "observation": "schema/calculation_sha256/重复越界scope与metrics检查；调用未读validatedNarrative；构造SVG/PNG/HTML/metrics CSV/source-facts CSV/brief/analysis source/manifest/ZIP字节及hash；24MiB总包、4MiB源限制，null显示N/A。"
+    },
+    {
+      "id": "E07",
+      "file": "workmate/backend/src/delivery-package.ts",
+      "lines": [
+        [
+          37,
+          95
+        ],
+        [
+          98,
+          139
+        ],
+        [
+          142,
+          180
+        ]
+      ],
+      "kind": "snapshot_integrity_and_partial_export",
+      "observation": "终态task version/delivery hash/资产版本sha比对；failed/cancelled允许已有成果导出但complete_task=false且明确partial；大小/hash流核验及发送前再检查。deliveryTaskAccess/deliverySnapshot内部未读。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O01",
+      "status": "positive_static_evidence_not_candidate",
+      "title": "具体交付声明存在",
+      "evidence": [
+        "E02"
+      ],
+      "limit": "design_only/not_run；不计专业合格。"
+    },
+    {
+      "id": "O02",
+      "status": "positive_static_evidence_not_candidate",
+      "title": "bound skills和工具交集进入runtime",
+      "evidence": [
+        "E03",
+        "E04"
+      ],
+      "limit": "Catalog/context/tool builder未读，全链partial_unknown。"
+    },
+    {
+      "id": "O03",
+      "status": "positive_static_evidence_not_candidate",
+      "title": "工具源码实际构造文件字节与源工程引用",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "limit": "不是本轮执行；dispatch及计算/叙述/PNG/存储callee未读。"
+    },
+    {
+      "id": "O04",
+      "status": "positive_static_evidence_not_candidate",
+      "title": "存在局部输入hash门、完成失败门及partial导出",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "limit": "不证明全部角色semantic contract或动态异常恢复。"
+    }
+  ],
+  "cut_edges": [
+    {
+      "from": "worker.ts:683/684",
+      "to": "Catalog.forTask / boundSkills / digest / ensureEnabled",
+      "status": "unknown",
+      "reason": "未读Catalog实现，不证明目录样本已发布或所有冻结版本/撤销分支。"
+    },
+    {
+      "from": "worker.ts:703/717",
+      "to": "resolveWorkContext / inputDependencyContext",
+      "status": "unknown",
+      "reason": "未读上下文构造；角色条款是否完整进入runtime未知。"
+    },
+    {
+      "from": "worker.ts:1251-1257",
+      "to": "TaskBusinessTools.build → sheet_calculate/chart_render → analyst function",
+      "status": "unknown",
+      "reason": "未读注册/授权/参数/事务封装；点号tool id和下划线runtime name映射不推定。"
+    },
+    {
+      "from": "analysis-role-tools.ts:274/318; analysis-role-delivery.ts:385",
+      "to": "analysisDatasets / calculateAnalysis / validatedNarrative",
+      "status": "unknown",
+      "reason": "计算与叙述semantic callee未读；metadata/prompt/函数名不证semantic。"
+    },
+    {
+      "from": "analysis-role-tools.ts:405/482",
+      "to": "checkedAnalysisSource / saveAsset / taskPrivateAssetScopeSQL",
+      "status": "unknown",
+      "reason": "caller SQL/hash调用可见；源工程校验、隐私、原子性和receipt写入内部未审。"
+    },
+    {
+      "from": "runtime.ts:492-510/685; worker.ts:1060",
+      "to": "RuntimeToolLedger / assertDeliveredToolResult / readUnresolvedDeliveryToolNames",
+      "status": "unknown",
+      "reason": "完成失败门调用可见，failure matching、持久化和repair全部语义未知。"
+    },
+    {
+      "from": "delivery-package.ts:38/41",
+      "to": "deliveryTaskAccess / deliverySnapshot",
+      "status": "unknown",
+      "reason": "snapshot一致性检查可见；角色级完整交付contract与授权callee未读。"
+    },
+    {
+      "from": "SRS:200",
+      "to": "Web / Extension / Desktop 共用模板及按端依赖显示",
+      "status": "not_checked",
+      "reason": "7文件上限内没有客户端源码；不外推三端一致/global coverage。"
+    }
+  ],
+  "refutations": [
+    {
+      "hypothesis": "metadata/prompt可证明专业交付语义合格",
+      "disposition": "unsupported",
+      "evidence": [
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "reason": "目录design_only/not_run，发布/context与validatedNarrative未读。"
+    },
+    {
+      "hypothesis": "工具失败可静默完整成功",
+      "disposition": "not_a_candidate_from_read_evidence",
+      "evidence": [
+        "E03",
+        "E04",
+        "E07"
+      ],
+      "reason": "已读completed→failed、durable outstanding→failed、complete_task=false/partial是反证；ledger语义未读，不作全局不可能性断言。"
+    },
+    {
+      "hypothesis": "修订无固定来源或静默覆盖旧交付",
+      "disposition": "not_a_candidate_from_read_evidence",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "reason": "revision_of exact source version/hash与新saveAsset调用为反证；存储内部未读。"
+    },
+    {
+      "hypothesis": "缺客户评价就是业务模块absent/new bug",
+      "disposition": "rejected_by_authority",
+      "reason": "current.remaining明确代码与指标管道存在，客户评价和专业签收仍开放。"
+    }
+  ],
+  "open_boundaries": {
+    "fixed_codex_pin": "open; config equality and typed skill evidence are not deployed configured pin/all resume verification",
+    "customer_professional_qualification": "open; 至少12不同角色真实brief/修改/异常/文件版本费用/customer review accepted/专业签收未闭合",
+    "nineteen_roles_fifty_skills": "open; 不以目录/依赖/样例数替代资格",
+    "cross_client_same_contract_and_dependencies": "unknown_not_checked",
+    "semantic_validation": "unknown; validatedNarrative/calculateAnalysis not read",
+    "full_acceptance_closed": false,
+    "authority_acceptance_changed": false
+  },
+  "final_statement": "FINAL partial_unknown；7 actual spec/source cap；0 candidate / 0 confirmed；固定Codex pin、至少12角色客户专业验收及原remaining/close_criteria/acceptance保留open。"
+}

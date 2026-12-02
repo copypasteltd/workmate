@@ -1,0 +1,688 @@
+{
+  "requirement_id": "REQ-080",
+  "status": "FINAL",
+  "authority_reference": "D:/dev/copypaste/企业agent/analysis/development-217/authority-bindings.json#requirements[id=REQ-080]",
+  "authority_row": {
+    "id": "REQ-080",
+    "title": "角色发布资格",
+    "priority": "P0",
+    "origin": "existing_requirement",
+    "optional": false,
+    "mandatory": true,
+    "confirmed_scope": true,
+    "scope_identity": "confirmed_mandatory",
+    "scope_decision": "confirmed_requirement",
+    "spec": "角色发布资格：每个可用角色须有完整任务、产物修改和依赖/越权异常的运行证据，包含内核/模板/Skill/模型版本、实际交付及费用；首个角色版至少 12 个合格角色并含开发、设计及指定设计师，设计记录不算运行通过。",
+    "spec_line": 202,
+    "mapping": {
+      "original_group_ids": [
+        "08",
+        "28"
+      ],
+      "suggested_group_ids": [],
+      "view_group_ids": [
+        "08",
+        "28"
+      ],
+      "status": "original",
+      "note": "沿用205原有组映射。"
+    },
+    "owner": "客户专业签收人＋产品/角色负责人；产品研究＋真实marketing客户",
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "19角色/50Skills与累计12/12代表样例不等于至少12角色专业合格；技术成果与业务评价机制已有；三类各10任务、人工基线/返工/成本/复用与同题盲评待完成",
+      "remaining": "至少12角色逐个真实业务brief、修改和越权/依赖异常，真实文件/版本/费用与客户review/人工专业签收。\n19角色/50 Skills完整资格矩阵仍按原范围保留；目录数、依赖可用数、样例通过数与专业资格数分列。；由真实客户/现有marketing团队选开发、设计、分析各10个代表任务（固定brief/原文件/权限/预算/服务/版本）建立人工基线、盲评及返工、耗时、完整费用和持续复用记录。\n至少12个角色需按原专业范围完成真实任务、修改、依赖异常/越权、实际产物和版本/费用签收；目录/样例数不自动合格。\n同题WorkBuddy比较要有可比输入/能力/费用边界和盲评裁定；若需调整目标由产品明确裁定，不能用功能样例替代或宣称优于竞品。\n代码与指标管道存在；目前缺客户评价与专业签收证据，不应写成业务评价模块absent或新开发bug。",
+      "close_criteria": [
+        "至少12个不同角色均有绑定版本的真实任务、交付、实际费用、修订及异常证据，客户review accepted并由专业人员签收。",
+        "验收记录可审计/撤回，目录/依赖/功能样例/专业资格四种计数不混用；完整19/50范围不自动关闭。",
+        "原目标的真实任务样本、人工基线、独立盲审、返工/耗时/费用/复用全链证据与角色资格签收齐全；技术成功/业务接受分母分开，未知费用不得当0；WorkBuddy同题结论可复核或有明确产品范围变更。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "development_round_206": {
+      "status": "documentation_implemented_pending_unified_verification",
+      "work_item_ids": [],
+      "does_not_close_full_acceptance": true
+    },
+    "external_open_item_ids": [
+      "B05"
+    ],
+    "decision_open_item_ids": [],
+    "historical": {
+      "historical_167_assessment": "partial_verified",
+      "historical_167_acceptance": "open",
+      "implemented_scope_at_167": "模板/Skill/能力状态与版本化证据框架",
+      "historical_remaining_scope": "至少十二个角色的真实专业任务、修改、越权/依赖异常及费用证据。",
+      "current_194_overlay": "三方审查确认12专业角色完整资格证据未齐；不强制名为qualified的专用API，也不将0静态资格误写为0实际成功任务。",
+      "current_group_references": [
+        "08",
+        "28"
+      ],
+      "full_acceptance_reclassified_this_round": false,
+      "round195_overlay": [
+        {
+          "group": "08",
+          "status": "已补验收管理，专业验收仍开放",
+          "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+        },
+        {
+          "group": "28",
+          "status": "保留194开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        }
+      ],
+      "round196_overlay": [
+        {
+          "group": "08",
+          "status": "新增实际角色交付指引，专业验收开放",
+          "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+        },
+        {
+          "group": "28",
+          "status": "沿用195状态和开放范围",
+          "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+        }
+      ],
+      "round198_overlay": [],
+      "round199_overlay": [
+        {
+          "group": "08",
+          "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round200_overlay": [
+        {
+          "group": "08",
+          "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round201_overlay": [
+        {
+          "group": "08",
+          "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round202_overlay": [
+        {
+          "group": "08",
+          "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round203_overlay": [
+        {
+          "group": "08",
+          "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round204_overlay": [
+        {
+          "group": "08",
+          "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+          "full_acceptance_closed": false
+        },
+        {
+          "group": "28",
+          "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+          "full_acceptance_closed": false
+        }
+      ],
+      "round205_overlay": {
+        "full_acceptance_closed": false,
+        "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+      }
+    },
+    "updates": [
+      {
+        "round": 195,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "status": "已补验收管理，专业验收仍开放",
+            "update": "Admin 可记录真实模板/任务/技能/费用/交付快照并批量撤回；受控测试记录不计入专业角色合格。"
+          },
+          {
+            "group": "28",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ]
+      },
+      {
+        "round": 196,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "status": "新增实际角色交付指引，专业验收开放",
+            "update": "新工作读取当前项目模板、交付格式、依赖状态及明确选用示例；不把可用模板当作客户专业合格。"
+          },
+          {
+            "group": "28",
+            "status": "沿用195状态和开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ]
+      },
+      {
+        "round": 198,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": []
+      },
+      {
+        "round": 199,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "真实品牌矢量角色完成一次云端Codex产出，HK$0.038898；不等于19角色／50Skills全部专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "真实设计来源的一次云端Codex及实际编辑导出有证据，完整客户专业样本／成功率盲测继续开放。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 200,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "19预设角色及50Skills原范围保持。本轮加入六种直接制作版面，不把版面数量当角色专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "实际可编辑版面、精确证据图与交付有功能证据；本轮不重复付费生成，不代表真实客户完整设计／营销成功率或WorkBuddy同任务盲测。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 201,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "19角色／50Skills原范围保持；六种视频版面不是新增角色，全部专业样本仍待验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 202,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 203,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "12类代表性云端角色已执行受控样例，11类有实际文件与功能通过证据；逐项失败及真实费用保留。不是19角色／50Skills完整专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 204,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": [
+          {
+            "group": "08",
+            "update": "代表性样例累计12/12类；本轮仅一项关联营销修正，原11类成功不重跑；不是19角色／50Skills专业签收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "28",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ]
+      },
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "branch": "main",
+        "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+        "line_ranges": [
+          [
+            7842,
+            7957
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+        "evidence_scope": "repository_record_not_reexecuted",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L7842-L7957"
+        ],
+        "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+      },
+      {
+        "branch": "main",
+        "path": "docs/requirements/01-srs.md",
+        "line_ranges": [
+          [
+            202,
+            202
+          ]
+        ],
+        "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+        "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+        "evidence_scope": "specification_not_acceptance",
+        "github_branch": "main",
+        "github_urls": [
+          "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L202"
+        ],
+        "repository_relative": "docs/requirements/01-srs.md"
+      }
+    ],
+    "group_evidence_ids": [
+      "08",
+      "28"
+    ],
+    "latest_updates": [
+      {
+        "round": 205,
+        "evidence_scope": "historical_repository_overlay_not_rerun",
+        "data": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      {
+        "round": 206,
+        "status": "documentation_implemented_pending_unified_verification",
+        "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+        "evidence_scope": "new_documentation_implementation_not_acceptance"
+      }
+    ]
+  },
+  "authority_preservation": "Parsed from full JSON file and embedded without manual transcription; semantic values retained, original whitespace not claimed.",
+  "confirmed_findings": [],
+  "scope": "Bounded static review; no professional acceptance closure.",
+  "round": 217,
+  "verdict": "partial",
+  "confirmed_finding_count": 0,
+  "full_acceptance_closed": false,
+  "professional_qualification_closed": false,
+  "actual_product_spec_file_count": 7,
+  "product_spec_file_cap": 7,
+  "bounded_read_files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "line_ranges": [
+        [
+          191,
+          205
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+      "line_ranges": [
+        [
+          1,
+          90
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/agent-templates.ts",
+      "line_ranges": [
+        [
+          1,
+          300
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/role-acceptance.tsx",
+      "line_ranges": [
+        [
+          1,
+          44
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/business-quality.ts",
+      "line_ranges": [
+        [
+          1,
+          220
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/163-role-acceptance-evidence.sql",
+      "line_ranges": [
+        [
+          1,
+          33
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/095-business-delivery-quality.sql",
+      "line_ranges": [
+        [
+          1,
+          127
+        ]
+      ]
+    }
+  ],
+  "method": {
+    "skills": [
+      "spec-to-code-compliance",
+      "audit-context-building",
+      "security-review"
+    ],
+    "mode": "bounded_static_read_only",
+    "runtime_reverified": false,
+    "tests_run": false,
+    "builds_run": false,
+    "process_app_database_api_network_browser_virtualization_used": false,
+    "product_tests_qa_modified": false,
+    "tree_hashing": false,
+    "cap_reached": true,
+    "search_limitations": [
+      "backend-wide *163* glob timed out; no absence inferred",
+      "backend/sql absent; corrected exact migrations path",
+      "Some initial tool output was delivery-truncated; decisive caller/callee ranges were separately read.",
+      "No runtime, later-migration override inventory, billing producer or customer withdrawal producer was inspected."
+    ]
+  },
+  "result": "No new actionable divergence confirmed in the bounded caller/callee/enforcement chain. Manual professional signoff and complete per-role qualification remain open. Zero confirmed findings is not a whole-requirement pass or a count of actual successful roles.",
+  "spec_interpretation": {
+    "twelve": "At least 12 distinct qualified roles including development, design and designated designer; normal/revision/boundary evidence required per usable role.",
+    "allowed_acceptance": "Authority allows manual professional acceptance and does not require a dedicated qualified API; trial/readiness/available/create and sample counts are not professional qualification.",
+    "evidence": {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        202,
+        202
+      ],
+      "claim": "Original requirement; authority current.close_criteria retain full professional/business scope."
+    }
+  },
+  "chains": [
+    {
+      "name": "Record real version-bound role evidence",
+      "caller": {
+        "path": "D:/dev/copypaste/企业agent/workmate/admin/src/role-acceptance.tsx",
+        "lines": [
+          29,
+          42
+        ],
+        "claim": "Snapshot fetch and manual form supply template/task, task version, delivery hash, case kind, decision and expected boundary error."
+      },
+      "callee": {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+        "lines": [
+          44,
+          76
+        ],
+        "claim": "Admin permission/idempotency, active task, exact task version, role hash/key/Codex, runtime profile, current delivery hash; configured service and customer accepted execution for normal/revision; revision linkage and explicit expected failed error for boundary."
+      },
+      "enforcement": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/business-quality.ts",
+          "lines": [
+            37,
+            44
+          ],
+          "claim": "Locks current asset heads and obtains business_delivery_snapshot."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/095-business-delivery-quality.sql",
+          "lines": [
+            38,
+            55
+          ],
+          "claim": "Snapshot includes output hash and current active artifact ids/version ids/version/hash, and accepted state covers current snapshot targets."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+          "lines": [
+            68,
+            74
+          ],
+          "claim": "Persists proof and canonical proof hash, skill version/hash, runtime/capability version ids, task/template versions/definition hash and audit."
+        }
+      ],
+      "limit": "Runtime-profile/model producer contents and later SQL replacements not inspected."
+    },
+    {
+      "name": "Explicit manual qualification boundaries and count consumer",
+      "caller": {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/agent-templates.ts",
+        "lines": [
+          217,
+          242
+        ],
+        "claim": "Reads role_acceptance_counts keyed by template_version_id."
+      },
+      "callee": {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/163-role-acceptance-evidence.sql",
+        "lines": [
+          26,
+          33
+        ],
+        "claim": "Counts active passed/failed cases and distinct passed case kinds; grants read to app/control."
+      },
+      "enforcement": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/agent-templates.ts",
+          "lines": [
+            295,
+            300
+          ],
+          "claim": "Returns qualification_evidence counts; count fields do not establish a qualified state."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+          "lines": [
+            30,
+            31
+          ],
+          "claim": "manual_acceptance_required; evidence counts do not certify professional quality/business outcomes."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/role-acceptance.tsx",
+          "lines": [
+            16,
+            21
+          ],
+          "claim": "Explicitly distinguishes cases, technical success and human professional acceptance."
+        }
+      ],
+      "limit": "No DB evidence proving 12 complete professionally signed roles was read; professional acceptance cannot be closed statically."
+    },
+    {
+      "name": "Explicit evidence revoke",
+      "caller": {
+        "path": "D:/dev/copypaste/企业agent/workmate/admin/src/role-acceptance.tsx",
+        "lines": [
+          20,
+          26
+        ],
+        "claim": "Selects active records, collects reason, posts /revoke and preserves original evidence."
+      },
+      "callee": {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+        "lines": [
+          78,
+          88
+        ],
+        "claim": "Strict ids/reason validation, admin publish permission, idempotency, locks all ids, conflicts stale/already revoked, sets revoke metadata and audits each."
+      },
+      "enforcement": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/163-role-acceptance-evidence.sql",
+          "lines": [
+            14,
+            25
+          ],
+          "claim": "Trigger rejects proof changes/deletion or changes to revoked records; grants only revoke-column updates."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/migrations/163-role-acceptance-evidence.sql",
+          "lines": [
+            26,
+            30
+          ],
+          "claim": "revoked_at IS NULL excludes revoked evidence from counts."
+        }
+      ],
+      "limit": "No independent runtime replay; no claim about automatic customer-withdrawal propagation."
+    }
+  ],
+  "candidate_dispositions": [
+    {
+      "id": "C080-count-is-qualified",
+      "status": "not_promoted_refuted",
+      "hypothesis": "available/create counts or unverified templates establish a qualification defect.",
+      "refutation": "No such inference is valid. Authority and API/UI explicitly allow manual professional acceptance and distinguish trial/readiness/case counts from professional qualification. Existing open professional acceptance is not a new absent module."
+    },
+    {
+      "id": "C080-proof-cost-freeze",
+      "status": "inconclusive_not_finding",
+      "hypothesis": "Role proof may omit exact actual-charge snapshot.",
+      "legal_sequence": [
+        "A configured-services execute task succeeds with current delivery accepted by the customer.",
+        "Admin reads snapshot and records passed normal/revision evidence with matching template/runtime and versions/hash.",
+        "Evidence is stored and contributes to historical case counts."
+      ],
+      "observed_missing_gate": "role-acceptance.ts69-71 proof and SQL09538-45 delivery snapshot have no direct actual charged_micros/cost-status freeze.",
+      "counterevidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/business-quality.ts",
+          "lines": [
+            84,
+            137
+          ],
+          "claim": "Separate business-quality pipeline records known task cost=max(charged,accrued), failure/cancel costs, unsettled/uncertain tasks, coverage and null complete cost when incomplete; does not claim unknown complete cost is zero."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/role-acceptance.ts",
+          "lines": [
+            69,
+            74
+          ],
+          "claim": "Frozen proof links immutable task identity and permits human commentary; this may link separately retained charge evidence."
+        }
+      ],
+      "reason_not_confirmed": "No billed-task producer, ledger version relation or manual professional signed package read. Missing in this proof object does not prove system lacks linked actual cost evidence or promotes the role to qualified. Boundary failure costs and later reconciliations remain unknown."
+    },
+    {
+      "id": "C080-customer-withdrawal-count",
+      "status": "inconclusive_not_finding",
+      "hypothesis": "A later changed/discarded customer review or withdrawn capability may leave an earlier case counted.",
+      "observed": "SQL163 counts only e.revoked_at; it does not query current business_review_state/capability readiness.",
+      "counterevidence": "The consumer exposes historical evidence counts and manual acceptance required, not professional certification. Existing explicit admin evidence revoke is enforced. Counting a historical passed case after customer withdrawal is not automatically a stale qualified role.",
+      "reason_not_confirmed": "No complete withdrawal caller->callee->enforcement path or semantics requiring automatic case invalidation read; retain as unknown and do not claim defect."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U080-cost",
+      "detail": "Exact frozen actual settled charge and model/kernel version content beyond profile/capability ids need linked immutable producer or signed manual-package evidence."
+    },
+    {
+      "id": "U080-withdrawal",
+      "detail": "Automatic customer-review/capability withdrawal propagation into role-case validity was not established; explicit admin revoke was traced."
+    },
+    {
+      "id": "U080-twelve-professional",
+      "detail": "At least 12 individual real normal/revision/boundary packages, designated roles, customer accepted review and professional signoff, original 19/50 scope, baselines/blind review/rework/time/cost/reuse remain authority-owned open acceptance."
+    },
+    {
+      "id": "U080-schema-live",
+      "detail": "SQL095/163 static definitions were read; deployment state/later function overrides were not verified."
+    }
+  ],
+  "lead_notified_before_final": true,
+  "completed_at": "2026-12-02T12:50:23.836Z"
+}

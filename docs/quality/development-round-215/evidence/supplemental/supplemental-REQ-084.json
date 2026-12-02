@@ -1,0 +1,446 @@
+{
+  "schema": "development-218.supplemental-static-review.v1",
+  "requirement_id": "REQ-084",
+  "title": "完整用户列表",
+  "state": "FINAL",
+  "assessment": "partial",
+  "evidence_scope": "bounded_repository_static_only",
+  "full_acceptance_closed": false,
+  "runtime_reverified_this_round": false,
+  "authority_binding": {
+    "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+    "json_pointer": "/requirements/0",
+    "line_start": 5,
+    "line_end": 295,
+    "preservation": "Reference the complete source row; do not reconstruct or replace its historical fields. Lead must bind the complete row directly from this source.",
+    "owner": "Admin运营＋QA",
+    "current": {
+      "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+      "close_criteria": [
+        "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+        "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+      ]
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    }
+  },
+  "specification": {
+    "source": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 206,
+    "text": "完整用户管理：按全局用户去重提供分页、筛选、搜索、详情和企业成员关系，含注册与登录、状态、费用、VIP、任务及内容入口；联系资料按字段授权展示，不把多企业成员算作多个用户。"
+  },
+  "limits": {
+    "elapsed_limit_minutes": 6,
+    "actual_spec_source_file_cap": 7,
+    "distinct_actual_spec_source_files_read": 6,
+    "authority_files_read": 1,
+    "conservative_total_input_files": 7,
+    "stop_reason": "Bounded caller/callee/enforcement/negative chain established; conservative total of 7 input files reached; write FINAL immediately.",
+    "executed_tests": false,
+    "executed_build": false,
+    "executed_db_api_app_process_network_browser_virtualization": false,
+    "product_tests_qa_modified": false,
+    "tree_hash_performed": false
+  },
+  "input_files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+      "role": "only complete REQ-084 authority row"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "role": "SRS206"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "role": "actual directory list/detail caller"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "role": "directory route, SQL, scope, DTO, cursor"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "role": "current bindings, session/MFA enforcement"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "role": "admin authentication negative path and legal default-name registration"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-operational.ts",
+      "role": "typed filter schema and range validation"
+    }
+  ],
+  "chain": [
+    {
+      "step": 1,
+      "kind": "caller",
+      "evidence": [
+        "E01",
+        "E02"
+      ],
+      "summary": "Users section builds GET /v1/admin/users?limit=50&view=operations plus filters/search/cursor, resets cursors on search/filter change, navigates to /users/:id and fetches detail."
+    },
+    {
+      "step": 2,
+      "kind": "callee",
+      "evidence": [
+        "E03",
+        "E04"
+      ],
+      "summary": "GET list/detail calls requireAdmin, then transactional readScope; list SELECT is rooted in global users and relationship filters are EXISTS. Memberships are separately projected per user."
+    },
+    {
+      "step": 3,
+      "kind": "enforcement",
+      "evidence": [
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "summary": "Current bindings and recent live admin MFA/session are checked; deny-aware scope predicates protect users and contact. userDto explicitly builds output rather than returning SELECT u.*."
+    },
+    {
+      "step": 4,
+      "kind": "negative_revocation",
+      "evidence": [
+        "E08",
+        "E09"
+      ],
+      "summary": "Wrong audience/bearer, revoked/expired session, inactive principal or auth version mismatch fail; no read permission fails 403; field-filter requests without corresponding permission fail 403; signed cursor rejects scope/filter/session changes and expiry."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1100,
+        1123
+      ],
+      "claim": "Actual users collection caller uses limit 50, operations projection, q and cursor."
+    },
+    {
+      "id": "E02",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1371,
+        1419,
+        1452,
+        1465,
+        1476,
+        1479,
+        2331,
+        2337,
+        2441,
+        2443
+      ],
+      "claim": "Search/filter reset; actual detail entry and detail fetch; user task/content navigation is present."
+    },
+    {
+      "id": "E03",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        443,
+        448,
+        460,
+        480,
+        485,
+        500
+      ],
+      "claim": "Users-rooted list with EXISTS membership filtering, deterministic created_at/id order, limit+1, DTO projection, next_cursor."
+    },
+    {
+      "id": "E04",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        218,
+        238,
+        306,
+        315,
+        508,
+        550
+      ],
+      "claim": "Memberships separately queried; detail reuses readScope and userDto and exposes scoped billing/entitlement entrances."
+    },
+    {
+      "id": "E05",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        53,
+        107,
+        122,
+        128,
+        236,
+        246,
+        466,
+        468
+      ],
+      "claim": "Deny-aware user scope and contact permission control raw contact and email search; display_name fallback bypass is the candidate."
+    },
+    {
+      "id": "E06",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        34,
+        38,
+        259,
+        265,
+        358,
+        379
+      ],
+      "claim": "Access lock, active/versioned/unexpired bindings, shared live session/principal lock and recent MFA check."
+    },
+    {
+      "id": "E07",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory-operational.ts",
+      "lines": [
+        7,
+        42
+      ],
+      "claim": "Typed advanced filters and invalid range/combination rejection; no dynamic verification."
+    },
+    {
+      "id": "E08",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        73,
+        103,
+        138,
+        141
+      ],
+      "claim": "Admin-only cookie/audience, bearer rejection and current-version/revoked/expiry/inactive session negative conditions."
+    },
+    {
+      "id": "E09",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        348,
+        423,
+        439,
+        449,
+        458,
+        473,
+        480
+      ],
+      "claim": "Cursor binds principal/session/auth, all filters and current scope; signature/context/expiry negative branch; keyset/asof bounds."
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        382,
+        388
+      ],
+      "claim": "Successful normal email OTP account creation defaults name to email local part when name is omitted."
+    },
+    {
+      "id": "E11",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        42,
+        244,
+        246
+      ],
+      "claim": "Mask retains first character and full domain; display_name exposes name or full email local part even without raw contact permission."
+    },
+    {
+      "id": "E12",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1452,
+        1465,
+        2350,
+        2351
+      ],
+      "claim": "List/detail present display_name with authorized raw contact or masked_contact fallback."
+    },
+    {
+      "id": "E13",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        487,
+        501
+      ],
+      "claim": "Audit count is returned-page size only; API returns items/next_cursor and no total in this path."
+    },
+    {
+      "id": "E14",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1659,
+        1685
+      ],
+      "claim": "Directory UI shows per-page/current page and uses next_cursor, rather than claiming a global distinct total."
+    }
+  ],
+  "bounded_observations": [
+    {
+      "topic": "global uniqueness / multi-enterprise membership",
+      "result": "static_support",
+      "evidence": [
+        "E03",
+        "E04"
+      ],
+      "detail": "No list join fan-out: one global users row remains one SQL row; tenant/project filters use EXISTS and membership projection is separate. This is not a complete DB uniqueness or production-scale proof."
+    },
+    {
+      "topic": "pagination / search / filter",
+      "result": "static_support_with_limits",
+      "evidence": [
+        "E01",
+        "E02",
+        "E07",
+        "E09"
+      ],
+      "detail": "Deterministic created_at DESC,id DESC keyset with a created_at upper bound; cursor bound to query and live permissions. Creation bound is not a snapshot of mutable status/VIP/usage/name fields; concurrent-mutation behavior was not executed."
+    },
+    {
+      "topic": "filter count",
+      "result": "no_global_total_claim",
+      "evidence": [
+        "E13",
+        "E14"
+      ],
+      "detail": "Only current page audit count exists in this path; no filtered total_count was observed. SRS206 does not explicitly demand a total, so this is not promoted to a defect. Accurate count across all pages remains unverified."
+    },
+    {
+      "topic": "contact / secret projection",
+      "result": "candidate",
+      "evidence": [
+        "E05",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "detail": "Explicit raw-contact projection and email search have gates; SELECT u.* stays internal and DTO is explicit. Email-derived display_name paired with domain-preserving mask can reconstruct the hidden contact."
+    },
+    {
+      "topic": "details and resource entrances",
+      "result": "entry_support_only",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "detail": "Registration/login/status and scoped memberships/fees/VIP detail are present; user-specific task/usage/content links are visible under corresponding UI permissions. Downstream resources were deliberately not expanded."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "084-C1",
+      "status": "unverified_static_candidate_requires_independent_refutation",
+      "title": "Default email-derived display_name plus masked_contact can reconstruct a field-denied email",
+      "requirement_clause": "联系资料按字段授权展示",
+      "legal_sequence": [
+        {
+          "seq": 1,
+          "action": "A normal user completes email OTP login with a valid email such as alice@example.com and omits name.",
+          "source": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+          "lines": [
+            382,
+            388
+          ],
+          "observation": "name becomes alice via c.email.split(\"@\")[0]."
+        },
+        {
+          "seq": 2,
+          "action": "A valid, recently MFA-authenticated global directory reader has admin.users.read and no allow for admin.users.contact.read (or a global contact deny). User can have no memberships.",
+          "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+          "lines": [
+            53,
+            98,
+            122,
+            128
+          ],
+          "observation": "Directory read is allowed; userField(contact) is false."
+        },
+        {
+          "seq": 3,
+          "action": "The reader opens the actual user directory, then optionally its detail.",
+          "source": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            1100,
+            1123,
+            1452,
+            1465,
+            2331,
+            2337
+          ],
+          "observation": "The backend projects display_name alice, masked_contact a***@example.com, and omits contact."
+        },
+        {
+          "seq": 4,
+          "action": "Combine alice with @example.com from the two returned fields.",
+          "source": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+          "lines": [
+            42,
+            238,
+            246
+          ],
+          "observation": "Full alice@example.com is recoverable without contact permission."
+        }
+      ],
+      "missing_gate": {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+        "line": 244,
+        "detail": "Unconditional name/email-localpart display_name is outside the contact field gate at 238/246; the mask at 42 retains the full domain."
+      },
+      "counterevidence_considered": [
+        {
+          "evidence": [
+            "E05",
+            "E11"
+          ],
+          "detail": "Raw contact and direct email search are correctly gated; this refutes a direct raw-contact leak but does not prevent reconstruction from permitted fields."
+        },
+        {
+          "detail": "If the product explicitly authorizes all display names, including email-derived defaults, to be disclosed independently of contact and accepts reconstruction through the mask, this may be intentional. No such exception was present in SRS206; no wider policy was read under this cap."
+        },
+        {
+          "detail": "Choosing a distinct display name would prevent this particular reconstruction. The no-name OTP default is an observed legal path, so a custom name is not guaranteed."
+        }
+      ],
+      "severity": "not_assigned",
+      "runtime_exploit_verified": false,
+      "independent_refutation_performed": false
+    }
+  ],
+  "candidate_count": 1,
+  "confirmed_defect_count": 0,
+  "acceptance_impact": "Do not close or reclassify authority acceptance from static implementation presence or this candidate.",
+  "unknowns": [
+    "Concurrent page changes to filters/status/VIP/usage and counts across the traversal.",
+    "Independent interpretation/refutation of default display-name privacy; no cross-role UI/API execution.",
+    "Complete secret-column inventory and DB uniqueness/schema constraints were not read.",
+    "User task/content endpoint scope/attribution and full resource matrix were not expanded.",
+    "Revocation race ordering, cross-client refresh, scale/export and production readiness remain unexecuted."
+  ],
+  "preserved_baselines": {
+    "original": "102/32/89 unchanged",
+    "requirements_061_to_072": "未定保持",
+    "requirement_059": "optional保持",
+    "requirement_095": "12 accepted保持",
+    "round_215_readiness_gate": "统一运行中；本报告不更改或重跑"
+  },
+  "skill_application": {
+    "loaded": [
+      "spec-to-code-compliance",
+      "audit-context-building",
+      "security-review"
+    ],
+    "scope_override": "This is already the delegated single-requirement checker. Direct user instructions prohibit product/test/QA edits, executions and extra output files; therefore no broader slash workflow, nested delegation or checklist execution was used."
+  }
+}

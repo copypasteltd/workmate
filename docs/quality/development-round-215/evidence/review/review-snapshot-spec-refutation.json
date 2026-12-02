@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "review_id": "development-215-review-snapshot-spec-refutation",
+  "reviewer": "r215-review-spec-refuter",
+  "skills": [
+    "fp-check",
+    "security-review"
+  ],
+  "started_at": "2026-12-02T20:01:22+08:00",
+  "completed_at": "2026-12-02T12:07:12.149Z",
+  "verdict": "FALSE_POSITIVE",
+  "verdict_scope": "The claimed universal observed-exact-snapshot requirement on legacy POST /v1/tasks/{task_id}/reviews is contradicted by the explicit read technical and OpenAPI contracts.",
+  "vulnerability_confirmed": false,
+  "true_positive_contract": false,
+  "contract_confidence": "high_within_read_sources",
+  "runtime_exploitability": "not_demonstrated",
+  "candidate_behavior": "If a legal B replacement already exists before a new headerless legacy review, this route snapshots B and may append the customer's accepted decision for B, subject to all access/source/current-target gates. No claim that B publication was traced or executed.",
+  "primary_refutation": [
+    "technical/78-business-delivery-quality.md:13 explicitly says omitted optional headers review the current delivery at submission.",
+    "contracts/business-quality-openapi.json:89 explicitly says current selected artifact versions at commit.",
+    "Product form component supplies both expected_version and expected_delivery_hash; the scoped route requires both."
+  ],
+  "authority_interpretation": {
+    "req056": "Mandatory customer business quality and separation from technical success; it does not itself specify obligatory legacy client-observed concurrency preconditions.",
+    "authority_bindings": "Scope and unresolved acceptance preserved, not treated as author's proof that the code is safe or unsafe.",
+    "native_client01": "No upgrade of customer-reported accepted to objective business success; CLIENT01 amendment was not read in this seven-file pass and is not used to alter legacy review semantics.",
+    "technical_success_not_acceptance": "Source separately counts technical_successes and accepted; SQL review state requires matching review records. No complete customer acceptance, blind review, ROI, professional, native or production acceptance is claimed."
+  },
+  "evidence": [
+    {
+      "id": "A1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        134,
+        144,
+        178,
+        228
+      ],
+      "kind": "primary_requirement",
+      "finding": "REQ-056 distinguishes customer acceptance from technical success; the read SRS provisions do not explicitly require an observed exact version/hash on every legacy review."
+    },
+    {
+      "id": "A2",
+      "path": "analysis/development-215/authority-bindings.json",
+      "lines": [
+        1015,
+        1024,
+        1057,
+        1060
+      ],
+      "kind": "scope_metadata",
+      "finding": "REQ-056 remains mandatory and full customer/professional acceptance remains open; this is a scope map, not independent proof of a bug or acceptance."
+    },
+    {
+      "id": "C1",
+      "path": "workmate/main/docs/technical/78-business-delivery-quality.md",
+      "lines": [
+        3,
+        9,
+        11,
+        13,
+        15,
+        46,
+        64,
+        72,
+        78
+      ],
+      "kind": "normative_technical_contract",
+      "finding": "Line 13 explicitly permits omitted If-Match/X-Delivery-SHA256 on the original route, reviewing the current delivery at submission; product forms must submit both preconditions. Native placement does not fabricate acceptance."
+    },
+    {
+      "id": "C2",
+      "path": "workmate/main/docs/contracts/business-quality-openapi.json",
+      "lines": [
+        9,
+        41,
+        49,
+        89,
+        92,
+        468,
+        502,
+        534
+      ],
+      "kind": "api_contract",
+      "finding": "Legacy headers lack required:true; operation description explicitly reviews current selected artifact versions at commit. ProjectReviewCreate requires both expected_version and expected_delivery_hash."
+    },
+    {
+      "id": "S1",
+      "path": "workmate/backend/src/business-quality.ts",
+      "lines": [
+        12,
+        28,
+        37,
+        45,
+        48,
+        51,
+        55,
+        59,
+        62,
+        88,
+        109,
+        113,
+        141,
+        155,
+        163,
+        171,
+        175,
+        179
+      ],
+      "kind": "implementation",
+      "finding": "Scoped schema requires both preconditions. Legacy omits absent headers and forwards optional checks. Review snapshots current delivery and appends it. Visible task/tenant/project/source gates are called before replay; imported callees were not fully inspected."
+    },
+    {
+      "id": "S2",
+      "path": "workmate/web/src/delivery-quality.tsx",
+      "lines": [
+        21,
+        23,
+        29,
+        33,
+        42,
+        54,
+        55,
+        71
+      ],
+      "kind": "actual_ui_caller_component",
+      "finding": "DeliveryQuality submits both data.task_version and data.delivery_hash to its constructed review path. Parent supplying base, API wrapper, hook, and mounts were not read."
+    },
+    {
+      "id": "S3",
+      "path": "workmate/backend/migrations/095-business-delivery-quality.sql",
+      "lines": [
+        5,
+        38,
+        46,
+        50,
+        53,
+        70,
+        81,
+        83,
+        86,
+        88,
+        102
+      ],
+      "kind": "database_definition_source_only",
+      "finding": "Current delivery snapshot includes current artifact version ID/version/hash. Review state only uses identical snapshots; insert trigger checks current task version/customer/snapshot/targets. This does not prove observed user state or deployed function definitions."
+    }
+  ],
+  "static_flow": [
+    "Legacy route calls requireUser; parses tenant/task and ReviewCreate body; checks optional header syntax when supplied; calls taskAccess with approve=true.",
+    "taskAccess visibly invokes tenantAccess/projectAccess and source checks and locks the task; implementation of imported helpers is unknown.",
+    "replay receives request identity and conditional expected fields; new request is assumed, replay implementation unknown.",
+    "recordDeliveryReview rejects non-succeeded/plan and supplied stale version, snapshots delivery under asset-head share locks, rejects supplied stale digest/current-target mismatch/missing delivery, then INSERTs append-only review with current task version and delivery.",
+    "SQL095 insert guard requires actor/current completed task/current snapshot; business_review_state only recognizes same-snapshot reviews; later legal different snapshot does not inherit the previous record's acceptance.",
+    "Web DeliveryQuality reads quality data and submits both preconditions in body to `${base}/tasks/${taskId}/reviews`; actual base provider, mounts and wrapper behavior remain unknown."
+  ],
+  "conditional_pseudocode": [
+    "ASSUME customer is legally authorized, task succeeded/non-plan, a new idempotency key, and all source/target checks succeed.",
+    "GET quality yields snapshot A and version vA.",
+    "ASSUME a legal publisher completes B before the later POST; asset identity remains among selected current targets. Legal publication path was NOT traced.",
+    "Headerless legacy POST ReviewCreate{artifact_ids:[id],decision:accepted} => snapshot B may be appended. This matches the documented commit-current semantics, so it is not by itself a contract violation.",
+    "Project POST with expected_version=vA and expected_delivery_hash=hash(A) => 409 if task version changed OR hash(B) != hash(A). Same effect if both legacy optional headers are supplied.",
+    "Existing review with delivery_snapshot=A alone cannot establish B acceptance because SQL095 requires r.delivery_snapshot = current_snapshot."
+  ],
+  "devils_advocate": {
+    "strongest_pro_finding": "In a hypothetical custom/stale legacy client, a person may subjectively think they accepted A although headerless semantics record B. The DB current-snapshot guard does not prove that the person saw B.",
+    "why_not_true_positive": "The inspected contracts expressly reserve headerless current-at-submit behavior for compatibility, while product forms use the stricter interface. A possible human-intent mismatch is not evidence that this implementation violates the stated legacy contract.",
+    "no_invented_mitigation": "No assumption that DB guard binds user observation; no assertion every client uses the scoped route; no assertion asset replacement is impossible; no reliance on author validation-count claims.",
+    "falsifiers": [
+      "A higher-priority applicable specification explicitly requiring every legacy review to bind the customer's observed exact snapshot, with precedence over this compatibility clause.",
+      "A real authorized product form path that discards both preconditions and promises observed-version acceptance; caller/wrapper/mount evidence needed.",
+      "A newly traced legal publisher and complete callee/deployment path producing an actual safety property violation beyond the documented legacy semantic."
+    ]
+  },
+  "gates": [
+    {
+      "gate": "1_process",
+      "result": "bounded_static_complete_full_verification_incomplete",
+      "reason": "All requested static contract/refutation work completed within seven files; imported helper and deployment coverage explicitly unknown; runtime checks prohibited."
+    },
+    {
+      "gate": "2_reachability",
+      "result": "partial",
+      "reason": "Defined entry and local source-to-insert path read; mounted/authorized live reachability, helper internals and legal B publication not demonstrated."
+    },
+    {
+      "gate": "3_real_impact",
+      "result": "fail_for_claim",
+      "reason": "Alleged observed-exact legacy contract violation contradicted by explicit compatibility semantics; no separate demonstrated unauthorized effect."
+    },
+    {
+      "gate": "4_poc",
+      "result": "conditional_behavior_only",
+      "reason": "Static pseudocode supports documented current-at-submit behavior and strict-path negative case; no executed exploit or test."
+    },
+    {
+      "gate": "5_math_bounds",
+      "result": "not_applicable",
+      "reason": "Not a memory/numeric bound finding; sequential state assumptions remain assumptions, not concurrency proof."
+    },
+    {
+      "gate": "6_environment",
+      "result": "unknown",
+      "reason": "No application/DB/process/network/browser/deployment inspection allowed; not treated as evidence of absent controls."
+    }
+  ],
+  "fp_checklist": {
+    "1_full_validation_chain": "Local route/helper visible; imported callee bodies unknown.",
+    "1a_conditional_flow": "Optional checks differ from strict scoped schema; current target set must contain selected IDs.",
+    "2_defensive_patterns": "Current snapshot/version/actor/target guards are actual controls; they do not prove user observation.",
+    "3_exploitable_path": "No fully confirmed exploit; source path only.",
+    "4_data_sources": "Decision comes from customer input; current delivery comes from DB snapshot; publication authority unknown.",
+    "5_bounds": "No numerical exploit claimed.",
+    "6_toctou": "Only sequential A-read/B-commit/headerless-submit hypothetical; legal B setter not read.",
+    "7_api_contract": "Explicit current-at-submit legacy semantics refute universal observed-exact precondition.",
+    "8_storage_vs_input": "No assumed attacker control of current_version or other customer's state.",
+    "9_pattern_bias": "Optional header pattern alone not vulnerability.",
+    "10_concurrency": "No concurrency proof or runtime claim.",
+    "11_real_impact": "Contract mismatch not established; human/business outcome still separate.",
+    "12_primary_controls": "Local auth/source/current snapshot controls distinguished from observation preconditions.",
+    "13_rigor": "Unknowns retained; no safety blanket or customer acceptance closure."
+  },
+  "unknowns": [
+    "Actual legal B publication caller/callee and current_version update behavior.",
+    "Complete imported requireUser/tenantAccess/projectAccess/assertReportSources/assertTaskContentSources/replay/key/hash/canonical/db.tx implementation.",
+    "App registration/mounts, caller supplying Web base, API/useData wrappers, all other Web/native/Extension clients.",
+    "Later migrations that might replace SQL095 definitions, active database schema, actual release/deployment and original canonical openapi bytes.",
+    "CLIENT01 amendment details beyond the provided instruction and read technical discussion.",
+    "True customer business acceptance, blind-review/manual baseline/professional samples and all production/native acceptance remain open or unverified."
+  ],
+  "constraints": {
+    "static_only": true,
+    "strict_independent": true,
+    "actual_files_read_count": 7,
+    "max_actual_files": 7,
+    "counting_rule": "Includes authority-bindings metadata conservatively; excludes skill instructions and newly written output files. Glob path inventories only, no content search of unlisted product source files.",
+    "time_budget_minutes": 10,
+    "prod_modified": false,
+    "tests_modified": false,
+    "applications_run": false,
+    "tests_run": false,
+    "database_called": false,
+    "api_called": false,
+    "process_inspected_or_started": false,
+    "shell_run": false,
+    "network_used": false,
+    "browser_used": false,
+    "virtualization_used": false,
+    "subagents_started": false,
+    "allowed_writes": [
+      "analysis/development-215/review-snapshot-spec-refutation.md",
+      "analysis/development-215/review-snapshot-spec-refutation.json"
+    ]
+  }
+}

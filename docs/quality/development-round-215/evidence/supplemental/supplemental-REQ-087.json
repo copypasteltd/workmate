@@ -1,0 +1,294 @@
+{
+  "schema_version": "supplemental-static-requirement.v1",
+  "requirement_id": "REQ-087",
+  "title": "人工费用管理",
+  "round": 218,
+  "mode": "static_only",
+  "verdict": "partial",
+  "new_actionable_candidate_count": 0,
+  "confirmed_defect_count": 0,
+  "full_acceptance_delta": 0,
+  "runtime_reverified": false,
+  "authority_binding": {
+    "source": "D:/dev/copypaste/企业agent/analysis/development-218/authority-bindings.json",
+    "row_selector": {
+      "id": "REQ-087"
+    },
+    "row_lines": [
+      878,
+      1168
+    ],
+    "mode": "source_reference_for_lead_exact_binding",
+    "entire_raw_row_copied": false,
+    "source_unchanged": true,
+    "owner": "财务＋供应商＋计费QA",
+    "current": {
+      "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+      "close_criteria": [
+        "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+        "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+      ]
+    },
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    }
+  },
+  "budget": {
+    "max_minutes": 6,
+    "max_actual_spec_source_files": 7,
+    "actual_spec_source_files": 7,
+    "stop_reason": "source_file_cap_reached_immediate_final_write",
+    "authority_and_skills_excluded_from_spec_source_count": true,
+    "files": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/fees.tsx",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/billing.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-billing.ts"
+    ]
+  },
+  "call_chain": [
+    "main.tsx BillingPage/BillingModal → fees.tsx CanonicalFeeModal",
+    "POST /v1/admin/billing/accounts/:account/{previews,top-up,gift,debit,credit-limit,refund} → admin-fees.ts registerAdminFees",
+    "financialAuthority → admin-access.ts requireSensitiveAdmin/requireRecentMfa/permit",
+    "apply → billing.ts fund/setBillingAccountLimit → ledger/funding_lots/delta wallet update in caller-supplied tx",
+    "FeeReview → generic approvals decisions caller (unread) → decideFeeOperation (read) → reviewer/original actor current authority + frozen sources → apply"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        209,
+        209
+      ],
+      "fact": "REQ-087要求权限和限额内充值、限时赠额、信用上限、扣回、登记退款；正数最小单位、明确动作、幂等与来源账本追溯；禁止直接改余额。"
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1890,
+        1973
+      ],
+      "fact": "BillingPage实例化AdminBilling；canonicalFeeAction转入CanonicalFeeModal。"
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/fees.tsx",
+      "lines": [
+        615,
+        740
+      ],
+      "fact": "UI冻结snapshot.command，携Idempotency-Key及X-Admin-Preview-ID提交action路由；预览以expected_version、明确action、amount_micros和原来源构造命令。"
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        31,
+        82
+      ],
+      "fact": "HKD整数micros字符串、数据库上界、top_up/gift/debit/refund严格正数，credit_limit允许0；原始交易或付款记录ID按动作明确绑定。"
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        157,
+        201
+      ],
+      "fact": "账户FOR NO KEY UPDATE；financialAuthority实际调用目标authority、requireSensitiveAdmin与permit，scope和amount传入callee。"
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        231,
+        375
+      ],
+      "fact": "版本、赠额有效期、信用债务/预留、扣回原账户journal→funding lot及可用额检查；daily按actor/action/data_mode累计并拒绝超额。refund在此调用inspectRefund，未读其实现。"
+    },
+    {
+      "id": "E7",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        507,
+        735
+      ],
+      "fact": "预览与提交在db.tx内、lockAdminAccess后重新授权；preview核principal/action/到期/消耗/账户/hash/policy/before；replay包裹提交，operation记录原session/auth_version并根据policy执行或等待审批。"
+    },
+    {
+      "id": "E8",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        786,
+        864
+      ],
+      "fact": "审批callee对reviewer检查admin.approvals.decide及具体费用权限/限额；approve再检查原actor授权、MFA、到期、policy/hash/source快照及每日限额；reject取消。独立reviewer身份比较入口不在本文件。"
+    },
+    {
+      "id": "E9",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        259,
+        315
+      ],
+      "fact": "bindings要求active、enrolled、auth_version一致及binding未到期；permit匹配global/tenant/project，显式deny优先，max_amount限制且无allow即拒绝。"
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        358,
+        378
+      ],
+      "fact": "requireSensitiveAdmin锁session/principal并调用requireRecentMfa；检查admin audience、原session/id、auth版本、active/enrolled、未撤销、未到期及10分钟MFA。"
+    },
+    {
+      "id": "E11",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/billing.ts",
+      "lines": [
+        308,
+        430
+      ],
+      "fact": "fund锁定账户，扣回来源ledger→funding lot FOR UPDATE，校验来源类型及可用额；INSERT ledger保留source/reference/expiry/idempotency/reason，增减funding_lots并差额更新wallet.balance_micros。"
+    },
+    {
+      "id": "E12",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/billing.ts",
+      "lines": [
+        440,
+        479
+      ],
+      "fact": "信用上限callee检查债务及预留，更新credit_limit并调用billingEvent；billingEvent实现未读。"
+    },
+    {
+      "id": "E13",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-billing.ts",
+      "lines": [
+        28,
+        67
+      ],
+      "fact": "账户DTO从funding_lots合计paid/promotional并区分reserved、credit_limit、debt；读取端registerAdminBilling有requireAdmin入口。"
+    },
+    {
+      "id": "E14",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/fees.tsx",
+      "lines": [
+        1008,
+        1055
+      ],
+      "fact": "UI对普通actor显示需另一管理员审批；can_direct_execute允许政策直接执行，向/v1/admin/approvals/:id/decisions提交。UI本身不作为服务端独立审批强制证据。"
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "case": "wrong_account_source_or_spent_expired_reserved_debit",
+      "evidence": [
+        "E6",
+        "E11"
+      ],
+      "result": "static_rejection_paths_read"
+    },
+    {
+      "case": "stale_preview_or_changed_account_policy_source",
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "result": "static_rejection_paths_read"
+    },
+    {
+      "case": "revoked_expired_non_admin_session_or_stale_auth_version_or_mfa",
+      "evidence": [
+        "E9",
+        "E10",
+        "E8"
+      ],
+      "result": "callee_query_and_rejection_read_runtime_not_exercised"
+    },
+    {
+      "case": "missing_scope_explicit_deny_single_or_daily_limit_exceeded",
+      "evidence": [
+        "E6",
+        "E9"
+      ],
+      "result": "callee_rejection_read_runtime_not_exercised"
+    },
+    {
+      "case": "ordinary_self_approval",
+      "evidence": [
+        "E8",
+        "E14"
+      ],
+      "result": "unknown_actual_decisions_caller_not_read"
+    }
+  ],
+  "balance_mutation_assessment": {
+    "verdict": "bounded_supported_for_fund_path",
+    "fact": "已读fund路径不是用户提供绝对新余额：先insert ledger、关联原来源并更新funding lot，后按sign*amount差额更新wallet；均使用admin-fees db.tx传入的同一tx。",
+    "evidence": [
+      "E7",
+      "E11"
+    ],
+    "limitations": "未读db.tx实现/DB trigger与退款callee，不能扩展为全部入口/所有交易投影的完整证明。"
+  },
+  "candidates": [],
+  "unknowns": [
+    {
+      "id": "U1",
+      "scope": "ordinary_admin_independent_review",
+      "reason": "实际decideFeeOperation已核reviewer和原actor的MFA/scope/具体费用权限，但通用decisions入口及身份比较/审批状态/审批请求版本核验未读；UI隐藏自审批不是后端enforcement证据。",
+      "follow_up": "由lead在余量允许时读实际approvals decisions caller，确认普通管理员actor≠reviewer，保留最高管理员合法direct policy。"
+    },
+    {
+      "id": "U2",
+      "scope": "refund_callee_and_external_finance",
+      "reason": "inspectRefund/applyRefund的caller可见，但billing-refunds.ts未读；退款限额、资金预留/实际付款核验、原来源恢复的callee不能由caller文案确认。历史unknown与vendorfinance仍open。"
+    },
+    {
+      "id": "U3",
+      "scope": "durable_idempotency_and_ledger_projection",
+      "reason": "UI键、后端replay调用、frozen payload、ledger idempotency_key均可见；replay持久化实现、数据库唯一约束/trigger和billingEvent投影未读，不宣称重复/并发全组合已通过。"
+    },
+    {
+      "id": "U4",
+      "scope": "highest_admin_direct_execution_policy",
+      "reason": "adminApprovalRequired/isHighestAdmin调用点可见，但policy实现未读。用户明确原superadmin可直执行合法，不将这一路径报告为bypass。"
+    },
+    {
+      "id": "U5",
+      "scope": "full_financial_matrix",
+      "reason": "未运行测试/构建/DB/API/app/process/network/browser/virtual，未取得新供应商真实凭据；原完整财务、并发及生产矩阵保留开放。"
+    }
+  ],
+  "retained_boundaries": {
+    "baseline_102_32_89": "unchanged",
+    "REQ061_072": "undecided_unchanged",
+    "REQ059": "optional_unchanged",
+    "REQ095_original_12_accepted": "retained_unchanged",
+    "readiness_gate_215": "unified_execution_owned_by_lead_unchanged",
+    "vendorfinance": "open",
+    "historical_unknown": "open_not_zeroed"
+  },
+  "prohibited_actions_executed": [],
+  "product_tests_qa_modified": false,
+  "outputs": [
+    "D:/dev/copypaste/企业agent/analysis/development-218/supplemental-REQ-087.md",
+    "D:/dev/copypaste/企业agent/analysis/development-218/supplemental-REQ-087.json"
+  ]
+}

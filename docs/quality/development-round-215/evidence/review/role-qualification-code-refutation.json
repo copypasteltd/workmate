@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "round": 215,
+  "candidate_id": "REQ073-C1",
+  "reviewer": "r215-role-code-refuter",
+  "verdict": "INCONCLUSIVE",
+  "spec_compliance": "undecidable",
+  "coverage_status": "partial",
+  "actual_status": "unknown",
+  "reason_code": "professional_count_consumer_not_established_contract_semantics_ambiguous",
+  "decision": "不得将 available/ready 与 unverified 并存单独升级为专业资格准入缺门；已读 Web 明示待专业验收，未建立 available 被计入至少12个专业合格角色的完整链。",
+  "review_started_at": "2026-12-02T12:11:39Z",
+  "report_created_at": "2026-12-02T12:20:07.046Z",
+  "budget": {
+    "max_minutes": 8,
+    "max_unique_actual_spec_source": 7,
+    "unique_actual_spec_source_read": 4,
+    "additional_control_artifacts_read": 1,
+    "conservative_total_evidence_files": 5,
+    "cap_reached": false,
+    "stop_reason": "bounded_actual_read_complete_stop_without_repository_expansion",
+    "no_further_source_reads": true,
+    "actual_source_reading_stopped_at": "2026-12-02T12:18:04Z",
+    "elapsed_seconds_at_first_report_write": 508,
+    "time_limit_exceeded_during_report_finalization": true,
+    "time_limit_note": "实际读取约6分25秒停止；首份报告落盘约8分28秒，报告收尾超过8分钟。超时后未新增规格/源码读取。"
+  },
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent/",
+    "source_clones": [
+      "workmate/backend",
+      "workmate/web"
+    ],
+    "central_docs": "workmate/main/docs",
+    "only_writes": [
+      "D:/dev/copypaste/企业agent/analysis/development-215/role-qualification-code-refutation.md",
+      "D:/dev/copypaste/企业agent/analysis/development-215/role-qualification-code-refutation.json"
+    ],
+    "not_run": [
+      "tests",
+      "build",
+      "application",
+      "DB",
+      "API",
+      "browser",
+      "network",
+      "process_management",
+      "virtualization"
+    ],
+    "not_modified": [
+      "production",
+      "tests",
+      "QA"
+    ],
+    "method": "static local source and authority inspection only"
+  },
+  "claim": {
+    "requirement": "至少12个不同、可直接选用的专业角色；未验证、禁用及重复改名不计入可用数。",
+    "hypothesis": "seed unverified、present available无qualification gate、assess ready且unverified，可能将未专业验收角色计作12个可用专业角色。",
+    "required_proof": "actual consumer 将 available 列表计算为专业可用数量或作专业资格声明；不能只靠字段名称。"
+  },
+  "authority": {
+    "file": "analysis/development-215/additional-authority-bindings.json",
+    "lines": [
+      829,
+      838,
+      851,
+      868,
+      869,
+      871,
+      872,
+      907
+    ],
+    "mandatory": true,
+    "confirmed_scope": true,
+    "professional_signoff_owner": "客户专业签收人＋产品/角色负责人",
+    "acceptance_open": true,
+    "source_count_not_professional_count": true
+  },
+  "evidence": [
+    {
+      "id": "S1",
+      "file": "workmate/main/docs/requirements/01-srs.md",
+      "read_ranges": [
+        [
+          170,
+          229
+        ]
+      ],
+      "key_lines": [
+        195,
+        197,
+        202
+      ],
+      "observation": "REQ073不计未验证/禁用/重复改名；REQ080要求运行证据，REQ075固定Codex及Skill版本。"
+    },
+    {
+      "id": "C1",
+      "file": "workmate/backend/src/agent-templates.ts",
+      "read_ranges": [
+        [
+          1,
+          737
+        ]
+      ],
+      "key_lines": [
+        153,
+        242,
+        284,
+        297,
+        307,
+        341,
+        344,
+        452,
+        464,
+        545,
+        683,
+        693,
+        708
+      ],
+      "observation": "seed qualification_state=unverified；acceptanceEvidence来自role_acceptance_counts()；present把该统计附入qualification_evidence但available只由配置/禁用/runtime pin/hash/工具/能力决定；preflight ready与unverified可并存；instances重新assess只在ready后调用createSpecialist。"
+    },
+    {
+      "id": "C2",
+      "file": "workmate/web/src/role-templates.tsx",
+      "read_ranges": [
+        [
+          1,
+          663
+        ]
+      ],
+      "key_lines": [
+        224,
+        247,
+        315,
+        320,
+        426,
+        462,
+        513,
+        518,
+        567,
+        620,
+        625,
+        648
+      ],
+      "observation": "实际GET agent-templates caller；卡片available显示可检查选用/模拟试用；弹窗非qualified明确待专业验收；ready文案明确依赖可用；不执行专业计数聚合。"
+    },
+    {
+      "id": "C3",
+      "file": "workmate/backend/src/catalog.ts",
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          650,
+          875
+        ]
+      ],
+      "key_lines": [
+        68,
+        674,
+        696,
+        703,
+        716,
+        723,
+        769,
+        787,
+        841,
+        861,
+        863,
+        870,
+        872
+      ],
+      "observation": "publicConfigured实际调用public与available，并应用ROLE_DISABLED；public qualification固定pending_live_validation；available检查服务/价格/required媒体配置；这些配置条件不等于专业资格。"
+    }
+  ],
+  "chains": [
+    {
+      "id": "actual_web_label_chain",
+      "complete_for": "card label and evaluation warning",
+      "nodes": [
+        "Catalog.public/available -> publicConfigured (catalog.ts:696-725,757-873)",
+        "presentationContext -> present -> GET /v1/agent-templates (agent-templates.ts:217-309,493-551)",
+        "TemplatePage scoped fetch -> items -> available label (role-templates.tsx:220-260,311-326)",
+        "TemplateSetup qualification_state != qualified -> professional acceptance pending (role-templates.tsx:513-523)"
+      ],
+      "result": "available consumed as checkable dependency/configuration status; professional acceptance explicitly pending; no 12-qualified declaration established"
+    },
+    {
+      "id": "actual_creation_chain",
+      "complete_for": "visible dependency preflight gate through createSpecialist call",
+      "nodes": [
+        "Web fresh=check.state ready and nonexpired (role-templates.tsx:425-426)",
+        "Web run preflights/instances + submit (role-templates.tsx:449-473,563-568)",
+        "instances -> assessTemplate -> require ready (agent-templates.ts:681-699)",
+        "assess checks project access, hashes, fixed runtime, role disabled, plan, capabilities, tools, skills, brand, cloud Codex (agent-templates.ts:321-446)",
+        "assess returns ready/needs_configuration/unavailable and qualification unverified (agent-templates.ts:448-465)",
+        "instances -> createSpecialist (agent-templates.ts:708-729)"
+      ],
+      "result": "unverified does not itself prevent visible creation path; legality depends on evaluation versus professional-publication contract",
+      "unread_callees": [
+        "createSpecialist implementation",
+        "authorizeExecutionPlan implementation",
+        "CodexRuntimeAdapter implementation"
+      ]
+    },
+    {
+      "id": "professional_count_chain",
+      "complete": false,
+      "nodes": [
+        "presentationContext queries role_acceptance_counts() (agent-templates.ts:242)",
+        "present emits qualification_evidence separately (agent-templates.ts:297)"
+      ],
+      "unknowns": [
+        "role_acceptance_counts SQL definition/aggregation authority not inspected",
+        "no inspected consumer uses qualification_evidence to count qualified professional roles",
+        "live template/acceptance list and professional count not queried"
+      ]
+    }
+  ],
+  "refutation": {
+    "supported_alternative": "创建候选模板用于真实验收是合理解释；Web明确尚待专业验收，因此available/ready字段不能直接当成专业认证。",
+    "rejected_inference": "available=true AND qualification_state=unverified => 必然缺专业准入门",
+    "not_proved": "没有证明任意页面/接口都不混用计数，也没有证明专业资格管理已完整实现。",
+    "do_not_fix": "不建议为帮助用户验收而全禁unverified模板创建；先明确并验证专业发布/计数消费合同。"
+  },
+  "runtime_assertions": {
+    "live_db_list": null,
+    "available_count": null,
+    "professional_qualified_count": null,
+    "at_least_12_qualified": null,
+    "user_professional_signoff_verified": false,
+    "fixed_codex_pin_runtime_verified": false
+  },
+  "unknowns": [
+    {
+      "id": "U1",
+      "item": "至少12个专业合格角色现况",
+      "status": "unknown",
+      "reason": "禁止DB/API/live访问，目录条目/配置就绪/样例数不得替代专业数"
+    },
+    {
+      "id": "U2",
+      "item": "专业资格计数及发布准入完整链",
+      "status": "unknown",
+      "reason": "role_acceptance_counts定义与专业计数consumer未读；不得将局部字段推导为全局缺门"
+    },
+    {
+      "id": "U3",
+      "item": "实例化最终callee的资格约束",
+      "status": "unknown",
+      "reason": "createSpecialist只读到call site，未读实现；不推断不存在额外约束"
+    },
+    {
+      "id": "U4",
+      "item": "固定Codex pin与客户专业signoff的真实性",
+      "status": "unknown",
+      "reason": "已见runtime pin检查代码，但无实际运行及专业签收证据；不能fake通过"
+    },
+    {
+      "id": "U5",
+      "item": "专业可用与试用/配置可用合同边界",
+      "status": "contractambiguous",
+      "reason": "REQ073专业计数清晰，是否所有试用模板创建都须事先专业合格未在已读片段建立"
+    }
+  ],
+  "security_review": {
+    "classification": "product qualification/spec compliance candidate; security exploit not established",
+    "attacker_control": "not established",
+    "security_impact": "not established",
+    "poc": "not executed; user forbids execution",
+    "six_gate_true_positive": "not satisfied",
+    "outcome": "No confirmed security vulnerability; candidate retained inconclusive rather than forced FP."
+  },
+  "search_record": [
+    {
+      "scope": "exact catalog.ts",
+      "pattern": "publicConfigured|counts|qualification|acceptance|professional|async available|public boundary",
+      "result": "publicConfigured:696 and qualification:870; no professional-count aggregation found in inspected scope"
+    },
+    {
+      "scope": "root and guessed clone glob",
+      "result": "initial discovery timed out or wrong paths; no source conclusions drawn; switched to exact supplied independent-clone paths",
+      "limitation": "not evidence of target absence; no further root sweep"
+    }
+  ],
+  "totals": {
+    "candidates": 1,
+    "true_positives": 0,
+    "false_positives": 0,
+    "inconclusive": 1,
+    "professional_acceptance_closed": 0
+  }
+}

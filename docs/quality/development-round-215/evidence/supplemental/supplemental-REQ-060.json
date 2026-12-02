@@ -1,0 +1,724 @@
+{
+  "schema": "workmate-supplemental-static-review/v1",
+  "round": 215,
+  "requirement": "REQ-060",
+  "status": "FINAL",
+  "verdict": "partial_unknown",
+  "confirmed_findings": [],
+  "candidate_findings": [],
+  "independent_refutations": {
+    "required": 2,
+    "performed": 0,
+    "confirmed": false
+  },
+  "scope": "One controlled native-runner caller→callee→enforcement chain and negative/cancellation paths; static only",
+  "review_started_at": "2026-12-02T20:06:16+08:00",
+  "finalized_at": "2026-12-02T12:13:47.709Z",
+  "stop_reason": "Bounded chain complete; six-minute target and at most seven actual spec/source files; no expansion for whole qualification",
+  "authority_binding": {
+    "path": "analysis/development-215/additional-authority-bindings.json",
+    "row_lines": [
+      403,
+      827
+    ],
+    "original_row": {
+      "id": "REQ-060",
+      "title": "文档与开发交付",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "文档与开发约束：所有文档和本套配套契约位于 docs；本地开发/验证不调度 Docker、WSL；浏览器资源在使用后清理。",
+      "spec_line": 182,
+      "mapping": {
+        "original_group_ids": [
+          "27",
+          "29"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "27",
+          "29"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "发布QA＋各组件维护者；交付/台账负责人＋QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "675当前相关＋115未变来源=790；不是全产品/全部历史/实机生产矩阵；旧current与新覆盖层混杂；14条REQ缺组映射、REQ070剩余错配，不能算当前完成率",
+        "remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；将旧baseline、最新增量、原需求身份、当前代码及已接受有界范围归一为单一当前状态视图/REQ-TC证据索引\n分列已实现/待外部配置/专业验收/生产验收/未确认扩展建议和可选项；明确各状态的冻结SHA/证据时间\n按原范围补齐独立检出复现与综合交付验收，不以TODO0、失败清空或新增样例数量计算虚假完成率",
+        "close_criteria": [
+          "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+          "32组均有可追溯当前结论，102编号保留但不称102均必修；12扩展建议/1可选明确单列",
+          "REQ095原12条有界accepted不被组级full_acceptance_closed=false抵销；原失败和旧证据保持",
+          "当前验收值、代码存在、外部服务ready和专业/生产结论不再互相替代；本报告不输出总完成率"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "verified_engineering_and_documentation_only",
+        "work_item_ids": [
+          "DOC-01",
+          "DOC-02",
+          "DEC-06"
+        ],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09",
+        "B10",
+        "B12"
+      ],
+      "decision_open_item_ids": [
+        "DEC-06"
+      ],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "D 盘、docs、六端独立仓库、双语 README 和实际媒体",
+        "historical_remaining_scope": "阶段139同步六端与文档中英README、团队逻辑图、真实Windows包截图／GIF／MP4、固定源码和原始失败；完整独立检出复现、签名安装和生产综合交付仍开放。",
+        "current_194_overlay": "193 下载/中英 README/媒体已发布；194 新增追溯附录与边界澄清，不宣称旧全量验收已全闭合。",
+        "current_group_references": [
+          "27",
+          "29"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "27",
+            "status": "本轮相关统一回归通过，全产品矩阵开放",
+            "update": "六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。"
+          },
+          {
+            "group": "29",
+            "status": "本轮32组及102项追溯已更新",
+            "update": "保留194原判断、所有失败和正式验收范围，新增195覆盖层，不计算虚假的全产品完成率。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "27",
+            "status": "六构建及476最终相关测试通过，全产品矩阵开放",
+            "update": "另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。"
+          },
+          {
+            "group": "29",
+            "status": "32组/102条保留并更新196覆盖层",
+            "update": "不重写原始状态，不伪造完成率，失败回执、独立实测和正式验收范围分别记录。"
+          }
+        ],
+        "round198_overlay": [
+          {
+            "group": "27",
+            "update": "本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "完整保留32组及102条原始需求和历史状态；本轮完成不等于全部目标完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round199_overlay": [
+          {
+            "group": "27",
+            "update": "六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "全部失败尝试、32组／102条需求及外部缺口保留，没有因零TODO标记或本轮通过而缩小验收范围。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "27",
+            "update": "六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "所有失败版本、32组／102条原始要求和未验证边界保留。源码没有TODO标记不作为全部应用已完成证明。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "27",
+            "update": "624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "本轮源码、原失败、实际媒体、下载及需求追溯绑定；不以TODO0关闭原始要求。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "27",
+            "update": "677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "按既有扩展名823源码快照、三份补充原生preload清单、各次失败、实际媒体与完整102条需求持续追溯，不以TODO0关闭。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "27",
+            "update": "829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "实际代码／测试／样例／费用／下载／网络保持记录同步12份README与全部102条；失败图像文件名复用限制及H2超时明确列出，不缩小目标。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "27",
+            "update": "842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。",
+            "full_acceptance_closed": false
+          },
+          {
+            "group": "29",
+            "update": "原失败、修正版、实际文件／费用／截图／下载／网络保持和六端双语指南同步；全部102条与32组原始记录不删改。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "status": "本轮相关统一回归通过，全产品矩阵开放",
+              "update": "六端最终构建与本轮相关测试通过，真实端到端旅程有回执；未重跑所有历史约两千项后端测试。"
+            },
+            {
+              "group": "29",
+              "status": "本轮32组及102项追溯已更新",
+              "update": "保留194原判断、所有失败和正式验收范围，新增195覆盖层，不计算虚假的全产品完成率。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "status": "六构建及476最终相关测试通过，全产品矩阵开放",
+              "update": "另保留63项未变更后端回归成功；后端v3一项断言失败经v4修复，未重跑全部历史后端测试。"
+            },
+            {
+              "group": "29",
+              "status": "32组/102条保留并更新196覆盖层",
+              "update": "不重写原始状态，不伪造完成率，失败回执、独立实测和正式验收范围分别记录。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "本轮六端构建、Desktop双类型检查及555项相关测试通过，包含选定69项后端回归；未声称完整历史或生产矩阵全通过。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "完整保留32组及102条原始需求和历史状态；本轮完成不等于全部目标完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "六端构建、Desktop类型检查及568项相关回归通过，另有隔离并发／草稿恢复和真实跨端设计／下载旅程。未重跑全部历史后端／硬件／长期生产矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "全部失败尝试、32组／102条需求及外部缺口保留，没有因零TODO标记或本轮通过而缩小验收范围。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "六端构建、Desktop类型、631项相关回归，以及实际隔离与线上Web／最终Desktop旅程。不是全部历史后端、专业角色、硬件或长期生产矩阵。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "所有失败版本、32组／102条原始要求和未验证边界保留。源码没有TODO标记不作为全部应用已完成证明。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "624项相关断言有通过证据，整轮源码先完成后统一验证；原失败和复验来源完整保留，不等于全部历史回归。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "本轮源码、原失败、实际媒体、下载及需求追溯绑定；不以TODO0关闭原始要求。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "677项相关用例有通过来源；六端构建及实际复核下载有证据。原失败／整批修正／未变源码沿用范围保留，不冒称全历史或专业验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "按既有扩展名823源码快照、三份补充原生preload清单、各次失败、实际媒体与完整102条需求持续追溯，不以TODO0关闭。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "829份含.cts的原构建前源码清单；688项相关用例有明确当前或原样源码沿用证据；本轮真实Web／最终Desktop、角色样例、文件下载和失败边界各自记录，不是全历史／生产验收。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "实际代码／测试／样例／费用／下载／网络保持记录同步12份README与全部102条；失败图像文件名复用限制及H2超时明确列出，不缩小目标。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "27",
+              "update": "842份最终源码／165迁移及725项相关用例有精确当前／沿用证据；完整历史／专业／生产矩阵仍开放。",
+              "full_acceptance_closed": false
+            },
+            {
+              "group": "29",
+              "update": "原失败、修正版、实际文件／费用／截图／下载／网络保持和六端双语指南同步；全部102条与32组原始记录不删改。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              6838,
+              6964
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L6838-L6964"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              182,
+              182
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L182"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        },
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/README.md",
+          "line_ranges": [
+            [
+              11,
+              21
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "844源码/166迁移、790证据=675当前轮+未变Admin/Extension；真实/受控和生产边界分别列出。",
+          "evidence_scope": "repository_source_or_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/README.md#L11-L21"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/README.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "27",
+        "29"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "verified_engineering_and_documentation_only",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    },
+    "mutated": false
+  },
+  "actual_srs": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 182,
+    "text": "| REQ-060 | P0 | 文档与开发约束：所有文档和本套配套契约位于 docs；本地开发/验证不调度 Docker、WSL；浏览器资源在使用后清理。 |"
+  },
+  "file_budget": {
+    "limit": 7,
+    "actual_files_read": 6,
+    "spec_source_count_excluding_authority": 5,
+    "injected_workspace_instructions": "workmate/main/AGENTS.md (provided automatically, not an additional file tool read)",
+    "conservative_count_including_authority_and_injected_instructions": 7,
+    "files": [
+      {
+        "path": "analysis/development-215/additional-authority-bindings.json",
+        "lines": [
+          403,
+          827
+        ],
+        "kind": "authority-entire-original-row"
+      },
+      {
+        "path": "workmate/main/docs/requirements/01-srs.md",
+        "lines": [
+          182,
+          182
+        ],
+        "kind": "actual-spec"
+      },
+      {
+        "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+        "lines": [
+          1,
+          384
+        ],
+        "kind": "source"
+      },
+      {
+        "path": "workmate/delivery/scripts/workspace-layout-206-v1.mjs",
+        "lines": [
+          1,
+          172
+        ],
+        "kind": "source"
+      },
+      {
+        "path": "workmate/delivery/scripts/native-workspace-206-process-v1.mjs",
+        "lines": [
+          1,
+          126
+        ],
+        "kind": "source"
+      },
+      {
+        "path": "workmate/delivery/scripts/native-workspace-206-worker-v1.mjs",
+        "lines": [
+          1,
+          195
+        ],
+        "kind": "source"
+      }
+    ]
+  },
+  "bounded_chain": {
+    "caller": "main 356–375 → parseArguments57–108/createPlan152–250",
+    "callee": "executePlan325–353 → runStep296–322",
+    "enforcement": "runOwnedProcess native-workspace-206-process-v1.mjs47–126; real spawn114 shell:false",
+    "worker": "native-workspace-206-worker-v1.mjs166–190 action/root/run gate",
+    "repository": "workspace-layout-206-v1.mjs37–99,113–141,149–169 containment, identity, branch and clean-stage checks"
+  },
+  "static_support": [
+    {
+      "id": "R215-REQ060-E1",
+      "status": "bounded-static-supported",
+      "claim": "Explicit task/argument gate and default persisted plan, not arbitrary shell command passthrough",
+      "evidence": [
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            19,
+            108
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            152,
+            250
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            356,
+            375
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R215-REQ060-E2",
+      "status": "bounded-static-supported",
+      "claim": "Generated native Node argv execution with shell:false, contained worker actions and realpath dependencies",
+      "evidence": [
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            185,
+            238
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-process-v1.mjs",
+          "lines": [
+            113,
+            124
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-worker-v1.mjs",
+          "lines": [
+            94,
+            115
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-worker-v1.mjs",
+          "lines": [
+            166,
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R215-REQ060-E3",
+      "status": "bounded-static-supported",
+      "claim": "Owned-child timeout/cancel/output limit, PID/group-limited termination, unknown closure stays unknown and subsequent steps stop",
+      "evidence": [
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-process-v1.mjs",
+          "lines": [
+            5,
+            38
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-process-v1.mjs",
+          "lines": [
+            62,
+            124
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            296,
+            353
+          ]
+        },
+        {
+          "path": "workmate/delivery/scripts/native-workspace-206-v1.mjs",
+          "lines": [
+            376,
+            381
+          ]
+        }
+      ]
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "condition": "Unknown/duplicate arguments, unapproved Node args, execute+dry-run, invalid tasks/tests",
+      "result": "Explicit parser failures; TASKS is typecheck/build/test, node arguments limited to resource/diagnostic forms",
+      "evidence": "native-workspace-206-v1.mjs19,40–108,111–137"
+    },
+    {
+      "condition": "Only plan/dry-run invocation, preflight blockers, changed input/HEAD, interruption",
+      "result": "No execute without fresh explicit authorization; blockers/changed bindings or HEAD fail, cancellation prevents further steps",
+      "evidence": "native-workspace-206-v1.mjs285–294,325–353,369–375"
+    },
+    {
+      "condition": "Output limit/timeout/abort/kill error/unobserved close",
+      "result": "Owned-tree cleanup is bounded; unknown closure is not passed, remaining step IDs recorded as notRun",
+      "evidence": "native-workspace-206-process-v1.mjs62–124; native-workspace-206-v1.mjs312–347"
+    }
+  ],
+  "important_counterevidence": [
+    {
+      "issue": "Do not equate shell:false with an OS sandbox",
+      "evidence": "native-workspace-206-v1.mjs248 explicitly says trusted source/test code is not an OS security sandbox; selected tests execute source code (200–205) and realpath-contained build dependencies are imported by worker94–98. No sandbox/whole-tree no-virtualization guarantee is inferred."
+    },
+    {
+      "issue": "Dry-run is not zero child processes",
+      "evidence": "createPlan162 calls inspectRepository; layout149–162 uses bounded read-only Git through runOwnedProcess. planned tasks do not execute, but Git probes can. This review did not invoke dry-run or those functions."
+    },
+    {
+      "issue": "Plan input hashes are bounded bindings, not proven whole-source freeze",
+      "evidence": "runner179–205 binds launcher/worker/layout/process/package/tsconfig/selected tests; source/dependency transitive whole-set freezing not established. No whole-tree hash performed here."
+    },
+    {
+      "issue": "Node executable is absolute real file, not byte-authenticated toolchain",
+      "evidence": "absoluteTool140–146 and createPlan167–170 validate path/file; node version is worker16–20. Toolchain supply-chain assurance outside current slice."
+    }
+  ],
+  "unknowns": [
+    {
+      "area": "Complete document placement and branch README/media exceptions",
+      "reason": "SRS182 requires docs; injected main AGENTS expressly allows bilingual branch README/screenshots/run instructions in component repositories. No directory-wide audit or file-location failure claim."
+    },
+    {
+      "area": "Screenshot/browser tab ownership and actual cleanup",
+      "reason": "No screenshot/browser implementation opened within cap; not checked, not absent. Injected main AGENTS requires close only task-created unused pages/contexts/owned independent browser, preserving existing user pages. Closing all foreign/user tabs is NOT a requirement."
+    },
+    {
+      "area": "All production/dev/PowerShell/pnpm entry paths and consumers",
+      "reason": "Only native206 Node chain read. No blanket pnpm/PowerShell or other launcher guarantee; no expansion to 214build-all or main docs tool variants."
+    },
+    {
+      "area": "Runtime kill races, descendant exit proof, receipts on real OS, external/professional/production acceptance",
+      "reason": "No processes/tests/build/app/DB/API/network/browser/virtualization run. Runtime and business qualification remain open."
+    }
+  ],
+  "preserved_scope": {
+    "inventory_102": 102,
+    "groups_32": 32,
+    "confirmed_mandatory_89": 89,
+    "undecided_extension_requirements": "REQ-061–REQ-072 unchanged",
+    "optional_REQ059": "unchanged",
+    "REQ095_original_12_accepted": "unchanged; not revoked or reclassified",
+    "original_owner": "发布QA＋各组件维护者；交付/台账负责人＋QA",
+    "current_remaining": "对最终冻结组合列明确适用/不适用/未覆盖的回归与实机矩阵，补受影响真实跨端、协议旧版本、安装/升级/卸载、OS/浏览器/权限/恢复/专业/生产边界，并保留每项结果来源。\n不用不同版本数字相加制造全产品全绿；未变源码复用应绑定精确hash并标明原回执，历史失败及复验归因仍可追溯。\nQA-only HTTP1.1和特定DNS排序下载不涵盖默认HTTP/2、普通直接出口、正常DNS故障转移、安装或完整目标；签名历史已排除，不加入必修。\n本次禁止运行测试，故只做覆盖与来源判定，未断言未跑用例存在新bug或代码未实现。；将旧baseline、最新增量、原需求身份、当前代码及已接受有界范围归一为单一当前状态视图/REQ-TC证据索引\n分列已实现/待外部配置/专业验收/生产验收/未确认扩展建议和可选项；明确各状态的冻结SHA/证据时间\n按原范围补齐独立检出复现与综合交付验收，不以TODO0、失败清空或新增样例数量计算虚假完成率",
+    "current_close_criteria": [
+      "最终组合所有获确认适用门禁有唯一、同版本/精确hash可追溯的结果；失败有原回执与归因/修复复验，未验证项明列且有批准，不宣称默认公网/安装/专业/长稳由相关单测替代。",
+      "32组均有可追溯当前结论，102编号保留但不称102均必修；12扩展建议/1可选明确单列",
+      "REQ095原12条有界accepted不被组级full_acceptance_closed=false抵销；原失败和旧证据保持",
+      "当前验收值、代码存在、外部服务ready和专业/生产结论不再互相替代；本报告不输出总完成率"
+    ],
+    "acceptance_entire": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "full_acceptance_closed_this_round": false,
+    "total_completion_rate": null
+  },
+  "operations": {
+    "read_only_products": true,
+    "tests_run": false,
+    "builds_run": false,
+    "apps_run": false,
+    "DB_API_process_network_browser_virtualization_operations": false,
+    "whole_tree_hash": false,
+    "production_tests_QA_writes": false,
+    "remote_SHA_dependency": false,
+    "output_paths": [
+      "analysis/development-215/supplemental-REQ-060.md",
+      "analysis/development-215/supplemental-REQ-060.json"
+    ],
+    "discovery_limitations": [
+      "Before exact path was supplied: analysis-scoped authority lookup timed out; wrong historical214 candidate discovered but never opened. Not used as authority.",
+      "Suggested .workmate-native-206/runner.mjs read returned not found; directory lookup timed out. No absence inference.",
+      "Main docs/tools *native*206* filename lookup returned no matches; not proof that all native tooling is absent. Authoritative actual delivery paths supplied by lead then read."
+    ]
+  }
+}

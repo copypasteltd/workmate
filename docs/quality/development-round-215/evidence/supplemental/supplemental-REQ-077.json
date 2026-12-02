@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "report_status": "FINAL",
+  "requirement_id": "REQ-077",
+  "round": 216,
+  "verdict": "partial",
+  "coverage": "partial_unknown",
+  "new_candidate_count": 0,
+  "confirmed_defect_count": 0,
+  "global_coverage_claimed": false,
+  "acceptance_closed": false,
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "authority": {
+    "path": "analysis/development-216/authority-bindings.json",
+    "line_ranges": [
+      [
+        587,
+        880
+      ]
+    ],
+    "row_read_in_full": true,
+    "fields_preserved_verbatim": {
+      "owner": "设计业务负责人＋客户",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "remaining": "按真实客户brief完成成套设计、品牌一致性、至少一次真实修改及可恢复源工程的客户签收。\n明确‘全部生产格式/全部专业输入’的承诺清单后进行跨机器恢复、字体、Office编辑器与导出质量验收；不能从宽泛remaining倒推出某一格式必然缺实现。",
+        "close_criteria": [
+          "真实configured_services任务绑定固定角色/Skills/runtime及不可变交付hash；客户接受成套文件与修改，工程在约定目标机器可恢复重导出，按角色验收记录签收。"
+        ]
+      }
+    }
+  },
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 199,
+    "text": "设计师与 Image 2：预置 Codex、设计 Skill 和独立 Image 2 图片能力，经内部服务器真实生成/编辑并分层排版，交付图片及可恢复工程；内部 alias/协议实测，不静默替换用户指定模型或返回提示词充当出图。"
+  },
+  "open_items_retained": {
+    "decision": [
+      "DEC-01"
+    ],
+    "external": [
+      "B05"
+    ],
+    "fixed_codex_pin": "open_no_runtime_reverification",
+    "customer_professional_qualification": "open"
+  },
+  "timing": {
+    "sampled_started_at": "2026-12-02T12:18:50.000Z",
+    "finalized_at": "2026-12-02T12:24:37.574Z",
+    "actual_sampled_elapsed_seconds": 348,
+    "requested_minimum_seconds": 360,
+    "minimum_met": false,
+    "reason_for_early_close": "父代理最新指令：已达7cap，本step双report FINAL收口，不再复读等待。未宣称满足原6min。"
+  },
+  "limits": {
+    "actual_spec_source_cap": 7,
+    "actual_spec_source_files": 7,
+    "cap_reached": true,
+    "authority_counted": true,
+    "srs_counted": true,
+    "runtime_locating_grep_counted": true,
+    "stopped_new_source_reads": true,
+    "skill_files_counted_as": "workflow_instructions_not_actual_product_spec_source",
+    "product_code_roots_allowed": [
+      "workmate/backend",
+      "workmate/web",
+      "workmate/admin"
+    ],
+    "product_roots_read": [
+      "workmate/backend/src"
+    ],
+    "prohibited_actions_performed": [],
+    "only_written_paths": [
+      "analysis/development-216/supplemental-REQ-077.md",
+      "analysis/development-216/supplemental-REQ-077.json"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": "analysis/development-216/authority-bindings.json",
+      "line_ranges": [
+        [
+          587,
+          880
+        ]
+      ]
+    },
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line_ranges": [
+        [
+          190,
+          207
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "line_ranges": [
+        [
+          1,
+          260
+        ],
+        [
+          1308,
+          1471
+        ],
+        [
+          1820,
+          1978
+        ],
+        [
+          1979,
+          2423
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/internal-ai-gateway.ts",
+      "line_ranges": [
+        [
+          1,
+          220
+        ],
+        [
+          280,
+          665
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/runtime.ts",
+      "line_ranges": [
+        [
+          1,
+          350
+        ],
+        [
+          456,
+          550
+        ],
+        [
+          680,
+          718
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/capability-bindings.ts",
+      "line_ranges": [
+        [
+          1,
+          512
+        ]
+      ]
+    },
+    {
+      "path": "workmate/backend/src/storage.ts",
+      "line_ranges": [
+        [
+          1,
+          320
+        ],
+        [
+          330,
+          467
+        ]
+      ]
+    }
+  ],
+  "positive_chain": [
+    {
+      "step": 1,
+      "claim": "实际注册 image2_generate/image2_edit，role.tool_ids控制，ask/plan过滤写工具；运行时要求当前accepted turn和未取消信号。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              1468,
+              1471
+            ],
+            [
+              1830,
+              1830
+            ],
+            [
+              1899,
+              1899
+            ],
+            [
+              1929,
+              1977
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/runtime.ts",
+          "line_ranges": [
+            [
+              479,
+              496
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "claim": "taskCapabilities读取任务冻结runtime/capability IDs；校验Codex/stdio/禁fallback、版本、定义hash、mode、gateway fingerprint以及image operations/limits，未按今日默认替换任务。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/capability-bindings.ts",
+          "line_ranges": [
+            [
+              113,
+              198
+            ],
+            [
+              285,
+              340
+            ],
+            [
+              380,
+              403
+            ],
+            [
+              425,
+              472
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2024,
+              2047
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "claim": "编辑选择workflow批准版本，歧义需显式version；源查询限定tenant/project/active/retention/private/source availability，MIME/10MB与实际bytes/hash检查，input hash含固定源version/hash。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2057,
+              2179
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "claim": "accepted工具操作持久化、重用succeeded并确认资产仍可用；accepted/reconciling禁止replay；出站使用冻结alias、capabilityVersionId、attempt/fencing及任务signal。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2180,
+              2310
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "claim": "网关限定endpoint/operation、精确model与图像字段、multipart源MIME/大小、请求与响应上限；scope/idempotency headers及budget permit先于fetch。resolver/handoff实现位于cut edge。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_ranges": [
+            [
+              106,
+              152
+            ],
+            [
+              170,
+              184
+            ],
+            [
+              308,
+              389
+            ],
+            [
+              490,
+              579
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "claim": "要求单个inline canonical base64结果，调用PNG normalizer后以实际Buffer保存；返回资产version含size/hash/metadata，保留上游原图与标准化输出关联。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2311,
+              2389
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/storage.ts",
+          "line_ranges": [
+            [
+              45,
+              61
+            ],
+            [
+              310,
+              317
+            ],
+            [
+              337,
+              467
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "claim": "dispatch前取消为cancelled，fetch后abort/流取消/中断为unknown；业务catch将已发出/不明结果置reconciling，禁止自动再次生成。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_ranges": [
+            [
+              513,
+              558
+            ],
+            [
+              560,
+              664
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2390,
+              2418
+            ],
+            [
+              2220,
+              2241
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "candidates": [],
+  "counterevidence": [
+    {
+      "hypothesis": "图片工具可能只输出prompt或静默选今日默认model",
+      "disposition": "not_a_candidate",
+      "reason": "要求单个inline b64、canonical bytes再saveAsset；model来自taskCapabilities，网关body.model必须等于冻结request.model。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2024,
+              2040
+            ],
+            [
+              2315,
+              2326
+            ],
+            [
+              2358,
+              2384
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_ranges": [
+            [
+              170,
+              183
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis": "取消或响应中断可能被当零费用安全重试",
+      "disposition": "not_a_candidate",
+      "reason": "fetchInvoked边界保留unknown，business operation reconciling且阻止自动replay；真实收费结算callee仍unknown。",
+      "evidence": [
+        {
+          "path": "workmate/backend/src/internal-ai-gateway.ts",
+          "line_ranges": [
+            [
+              523,
+              541
+            ],
+            [
+              623,
+              664
+            ]
+          ]
+        },
+        {
+          "path": "workmate/backend/src/task-business-tools.ts",
+          "line_ranges": [
+            [
+              2390,
+              2418
+            ],
+            [
+              2220,
+              2241
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "unknown_cut_edges": [
+    {
+      "id": "U077-1",
+      "boundary": "normalizeGeneratedImagePNG(bytes)",
+      "reason": "7文件cap已达，未读normalizer实现；不能把调用名等同PNG格式、尺寸与解码安全已验证。",
+      "caller": {
+        "path": "workmate/backend/src/task-business-tools.ts",
+        "line_ranges": [
+          [
+            2321,
+            2326
+          ]
+        ]
+      }
+    },
+    {
+      "id": "U077-2",
+      "boundary": "TaskBusinessAuthority.authorize/inference -> AIRequestPermit.dispatch/finish",
+      "reason": "只核实调用与字段传递；实际budget/revocation/fencing和final settlement的callee不在7文件内。",
+      "caller": {
+        "path": "workmate/backend/src/task-business-tools.ts",
+        "line_ranges": [
+          [
+            225,
+            230
+          ],
+          [
+            2285,
+            2295
+          ],
+          [
+            2337,
+            2337
+          ]
+        ]
+      }
+    },
+    {
+      "id": "U077-3",
+      "boundary": "MODEL_CONNECTION_RESOLVER / modelConnectionFetch",
+      "reason": "网关把task/capability/model/operation传入resolver；resolver及connection网络约束实现未读，不能声称所有内部gateway来源已全验。",
+      "caller": {
+        "path": "workmate/backend/src/internal-ai-gateway.ts",
+        "line_ranges": [
+          [
+            308,
+            313
+          ],
+          [
+            564,
+            567
+          ]
+        ]
+      }
+    },
+    {
+      "id": "U077-4",
+      "boundary": "taskPrivateAssetScopeSQL / task_asset_version_sources_available / DB constraints / assertStorageCapacity",
+      "reason": "调用点与显式SQL条件已读；辅助函数、迁移/RLS/容量callee未扩读，因此跨任务来源撤销与数据库级不变性不作全局保证。",
+      "caller": {
+        "path": "workmate/backend/src/task-business-tools.ts",
+        "line_ranges": [
+          [
+            2108,
+            2113
+          ]
+        ]
+      },
+      "storage": {
+        "path": "workmate/backend/src/storage.ts",
+        "line_ranges": [
+          [
+            438,
+            443
+          ]
+        ]
+      }
+    },
+    {
+      "id": "U077-5",
+      "boundary": "分层设计渲染、可恢复工程与客户acceptance",
+      "reason": "同一业务文件design_render保存结构化document JSON及派生rendered资产（1335–1439）可见；poster schema/renderProjectPoster/恢复与目标机字体等callee未读/未运行。raw image不等于完整专业设计acceptance。",
+      "caller": {
+        "path": "workmate/backend/src/task-business-tools.ts",
+        "line_ranges": [
+          [
+            1318,
+            1439
+          ]
+        ]
+      }
+    },
+    {
+      "id": "U077-6",
+      "boundary": "精确安装Codex pin/绑定设计Skill及内部Image 2 alias/协议的真实运行",
+      "reason": "可见版本相等检查与Skill内容/工具指纹、内部provider/no retry配置，但本轮禁止process/AI/network/runtime，因此不证明实际安装pin、真实alias服务能力或客户qualification通过。",
+      "caller": {
+        "path": "workmate/backend/src/runtime.ts",
+        "line_ranges": [
+          [
+            92,
+            106
+          ],
+          [
+            196,
+            218
+          ],
+          [
+            255,
+            267
+          ],
+          [
+            286,
+            320
+          ]
+        ]
+      }
+    }
+  ],
+  "not_checked": [
+    "tests/build/app/DB/API/process/network/browser/virtualization均未执行",
+    "没有调用AI、生成或编辑图片、修改model/配置",
+    "未扩读产品tests、QA、main/backend、web/admin或全局源码",
+    "未重新验证历史189/199–205 runtime receipts；历史不算本轮验收",
+    "未声称图像/设计全局安全性或所有专业生产格式完整覆盖"
+  ],
+  "conclusion": "存在有实字节/冻结能力/不可变资产版本/取消未知保护的正向静态链；正向链不记candidate。达到7文件cap，normalizer、授权/结算、resolver/DB约束及恢复专业验收保持unknown，REQ-077整体partial，DEC-01、固定Codex pin与客户专业qualification继续open。"
+}

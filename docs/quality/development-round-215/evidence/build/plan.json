@@ -1,0 +1,501 @@
+{
+  "schema": "workmate-native-workspace-206/v1",
+  "round": 206,
+  "mode": "execute",
+  "status": "planned",
+  "root": "D:\\dev\\copypaste\\企业agent",
+  "layout": "independent",
+  "prefix": "workmate/",
+  "runDirectory": "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff",
+  "options": {
+    "root": "D:\\dev\\copypaste\\企业agent",
+    "layout": "auto",
+    "components": [
+      "backend",
+      "web",
+      "admin",
+      "desktop",
+      "extension",
+      "delivery"
+    ],
+    "tasks": [
+      "typecheck",
+      "build"
+    ],
+    "stage": "development",
+    "requireClean": false,
+    "node": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "nodeArgs": [],
+    "npmCli": null,
+    "git": "C:/Program Files/Git/cmd/git.exe",
+    "runsDir": ".workmate-native-206/runs",
+    "timeoutMs": 1800000,
+    "execute": true,
+    "testFiles": [],
+    "help": false
+  },
+  "repositories": [
+    {
+      "component": "backend",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "branch": "backend",
+      "commit": "84c8e37b48d0b22b0e6d94bfa70a7ee0255f2c32",
+      "statusChecked": true,
+      "clean": false,
+      "changes": [
+        " M README.en.md",
+        " M README.md",
+        " M package-lock.json",
+        " M package.json",
+        " M src/catalog.ts",
+        " M src/operational-readiness.ts",
+        "?? src/capability-configuration.ts",
+        "?? tests/capability-configuration-215.test.ts",
+        "?? tests/operational-readiness-215.test.ts"
+      ]
+    },
+    {
+      "component": "web",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "branch": "web",
+      "commit": "9f456294be9af9de544a58a7653e55d38ba88bc5",
+      "statusChecked": true,
+      "clean": true,
+      "changes": []
+    },
+    {
+      "component": "admin",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "branch": "admin",
+      "commit": "3ff69115809e8d3ab9ee22d2ed1b70936b7c4cee",
+      "statusChecked": true,
+      "clean": false,
+      "changes": [
+        " M README.en.md",
+        " M README.md",
+        " M package-lock.json",
+        " M package.json",
+        " M src/operational-readiness.tsx"
+      ]
+    },
+    {
+      "component": "desktop",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "branch": "desktop",
+      "commit": "3580944bb8581edccf2214e0dfdf2c7dad699638",
+      "statusChecked": true,
+      "clean": true,
+      "changes": []
+    },
+    {
+      "component": "extension",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "branch": "extension",
+      "commit": "adda54512a66f91bc754242cfabc27795ea9c119",
+      "statusChecked": true,
+      "clean": true,
+      "changes": []
+    },
+    {
+      "component": "delivery",
+      "directory": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "branch": "delivery",
+      "commit": "f897e6acace95343bf0567c0976bece65715c33d",
+      "statusChecked": true,
+      "clean": true,
+      "changes": []
+    }
+  ],
+  "selections": {
+    "backend": [],
+    "web": [],
+    "admin": [],
+    "desktop": [],
+    "extension": [],
+    "delivery": []
+  },
+  "scope": {
+    "components": [
+      "backend",
+      "web",
+      "admin",
+      "desktop",
+      "extension",
+      "delivery"
+    ],
+    "tasks": [
+      "typecheck",
+      "build"
+    ],
+    "tests": "not-requested",
+    "sourceBuild": true,
+    "fullProductAcceptance": false,
+    "productionDeployment": false,
+    "externalProfessionalAcceptance": "not-performed",
+    "packaging": "not-performed"
+  },
+  "constraints": [
+    "No .env loading or inherited business secrets",
+    "No dependency installation or lifecycle scripts",
+    "No database provisioning, migration, external gateways or model calls",
+    "No Docker/WSL/virtualization, network configuration, deployment or Git writes",
+    "Run-scoped temporary/home/cache/output paths remain within --root",
+    "Every repository HEAD/branch checked; development status only selected components, release/require-clean status all",
+    "Trusted source/test code is not an OS security sandbox"
+  ],
+  "blockers": [],
+  "steps": [
+    {
+      "id": "001-toolchain-node-version",
+      "component": "toolchain",
+      "task": "node-version",
+      "label": "Validate native Node >=22.14",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "node-version"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "002-backend-typecheck",
+      "component": "backend",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "003-backend-build",
+      "component": "backend",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\node_modules\\typescript\\bin\\tsc",
+        "--outDir",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\backend\\dist"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "004-backend-build",
+      "component": "backend",
+      "task": "build",
+      "label": "Copy compiled backend runtime assets inside this run",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "backend-assets",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\backend\\dist",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\backend",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "005-web-typecheck",
+      "component": "web",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\web\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "006-web-build",
+      "component": "web",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\web\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "007-web-build",
+      "component": "web",
+      "task": "build",
+      "label": "Isolated Vite source build; envFile/configFile disabled",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "vite-build",
+        "web",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\web\\dist",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\web",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "008-admin-typecheck",
+      "component": "admin",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\admin\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "009-admin-build",
+      "component": "admin",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\admin\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "010-admin-build",
+      "component": "admin",
+      "task": "build",
+      "label": "Isolated Vite source build; envFile/configFile disabled",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "vite-build",
+        "admin",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\admin\\dist",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\admin",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "011-desktop-typecheck",
+      "component": "desktop",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "012-desktop-typecheck",
+      "component": "desktop",
+      "task": "typecheck",
+      "label": "Desktop renderer TypeScript",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit",
+        "-p",
+        "renderer/tsconfig.json"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "013-desktop-build",
+      "component": "desktop",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--outDir",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\desktop\\dist"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "014-desktop-build",
+      "component": "desktop",
+      "task": "build",
+      "label": "Isolated Vite source build; envFile/configFile disabled",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "vite-build",
+        "desktop",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\desktop\\renderer-dist",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "015-desktop-build",
+      "component": "desktop",
+      "task": "build",
+      "label": "Isolated native source bundle; no trust/config generation or registration",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "desktop-hosts",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\desktop",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "016-extension-typecheck",
+      "component": "extension",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\extension\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "017-extension-build",
+      "component": "extension",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\extension\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "018-extension-build",
+      "component": "extension",
+      "task": "build",
+      "label": "Isolated native source bundle; no trust/config generation or registration",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+        "extension-build",
+        "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\extension",
+        "D:\\dev\\copypaste\\企业agent"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\extension",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "019-delivery-typecheck",
+      "component": "delivery",
+      "task": "typecheck",
+      "label": "TypeScript typecheck",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "020-delivery-build",
+      "component": "delivery",
+      "task": "build",
+      "label": "TypeScript build",
+      "executable": "C:\\dsh\\app\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\node_modules\\typescript\\bin\\tsc",
+        "--outDir",
+        "D:\\dev\\copypaste\\企业agent\\.workmate-native-206\\runs\\2026-12-02T12-50-53-541Z-ae152972-7558-4b6d-b777-d994b02fc4ff\\artifacts\\delivery\\dist"
+      ],
+      "cwd": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery",
+      "timeoutMs": 1800000
+    }
+  ],
+  "bindings": [
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-v1.mjs",
+      "sha256": "fb8bdc86f71229978ea999ddce81cb78a24453cb722d5485321215676e1064c1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-worker-v1.mjs",
+      "sha256": "8b44c70c1da77a034923d772118eb258e3c95fa1a97b06f5a497fb371813d8f4"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\workspace-layout-206-v1.mjs",
+      "sha256": "ae7346a0945c51a7305b03d9441e2e07a7d8147aa6d88b0061bf3d47946bd56c"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\scripts\\native-workspace-206-process-v1.mjs",
+      "sha256": "9dadf1eaeb6e526c8d916652cac271fdbe043c2393441cd1d4d42e8991c16ca9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\package.json",
+      "sha256": "b4a9640222cd7cb1f2b8b104a21c9d509fe5a5d9208dd12163c0e5fe1cefe67d"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tsconfig.json",
+      "sha256": "e1952e665f008aa56ca7b675dda8e573d0b234f64df52f809bbd7687be3aabf1"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\web\\package.json",
+      "sha256": "869c8111157187a3d6d0e90bb18d26ff5cf4db274da975dab2beb655b077bdf3"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\web\\tsconfig.json",
+      "sha256": "32b9c52912499c8a4c8286dd01c12750e46d826f6c0fa5d1dde575be692beb0d"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\admin\\package.json",
+      "sha256": "f004e45e9e49418db73759435791befde11b9208344b31b6beb96005862217c9"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\admin\\tsconfig.json",
+      "sha256": "32b9c52912499c8a4c8286dd01c12750e46d826f6c0fa5d1dde575be692beb0d"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop\\package.json",
+      "sha256": "4e1ac15c2731fc3ea7e47e812c3a05bb4bbd83bdaf8c191f76e28c335144b61f"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\desktop\\tsconfig.json",
+      "sha256": "382ea9e9c9b8ebdbe87f8dcaf69a59c023e795b9ddd9a18a1f3072bdc93739c4"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\extension\\package.json",
+      "sha256": "3ff68e690cf7726f2f824c46775a7d52a72526098a0ef145d6b71eba488f6a74"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\extension\\tsconfig.json",
+      "sha256": "17043de1076aff44e3eed7726f054897a1549868256c4764beaaec39fdfe26ee"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\package.json",
+      "sha256": "8498e7df4d104bea9717f0abe65a488924e1a46c8afb8d33f2435f1219783421"
+    },
+    {
+      "path": "D:\\dev\\copypaste\\企业agent\\workmate\\delivery\\tsconfig.json",
+      "sha256": "0132ca96e12ef0b7fab38a56fad35988fe1b102e8910e1eda16e9c0d981d3b20"
+    }
+  ]
+}

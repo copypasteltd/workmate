@@ -1,3 +1,9 @@
+<!-- development-round-215 -->
+
+215：当前就绪复用目录原身份门，合法配置B重启后旧发布A不再当前Ready，历史验证保留。54个不同测试标题、六端20步及实际组件synthetic截图已有证据；REQ084有条件静态TP留下一批，完整目标仍开放。
+
+[215 evidence / 证据](quality/development-round-215/README.md) · [Remaining / 未闭合](quality/development-round-215/remaining-work.json) · [实现 / Behavior](development/215-current-readiness.md)
+
 <!-- development-round-214 -->
 
 214：消耗报表明确冻结的香港时区，其他日期行为不变；68次测试执行／59个不同标题及六端20构建步骤通过，旧夹具失败和原完整范围保留。
