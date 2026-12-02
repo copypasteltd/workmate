@@ -49,6 +49,8 @@ import {
 } from "./creative-package-editable.js";
 import { createEditableProject } from "./editable-projects.js";
 import { importedDesignEvidence } from "./portable-design-evidence.js";
+import { createPackageOperation, createPackagePreviewReuse, type PackageOperation, type PackagePreviewReuse } from "./creative-package-operation.js";
+import { PackageZipCleanupFailure } from "./creative-package-zip.js";
 
 const scopeSchema = z.object({ tenant: uuid, project: uuid });
 type Scope = z.infer<typeof scopeSchema>;
@@ -115,7 +117,9 @@ async function selectProject(
   version: number,
   storage: Storage,
   db: Database,
+  options: { operation?: PackageOperation; previews?: PackagePreviewReuse } = {},
 ) {
+  options.operation?.check();
   await projectAccess(tx, principal, scope.tenant, scope.project);
   const p = (
     await tx.query(
@@ -132,8 +136,10 @@ async function selectProject(
       "VERSION_CONFLICT",
       "Refresh the creative project before exporting",
     );
+  options.operation?.check();
   if (p.kind === "vector" || p.kind === "presentation")
-    return selectEditablePackage(tx, storage, db, scope.project, p);
+    return selectEditablePackage(tx, storage, db, scope.project, p, { operation: options.operation,
+      ...(options.previews ? { previews: { reuse: options.previews, scope: { actor: principal.id, tenant: scope.tenant, project: scope.project, creative: p.id, version: p.version } } } : {}) });
   let definition: unknown = p.body,
     renderer_profile: Record<string, unknown> = {
       renderer: "poster-system-fonts-1",
@@ -504,22 +510,22 @@ export function registerCreativePackages(
       );
     inFlight.add(req.principal.id);
     const controller = new AbortController(),
-      signal = AbortSignal.any([
-        controller.signal,
-        AbortSignal.timeout(180000),
-      ]),
+      operation = createPackageOperation(controller.signal), signal = operation.signal,
+      previews = createPackagePreviewReuse({ actor: req.principal.id, tenant: scope.tenant, project: scope.project, creative: scope.id, version: expected_version }),
       interrupt = () => controller.abort();
     req.raw.once("aborted", interrupt);
     reply.raw.once("close", interrupt);
     let directory: string | undefined,
       handed = false;
     const cleanup = async () => {
+      previews.clear();
       req.raw.off("aborted", interrupt);
       reply.raw.off("close", interrupt);
-      inFlight.delete(req.principal.id);
-      if (directory) await rm(directory, { recursive: true, force: true });
+      try { if (directory) await rm(directory, { recursive: true, force: true }); }
+      finally { inFlight.delete(req.principal.id); }
     };
     try {
+      operation.check();
       const selected = await db.tx(
         (tx) =>
           selectProject(
@@ -530,10 +536,13 @@ export function registerCreativePackages(
             expected_version,
             storage,
             db,
+            { operation, previews },
           ),
         scope.tenant,
       );
+      operation.check();
       directory = await temporaryDirectory();
+      operation.check();
       const archive = await writeDeliveryArchive(
         directory,
         selected.files,
@@ -542,7 +551,9 @@ export function registerCreativePackages(
         signal,
         readme,
       );
+      operation.check();
       await db.tx(async (tx) => {
+        operation.check();
         const current = await selectProject(
           tx,
           req.principal,
@@ -551,7 +562,9 @@ export function registerCreativePackages(
           expected_version,
           storage,
           db,
+          { operation, previews },
         );
+        operation.check();
         if (canonical(current.manifest) !== canonical(selected.manifest))
           throw new Problem(
             409,
@@ -574,7 +587,7 @@ export function registerCreativePackages(
           scope.tenant,
         );
       }, scope.tenant);
-      signal.throwIfAborted();
+      operation.check();
       const stream = createReadStream(archive.output);
       handed = true;
       stream.once("close", () => {
@@ -592,7 +605,11 @@ export function registerCreativePackages(
         .header("Content-Length", archive.bytes)
         .header("X-Content-SHA256", archive.sha256)
         .send(stream);
+    } catch (error) {
+      operation.rethrow(error);
     } finally {
+      operation.dispose();
+      previews.clear();
       if (!handed) await cleanup();
     }
   });
@@ -705,16 +722,15 @@ export function registerCreativePackages(
         );
       inFlight.add(req.principal.id);
       const controller = new AbortController(),
-        signal = AbortSignal.any([
-          controller.signal,
-          AbortSignal.timeout(180000),
-        ]),
+        operation = createPackageOperation(controller.signal), signal = operation.signal,
         interrupt = () => controller.abort();
       req.raw.once("aborted", interrupt);
       reply.raw.once("close", interrupt);
-      let directory: string | undefined;
+      let directory: string | undefined, retainDirectory = false;
       try {
+        operation.check();
         directory = await temporaryDirectory();
+        operation.check();
         const loaded = await openUploaded(
           req.principal,
           scope,
@@ -722,10 +738,12 @@ export function registerCreativePackages(
           signal,
           directory,
         );
+        operation.check();
         return await db.tx(async (tx) => {
+          const outcome = await (async () => {
           await lockUserAuthorities(tx, [req.principal.id]);
           await selectArchiveAsset(tx, req.principal, scope, body, true);
-          signal.throwIfAborted();
+          operation.check();
           const preview = {
             schema_version: loaded.manifest.schema_version,
             kind: loaded.manifest.kind,
@@ -877,7 +895,7 @@ export function registerCreativePackages(
               const mapping = new Map<string, CreativeRemap>();
               let imported = 0;
               for (const media of loaded.manifest.media) {
-                signal.throwIfAborted();
+                operation.check();
                 const member = loaded.members.get(media.path)!;
                 const referenceKey =
                   media.source_version_id ??
@@ -995,7 +1013,7 @@ export function registerCreativePackages(
                     ],
                   )
                 ).rows[0];
-              signal.throwIfAborted();
+              operation.check();
               await selectArchiveAsset(tx, req.principal, scope, body, true);
               await audit(
                 tx,
@@ -1053,12 +1071,22 @@ export function registerCreativePackages(
               "The restored project was removed; this request will not recreate it",
             );
           return result;
+          })();
+          operation.check();
+          return outcome;
         }, scope.tenant);
+      } catch (error) {
+        if (error instanceof PackageZipCleanupFailure) {
+          retainDirectory = true;
+          app.log.error({ code: "CREATIVE_PACKAGE_CLEANUP_INCOMPLETE", request_id: req.id }, "Project package temporary files retained; input cleanup did not complete");
+        }
+        operation.rethrow(error);
       } finally {
+        operation.dispose();
         req.raw.off("aborted", interrupt);
         reply.raw.off("close", interrupt);
-        inFlight.delete(req.principal.id);
-        if (directory) await rm(directory, { recursive: true, force: true });
+        try { if (directory && !retainDirectory) await rm(directory, { recursive: true, force: true }); }
+        finally { inFlight.delete(req.principal.id); }
       }
     });
 }

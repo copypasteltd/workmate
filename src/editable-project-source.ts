@@ -19,7 +19,8 @@ export function cleanEditableInput(kind: EditableKind, input: unknown) {
   const { revision_of: _oldAuthority, ...body } = parseEditableInput(kind, input);
   return parseEditableInput(kind, body);
 }
-export async function readEditableAsset(tx: Tx, storage: Storage, project: string, id: string, expected?: string) {
+export async function readEditableAsset(tx: Tx, storage: Storage, project: string, id: string, expected?: string, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   // Shared projects never acquire private task/conversation files through this reader.
   const v = (await tx.query(`SELECT v.*,a.name,a.kind FROM asset_versions v JOIN assets a ON a.id=v.asset_id
     WHERE v.id=$1 AND a.project_id=$2 AND a.private_owner IS NULL AND a.state='active'
@@ -28,7 +29,9 @@ export async function readEditableAsset(tx: Tx, storage: Storage, project: strin
   if (!v) throw new Problem(404, "NOT_FOUND", "The shared fixed design source is unavailable");
   if (expected && v.sha256 !== expected) throw new Problem(409, "DESIGN_SOURCE_CHANGED", "Choose the exact source version and digest");
   if (Number(v.bytes) > 12 * 1024 ** 2) throw new Problem(413, "DESIGN_SOURCE_LIMIT", "Choose a source below 12 MiB");
+  signal?.throwIfAborted();
   const bytes = await storage.get(v.storage_key);
+  signal?.throwIfAborted();
   if (bytes.length !== Number(v.bytes) || hash(bytes) !== v.sha256) throw new Problem(409, "DESIGN_SOURCE_INTEGRITY", "The fixed source failed its byte check");
   return { v, bytes };
 }
@@ -48,7 +51,8 @@ export async function editableRendererProfile() {
   return { renderer: "copypaste-editable-design-1", font_sha256: f.metadata.sha256,
     font_license_sha256: hash(f.license), static_faces: f.faces.map(v => ({ file: v.file, weight: v.weight, sha256: v.sha256 })) };
 }
-export async function loadEditableResources(tx: Tx, storage: Storage, project: string, kind: EditableKind, input: EditableInput) {
+export async function loadEditableResources(tx: Tx, storage: Storage, project: string, kind: EditableKind, input: EditableInput, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   const scenes = editableScenes(kind, input), resources: DesignResources = { images: new Map(), charts: new Map() };
   const versions = new Map<string, any>(), evidence = new Map<string, { rows: DesignEvidenceRecord[]; imported: boolean }>();
   if (input.brand) {
@@ -59,12 +63,14 @@ export async function loadEditableResources(tx: Tx, storage: Storage, project: s
       throw new Problem(422, "DESIGN_BRAND_FONT_UNSUPPORTED", "Editable SVG/PPTX use the authorized Noto Sans TC brand font");
   }
   for (const scene of scenes) {
+    signal?.throwIfAborted();
     const brandLogos: any[] = [];
     for (const layer of scene.layers) {
+      signal?.throwIfAborted();
       if (layer.kind !== "image" && layer.kind !== "chart") continue;
       const id = layer.kind === "image" ? layer.asset_version_id : layer.source_version_id;
       let entry = versions.get(id);
-      if (!entry) { entry = await readEditableAsset(tx, storage, project, id, layer.sha256); versions.set(id, entry); }
+      if (!entry) { entry = await readEditableAsset(tx, storage, project, id, layer.sha256, signal); versions.set(id, entry); }
       if (entry.v.sha256 !== layer.sha256) throw new Problem(409, "DESIGN_SOURCE_CHANGED", "One fixed source cannot have two different digests");
       if (layer.kind === "image") {
         if (entry.v.mime_type !== "image/png") throw new Problem(422, "DESIGN_IMAGE_INVALID", "Choose an actual fixed PNG version");
@@ -85,6 +91,7 @@ export async function loadEditableResources(tx: Tx, storage: Storage, project: s
       width: scene.width, height: scene.height, background: scene.background, brand: input.brand, layers: brandLogos,
     });
   }
+  signal?.throwIfAborted();
   if ([...resources.images.values()].reduce((n, v) => n + v.length, 0) > 24 * 1024 ** 2)
     throw new Problem(413, "DESIGN_IMAGES_LIMIT", "Keep the distinct image total below 24 MiB");
   return { resources, versions, evidence, source_versions: [...versions.keys()].sort(), imported_evidence: [...evidence.values()].some(v => v.imported) };

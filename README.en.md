@@ -1,3 +1,15 @@
+<!-- development-round-213 -->
+
+## 213 · 0.5.20 · Render package previews once, then revalidate live sources
+
+Each export generates PNG previews once. After writing the archive, it rechecks current membership, project version, actual source bytes, brand, pinned fonts and license, then compares the complete manifest before reusing private request-local previews. No authorization or previews persist across requests. The180-second budget stays unchanged; cooperative checks surround expensive stages and distinguish504 CREATIVE_PACKAGE_TIMEOUT from499 CREATIVE_PACKAGE_INTERRUPTED. Native synchronous work is not forcibly preempted. Original ZIP/restore assertions remain. The reader explicitly owns its native handle, joins directory reads/member streams before closing, preserves cancellation and retains temporary files if native cleanup fails. Real Codex, external Office and cross-machine acceptance remain open.
+
+[213 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-213/README.md)
+
+![Actual unmodified project ZIP preview; not professional visual acceptance](docs/quality/development-round-213/package-preview.png)
+
+[Preview provenance](docs/quality/development-round-213/preview-provenance.json).129 scoped checks and20 build steps passed; original acceptance remains open.
+
 <!-- development-round-212 -->
 
 ## 212 · 0.5.19 · Recheck an over-wide grapheme at every line start

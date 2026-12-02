@@ -1,3 +1,15 @@
+<!-- development-round-213 -->
+
+## 213 · 0.5.20 · 工程ZIP只生成一次预览，仍实时重验来源
+
+同一导出请求在归档前生成一次PNG预览，归档后重新核验当前成员权限、项目版本、实际源字节、品牌、固定字体与许可证，再核对完整manifest；只有依赖完全一致才复用请求内私有预览，不持久缓存授权或跨请求复用。180秒期限不变，昂贵操作前后检查期限与断连，明确返回504 CREATIVE_PACKAGE_TIMEOUT或499 CREATIVE_PACKAGE_INTERRUPTED；同步原生工作仍为协作式边界，不声称硬抢占。原ZIP／恢复断言保留；reader自持原生句柄并join目录读取／成员流后关闭，取消不再伪装为坏包，关闭失败明确保留临时目录。真实Codex、外部Office与跨机器资格继续开放。
+
+[213 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-213/README.md)
+
+![实际工程ZIP原始预览；非专业视觉验收](docs/quality/development-round-213/package-preview.png)
+
+[预览来源](docs/quality/development-round-213/preview-provenance.json)。129项限定检查与六端20步骤通过；原资格保持开放。
+
 <!-- development-round-212 -->
 
 ## 212 · 0.5.19 · 换行后的单字宽度必须重新核验

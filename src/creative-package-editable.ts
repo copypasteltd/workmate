@@ -10,6 +10,7 @@ import { cleanEditableInput, editableRendererProfile, editableScenes, loadEditab
 import { packageManifest, packageBrandRequirements, creativePackageLimit,
   type PackageBrandRequirements, type PackageBrandTarget, type CreativeRemap } from "./creative-package-model.js";
 import { importedDesignEvidence } from "./portable-design-evidence.js";
+import type { PackageOperation, PackagePreviewReuse, PackagePreviewScope } from "./creative-package-operation.js";
 import type { readCreativePackage } from "./creative-package-reader.js";
 
 type ArchiveFile = { path: string; name: string; bytes: number; sha256: string; mime_type: string; storage_key?: string; content?: Buffer };
@@ -95,11 +96,15 @@ export async function prepareEditablePackageBrand(tx: Tx, storage: Storage, proj
     retains_unmapped_copy_and_colors: true, rights_status: "customer_declared", ai_cost_micros: "0" };
   return { definition: input, assetOverrides: overrides, review, review_hash: hash(canonical({ archiveHash, previewHash, target, review })) };
 }
-export async function selectEditablePackage(tx: Tx, storage: Storage, db: Database, project: string, p: any) {
+export async function selectEditablePackage(tx: Tx, storage: Storage, db: Database, project: string, p: any,
+  options: { operation?: PackageOperation; previews?: { reuse: PackagePreviewReuse; scope: PackagePreviewScope } } = {}) {
+  const { operation } = options; operation?.check();
   if (p.body.data_mode !== (db.config.DEMO_MODE ? "simulated" : "configured_services")) throw new Problem(404, "NOT_FOUND", "The project is unavailable in this service mode");
   const kind = p.kind as EditableKind, input = cleanEditableInput(kind, p.body.input), profile = await editableRendererProfile();
   if (canonical(profile) !== canonical(p.body.renderer_profile)) throw new Problem(422, "PACKAGE_RENDERER_UNSUPPORTED", "The current project needs a different fixed font or renderer");
-  const checked = await loadEditableResources(tx, storage, project, kind, input), files: ArchiveFile[] = [], media: any[] = [];
+  operation?.check();
+  const checked = await loadEditableResources(tx, storage, project, kind, input, operation?.signal), files: ArchiveFile[] = [], media: any[] = [];
+  operation?.check();
   const content = (name: string, bytes: Buffer, mime: string) => {
     if (mime === "application/json" && bytes.length > 4 * 1024 ** 2)
       throw new Problem(413, "CREATIVE_PACKAGE_SOURCE_LIMIT", "Reduce the editable source or chart snapshot below 4 MiB before packaging");
@@ -115,12 +120,35 @@ export async function selectEditablePackage(tx: Tx, storage: Storage, db: Databa
     } else files.push({ path, name: path, bytes: Number(entry.v.bytes), sha256: entry.v.sha256, mime_type: "image/png", storage_key: entry.v.storage_key });
     media.push({ asset_id: entry.v.asset_id, version: entry.v.version, source_version_id: id, source_sha256: entry.v.sha256, path, mime_type: isEvidence ? "application/json" : "image/png" });
   }
+  operation?.check();
   const font = await editableFontFiles();
+  operation?.check();
+  if (hash(font.bytes) !== profile.font_sha256 || hash(font.license) !== profile.font_license_sha256
+    || canonical(font.faces.map(f => ({ file: f.file, weight: f.weight, sha256: hash(f.bytes) }))) !== canonical(profile.static_faces))
+    throw new Problem(422, "PACKAGE_RENDERER_UNSUPPORTED", "The current fonts or license changed during export");
   content("fonts/NotoSansTC-VF.ttf", font.bytes, "font/ttf"); content("fonts/OFL.txt", font.license, "text/plain");
   for (const face of font.faces) content("fonts/" + face.file, face.bytes, "font/ttf");
-  const rendered = await renderEditableDesign(kind, input, checked.resources, checked.imported_evidence ? "user_attested_import" : p.body.data_mode);
-  rendered.files.filter(f => f.mime === "image/png").forEach((f, i) => content(`previews/page-${String(i + 1).padStart(2, "0")}.png`, f.bytes, f.mime));
   const brand = await describeBrand(tx, storage, project, kind, input, checked.versions);
+  operation?.check();
+  // These are fresh live reads, including every resource byte, font, license and brand check.
+  const identity = hash(canonical({ tenant: p.tenant_id, project, creative: p.id, version: p.version, name: p.name, kind,
+    input, data_mode: p.body.data_mode, profile, brand: brand ?? null, imported_evidence: checked.imported_evidence,
+    files: files.map(({ path, bytes, sha256, mime_type, storage_key }) => ({ path, bytes, sha256, mime_type, storage_key })),
+    sources: [...checked.versions].map(([id, entry]) => ({ id, asset_id: entry.v.asset_id, version: entry.v.version,
+      mime: entry.v.mime_type, sha256: hash(entry.bytes), metadata: entry.v.metadata })),
+    charts: [...checked.resources.charts], images: [...checked.resources.images].map(([id, bytes]) => [id, hash(bytes)]),
+  }));
+  const generate = async () => {
+    operation?.check();
+    const rendered = await renderEditableDesign(kind, input, checked.resources, checked.imported_evidence ? "user_attested_import" : p.body.data_mode);
+    operation?.check();
+    return rendered.files.filter(f => f.mime === "image/png").map((f, i) => ({ name: `previews/page-${String(i + 1).padStart(2, "0")}.png`, bytes: f.bytes }));
+  };
+  const previews = options.previews
+    ? await options.previews.reuse.take(options.previews.scope, identity, generate, operation)
+    : await generate();
+  for (const preview of previews) content(preview.name, preview.bytes, "image/png");
+  operation?.check();
   const manifest = packageManifest.parse({ schema_version: "copypaste-creative-package-1", kind, name: p.name,
     origin: { project_id: project, creative_id: p.id, version: p.version }, renderer_profile: profile,
     ...(brand ? { brand_requirements: brand } : {}), files: files.map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })), media,
