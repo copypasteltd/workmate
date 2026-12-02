@@ -137,6 +137,24 @@ export function nativeOutcomePending(ledger: NativeOutcomeLedger) {
   for (const e of [...ledger.entries].reverse()) if (e.repairOf && closed.has(e.ref)) closed.add(e.repairOf);
   return ledger.entries.filter(e => e.state !== "succeeded" && !closed.has(e.ref));
 }
+/** The one active parent workflow_run is retained while its child runs. */
+export interface NativeWorkflowParentOutcome { ref: string; binding: NativeOutcomeBinding }
+export function nativeWorkflowRepairPending(ledger: NativeOutcomeLedger, parent: NativeWorkflowParentOutcome): NativeOutcomeEntry[] | null {
+  if (!parent || !sha(parent.ref) || !validBinding(parent.binding)
+    || parent.binding.sessionId !== ledger.owner.rootSessionId
+    || parent.ref !== nativeOutcomeRef(ledger.owner, parent.binding, "company")) return null;
+  const pending = nativeOutcomePending(ledger), entry = pending.find(e => e.ref === parent.ref);
+  if (!entry || entry.kind !== "company" || entry.tool !== "workflow_run" || entry.state !== "pending"
+    || entry.effect !== "unknown" || entry.partial || entry.repairable || entry.repairOf || entry.resolvedBy
+    || entry.code !== "LOCAL_OUTCOME_PENDING"
+    || Object.keys(parent.binding).some(key => (entry.binding as any)[key] !== (parent.binding as any)[key])) return null;
+  return pending.filter(e => e.ref !== parent.ref);
+}
+export function nativeWorkflowOutcomeGate(ledger: NativeOutcomeLedger, parent: NativeWorkflowParentOutcome): "completed" | "failed" | "unknown" {
+  const pending = nativeWorkflowRepairPending(ledger, parent);
+  if (!pending || ledger.storageFault || ledger.coverage.length || pending.some(e => e.state === "pending" || e.state === "unknown")) return "unknown";
+  return pending.length ? "failed" : "completed";
+}
 export function nativeOutcomeGate(ledger: NativeOutcomeLedger, taskId?: string): "completed" | "failed" | "unknown" {
   // A failed item in this session remains pending even across independent turns.
   // A new, separately authorized session is the explicit independent-work path.

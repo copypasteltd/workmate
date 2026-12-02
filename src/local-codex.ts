@@ -11,8 +11,8 @@ import { parseLocalInput, parseLocalAnswers, type LocalInputRequest, type LocalI
 import { browserNamespace, browserToolDefinitions, BrowserToolError, type BrowserToolCall, type BrowserToolResult } from "./browser-contract.js";
 import { programNamespace, programToolDefinitions, LocalProgramError, validateProgramCall, type ProgramToolCall, type ProgramToolResult } from "./program-contract.js";
 import { validateBrowserArguments, browserURL } from "./browser-contract.js";
-import { nativeOutcomeProtocol, nativeRepairDefinition, splitNativeRepair, nativeInputHash, nativeHash, nativeOutcomeRef, nativeOutcomeGate, nativeOutcomePending, NativeOutcomeError,
-  type NativeOutcomePort, type NativeOutcomeBinding, type NativeOutcomeEntry, type NativeOutcomeEvidence, type NativeOutcomeKind } from "./native-tool-outcomes.js";
+import { nativeOutcomeProtocol, nativeRepairDefinition, splitNativeRepair, nativeInputHash, nativeHash, nativeOutcomeRef, nativeOutcomeGate, nativeOutcomePending, nativeWorkflowRepairPending, nativeWorkflowOutcomeGate, NativeOutcomeError,
+  type NativeOutcomePort, type NativeOutcomeBinding, type NativeOutcomeEntry, type NativeOutcomeEvidence, type NativeOutcomeKind, type NativeWorkflowParentOutcome } from "./native-tool-outcomes.js";
 
 export type LocalPermissionMode = "read-only" | "workspace-write" | "full-access";
 export interface LocalPermissionGrant {
@@ -52,6 +52,8 @@ export interface LocalSessionBinding {
   repairProtocol?: "desktop-repair-continuation-v1";
   contractSha256?: string;
   repairContinuation?: LocalRepairContinuation;
+  /** Exact main-process parent call; never supplied by model or renderer. */
+  workflowParentOutcome?: NativeWorkflowParentOutcome;
 }
 export interface LocalRepairContinuation {
   protocol: "desktop-repair-continuation-v1"; id: string; taskId: string;
@@ -367,6 +369,11 @@ export class LocalCodexSession {
       if (this.binding.repairContinuation) {
         const continuation = this.binding.repairContinuation, checkpoint = this.checkpoint, seal = checkpoint?.completedSeal;
         const ledger = await this.hooks.nativeOutcomes!.read();
+        const parent = this.binding.workflowParentOutcome;
+        const pending = parent ? nativeWorkflowRepairPending(ledger, parent) : nativeOutcomePending(ledger);
+        if (parent && (parent.binding.taskId === this.binding.taskId || parent.binding.sessionId === this.binding.sessionId
+          || parent.binding.grantId !== this.grant.id || parent.binding.grantRevision !== this.grant.revision
+          || parent.binding.permissionMode !== this.grant.mode)) throw new LocalCodexError("LOCAL_REPAIR_CHECKPOINT_MISMATCH");
         if (continuation.protocol !== "desktop-repair-continuation-v1" || !uuid.test(continuation.id)
           || checkpoint?.schema !== 3 || checkpoint.phase !== "ready" || !seal
           || checkpoint.consumedContinuationId || checkpoint.taskId !== this.binding.taskId
@@ -377,8 +384,8 @@ export class LocalCodexSession {
           || checkpoint.threadId !== continuation.sourceThreadId || seal.contractSha256 !== continuation.contractSha256
           || seal.ledgerSha256 !== continuation.ledgerSha256 || nativeHash(JSON.stringify(ledger)) !== continuation.ledgerSha256
           || checkpoint.grantId !== this.grant.id || checkpoint.grantRevision !== this.grant.revision || checkpoint.permissionMode !== this.grant.mode
-          || ledger.storageFault || ledger.coverage.length || !nativeOutcomePending(ledger).length
-          || nativeOutcomePending(ledger).some(item => item.binding.taskId !== this.binding.taskId || item.binding.sessionId !== this.binding.sessionId
+          || ledger.storageFault || ledger.coverage.length || !pending?.length
+          || pending.some(item => item.binding.taskId !== this.binding.taskId || item.binding.sessionId !== this.binding.sessionId
             || item.binding.threadId !== continuation.sourceThreadId || item.binding.turnId !== continuation.sourceTurnId
             || item.binding.grantId !== this.grant.id || item.binding.grantRevision !== this.grant.revision || item.binding.permissionMode !== this.grant.mode
             || item.state !== "failed" || item.effect !== "not_performed" || !item.repairable || item.partial))
@@ -935,7 +942,7 @@ export class LocalCodexSession {
         let outcomeCode: string | undefined;
         if (this.binding.nativeOutcomesVersion === 1) {
           const ledger = await this.outcomeChange({ type: "seal", taskId: this.binding.taskId!, turnId: params.turn.id });
-          const gate = nativeOutcomeGate(ledger, this.binding.taskId);
+          const gate = this.binding.workflowParentOutcome ? nativeWorkflowOutcomeGate(ledger, this.binding.workflowParentOutcome) : nativeOutcomeGate(ledger, this.binding.taskId);
           if (nativeStatus === "completed" && this.binding.repairProtocol === "desktop-repair-continuation-v1"
             && !ledger.storageFault && !ledger.coverage.length && gate !== "unknown") {
             nativeSeal = { protocol: 1, taskId: this.binding.taskId!, sessionId: this.binding.sessionId,

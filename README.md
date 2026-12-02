@@ -1,3 +1,11 @@
+<!-- development-round-224 -->
+
+## 224 · 0.7.26 · 同一步骤等待客户修正
+
+流程子步骤保留原task／thread／grant与预算，先关闭首轮资源，再通过已有输入卡等待一份明确修正文；一次修正许可和turn在执行前持久消费。精确父workflow_run调用继续等待，不能被清除或当作子失败修正；unknown/partial及重启只核对原回执，不自动重放。renderer没有新布局，原实际截图保持历史身份，本轮不冒实机Codex或新视觉验收。
+
+[224 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-224/README.md)
+
 <!-- development-round-223 -->
 
 ## 223 · 0.7.25 · 修正来源与原turn绑定

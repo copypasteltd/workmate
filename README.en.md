@@ -1,3 +1,11 @@
+<!-- development-round-224 -->
+
+## 224 · 0.7.26 · Await explicit correction on the same workflow step
+
+The original child task/thread/grant and budget remain fixed. First-turn resources close before the existing input card requests one explicit correction; launch and turn consumption persist before effects. The exact parent workflow_run call stays pending and cannot be cleared or repaired as a child failure. Unknown/partial effects and restarted work require original-receipt reconciliation. No renderer layout or new visual/pinned-Codex acceptance is claimed.
+
+[224 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-224/README.md)
+
 <!-- development-round-223 -->
 
 ## 223 · 0.7.25 · Bind corrections to the original startup and turn

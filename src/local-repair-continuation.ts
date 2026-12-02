@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { LocalAgentRuntime } from "./local-agent.js";
 import type { LocalNativeSeal, LocalPermissionGrant, LocalTurnResult, LocalRepairContinuation } from "./local-codex.js";
-import { nativeHash, nativeOutcomePending, validateNativeOutcomeLedger, type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomeKind } from "./native-tool-outcomes.js";
+import { nativeHash, nativeOutcomePending, nativeWorkflowRepairPending, validateNativeOutcomeLedger, type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomeKind, type NativeWorkflowParentOutcome } from "./native-tool-outcomes.js";
 
 export const localRepairProtocol = "desktop-repair-continuation-v1" as const;
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -12,12 +12,18 @@ export interface LocalRepairFailure {
   state: "failed"; effect: "not_performed"; repairable: true; partial: false;
 }
 export interface LocalRepairGrant { id: string; revision: number; mode: LocalPermissionGrant["mode"] }
+export interface LocalWorkflowRepairSource {
+  run_id: string; root_task_id: string; cursor: number; run_revision: number;
+  definition_sha256: string; input_hash: string | null; source_sha256: string;
+}
+export type LocalWorkflowRepairExpected = Omit<LocalWorkflowRepairSource, "source_sha256">;
 export interface LocalRepairPublic {
   protocol: typeof localRepairProtocol; id: string; state: "waiting" | "preparing" | "turn_admitted" | "closed";
   revision: number; task_id: string; thread_id: string; turn_id: string; ledger_sha256: string;
   failures: LocalRepairFailure[]; grant: LocalRepairGrant; deadline_at: string; remaining_budget_micros: string;
   /** Absent only on legacy startup1 checkpoints. New server responses always identify their source. */
   source_startup_attempt?: 1 | 2; source_startup_recovery_sha256?: string | null;
+  workflow_source?: LocalWorkflowRepairSource | null;
 }
 export interface LocalRepairCandidate {
   seal: LocalNativeSeal; grant: LocalRepairGrant; failures: LocalRepairFailure[]; refsHash: string;
@@ -28,6 +34,7 @@ export interface LocalRepairJournal extends LocalRepairCandidate {
   contractSha256: string; contractSnapshot: string; deadlineAt: number; originalBudget: number;
   /** Missing only in journals captured before source startup binding was introduced (startup1). */
   sourceStartupAttempt?: 1 | 2;
+  workflowSource?: LocalWorkflowRepairSource;
   sourceFencingToken: string; checkpoint?: LocalRepairPublic; correction?: string;
   admittedRevision?: number; rotatedFencingToken?: string; continuationKey?: string;
   admissionRequested?: boolean; launchConsumed?: boolean; turnConsumed?: boolean; recovered?: boolean;
@@ -53,12 +60,17 @@ export function repairRefsHash(failures: LocalRepairFailure[]): string {
   return nativeHash(JSON.stringify(normalized));
 }
 /** Intentionally pure: ready/status text, test factories and old checkpoints confer no authority. */
-export function localRepairCandidate(input: {
+export interface LocalRepairCandidateInput {
   protocol: unknown; taskId: string; sessionId: string; contractSha256: string; owner: NativeOutcomeOwner;
-  grant: LocalPermissionGrant; ledger: NativeOutcomeLedger; result: LocalTurnResult; standalone: boolean; stopped: boolean;
-}): LocalRepairCandidate | null {
+  grant: LocalPermissionGrant; ledger: NativeOutcomeLedger; result: LocalTurnResult; stopped: boolean;
+}
+export function localRepairCandidate(input: LocalRepairCandidateInput & { standalone: boolean }): LocalRepairCandidate | null {
+  return input.standalone ? projectLocalRepairCandidate(input) : null;
+}
+/** Shared projection; the workflow entry point supplies an exact trusted parent. */
+export function projectLocalRepairCandidate(input: LocalRepairCandidateInput, parent?: NativeWorkflowParentOutcome): LocalRepairCandidate | null {
   const { result, grant } = input, seal = result.nativeSeal;
-  if (!input.standalone || input.stopped || input.protocol !== localRepairProtocol || result.nativeStatus !== "completed"
+  if (input.stopped || input.protocol !== localRepairProtocol || result.nativeStatus !== "completed"
     || result.outcomeCoverage !== "durable" || !seal || seal.protocol !== 1 || !sha.test(input.contractSha256)
     || seal.taskId !== input.taskId || seal.sessionId !== input.sessionId || seal.threadId !== result.threadId
     || seal.turnId !== result.turnId || seal.contractSha256 !== input.contractSha256 || !sha.test(seal.ledgerSha256)
@@ -66,8 +78,8 @@ export function localRepairCandidate(input: {
   let ledger: NativeOutcomeLedger;
   try { ledger = validateNativeOutcomeLedger(input.ledger, input.owner); } catch { return null; }
   if (ledger.storageFault || ledger.coverage.length || nativeHash(JSON.stringify(ledger)) !== seal.ledgerSha256) return null;
-  const pending = nativeOutcomePending(ledger);
-  if (!pending.length || pending.some(e => e.state !== "failed" || e.effect !== "not_performed" || !e.repairable || e.partial
+  const pending = parent ? nativeWorkflowRepairPending(ledger, parent) : nativeOutcomePending(ledger);
+  if (!pending || !pending.length || pending.some(e => e.state !== "failed" || e.effect !== "not_performed" || !e.repairable || e.partial
     || e.binding.taskId !== input.taskId || e.binding.sessionId !== input.sessionId || e.binding.threadId !== seal.threadId || e.binding.turnId !== seal.turnId
     || e.binding.grantId !== grant.id || e.binding.grantRevision !== grant.revision || e.binding.permissionMode !== grant.mode)) return null;
   const failures = pending.map<LocalRepairFailure>(e => ({ ref: e.ref, tool: e.tool, kind: e.kind, code: e.code,
@@ -79,13 +91,41 @@ export function repairContractSnapshot(receipt: any): string {
   return JSON.stringify([receipt.runtime, receipt.inference_path, receipt.model, receipt.effort, receipt.role_instructions,
     receipt.prompt, receipt.skills, receipt.company_tools ?? [], receipt.project_configuration ?? null, receipt.observation_protocol ?? null]);
 }
+export function sameRepairWorkflowSource(a: LocalWorkflowRepairSource | null, b: LocalWorkflowRepairSource | null): boolean {
+  return a === null || b === null ? a === b : a.run_id === b.run_id && a.root_task_id === b.root_task_id
+    && a.cursor === b.cursor && a.run_revision === b.run_revision && a.definition_sha256 === b.definition_sha256
+    && a.input_hash === b.input_hash && a.source_sha256 === b.source_sha256;
+}
+/** A client expectation checks public coordinates; only the first server receipt supplies source proof. */
+export function parseRepairWorkflowSource(value: unknown, expected?: LocalWorkflowRepairExpected | LocalWorkflowRepairSource): LocalWorkflowRepairSource | null {
+  if (!expected) {
+    if (value !== undefined && value !== null) throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
+    return null;
+  }
+  const v = value as LocalWorkflowRepairSource;
+  const keys = ["run_id", "root_task_id", "cursor", "run_revision", "definition_sha256", "input_hash", "source_sha256"];
+  if (!v || typeof v !== "object" || Array.isArray(v) || Object.keys(v).length !== keys.length || Object.keys(v).some(k => !keys.includes(k))
+    || !uuid.test(v.run_id) || !uuid.test(v.root_task_id) || !Number.isSafeInteger(v.cursor) || v.cursor < 0
+    || !Number.isSafeInteger(v.run_revision) || v.run_revision < 1 || !sha.test(v.definition_sha256)
+    || v.input_hash !== null && (typeof v.input_hash !== "string" || !sha.test(v.input_hash)) || typeof v.source_sha256 !== "string" || !sha.test(v.source_sha256)
+    || v.run_id !== expected.run_id || v.root_task_id !== expected.root_task_id || v.cursor !== expected.cursor
+    || v.run_revision !== expected.run_revision || v.definition_sha256 !== expected.definition_sha256 || v.input_hash !== expected.input_hash
+    || "source_sha256" in expected && v.source_sha256 !== expected.source_sha256) throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
+  return { run_id: v.run_id, root_task_id: v.root_task_id, cursor: v.cursor, run_revision: v.run_revision,
+    definition_sha256: v.definition_sha256, input_hash: v.input_hash, source_sha256: v.source_sha256 };
+}
 /** Closed advances the prior server revision once; it is never continuation authority. */
 export function repairPublicStateRevision(state: unknown, revision: unknown): boolean {
   if (!Number.isSafeInteger(revision)) return false;
   if (state === "closed") return (revision as number) >= 1 && (revision as number) <= 4;
   return state === "waiting" && revision === 1 || state === "preparing" && revision === 2 || state === "turn_admitted" && revision === 3;
 }
-export function parseRepairPublic(value: any, saved: LocalRepairJournal, taskId: string): LocalRepairPublic {
+export function parseRepairPublic(raw: unknown, saved: LocalRepairJournal, taskId: string, workflowExpected?: LocalWorkflowRepairExpected): LocalRepairPublic {
+  const value = raw as LocalRepairPublic;
+  const expected = workflowExpected ?? saved.workflowSource ?? saved.checkpoint?.workflow_source;
+  const workflowSource = parseRepairWorkflowSource(value?.workflow_source, expected ?? undefined);
+  if (saved.checkpoint && !sameRepairWorkflowSource(workflowSource, saved.checkpoint.workflow_source ?? null))
+    throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
   // Only an old journal may default to startup1. A recovered startup never falls back.
   const sourceAttempt = saved.sourceStartupAttempt === undefined ? 1 : saved.sourceStartupAttempt;
   const attempt = value?.source_startup_attempt === undefined && saved.sourceStartupAttempt === undefined ? 1 : value?.source_startup_attempt;
@@ -105,7 +145,7 @@ export function parseRepairPublic(value: any, saved: LocalRepairJournal, taskId:
       || saved.checkpoint.state !== "closed" && value.state === "closed" && value.revision <= saved.checkpoint.revision)
     || value.thread_id !== saved.seal.threadId || value.turn_id !== saved.seal.turnId || value.ledger_sha256 !== saved.seal.ledgerSha256
     || !value.grant || !sameRepairGrant(value.grant, saved.grant) || !Array.isArray(value.failures)
-    || value.failures.length !== saved.failures.length || value.failures.some((e: any) => !e || typeof e !== "object" || Array.isArray(e)
+    || value.failures.length !== saved.failures.length || value.failures.some((e: LocalRepairFailure) => !e || typeof e !== "object" || Array.isArray(e)
       || Object.keys(e).some(key => !["ref","tool","kind","code","state","effect","repairable","partial"].includes(key))
       || typeof e.ref !== "string" || !sha.test(e.ref) || typeof e.tool !== "string" || !atom.test(e.tool)
       || !["browser","program","company","command","file"].includes(e.kind) || typeof e.code !== "string" || !/^[A-Z][A-Z0-9_]{2,79}$/.test(e.code)
@@ -121,9 +161,9 @@ export function parseRepairPublic(value: any, saved: LocalRepairJournal, taskId:
     thread_id: value.thread_id, turn_id: value.turn_id, ledger_sha256: value.ledger_sha256,
     failures: structuredClone(saved.failures), grant: { ...saved.grant }, deadline_at: value.deadline_at,
     remaining_budget_micros: value.remaining_budget_micros, source_startup_attempt: sourceAttempt,
-    source_startup_recovery_sha256: sourceAttempt === 2 ? sourceHash : null };
+    source_startup_recovery_sha256: sourceAttempt === 2 ? sourceHash : null, workflow_source: workflowSource };
 }
-export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, owner: NativeOutcomeOwner, ledger: NativeOutcomeLedger) {
+export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, owner: NativeOutcomeOwner, ledger: NativeOutcomeLedger, workflow?: { sessionId: string; parentOutcome: NativeWorkflowParentOutcome }) {
   if (!saved || typeof saved !== "object" || Array.isArray(saved) || !saved.seal || !saved.grant
     || saved.protocol !== localRepairProtocol || ![saved.checkpointKey,saved.admitKey,saved.turnAdmitKey].every(key => typeof key === "string" && uuid.test(key))
     || saved.sourceStartupAttempt !== undefined && saved.sourceStartupAttempt !== 1 && saved.sourceStartupAttempt !== 2
@@ -131,8 +171,11 @@ export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, o
     || !Number.isSafeInteger(saved.deadlineAt) || !Number.isSafeInteger(saved.originalBudget) || saved.originalBudget < 10000
     || typeof saved.contractSnapshot !== "string" || !saved.contractSnapshot || saved.contractSnapshot.length > 4_000_000
     || !Array.isArray(saved.failures) || repairRefsHash(saved.failures) !== saved.refsHash || saved.seal.taskId !== taskId
-    || saved.seal.sessionId !== owner.rootSessionId) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+    || saved.seal.sessionId !== (workflow?.sessionId ?? owner.rootSessionId)
+    || !workflow && saved.workflowSource !== undefined) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
   validateNativeOutcomeLedger(ledger, owner);
+  if (workflow && (workflow.sessionId === owner.rootSessionId || saved.checkpoint && !saved.workflowSource || saved.sourceStartupAttempt !== 1
+    || !saved.recovered && !nativeWorkflowRepairPending(ledger, workflow.parentOutcome))) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
   if (saved.checkpoint) parseRepairPublic(saved.checkpoint, saved, taskId);
   if (saved.correction !== undefined && (typeof saved.correction !== "string" || !saved.correction.trim() || saved.correction.length > 8000)) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
 }

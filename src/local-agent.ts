@@ -36,6 +36,7 @@ import {
   type LocalProgramSession,
 } from "./program-contract.js";
 import { nativeOutcomeProtocol, newNativeOutcomeLedger, validateNativeOutcomeLedger, restoreNativeOutcomeLedger, applyNativeOutcomeChange, nativeOutcomeGate, nativeOutcomePending, NativeOutcomeError,
+  nativeWorkflowRepairPending, nativeWorkflowOutcomeGate, type NativeWorkflowParentOutcome,
   type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomePort, type NativeOutcomeChange } from "./native-tool-outcomes.js";
 import {
   LocalStartupCoordinator,
@@ -44,6 +45,13 @@ import {
 } from "./local-startup.js";
 import { localRepairProtocol, localRepairCandidate, repairContractSnapshot, parseRepairPublic, assertRepairJournal, repairGrant, sameRepairGrant, repairPrompt, LocalRepairError, LocalRepairTurnCoordinator, newRepairKeys, type LocalRepairJournal } from "./local-repair-continuation.js";
 
+import { localWorkflowRepairCandidate, workflowRepairFreeze, assertWorkflowRepairRun, assertWorkflowRepairJournal, workflowCorrectionRequest, workflowCorrection, type LocalWorkflowRepairFreeze } from "./local-workflow-repair.js";
+
+interface WorkflowStartReceipt {
+  runtime: { pinned_version: string; windows_x64_sha256: string }; inference_path: string; model: string; effort: LocalCodexProfile["effort"];
+  skills: LocalSessionBinding["skills"]; company_tools?: LocalSessionBinding["companyTools"]; role_instructions: string; prompt: string;
+  repair_protocol?: string; startup: { fencing_token: string; contract_sha256: string }; credential: { token: string; expires_at: string };
+}
 export interface LocalAgentScope {
   tenant: string;
   project: string;
@@ -74,7 +82,9 @@ interface Operation {
     runId: string;
     cursor: number;
     taskId: string;
-    phase: "prepared" | "native_running" | "settling" | "finished";
+    phase: "prepared" | "native_running" | "settling" | "finished" | "repair_suspending" | "repair_pending" | "repair_starting";
+    fields?: NativeWorkflowChild["fields"]; parentOutcome?: NativeWorkflowParentOutcome; workflowSource?: LocalWorkflowRepairFreeze; budget?: number;
+    repair?: LocalRepairJournal;
     startup?: LocalStartupJournal;
     report?: Operation["report"];
   };
@@ -250,7 +260,7 @@ export class LocalAgentController {
         throw new LocalAgentError("LOCAL_STATE_INVALID");
       const beforeRecovery = JSON.stringify(j);
       const legacyJournal = j.schema === 1;
-      if (legacyJournal && j.sessions.some(r => r.operation?.repair || r.operation?.phase.startsWith("repair_")))
+      if (legacyJournal && j.sessions.some(r => r.operation?.repair || r.operation?.workflow?.repair || r.operation?.phase.startsWith("repair_")))
         throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
       j.schema = 2;
       // 205 -> 206 migration does not infer that missing historical calls succeeded.
@@ -264,7 +274,19 @@ export class LocalAgentController {
             r.nativeOutcomes = applyNativeOutcomeChange(r.nativeOutcomes, { type: "coverage", taskId: null, turnId: null, code: "LOCAL_OUTCOME_LEGACY_HISTORY_UNOBSERVED" });
         } else if (r.nativeOutcomesVersion !== nativeOutcomeProtocol || !r.nativeOutcomes)
           throw new LocalAgentError("LOCAL_OUTCOME_STATE_INVALID");
-        r.nativeOutcomes = restoreNativeOutcomeLedger(validateNativeOutcomeLedger(r.nativeOutcomes, owner));
+        r.nativeOutcomes = validateNativeOutcomeLedger(r.nativeOutcomes, owner);
+        const child = r.operation?.workflow;
+        if (child?.repair && child.phase !== "finished") {
+          if (!child.fields || !child.parentOutcome || !child.workflowSource || child.runId !== child.workflowSource.run_id
+            || child.cursor !== child.workflowSource.cursor || r.operation?.taskId !== child.workflowSource.root_task_id)
+            throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
+          assertWorkflowRepairJournal(child.repair, child.taskId, child.fields.local_session_id, owner, r.nativeOutcomes, child.parentOutcome, child.workflowSource);
+          child.repair.recovered = true; child.phase = "settling";
+          child.report = { status: "unknown", output: child.report?.output ?? "", thread_id: child.repair.seal.threadId,
+            turn_id: child.report?.turn_id ?? child.repair.seal.turnId, error_code: "LOCAL_REPAIR_RECONCILIATION_REQUIRED" };
+          r.uncertain = true; r.error = "LOCAL_REPAIR_RECONCILIATION_REQUIRED";
+        }
+        r.nativeOutcomes = restoreNativeOutcomeLedger(r.nativeOutcomes);
         if (r.operation?.repair) {
           const op = r.operation;
           assertRepairJournal(op.repair!, op.taskId!, owner, r.nativeOutcomes);
@@ -366,7 +388,8 @@ export class LocalAgentController {
     };
   }
   private gateNativeReport(r: LocalRecord, report: NonNullable<Operation["report"]>, taskId: string) {
-    const ledger = this.outcomeLedger(r), gate = nativeOutcomeGate(ledger, taskId);
+    const ledger = this.outcomeLedger(r), child = r.operation?.workflow;
+    const gate = child?.taskId === taskId && child.parentOutcome ? nativeWorkflowOutcomeGate(ledger, child.parentOutcome) : nativeOutcomeGate(ledger, taskId);
     if (gate === "unknown") {
       report.status = "unknown"; report.error_code = "LOCAL_NATIVE_OUTCOME_UNKNOWN"; r.uncertain = true;
     } else if (gate === "failed" && report.status === "completed") {
@@ -1833,6 +1856,14 @@ export class LocalAgentController {
                 throw new LocalCodexError("LOCAL_COMPANY_TOOL_SCOPE_INVALID");
               if (!uuid.test(output?.run?.id))
                 throw new LocalCodexError("LOCAL_COMPANY_TOOL_OUTCOME_UNKNOWN");
+              const parentGrant = this.grant(r);
+              const parentBinding = { sessionId: r.id, taskId: op.taskId!, threadId: call.threadId, turnId: call.turnId, callId: call.callId,
+                grantId: parentGrant.id, grantRevision: parentGrant.revision, permissionMode: parentGrant.mode };
+              const parentEntry = this.outcomeLedger(r).entries.find(entry => entry.kind === "company" && entry.tool === "workflow_run"
+                && Object.entries(parentBinding).every(([key, value]) => entry.binding[key as keyof typeof parentBinding] === value));
+              if (!parentEntry || parentEntry.state !== "pending") throw new LocalCodexError("LOCAL_NATIVE_OUTCOME_UNKNOWN");
+              const parentOutcome: NativeWorkflowParentOutcome = { ref: parentEntry.ref, binding: structuredClone(parentBinding) };
+              if (!nativeWorkflowRepairPending(this.outcomeLedger(r), parentOutcome)) throw new LocalCodexError("LOCAL_NATIVE_OUTCOME_UNKNOWN");
               op.workflowRunId = output.run.id;
               await this.persist();
               const workflowSignal = AbortSignal.any([signal, abort.signal]);
@@ -1881,8 +1912,10 @@ export class LocalAgentController {
                   },
                   ask: (request, inputSignal, confirm) =>
                     this.waitForInput(r, op, request, inputSignal, confirm),
-                  child: (child, run) =>
-                    this.executeWorkflowChild(
+                  child: (child, run) => {
+                    const step = run.definition.steps[run.cursor];
+                    if (step?.kind !== "codex") throw new LocalAgentError("LOCAL_WORKFLOW_CONTRACT_INVALID");
+                    return this.executeWorkflowChild(
                       r,
                       op,
                       active,
@@ -1892,7 +1925,10 @@ export class LocalAgentController {
                       workflowSignal,
                       authorize,
                       assertOwner,
-                    ),
+                      parentOutcome,
+                      workflowRepairFreeze(run, op.taskId!, child.task_id, child.role_key, step.budget_micros),
+                    );
+                  },
                   event: async (value) => {
                     r.events.push({ kind: "local.workflow.progress", value });
                     if (r.events.length > 500) r.events.shift();
@@ -2099,6 +2135,8 @@ export class LocalAgentController {
     signal: AbortSignal,
     authorizeParent: (signal?: AbortSignal) => Promise<void>,
     assertOwner: () => Promise<void>,
+    parentOutcome?: NativeWorkflowParentOutcome,
+    frozen?: LocalWorkflowRepairFreeze,
   ) {
     const generation = this.generation;
     const fields = child.fields,
@@ -2121,6 +2159,7 @@ export class LocalAgentController {
       runId,
       cursor,
       taskId: child.task_id,
+      fields: { ...fields }, ...(parentOutcome && frozen ? { parentOutcome: structuredClone(parentOutcome), workflowSource: frozen, budget: frozen.budget } : {}),
       phase: "prepared",
     };
     op.workflow = checkpoint;
@@ -2135,6 +2174,13 @@ export class LocalAgentController {
       heartbeatRun: Promise<unknown> | undefined,
       heartbeatAbort: AbortController | undefined;
     let stoppingHeartbeat = false, childLease: string | undefined;
+    let repairTurn: LocalRepairTurnCoordinator | undefined;
+    const verifyRun = async () => {
+      const response = await this.api(r, this.base(r) + "/" + op.taskId + "/workflow-runs/" + runId, "GET", undefined, undefined, signal);
+      await this.live(signal, assertOwner);
+      if (!frozen) throw new LocalRepairError("LOCAL_WORKFLOW_REPAIR_SOURCE_INVALID");
+      assertWorkflowRepairRun(response?.run, frozen, checkpoint.repair?.workflowSource);
+    };
     const stopHeartbeat = async () => {
       stoppingHeartbeat = true;
       if (heartbeat) clearInterval(heartbeat);
@@ -2152,10 +2198,17 @@ export class LocalAgentController {
       if (
         checkSignal.aborted ||
         live.cancel_requested ||
-        live.state !== "running" ||
-        live.status !== "running"
+        (checkpoint.phase === "repair_pending" ? live.state !== "repair_pending" || live.status !== "needs_input" : live.state !== "running" || live.status !== "running")
       )
         throw new LocalAgentError("LOCAL_EXECUTION_CANCELLED");
+      if (checkpoint.repair) {
+        const saved = checkpoint.repair;
+        if (saved.recovered || saved.deadlineAt <= Date.now() || !sameRepairGrant(repairGrant(this.grant(r)), saved.grant))
+          throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        const receipt = parseRepairPublic(live.repair, saved, child.task_id);
+        if (checkpoint.phase === "repair_pending" && receipt.state !== "waiting") throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        saved.checkpoint = receipt; await verifyRun();
+      }
       childLease = live.lease_until;
     };
     const startHeartbeat = () => {
@@ -2164,8 +2217,14 @@ export class LocalAgentController {
       stoppingHeartbeat = false;
       heartbeat = setInterval(() => {
         if (heartbeatRun || stoppingHeartbeat) return;
-        heartbeatRun = this.renewDesktopLease(r, taskURL, generation, AbortSignal.any([signal, heartbeatAbort!.signal]), childLease)
-          .then(live => { childLease = live.lease_until; })
+        heartbeatRun = this.renewDesktopLease(r, taskURL, generation, AbortSignal.any([signal, heartbeatAbort!.signal]), childLease, checkpoint.phase === "repair_pending")
+          .then(async live => {
+            childLease = live.lease_until;
+            if (checkpoint.repair) {
+              checkpoint.repair.checkpoint = parseRepairPublic(live.repair, checkpoint.repair, child.task_id);
+              await verifyRun();
+            }
+          })
           .catch(error => {
             if (stoppingHeartbeat) return;
             r.error = error instanceof LocalAgentError ? error.code : "LOCAL_COMPANY_API_UNAVAILABLE";
@@ -2210,7 +2269,7 @@ export class LocalAgentController {
       // Keep both the parent and child authorization current before any turn.
       startHeartbeat();
       signal.addEventListener("abort", shutdownChild, { once: true });
-      const native = await startup.start(started, started => {
+      const makeRuntime = (started: WorkflowStartReceipt) => {
       const ownedBrowser = browser = this.io.browser
         ? this.createBrowser(
             r,
@@ -2242,6 +2301,9 @@ export class LocalAgentController {
         },
         {
           sessionId: fields.local_session_id,
+          ...(parentOutcome ? { workflowParentOutcome: parentOutcome } : {}),
+          ...(started.repair_protocol === localRepairProtocol ? { repairProtocol: localRepairProtocol, contractSha256: started.startup.contract_sha256 } : {}),
+          ...(repairTurn ? { repairContinuation: repairTurn.binding() } : {}),
           nativeOutcomesVersion: nativeOutcomeProtocol, taskId: child.task_id, epoch: r.epoch,
           actorId: r.actorId,
           tenantId: r.tenant,
@@ -2346,7 +2408,8 @@ export class LocalAgentController {
           if (ownedPrograms) active.programs.delete(ownedPrograms);
         },
       };
-      });
+      };
+      const native = await startup.start(started, makeRuntime);
       runtime = native.runtime;
       started = native.receipt;
       if (signal.aborted)
@@ -2356,33 +2419,96 @@ export class LocalAgentController {
       await this.persist();
       accepted = true;
       await startup.admitTurn();
-      const result = await runtime.turn(
+      let result = await runtime.turn(
         started.role_instructions +
           "\n\nCustomer workflow step:\n" +
           started.prompt,
         signal,
       );
-      // A completed child must no longer authorize as a running execution.
-      // Drain any in-flight check before its company receipt becomes terminal.
-      await stopHeartbeat();
-      checkpoint.report = {
-        status: result.status,
-        output: result.text.slice(0, 100000),
-        thread_id: result.threadId,
-        turn_id: result.turnId,
-        ...(result.status !== "completed" ? {error_code: result.errorCode ?? r.error ??
-          (result.status === "failed" ? "LOCAL_CODEX_TURN_FAILED" : "LOCAL_EXECUTION_CANCELLED")} : {}),
+      const recordResult = (turn: LocalTurnResult) => {
+        checkpoint.report = { status: turn.status, output: turn.text.slice(0, 100000), thread_id: turn.threadId, turn_id: turn.turnId,
+          ...(turn.status !== "completed" ? { error_code: turn.errorCode ?? "LOCAL_NATIVE_OUTCOME_PENDING" } : {}) };
+        if (turn.outcomeCoverage === "session-only" || this.requireDurableResults && turn.outcomeCoverage !== "durable") {
+          checkpoint.report.status = "unknown"; checkpoint.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true;
+        }
+        this.gateNativeReport(r, checkpoint.report, child.task_id);
       };
-      if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { checkpoint.report.status = "unknown"; checkpoint.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
-      this.gateNativeReport(r, checkpoint.report, child.task_id);
-      checkpoint.phase = "settling";
-      await this.persist();
+      await stopHeartbeat();
       await runtime.close();
       await native.closeResources();
+      recordResult(result);
+      const candidate = !checkpoint.repair && parentOutcome && frozen && localWorkflowRepairCandidate({ protocol: started.repair_protocol, taskId: child.task_id,
+        sessionId: fields.local_session_id, contractSha256: checkpoint.startup!.contractSha256, owner: this.outcomeOwner(r),
+        grant: this.grant(r), ledger: this.outcomeLedger(r), result, parentOutcome, rootTaskId: op.taskId!, startupAttempt: checkpoint.startup!.attempt,
+        ordinary: !r.team && !r.teamMember && !r.geo && !r.handoff && !r.specialist && !op.localHandoff && !op.deliveryRevision && !op.solution && !op.geo && !op.dispatchId,
+        stopped: !!op.stopped || signal.aborted || !!r.uncertain, budget: frozen.budget, deadlineAt: checkpoint.startup!.deadlineAt });
+      if (candidate && parentOutcome && frozen) {
+        const saved: LocalRepairJournal = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, sourceStartupAttempt: 1,
+          sourceFencingToken: started.startup.fencing_token, contractSha256: checkpoint.startup!.contractSha256,
+          contractSnapshot: repairContractSnapshot(started), deadlineAt: checkpoint.startup!.deadlineAt, originalBudget: frozen.budget };
+        checkpoint.repair = saved; checkpoint.phase = "repair_suspending"; await this.persist();
+        const repairActive = async () => {
+          await this.live(signal, assertOwner); await authorizeParent(signal);
+          if (r.operation !== op || op.workflow !== checkpoint || op.phase !== "native_running" || op.stopped || saved.recovered
+            || saved.deadlineAt <= Date.now() || !sameRepairGrant(repairGrant(this.grant(r)), saved.grant)
+            || !nativeWorkflowRepairPending(this.outcomeLedger(r), parentOutcome)) throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+          await verifyRun();
+        };
+        await repairActive();
+        if (hash(JSON.stringify(this.outcomeLedger(r))) !== saved.seal.ledgerSha256) throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        let receipt: unknown;
+        try {
+          receipt = await this.api(r, taskURL + "/repair-checkpoint", "POST", { protocol: localRepairProtocol, ...fields,
+            startup_fencing_token: saved.sourceFencingToken, contract_sha256: saved.contractSha256, thread_id: saved.seal.threadId,
+            turn_id: saved.seal.turnId, native_status: "completed", ledger_sha256: saved.seal.ledgerSha256, grant: saved.grant, failures: saved.failures }, saved.checkpointKey, signal);
+        } catch {
+          await repairActive();
+          receipt = await this.api(r, taskURL + "/repair", "GET", undefined, undefined, signal);
+        }
+        await repairActive();
+        const envelope = receipt as { repair?: unknown };
+        const repair = parseRepairPublic(envelope?.repair ?? receipt, saved, child.task_id, frozen);
+        if (repair.state !== "waiting" || !repair.workflow_source || BigInt(repair.remaining_budget_micros) <= 0n) throw new LocalRepairError("LOCAL_REPAIR_CHECKPOINT_UNCONFIRMED");
+        saved.checkpoint = repair; saved.workflowSource = repair.workflow_source;
+        checkpoint.phase = "repair_pending"; await this.persist();
+        startHeartbeat();
+        const answers = await this.waitForInput(r, op, workflowCorrectionRequest(saved, frozen), signal, async () => {
+          await repairActive(); await authorize();
+          if (hash(JSON.stringify(this.outcomeLedger(r))) !== saved.seal.ledgerSha256) throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        });
+        await repairActive(); await authorize();
+        await stopHeartbeat();
+        saved.correction = workflowCorrection(answers); saved.admissionRequested = true; checkpoint.phase = "repair_starting";
+        await this.persist(); await repairActive();
+        repairTurn = new LocalRepairTurnCoordinator({ saved, taskId: child.task_id, fields: { ...fields }, persist: () => this.persist(), active: repairActive,
+          request: (suffix, body, key) => this.live(signal, () => this.io.request(taskURL + suffix, { method: "POST", tenantId: r.tenant, body, idempotencyKey: key, signal })) });
+        let continuation: WorkflowStartReceipt;
+        try {
+          continuation = repairTurn.accept(await this.api(r, taskURL + "/repair-continuation", "POST", { protocol: localRepairProtocol, ...fields,
+            checkpoint_id: saved.checkpoint!.id, expected_revision: saved.checkpoint!.revision, correction: saved.correction, grant: saved.grant }, saved.admitKey, signal)) as WorkflowStartReceipt;
+        } catch {
+          await this.api(r, taskURL + "/repair", "GET", undefined, undefined, signal).catch(() => {});
+          throw new LocalRepairError("LOCAL_REPAIR_ADMISSION_UNCONFIRMED");
+        }
+        await this.persist();
+        const corrected = await repairTurn.start(continuation, () => makeRuntime(continuation));
+        runtime = corrected.runtime; started = continuation; startHeartbeat();
+        await repairTurn.admitTurn();
+        result = await runtime.turn(repairPrompt(saved.correction, saved), signal);
+        await stopHeartbeat(); await runtime.close(); await corrected.closeResources();
+        recordResult(result);
+      }
+      checkpoint.phase = "settling"; await this.persist();
       await finish();
     } catch (error) {
       await stopHeartbeat();
-      if (admitted && !checkpoint.report) {
+      if (checkpoint.repair && admitted) {
+        checkpoint.report = { status: "unknown", output: checkpoint.report?.output ?? "",
+          thread_id: checkpoint.report?.thread_id ?? checkpoint.repair.seal.threadId,
+          turn_id: checkpoint.report?.turn_id ?? checkpoint.repair.seal.turnId, error_code: "LOCAL_REPAIR_RECONCILIATION_REQUIRED" };
+        checkpoint.phase = "settling"; r.uncertain = true; await this.persist();
+        await runtime?.close().catch(() => {}); await finish().catch(() => {});
+      } else if (admitted && !checkpoint.report) {
         checkpoint.report = {
           status: accepted ? "unknown" : "failed",
           output: "",
