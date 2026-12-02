@@ -1,3 +1,15 @@
+<!-- development-round-214 -->
+
+## 214 · 0.5.3 · Explicit Hong Kong time in usage reports
+
+Only usage-report snapshot, expiry and accounting-detail dates use the frozen Asia/Hong_Kong metadata with an explicit UTC+08:00 label and current Chinese/English preference. Missing or mismatched metadata requires a fresh report. Other DateText callers retain host-local time. Monetary facts, filters, accounting and existing late-response protection are unchanged. Component SSR, native report regression and actual UI/full-scope acceptance remain separate.
+
+[214 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-214/README.md)
+
+![Actual Admin component with synthetic data, not authentication or financial acceptance / 实际后台组件合成数据，不代表认证或财务验收](docs/quality/development-round-214/report-en.png)
+
+[Charge and refund dates / 扣费与退回日期](docs/quality/development-round-214/detail-en-dates.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-214/screenshot-provenance.json)
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.2 · Exact per-call delivery and durable correction

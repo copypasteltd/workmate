@@ -5,6 +5,7 @@ import { ArrowLeft, Download, RefreshCw, ArrowUpRight } from "lucide-react";
 import { post, download } from "./api";
 import { useI18n, useData, ErrorNotice, Loading, PageHeader, Field, Empty, Modal, DateText, Badge } from "./ui";
 import { formatHKD } from "./financial-money";
+import { usageReportTimeZoneMatches } from "./usage-report-timezone";
 import { userResourceReturn } from "./user-resources";
 import "./usage-reports.css";
 
@@ -42,7 +43,8 @@ function FinancialSummary({ value }: { value: any }) {
   </section>;
 }
 export function AdminUsageReports({ access }: { access: { has: (key: string) => boolean } }) {
-  const { t } = useI18n(), location = useLocation(), navigate = useNavigate();
+  const { t, locale } = useI18n(), location = useLocation(), navigate = useNavigate();
+  const dateLocale = locale === "en" ? "en-HK" : "zh-HK";
   const q = new URLSearchParams(location.search), id = q.get("report_id"), view = (Object.hasOwn(groups, q.get("view") ?? "") ? q.get("view") : "user") as keyof typeof groups;
   const page = Math.max(1, Number(q.get("page")) || 1), groupBy = q.get("group_by"), groupKey = q.get("group_key");
   const [draft, setDraft] = useState(() => read(location.search)), [busy, setBusy] = useState(false), [error, setError] = useState<Error | null>(null), [work, setWork] = useState<any>(null);
@@ -52,7 +54,7 @@ export function AdminUsageReports({ access }: { access: { has: (key: string) => 
   if (groupBy && groupKey) { detailQuery.set("group_by", groupBy); detailQuery.set("group_key", groupKey); }
   const { data, loading, error: loadError } = useData(id ? root + "/" + encodeURIComponent(id) + "?" + detailQuery : null);
   let mismatch = false;
-  if (data) { try { mismatch = !sameFilters(data.filters, filters(read(location.search))); } catch { mismatch = true; } }
+  if (data) { try { mismatch = !usageReportTimeZoneMatches(data) || !sameFilters(data.filters, filters(read(location.search))); } catch { mismatch = true; } }
   const report = !mismatch ? data : null;
   function move(values: Record<string, string | null>) { const next = new URLSearchParams(location.search); for (const [k, v] of Object.entries(values)) v === null ? next.delete(k) : next.set(k, v); navigate("/usage?" + next); }
   async function create() {
@@ -86,10 +88,11 @@ export function AdminUsageReports({ access }: { access: { has: (key: string) => 
       </div></details>
       <div className="usage-form-actions"><p>{draft.time_basis === "ledger_posted_at" ? t("只計期間內實際入帳的扣費與退回；包含較早建立的工作。預留額度不計入入帳消耗。", "Only charges and refunds posted within the period, including older works. Holds are outside posted activity.") : t("按建立期間選取工作，顯示截至快照的累計帳務與當前預留。", "Select works by creation period and show their cumulative accounting and current holds as of the snapshot.")}</p><button disabled={busy} type="submit"><RefreshCw size={16} />{busy ? t("正在建立…", "Creating…") : t("建立最新報表", "Create fresh report")}</button></div>
     </form>
-    <ErrorNotice error={error ?? loadError ?? (mismatch ? new Error("報表與網址條件不同，請重新建立 / Report filters differ from this URL. Create a fresh report.") : null)} />
+    <ErrorNotice error={error ?? loadError ?? (mismatch ? new Error("報表條件或時區與此頁不同，請重新建立 / Report filters or timezone differ from this page. Create a fresh report.") : null)} />
     {loading && <Loading />}
     {report && <>
-      <div className="usage-snapshot"><div><span className="eyebrow">{t("固定快照", "FIXED SNAPSHOT")}</span><p><DateText value={report.as_of} /> · {t("到期", "Expires")} <DateText value={report.expires_at} /></p></div><code title={report.watermark}>{report.watermark.slice(0, 16)}</code>{access.has("admin.exports.create") && access.has("admin.exports.download") && <button className="secondary" onClick={async () => { try { await download(root + "/" + report.id + "/export?" + detailQuery, "workmate-usage-" + report.id + ".csv"); } catch (e) { setError(e as Error); } }}><Download size={16} />{t("匯出此選擇", "Export selection")}</button>}</div>
+      <div className="usage-snapshot"><div><span className="eyebrow">{t("固定快照", "FIXED SNAPSHOT")}</span><p><DateText value={report.as_of} timeZone={report.timezone} locale={dateLocale} /> · {t("到期", "Expires")} <DateText value={report.expires_at} timeZone={report.timezone} locale={dateLocale} /></p></div><code title={report.watermark}>{report.watermark.slice(0, 16)}</code>{access.has("admin.exports.create") && access.has("admin.exports.download") && <button className="secondary" onClick={async () => { try { await download(root + "/" + report.id + "/export?" + detailQuery, "workmate-usage-" + report.id + ".csv"); } catch (e) { setError(e as Error); } }}><Download size={16} />{t("匯出此選擇", "Export selection")}</button>}</div>
+      <p className="usage-basis-note">{t("報表顯示時間", "Report display time")}: {report.timezone} (UTC+08:00)</p>
       <FinancialSummary value={report.summary} />
       <p className="usage-basis-note">{report.time_basis === "ledger_posted_at" ? t("此快照按費用入帳期間統計。香港日期分組只計當天入帳，退回可產生負淨消耗。", "This snapshot uses posting dates. Hong Kong day groups contain that day's entries; refunds can produce negative net consumption.") : t("此快照按工作建立期間統計，金額為所選工作的累計帳務。", "This snapshot selects works by creation period and shows their cumulative accounting.")}</p>
       <div className="usage-analysis"><section className="usage-breakdown"><Field label={t("分組檢視", "Group by")}><select name="usage_group" value={view} onChange={e => move({ view: e.target.value })}>{Object.entries(groups).map(([k, label]) => <option key={k} value={k}>{t(label[0], label[1])}</option>)}</select></Field>
@@ -104,15 +107,18 @@ export function AdminUsageReports({ access }: { access: { has: (key: string) => 
       </section></div>
       <section className="usage-units"><h2>{t("用量單位", "Usage units")}</h2>{report.time_basis === "ledger_posted_at" && <p>{t("用量是所選工作的累計操作用量，並非期間內新增用量；跨日分組不可相加。", "Units describe the selected works' lifetime operations, not units newly used in this posting period. Do not add units across day groups.")}</p>}{Object.entries(report.summary.units).map(([unit, raw]) => { const v = raw as any; return <span key={unit}><strong>{v.known}</strong> {unit} · {v.unknown_operations} {t("項未知", "unknown")}</span>; })}{!Object.keys(report.summary.units).length && <p>{t("未記錄模型用量；不能視為零用量。", "No model usage recorded; this does not establish zero usage.")}</p>}</section>
     </>}
-    {work && report?.id === work.report && <WorkDetail work={work} onClose={() => setWork(null)} />}
+    {work && report?.id === work.report && <WorkDetail work={work} timeZone={report.timezone} onClose={() => setWork(null)} />}
   </div>;
 }
-function WorkDetail({ work, onClose }: { work: any; onClose: () => void }) {
-  const { t } = useI18n(), { data, loading, error } = useData(root + "/" + work.report + "/works/" + work.kind + "/" + work.id + (work.selection ? "?" + work.selection : ""));
-  return <Modal title={t("工作帳務明細", "Work accounting details")} onClose={onClose}><ErrorNotice error={error} />{loading && <Loading />}{data && <div className="usage-detail"><p>{data.work.id}</p>{data.time_basis === "ledger_posted_at" && <p>{t("入帳期間", "Posting period")}{data.selection.group_by === "day" ? " · " + data.selection.group_key : ""} · <DateText value={data.as_of} /></p>}<FinancialSummary value={{ ...data.work, works: 1, net_micros: net(data.work), unresolved_works: Number(data.work.unresolved) }} />
+function WorkDetail({ work, timeZone, onClose }: { work: any; timeZone: string; onClose: () => void }) {
+  const { t, locale } = useI18n(), { data: received, loading, error } = useData(root + "/" + work.report + "/works/" + work.kind + "/" + work.id + (work.selection ? "?" + work.selection : ""));
+  const dateLocale = locale === "en" ? "en-HK" : "zh-HK";
+  const timeZoneMismatch = received && !usageReportTimeZoneMatches(received, timeZone);
+  const data = timeZoneMismatch ? null : received;
+  return <Modal title={t("工作帳務明細", "Work accounting details")} onClose={onClose}><ErrorNotice error={error ?? (timeZoneMismatch ? new Error("帳務明細時區與報表不同，請重新建立 / Detail timezone differs from this report. Create a fresh report.") : null)} />{loading && <Loading />}{data && <div className="usage-detail"><p>{t("報表顯示時間", "Report display time")}: {data.timezone} (UTC+08:00)</p><p>{data.work.id}</p>{data.time_basis === "ledger_posted_at" && <p>{t("入帳期間", "Posting period")}{data.selection.group_by === "day" ? " · " + data.selection.group_key : ""} · <DateText value={data.as_of} timeZone={data.timezone} locale={dateLocale} /></p>}<FinancialSummary value={{ ...data.work, works: 1, net_micros: net(data.work), unresolved_works: Number(data.work.unresolved) }} />
     {data.work.current_holds && <p>{t("截至快照的當前預留（不計入本期消耗）", "Current holds at snapshot (outside period consumption)")}: {formatHKD(data.work.current_holds.reserved_micros)} · {t("對賬預留", "Reconciliation hold")}: {formatHKD(data.work.current_holds.reconciliation_hold_micros)}</p>}
     <h3>{t("固定執行設定", "Pinned execution")}</h3><dl>{["user_id", "billing_account_id", "template_hash", "runtime_profile_id", "attempt", "team_id", "team_run_id", "team_node_key", "team_attribution"].map(k => <div key={k}><dt>{k}</dt><dd>{data.work[k] ?? t("未記錄", "Not recorded")}</dd></div>)}</dl>
     <h3>{t("操作及模型用量", "Operations and model usage")}</h3>{data.work.operations.map((o: any) => <article key={o.channel + o.id}><strong>{o.action} · {o.model_alias ?? o.channel}</strong><Badge value={o.state} /><p>{o.id} · {o.operation_id}</p><p>{t("能力版本", "Capability")} {o.capability_version_id ?? "—"} · {t("嘗試", "Attempt")} {o.attempt ?? t("未記錄", "Not recorded")}</p>{Object.entries(o.units).map(([k, v]) => <p key={k}>{k}: {v === null ? t("未知", "Unknown") : String(v)}</p>)}</article>)}
-    <h3>{t("扣費與退回來源", "Charge and refund sources")}</h3>{[...data.work.ledger, ...data.work.refunds.map((r: any) => ({ ...r, kind: "refund" }))].map((r: any) => <article key={r.id}><strong>{r.kind} · {formatHKD(r.amount_micros)}</strong><p>{r.id}</p><p>{r.source_entry_id ?? r.operation_id}</p><DateText value={r.created_at} />{r.original_charge_id && <p>{t("原扣費（僅供追溯，不再次計入）", "Original charge (reference only, not counted again)")}: {r.original_charge_id} · {formatHKD(r.original_charge_micros)} · <DateText value={r.original_charge_posted_at} /></p>}</article>)}
+    <h3>{t("扣費與退回來源", "Charge and refund sources")}</h3>{[...data.work.ledger, ...data.work.refunds.map((r: any) => ({ ...r, kind: "refund" }))].map((r: any) => <article key={r.id}><strong>{r.kind} · {formatHKD(r.amount_micros)}</strong><p>{r.id}</p><p>{r.source_entry_id ?? r.operation_id}</p><DateText value={r.created_at} timeZone={data.timezone} locale={dateLocale} />{r.original_charge_id && <p>{t("原扣費（僅供追溯，不再次計入）", "Original charge (reference only, not counted again)")}: {r.original_charge_id} · {formatHKD(r.original_charge_micros)} · <DateText value={r.original_charge_posted_at} timeZone={data.timezone} locale={dateLocale} /></p>}</article>)}
   </div>}</Modal>;
 }

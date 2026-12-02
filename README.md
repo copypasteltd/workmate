@@ -1,3 +1,15 @@
+<!-- development-round-214 -->
+
+## 214 · 0.5.3 · 消耗报表明确显示香港时区
+
+仅消耗报表的快照、到期与账务明细按固定元数据 Asia/Hong_Kong 显示，并明确标示 UTC+08:00。日期使用当前繁中／英文偏好；缺少或不一致的时区拒绝展示并要求重建。其他 DateText 调用者保持原宿主本地时间，不全局强制香港时区。金额、筛选、账本和既有迟到响应保护不变；组件 SSR、原生报表回归与真实界面／全范围验收分开记录。
+
+[214 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-214/README.md)
+
+![Actual Admin component with synthetic data, not authentication or financial acceptance / 实际后台组件合成数据，不代表认证或财务验收](docs/quality/development-round-214/report-en.png)
+
+[Charge and refund dates / 扣费与退回日期](docs/quality/development-round-214/detail-en-dates.png) · [Screenshot provenance / 截图来源](docs/quality/development-round-214/screenshot-provenance.json)
+
 <!-- integrated-round-205 -->
 
 ## 205 · 0.5.2 · 逐项交付与精确修正

@@ -297,18 +297,7 @@ export function Money({
     </span>
   );
 }
-export function DateText({ value }: { value: any }) {
-  return (
-    <span className="number">
-      {value
-        ? new Date(value).toLocaleString("en-HK", {
-            dateStyle: "medium",
-            timeStyle: "short",
-          })
-        : "—"}
-    </span>
-  );
-}
+export { DateText } from "./date-text";
 export function AsyncForm({
   onSubmit,
   children,
