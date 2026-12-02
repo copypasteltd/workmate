@@ -11,6 +11,8 @@ import { accountState } from "./admin-accounts.js";
 import { canonical, equal, hash, hmac, Problem, uuid } from "./lib.js";
 import { z } from "zod";
 import { operationalDirectoryFields, validateOperationalDirectory } from "./admin-directory-operational.js";
+import { directoryUserDisplaySql } from "./admin-user-projection.js";
+import { ReadScope } from "./admin-read-scope.js";
 
 const baseQuery = {
   q: z.string().trim().min(1).max(160).optional(),
@@ -41,83 +43,8 @@ const iso = (d: Date | string) => new Date(d).toISOString();
 const money = (amount: string) => ({ currency: "HKD", amount_micros: amount });
 const mask = (email: string) => email.replace(/^(.).*(@.*)$/, "$1***$2");
 const escaped = (q: string) => `%${q.replace(/[\\%_]/g, "\\$&")}%`;
-
-/** Every predicate uses the same current binding set. Caller owns the access lock. */
-export class ReadScope {
-  values: unknown[] = [];
-  constructor(readonly bs: Binding[]) {}
-  arg(value: unknown) {
-    this.values.push(value);
-    return "$" + this.values.length;
-  }
-  has(key: string) {
-    return (
-      !this.bs.some(
-        (b) =>
-          b.effect === "deny" &&
-          b.scope_kind === "global" &&
-          b.permissions.includes(key),
-      ) &&
-      this.bs.some((b) => b.effect === "allow" && b.permissions.includes(key))
-    );
-  }
-  global(key: string) {
-    return (
-      this.has(key) &&
-      this.bs.some(
-        (b) =>
-          b.effect === "allow" &&
-          b.scope_kind === "global" &&
-          b.permissions.includes(key),
-      )
-    );
-  }
-  scope(key: string, tenant: string, project?: string) {
-    const bs = this.bs.filter((b) => b.permissions.includes(key));
-    const ids = (effect: string, kind: string) =>
-      bs
-        .filter((b) => b.effect === effect && b.scope_kind === kind)
-        .map((b) => b.scope_id);
-    const a = this.arg(this.global(key)),
-      ta = this.arg(ids("allow", "tenant")),
-      pa = this.arg(ids("allow", "project"));
-    const td = this.arg(ids("deny", "tenant")),
-      pd = this.arg(ids("deny", "project"));
-    return `(${this.has(key) ? "true" : "false"} AND (${a}::boolean OR ${tenant}=ANY(${ta}::uuid[])${project ? ` OR ${project}=ANY(${pa}::uuid[])` : ""}) AND NOT (${tenant}=ANY(${td}::uuid[])${project ? ` OR ${project}=ANY(${pd}::uuid[])` : ""}) AND ${pa}::uuid[] IS NOT NULL AND ${pd}::uuid[] IS NOT NULL)`;
-  }
-  projects(key: string, member = "m", project = "p") {
-    return `${project}.tenant_id=${member}.tenant_id AND (${member}.role IN ('owner','admin') OR EXISTS(SELECT 1 FROM project_members pm WHERE pm.project_id=${project}.id AND pm.user_id=${member}.user_id)) AND ${this.scope(key, `${project}.tenant_id`, `${project}.id`)}`;
-  }
-  member(key: string, member = "m") {
-    return `(${this.scope(key, `${member}.tenant_id`)} OR EXISTS(SELECT 1 FROM projects p WHERE ${this.projects(key, member)}))`;
-  }
-  user(key: string, user = "u") {
-    return `((${this.arg(this.global(key))}::boolean AND NOT EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=${user}.id)) OR EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=${user}.id AND ${this.member(key)}))`;
-  }
-  userField(key: string, user = "u") {
-    return `(${this.noDeniedMembership(key, user)} AND ((${this.arg(this.global(key) && this.global("admin.users.read"))}::boolean AND NOT EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=${user}.id)) OR EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=${user}.id AND ${this.member("admin.users.read")} AND ${this.member(key)})))`;
-  }
-  noDeniedMembership(key: string, user = "u") {
-    const denies = this.bs.filter(
-      (b) => b.effect === "deny" && b.permissions.includes(key),
-    );
-    return `NOT EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=${user}.id AND (m.tenant_id=ANY(${this.arg(denies.filter((b) => b.scope_kind === "tenant").map((b) => b.scope_id))}::uuid[]) OR EXISTS(SELECT 1 FROM projects p WHERE p.tenant_id=m.tenant_id AND p.id=ANY(${this.arg(denies.filter((b) => b.scope_kind === "project").map((b) => b.scope_id))}::uuid[]))))`;
-  }
-  personalField(key: string, user = "u") {
-    return `(${this.arg(this.global(key))}::boolean AND ${this.noDeniedMembership(key, user)})`;
-  }
-  account(key: string, wallet = "w") {
-    const deniedProjects = this.bs
-      .filter(
-        (b) =>
-          b.effect === "deny" &&
-          b.scope_kind === "project" &&
-          b.permissions.includes(key),
-      )
-      .map((b) => b.scope_id);
-    return `((${wallet}.tenant_id IS NOT NULL AND ${this.scope(key, `${wallet}.tenant_id`)} AND NOT EXISTS(SELECT 1 FROM projects bp WHERE bp.tenant_id=${wallet}.tenant_id AND bp.id=ANY(${this.arg(deniedProjects)}::uuid[]))) OR (${wallet}.user_id IS NOT NULL AND EXISTS(SELECT 1 FROM users bu WHERE bu.id=${wallet}.user_id AND ${this.personalField(key, "bu")})))`;
-  }
-}
+export { directoryUserDisplaySql } from "./admin-user-projection.js";
+export { ReadScope } from "./admin-read-scope.js";
 
 export async function readScope(tx: Tx, p: Principal, permission: string) {
   await lockAdminAccess(tx);
@@ -232,16 +159,12 @@ async function userDto(
       s.values,
     )
   ).rows;
-  const c = new ReadScope(bs);
-  const contact = (
-    await tx.query(
-      `SELECT u.id FROM users u WHERE u.id=${c.arg(row.id)} AND ${c.userField("admin.users.contact.read")}`,
-      c.values,
-    )
-  ).rowCount;
+  const contact = row.directory_contact_allowed === true;
+  if (typeof row.directory_display_name !== "string")
+    throw new Problem(503, "DIRECTORY_PROJECTION_UNAVAILABLE", "The authorized directory projection is unavailable");
   const dto: any = {
     id: row.id,
-    display_name: row.name || row.email.split("@")[0],
+    display_name: row.directory_display_name,
     masked_contact: mask(row.email),
     ...(contact ? { contact: row.email } : {}),
     state: accountState(row, "users"),
@@ -457,6 +380,7 @@ export function registerAdminDirectory(app: FastifyInstance, db: Database) {
             "The selected filter requires its field permission",
           );
         const bounds = await pageBounds(tx, db, req.principal, s, q, "users");
+        const contact = s.userField("admin.users.contact.read"), display = directoryUserDisplaySql(contact);
         let where = `(${s.user("admin.users.read")}) AND u.deleted_at IS NULL`;
         if (q.user_id) where += ` AND u.id=${s.arg(q.user_id)}::uuid`;
         if (q.tenant_id || q.project_id)
@@ -465,7 +389,7 @@ export function registerAdminDirectory(app: FastifyInstance, db: Database) {
           where += ` AND (CASE WHEN u.admin_closed_at IS NOT NULL THEN 'closed' WHEN u.status='active' THEN 'active' ELSE 'frozen' END)=${s.arg(q.state)}`;
         if (q.q) {
           const term = s.arg(escaped(q.q));
-          where += ` AND (u.name ILIKE ${term} OR (${s.userField("admin.users.contact.read")} AND u.email ILIKE ${term}))`;
+          where += ` AND (${display} ILIKE ${term} OR (${contact} AND u.email ILIKE ${term}))`;
         }
         if (q.vip !== undefined)
           where += ` AND ${s.noDeniedMembership("admin.entitlements.read")} AND (${s.personalField("admin.entitlements.read")} OR EXISTS(SELECT 1 FROM memberships m WHERE m.user_id=u.id AND ${memberFilter(s, q)} AND ${s.scope("admin.entitlements.read", "m.tenant_id")})) AND ${q.vip ? "" : "NOT "}EXISTS(SELECT 1 FROM entitlement_access e WHERE e.plan<>'starter' AND ${entitled(s, "u", q)})`;
@@ -477,7 +401,7 @@ export function registerAdminDirectory(app: FastifyInstance, db: Database) {
           ? `,${chargeAmount(s, q)}::text AS directory_filtered_charges` : "";
         const rows = (
           await tx.query(
-            `SELECT u.*,to_char(u.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cursor_at${chargeProjection} FROM users u WHERE ${where} ORDER BY u.created_at DESC,u.id DESC LIMIT ${s.arg(q.limit + 1)}`,
+            `SELECT u.*,${contact} AS directory_contact_allowed,${display} AS directory_display_name,to_char(u.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cursor_at${chargeProjection} FROM users u WHERE ${where} ORDER BY u.created_at DESC,u.id DESC LIMIT ${s.arg(q.limit + 1)}`,
             s.values,
           )
         ).rows;
@@ -514,9 +438,10 @@ export function registerAdminDirectory(app: FastifyInstance, db: Database) {
       return db.tx(
         async (tx) => {
           const s = await readScope(tx, req.principal, "admin.users.read");
+          const contact = s.userField("admin.users.contact.read"), display = directoryUserDisplaySql(contact);
           const row = (
             await tx.query(
-              `SELECT u.* FROM users u WHERE u.id=${s.arg(id)} AND ${s.user("admin.users.read")}`,
+              `SELECT u.*,${contact} AS directory_contact_allowed,${display} AS directory_display_name FROM users u WHERE u.id=${s.arg(id)} AND ${s.user("admin.users.read")}`,
               s.values,
             )
           ).rows[0];

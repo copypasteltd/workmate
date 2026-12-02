@@ -1,3 +1,15 @@
+<!-- development-round-220 -->
+
+## 220 · 0.5.23 · 联系字段授权涵盖派生姓名
+
+目录列表、详情、筛选、账户控制与用户导出共用逐行联系字段投影。无联系权限时，邮箱派生姓名及含邮箱的姓名转为稳定用户别名；安全公开昵称及有权限的原值保留。存储姓名不变，预览内部冻结事实不变，旧导出须重新核对当前投影。历史数据无法区分默认前缀和用户自选同值昵称，无联系权限时均保守处理。
+
+[220 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-220/README.md)
+
+![Actual user table with synthetic data; fixture Logo mapping unavailable / 实际用户表合成数据，夹具Logo未映射](docs/quality/development-round-220/users-en-five-columns-fixture-no-logo.png)
+
+[Screenshot limitations and original provenance / 截图限制与来源](docs/quality/development-round-220/screenshot-provenance.json)
+
 <!-- development-round-215 -->
 
 ## 215 · 0.5.22 · 当前就绪与历史验证分开

@@ -1,3 +1,15 @@
+<!-- development-round-220 -->
+
+## 220 · 0.5.23 · Contact-field authority includes email-derived names
+
+Directory lists/details/search, account controls and user exports use the same per-row contact projection. Without contact authority, email-derived or email-bearing names become stable user aliases. Safe public nicknames and authorized originals remain. Stored names and internal optimistic snapshots do not change; old exports are rechecked against current projection. Historical same-value custom/default names cannot be distinguished and are conservatively projected.
+
+[220 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-220/README.md)
+
+![Actual user table with synthetic data; fixture Logo mapping unavailable / 实际用户表合成数据，夹具Logo未映射](docs/quality/development-round-220/users-en-five-columns-fixture-no-logo.png)
+
+[Screenshot limitations and original provenance / 截图限制与来源](docs/quality/development-round-220/screenshot-provenance.json)
+
 <!-- development-round-215 -->
 
 ## 215 · 0.5.22 · Separate current readiness from prior verification

@@ -23,6 +23,8 @@ import {
   pinAdminPolicy,
 } from "./admin-operation-policy.js";
 import { requestTaskCancellation } from "./task-control.js";
+import { ReadScope } from "./admin-read-scope.js";
+import { directoryUserDisplaySql } from "./admin-user-projection.js";
 
 const reason = z.string().min(3).max(1000);
 export const adminUserProfileChange = z
@@ -144,6 +146,21 @@ async function authority(
   else await membershipAdminAuthority(tx, p, target, permission);
   await requireSensitiveAdmin(tx, p);
 }
+
+/** Preserve the internal optimistic snapshot while redacting its outward display. */
+export async function publicAccountBefore(tx: Tx, p: Principal, type: "users" | "tenants", target: string, before: any) {
+  if (type !== "users" || !before || !Object.hasOwn(before, "display_name")) return before;
+  const scope = new ReadScope(await bindings(tx, p));
+  const id = scope.arg(target), name = scope.arg(before.display_name ?? null);
+  const display = directoryUserDisplaySql(scope.userField("admin.users.contact.read"));
+  const row = (await tx.query(
+    "SELECT " + display + " AS display_name FROM (SELECT id,email," + name + "::text AS name FROM users WHERE id=" + id + "::uuid) u",
+    scope.values,
+  )).rows[0];
+  if (typeof row?.display_name !== "string") throw new Problem(503, "DIRECTORY_PROJECTION_UNAVAILABLE", "The authorized account projection is unavailable");
+  return { ...before, display_name: row.display_name };
+}
+
 export async function lockAccountTarget(
   tx: Tx,
   a: AccountAction,
@@ -531,6 +548,7 @@ export function registerAdminAccounts(app: FastifyInstance, db: Database) {
           return {
             ...r,
             ...payload,
+            before: await publicAccountBefore(tx, req.principal, def.type, target, payload.before),
             payload_hash: commandHash(action, target, b),
           };
         },
@@ -688,9 +706,12 @@ export function registerAdminAccounts(app: FastifyInstance, db: Database) {
                 "admin.tenants.read",
               );
             await requireSensitiveAdmin(tx, req.principal);
-            const row = (
-              await tx.query(`SELECT * FROM ${type} WHERE id=$1`, [target])
-            ).rows[0];
+            const projected = new ReadScope(await bindings(tx, req.principal));
+            const contact = projected.userField("admin.users.contact.read");
+            const display = directoryUserDisplaySql(contact);
+            const row = type === "users"
+              ? (await tx.query(`SELECT u.*,${display} AS directory_display_name FROM users u WHERE u.id=${projected.arg(target)}::uuid`, projected.values)).rows[0]
+              : (await tx.query("SELECT * FROM tenants WHERE id=$1", [target])).rows[0];
             if (!row) throw new Problem(404, "NOT_FOUND", "Account not found");
             const capabilities: string[] = [];
             for (const [a, d] of Object.entries(definitions) as [
@@ -718,7 +739,7 @@ export function registerAdminAccounts(app: FastifyInstance, db: Database) {
               id: target,
               version: row.version,
               state: accountState(row, type),
-              display_name: row.name,
+              display_name: type === "users" ? row.directory_display_name : row.name,
               ...(type === "users"
                 ? { labels: row.labels, auth_version: row.auth_version }
                 : {}),
@@ -772,7 +793,7 @@ export function registerAdminAccounts(app: FastifyInstance, db: Database) {
             operation: adminOperationDTO(op),
             target_id: op.payload.target_id,
             command: op.payload.command,
-            before: op.payload.before,
+            before: await publicAccountBefore(tx, req.principal, op.action.startsWith("users.") ? "users" : "tenants", op.payload.target_id, op.payload.before),
             expires_at: op.payload.expires_at,
             policy: policy?.body,
           };

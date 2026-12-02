@@ -39,6 +39,7 @@ import {
   userAccountAuthority,
   isAccountAction,
   decideAccountOperation,
+  publicAccountBefore,
 } from "./admin-accounts.js";
 import {
   feeOperationAuthority,
@@ -268,7 +269,9 @@ export function registerAdminApprovals(
           approval: approvalDTO(r),
           operation: adminOperationDTO(op),
           command: op.payload.command,
-          before: op.payload.before ?? null,
+          before: isAccountAction(op.action)
+            ? await publicAccountBefore(tx, req.principal, op.action.startsWith("users.") ? "users" : "tenants", op.payload.target_id, op.payload.before ?? null)
+            : op.payload.before ?? null,
           can_direct_execute: await isHighestAdmin(tx, req.principal),
           expires_at: op.payload.expires_at,
         };

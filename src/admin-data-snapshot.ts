@@ -1,6 +1,6 @@
 import type { Tx } from "./db.js";
 import type { Principal } from "./auth.js";
-import { readScope } from "./admin-directory.js";
+import { readScope, directoryUserDisplaySql } from "./admin-directory.js";
 import { canonical, hash, Problem } from "./lib.js";
 import {
   dataLimits,
@@ -55,7 +55,7 @@ export async function captureDataExport(
     created = "u.created_at";
     version = "u.version";
     where = `${s.user("admin.users.read")} AND ${s.userField(exportPermission)}`;
-    const contact = s.userField("admin.users.contact.read");
+    const contact = s.userField("admin.users.contact.read"), display = directoryUserDisplaySql(contact);
     let memberships = `${s.member("admin.users.read")} AND ${s.member(exportPermission)}`;
     if (f.tenant_id)
       memberships += ` AND m.tenant_id=${s.arg(f.tenant_id)}::uuid`;
@@ -66,8 +66,8 @@ export async function captureDataExport(
     if (f.user_id) where += ` AND u.id=${s.arg(f.user_id)}::uuid`;
     if (f.state)
       where += ` AND (CASE WHEN u.admin_closed_at IS NOT NULL THEN 'closed' WHEN u.status='active' THEN 'active' ELSE 'frozen' END)=${s.arg(f.state)}`;
-    search = `(u.name ILIKE $SEARCH ESCAPE '\\' OR (${contact} AND u.email ILIKE $SEARCH ESCAPE '\\'))`;
-    projection = `jsonb_build_object('id',u.id,'display_name',coalesce(nullif(u.name,''),split_part(u.email,'@',1)),
+    search = `(${display} ILIKE $SEARCH ESCAPE '\\' OR (${contact} AND u.email ILIKE $SEARCH ESCAPE '\\'))`;
+    projection = `jsonb_build_object('id',u.id,'display_name',${display},
       'masked_contact',regexp_replace(u.email,'^(.).*(@.*)$','\\1***\\2'),
       'state',CASE WHEN u.admin_closed_at IS NOT NULL THEN 'closed' WHEN u.status='active' THEN 'active' ELSE 'frozen' END,
       'registered_at',u.created_at,'last_login_at',u.last_login_at,'version',u.version,

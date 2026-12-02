@@ -122,6 +122,13 @@ async function admin(tenant?: string, role = "user_operator") {
   );
   return { ...(await signIn(email, secret)), id: p.id };
 }
+/** Same current business permissions, but not the builtin highest-admin identity:
+ * these historical cases explicitly exercise the ordinary approval path. */
+async function approvalActor() {
+  const role = "account_approval_fixture_" + randomUUID();
+  await s.db.control.query("INSERT INTO admin_roles(key,name,permissions) SELECT $1,'Synthetic non-highest account reviewer',permissions FROM admin_roles WHERE key='super_admin'", [role]);
+  return admin(undefined, role);
+}
 async function workspace(o: Client) {
   const r = await call(o, "POST", "/v1/tenants", {
     name: "Admin membership authority",
@@ -203,7 +210,7 @@ const reasonOnly = { reason: "Customer requested session revocation" };
 test("four original command schemas and strict 202 operations use actual immutable policy snapshots", async () => {
   const original = JSON.parse(
     await readFile(
-      new URL("../../../docs/contracts/openapi.json", import.meta.url),
+      new URL("../../main/docs/contracts/openapi.json", import.meta.url),
       "utf8",
     ),
   );
@@ -502,7 +509,7 @@ test("workspace suspension preserves access to other workspaces and cannot be by
 
 test("closing and reopening require a different reviewer; exact original session, target revision and current policy are rechecked", async () => {
   const u = await user(),
-    a = await admin(undefined, "super_admin"),
+    a = await approvalActor(),
     reviewer = await admin(undefined, "super_admin"),
     path = userBase(u) + "/status";
   const r = await call(a, "POST", path, statusChange("closed"));
@@ -542,7 +549,7 @@ test("closing and reopening require a different reviewer; exact original session
     reason: "Original operator session was revoked",
   });
   assert.equal(rejected.data.state, "cancelled");
-  const fresh = await admin(undefined, "super_admin"),
+  const fresh = await approvalActor(),
     another = await call(fresh, "POST", path, statusChange("active", 2));
   assert.equal((await decision(reviewer, another.data.id)).status, 202);
   assert.equal((await current(u)).admin_closed_at, null);
@@ -576,7 +583,7 @@ test("permanent closure requires owner transfer; concurrent profile CAS writes a
 
 test("legacy bulk freeze has immutable policy provenance and cannot reopen closed accounts or bypass rechecked scopes", async () => {
   const u = await user(),
-    a = await admin(undefined, "super_admin"),
+    a = await approvalActor(),
     reviewer = await admin(undefined, "super_admin");
   const b = {
     action: "users.status",
