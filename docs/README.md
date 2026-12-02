@@ -1,3 +1,9 @@
+<!-- development-round-220 -->
+
+220：联系派生姓名／搜索／导出安全投影与用户可见列选择；Admin40＋原生52＝92个不同标题、六端20步骤通过。首轮48／4失败和夹具修正保留。89mandatory仅有界源码切片覆盖，不是全量验收。
+
+[220 evidence / 证据](quality/development-round-220/README.md) · [Remaining / 未闭合](quality/development-round-220/remaining-work.json)
+
 <!-- development-round-215 -->
 
 215：当前就绪复用目录原身份门，合法配置B重启后旧发布A不再当前Ready，历史验证保留。54个不同测试标题、六端20步及实际组件synthetic截图已有证据；REQ084有条件静态TP留下一批，完整目标仍开放。

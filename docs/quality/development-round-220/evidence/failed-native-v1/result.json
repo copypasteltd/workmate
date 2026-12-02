@@ -1,0 +1,131 @@
+{
+  "source_catalog_count": 1117,
+  "source_catalog_sha256": "582777caa07060eb15537fc505cd0073751b73b0921b6afd0a8b9bb03eb936b9",
+  "kind": "220 contact-safe directory account controls and immutable export projections, all original selected assertions",
+  "report": "analysis\\development-220\\native-v1-b5730a2d-a0d4-4019-a202-b31a4cb121b6",
+  "startedAt": "2026-12-02T13:47:43.512Z",
+  "tests": "failed",
+  "db_shutdown": "confirmed",
+  "fixtures": "passed",
+  "diagnostic_only": false,
+  "qualification": "native_PostgreSQL_real_directory_account_export_and_contact_authority",
+  "transaction_reliability": {
+    "fsync": "on",
+    "full_page_writes": "on",
+    "synchronous_commit": "on"
+  },
+  "test_exit": 1,
+  "timed_out": false,
+  "reclamation_id": "b59a6fd0-16ef-4325-9a54-3c1c89f09a91",
+  "reclamation": {
+    "at": "2026-12-02T13:50:24.530Z",
+    "status": "passed",
+    "scope": "Only this launcher's newly created deferred fixture IDs; historical retained fixtures are untouched",
+    "workers_exited": true,
+    "actual_filesystem_checked": true,
+    "interrupted_owner_recovery": false,
+    "results": [
+      {
+        "id": "3207d6a49efe44b988575b88f62a2f61",
+        "reclaimed": true
+      },
+      {
+        "id": "ac563e3f25e446e883dade001f5b251f",
+        "reclaimed": true
+      },
+      {
+        "id": "c43ddd5fcc45437e9771face02d28f44",
+        "reclaimed": true
+      },
+      {
+        "id": "ef7796e9f1fd43969475e6c67f46ce56",
+        "reclaimed": true
+      }
+    ]
+  },
+  "metrics": {
+    "tests": 52,
+    "pass": 48,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "exact_cases_verified": false,
+  "case_titles": [
+    "sensitive commands reject malformed bodies, missing keys and CSRF, stale MFA and revision conflicts; legacy PATCH is absent",
+    "account scope is global with overlapping denies; tenant/project operators cannot freeze a user globally",
+    "freezing invalidates all credentials and pending invitations; restore never resurrects old sessions",
+    "session revocation alone keeps active account and memberships, consumes native codes and is idempotent",
+    "workspace suspension preserves access to other workspaces and cannot be bypassed with legacy PATCH",
+    "permanent closure requires owner transfer; concurrent profile CAS writes allow one winner",
+    "stop-new preserves holds; cancellation releases only pristine work and retains accepted or uncertain work for reconciliation",
+    "account review fails after target, policy, deadline or original permission changes without applying the command",
+    "an authenticated workspace creation queued behind an account freeze rechecks account authority inside the transaction",
+    "OTP default name is projected consistently by directory, detail and account-control without storage mutation",
+    "directory search cannot probe the hidden local part or email, but can find the public alias",
+    "safe public nicknames, Unicode and punctuation remain visible and searchable with literal filters",
+    "native SQL covers risky name classes and preserves the authorized contact projection",
+    "tenant field grants and project denies constrain contact visibility independently of user read scope",
+    "complete HTTP export freezes the alias before encryption and downloads actual redacted CSV",
+    "export selection searches the same public alias and safe nickname as the directory",
+    "a structurally valid historical raw-name projection cannot confirm under the current projection",
+    "revoking contact authority blocks old export creation and download, while fresh previews are redacted",
+    "account preview redacts outward names while retaining the original optimistic snapshot",
+    "strict commands and spreadsheet formula neutralization including leading controls",
+    "confirmation queues without mutation; idempotent replay and simultaneous confirmation create one job",
+    "a stale or different-session preview cannot queue an account change",
+    "partial success is durable; reviewed child retry excludes successes and cannot fork",
+    "cancel preserves committed items and stops remaining work, with optimistic revision control",
+    "concurrent workers commit every account mutation once",
+    "transient database failure rolls back mutation and is retried without repeating success",
+    "expired MFA pauses a worker; the same owner must explicitly authorize a fresh session",
+    "a changed binding pauses execution and cannot revive an old snapshot through reauthorization",
+    "frozen CSV selection contains 501 records, excludes later arrivals, and has an exact manifest",
+    "contact field redaction is applied before encrypted snapshot storage",
+    "partial exports require explicit acceptance; later record changes block a download",
+    "download rechecks current authority, ownership, and explicit export denies",
+    "project denies constrain account export selection even under global read grants",
+    "unsupported filters, empty selection, excessive selection and absent idempotency fail explicitly",
+    "SQL guards preserve frozen definitions, events, successful items and private control-plane tables",
+    "usage, billing and audit exports freeze whitelisted individual records with real scope checks",
+    "expiry erases encrypted material while retaining immutable selection and audit facts",
+    "strict original directory schemas, deduplicated users, persisted billing IDs and actual login timestamp",
+    "scope projection intersects user, contact, billing and project permissions; denies constrain global grants",
+    "project-only directory access exposes only assigned users and permitted project IDs",
+    "keyset cursors keep timestamp ties, exclude later registrations and bind filters, sessions, current permissions",
+    "tenant keyset uses persisted account identities and cannot cross scopes or malformed inputs",
+    "confirmed usage comes from charge ledger by actor, project and settlement period, excluding holds and reconciliation",
+    "VIP filters use effective current grants, hide forbidden fields, do not grant personal rights through project access",
+    "query validation is strict; stale MFA and revoked live authorization cannot read either directory",
+    "account state filters distinguish frozen and closed, and search treats wildcard text literally",
+    "personal and tenant VIP sources stay distinct; overlapping field denies block both reveal and filter oracles",
+    "user exports consume canonical cursor pages, retain field redaction and refuse silent truncation"
+  ],
+  "stop_record": {
+    "code": 0,
+    "owner": {
+      "pid": 110556,
+      "parent_pid": 124840,
+      "created": "134406928636644501",
+      "image": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\node_modules\\@embedded-postgres\\windows-x64\\native\\bin\\postgres.exe",
+      "state": "running"
+    },
+    "launcher": {
+      "pid": 85044,
+      "parent_pid": 125516,
+      "created": "134406928636169042",
+      "image": "D:\\dev\\copypaste\\企业agent\\workmate\\backend\\node_modules\\@embedded-postgres\\windows-x64\\native\\bin\\pg_ctl.exe",
+      "state": "running"
+    },
+    "readback": [
+      {
+        "pid": 110556,
+        "state": "gone"
+      }
+    ],
+    "postmaster_pid": "absent"
+  },
+  "source_changes": [],
+  "finishedAt": "2026-12-02T13:50:25.941Z"
+}

@@ -1,0 +1,594 @@
+{
+  "schema": "development-219-supplemental-requirement-review-v1",
+  "state": "FINAL",
+  "requirement_id": "REQ-090",
+  "created_at": "2026-12-02T13:03:15.194Z",
+  "verdict": "partial",
+  "candidate_count": 0,
+  "candidates": [],
+  "whole_requirement_pass": false,
+  "acceptance_closed": false,
+  "evidence_scope": "bounded_read_only_static_source_review",
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-219/authority-bindings.json",
+    "json_pointer": "/requirements/2",
+    "extraction": "JSON.parse of exact read; unmodified matching object serialized programmatically",
+    "original_row": {
+      "id": "REQ-090",
+      "title": "全量用户内容管理",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "全量用户内容管理：以受控资源目录覆盖会话消息、Agent、团队、资料、记忆、文件版本、产物、报告、工作流及连接元数据；授权管理员可直接查看和管理正文，原始产物修改创建新版本，永不暴露密钥。",
+      "spec_line": 212,
+      "mapping": {
+        "original_group_ids": [
+          "21"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "21"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "Admin运营＋QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "Admin创建删除/模型Key/批量/审批已实现；全字段/角色/并发/部分失败/规模待验收",
+        "remaining": "全用户内容资源/角色/字段组合及管理变更跨端及时生效矩阵\n各类批量的部分失败/取消/重复恢复/并发审批与撤权组合，按原子目录与异步任务不同语义分别验收\n大规模导出、过期下载、并发撤权、正式生产负载与完整运营页面可用性",
+        "close_criteria": [
+          "全资源治理、字段权限、跨端变更与并发审批逐项有结果/审计证据",
+          "大规模导出与部分失败恢复可复核固定目标/版本/失败子集，成功项不重复执行，下载重验当前权限"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B09"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "多类资源目录、正文权限、修订和受控状态操作；153补齐共享/私有云端/Desktop全部已保存工作流定义分页、受控当前执行快照、隔离调查、来源持锁、旧入口撤回封锁、共享快照擦除与导出。",
+        "historical_remaining_scope": "工作流完整定义及当前执行快照已补齐；完整用户内容治理仍需跨全部资源、正式规模及当前权限/撤回/删除矩阵验收。未保存的旧共享定义、执行状态历史不凭空重建。私有云计划/事件仍按原文仅元数据和暂停。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "21"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "21",
+            "status": "新增管理功能已验证，完整矩阵开放",
+            "update": "运行就绪视图与不可重写的角色验收台账上线；新增/批量撤回、权限、幂等和审计有本轮证据。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "21",
+            "status": "沿用195状态和开放范围",
+            "update": "运行就绪视图与不可重写的角色验收台账上线；新增/批量撤回、权限、幂等和审计有本轮证据。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "21",
+            "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "21",
+            "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "21",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "21",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "21",
+            "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "21",
+            "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "status": "新增管理功能已验证，完整矩阵开放",
+              "update": "运行就绪视图与不可重写的角色验收台账上线；新增/批量撤回、权限、幂等和审计有本轮证据。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "status": "沿用195状态和开放范围",
+              "update": "运行就绪视图与不可重写的角色验收台账上线；新增/批量撤回、权限、幂等和审计有本轮证据。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "沿用198状态及原验收范围；本轮没有以无代码变更自动判定完成。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "沿用原199记录及完整要求；没有本轮新证据的外部／专业／生产要求不自动关闭。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "保留上轮完整范围及已记录增量；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "21",
+              "update": "保留上轮原始范围、现有代码与开放边界；本轮不新增该组完整专业／生产验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              8753,
+              8827
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8753-L8827"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              212,
+              212
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L212"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "21"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  },
+  "spec_binding": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 212,
+    "text": "全量用户内容管理：以受控资源目录覆盖会话消息、Agent、团队、资料、记忆、文件版本、产物、报告、工作流及连接元数据；授权管理员可直接查看和管理正文，原始产物修改创建新版本，永不暴露密钥。"
+  },
+  "bounds": {
+    "maximum_source_and_spec_files": 7,
+    "actual_source_and_spec_files": 7,
+    "authority_metadata_files": 1,
+    "max_minutes": 6,
+    "started_at": "2026-12-02T12:57:12.000Z",
+    "stopped_at_file_cap": true,
+    "stop_reason": "Seven actual source/spec files inspected; no additional source/callee reads after cap",
+    "root_glob": false,
+    "whole_tree_hash": false,
+    "runtime_tests_build_app_db_api_process_network_browser_virtualization_used": false,
+    "product_test_qa_files_modified": false,
+    "only_outputs": [
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-090.md",
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-090.json"
+    ]
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "files_read": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          206,
+          218
+        ]
+      ],
+      "role": "spec; REQ-090 at line 212"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content.ts",
+      "ranges": [
+        [
+          1,
+          594
+        ]
+      ],
+      "role": "content catalog, body and action callers"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-history.ts",
+      "ranges": [
+        [
+          1,
+          140
+        ]
+      ],
+      "role": "history session/scope/cursor enforcement"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "ranges": [
+        [
+          1,
+          74
+        ],
+        [
+          259,
+          379
+        ]
+      ],
+      "role": "permit/bindings/session revocation enforcement"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "ranges": [
+        [
+          68,
+          142
+        ]
+      ],
+      "role": "principal/requireAdmin actual authentication callee"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-revisions.ts",
+      "ranges": [
+        [
+          1,
+          918
+        ]
+      ],
+      "coverage": "requested/read response complete at tool level; run_code rendered output truncated; claims restricted to displayed lines 41–188,393–459,602–918",
+      "role": "revision scope, preview ticket, append versions/facts"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "ranges": [
+        [
+          110,
+          424
+        ]
+      ],
+      "role": "directory, download and asset-version caller"
+    }
+  ],
+  "positive_chain": {
+    "id": "P1",
+    "candidate": false,
+    "caller": {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content.ts",
+      "lines": [
+        125,
+        144
+      ],
+      "facts": "GET /v1/admin/content/:id/body -> lockAdminAccess -> find -> permit(admin.content.body.read, resource tenant/project) -> CONTENT_DELETED rejection"
+    },
+    "callee": {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        259,
+        315
+      ],
+      "facts": "bindings checks principal active/enrolled/current auth_version and unexpired bindings; matches global/tenant/project; explicit deny precedes allow and missing allow is 403; permanent scope erasure blocks body read"
+    },
+    "authentication": {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        68,
+        142
+      ],
+      "facts": "requireAdmin -> principal(admin) checks current admin cookie session, revoked_at, expiry, principal state and auth_version; admin bearer credentials rejected"
+    },
+    "negative_and_revocation": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+        "lines": [
+          50,
+          64
+        ],
+        "facts": "revokeAdminSessions increments principal auth_version and revokes existing sessions; read bindings no longer match stale principal authVersion"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-history.ts",
+        "lines": [
+          33,
+          51
+        ],
+        "facts": "history load rechecks original current session with revoked_at IS NULL, clock_timestamp expiry, MFA enrollment/auth_version under shared row locks, then read and body permissions; deleted/expired content blocked"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-history.ts",
+        "lines": [
+          58,
+          67
+        ],
+        "facts": "signed cursor rejects wrong actor/session/auth_version/source/kind and expired cursor"
+      }
+    ],
+    "limit": "Static code branch analysis only; no runtime verification; in-flight logout/permission revocation timing outside read coverage remains unknown"
+  },
+  "observed_support": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content.ts",
+      "lines": [
+        20,
+        41
+      ],
+      "facts": "closed table list includes assets, tasks, business resources/reports, workflows/runs/schedules, agents, conversations, memories, workspace nodes, project configurations and agent groups/runs; not proof of every resource or page behavior"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "lines": [
+        145,
+        156
+      ],
+      "facts": "connections directory source explicitly selects id, tenant/project, provider, name, state, scopes, created_at; no encrypted_secret or password field is selected here"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "lines": [
+        219,
+        260
+      ],
+      "facts": "default content/connection collection path calls scopePredicate and applies returned SQL before count/page; scopePredicate actual callee was read at admin-access326–355"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-revisions.ts",
+      "lines": [
+        712,
+        827
+      ],
+      "facts": "typed profile/team/configuration/solution apply path verifies ticket scope, loads current authority under lock, recomputes prepared fingerprints/version, inserts revision fact; project configuration and solution branches INSERT new version records. Does not establish the asset saveAsset path or uninspected delegated commit callees."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "lines": [
+        292,
+        362
+      ],
+      "facts": "asset download checks scoped download permission and deleted state twice, destroys stream when second gate fails; authorized Admin content access itself is permitted by spec"
+    }
+  ],
+  "asset_version_boundary": {
+    "caller": {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "lines": [
+        366,
+        397
+      ],
+      "facts": "POST versions parses expected_version and file, locks asset FOR UPDATE, checks scoped admin.content.version.create, calls saveAsset(asset:id, expectedVersion:expected)"
+    },
+    "new_asset_version_write": "unknown",
+    "prior_history_preservation": "unknown",
+    "reason": "saveAsset actual implementation and immutable/version database guards were not read before file cap; no failure or absence inferred"
+  },
+  "secret_redaction_boundary": {
+    "connections_projection": "bounded_positive",
+    "all_body_history_export_callees": "unknown",
+    "facts": "Observed authorized content bodies may be returned by design; this is not a finding. No claim of a key/password disclosure based on DTO names, user-authored text, or uninspected callees.",
+    "unread_callees": [
+      "saveAsset",
+      "adminWorkflowHistoryPage",
+      "adminWorkflowRunAvailable",
+      "matrixContentBody",
+      "videoContentBody",
+      "businessHistoryPage",
+      "profileRevisionDefinition/prepareProfileRevision/commitProfileRevision",
+      "commitAdminGroupRevision",
+      "resolveProjectConfigurationDefinition"
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "U1",
+      "subject": "new asset version append and unchanged prior version/storage content",
+      "reason": "saveAsset callee not read within seven-file cap",
+      "not_absence": true
+    },
+    {
+      "id": "U2",
+      "subject": "keys/passwords never returned across all resource kinds and nested content/history callees",
+      "reason": "only connection directory projection and selected body route branches inspected; persisted-field schema and all sanitizing/resolving callees not read",
+      "not_absence": true
+    },
+    {
+      "id": "U3",
+      "subject": "complete current role/field/resource, concurrency, batch/export/revocation and cross-client matrix",
+      "reason": "static bounded inspection and no runtime execution authorized; existing authority acceptance remains open",
+      "not_absence": true
+    },
+    {
+      "id": "U4",
+      "subject": "in-flight revocation, retention/deletion and asynchronous streaming interleavings across all paths",
+      "reason": "no dynamic checks and incomplete dependent transaction/DB enforcement coverage",
+      "not_absence": true
+    }
+  ],
+  "discovery_failures": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-resource-revisions.ts",
+      "result": "exact path lookup did not resolve",
+      "interpretation": "not functional absence; actual admin-content-revisions.ts located by bounded src admin-name glob"
+    },
+    {
+      "pattern": "admin*asset*.ts",
+      "directory": "D:/dev/copypaste/企业agent/workmate/backend/src",
+      "result": "no matching filenames",
+      "interpretation": "not absence; actual versions caller found in admin.ts"
+    }
+  ],
+  "retained_project_constraints": {
+    "original_102_32_89": "unchanged",
+    "REQ_061_through_072": "unresolved status unchanged",
+    "REQ_059": "optional unchanged",
+    "REQ_095_12": "accepted unchanged",
+    "round_215_readiness_gate": {
+      "previously_verified_cases": 54,
+      "six_client_checks": 20,
+      "frozen": true,
+      "modified": false
+    }
+  },
+  "reporting": {
+    "lead_notified": true,
+    "strong_candidate_legal_sequence_missing_gate_counterevidence": "No strong candidate established; positive chain not candidate; no ticket proposed",
+    "next_owner_action": "Lead retains exact authority owner/current.remaining/close_criteria/acceptance and may bind a subsequent separately scoped saveAsset/callee inspection; no closure recommended"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "candidate": "REQ098-COLUMNS",
+  "reviewer": "column-spec-refuter",
+  "mode": "static-only",
+  "startedAt": "2026-12-02T13:27:20Z",
+  "finishedAt": "2026-12-02T13:33:49.091Z",
+  "stopReason": "6 distinct target spec/source files reached; no further target reading",
+  "timeCapCompliance": {
+    "status": "exceeded-during-report-composition",
+    "elapsedSecondsAtInitialReportWrite": 389.091,
+    "limitSeconds": 360,
+    "targetReadsAfterFileCap": 0
+  },
+  "caps": {
+    "targetFiles": 6,
+    "targetFilesRead": 6,
+    "minutes": 6
+  },
+  "decision": {
+    "disposition": "retain-scoped-finding",
+    "specVerdict": "partial",
+    "scopedColumnConfiguration": "absent-in-reviewed-users-render-chain",
+    "confidence": "high for the direct native-table consumer; bounded for end-to-end absence",
+    "securityVulnerability": "not established / not alleged",
+    "wholeSiteAbsence": "undecidable",
+    "summary": "A02 lists column configuration under required display/operations. The users table emits a fixed eight-field schema directly into both headers and cells, independent of row response shape, filters and preference state. This supports a scoped operational gap, not global absence, mandatory persistence or a security vulnerability."
+  },
+  "requirement": {
+    "id": "REQ-098",
+    "priority": "P0",
+    "source": {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        220,
+        220
+      ]
+    },
+    "quote": "后台交互与视觉：……表格分页、筛选、列配置、清晰异常与可访问表单支持真实运营。",
+    "productEvidence": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+        "lines": [
+          68,
+          71
+        ],
+        "fact": "A02 /admin/users lists 搜索、过滤、稳定分页、列配置 under 必须展示与操作."
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+        "lines": [
+          87,
+          93
+        ],
+        "fact": "Unauthorized columns/response fields and user-list fields/filters are separately specified."
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+        "lines": [
+          165,
+          183
+        ],
+        "fact": "Field permissions are an authorization boundary, not defined as operator column configuration."
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/11-admin-control-plane.md",
+        "lines": [
+          52,
+          59
+        ],
+        "fact": "Long-term constraints are retained; product page/interaction specification remains authoritative."
+      }
+    ],
+    "documentProblem": "The documents do not explicitly define a visibility checklist, drag reorder, resizing, per-admin saved views or persistence lifecycle. Do not upgrade these to individual MUSTs. No read document defines column configuration as compile-time schema-only or permission-response projection-only."
+  },
+  "sourceEvidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        569,
+        615
+      ],
+      "fact": "Registered users route falls through to Section section={n[0]}; not a separate imported DataTable page."
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        796,
+        806
+      ],
+      "fact": "Module-local users array contains eight fixed fields: display_name, masked_contact, state, tenant_ids, confirmed_customer_charges, vip_summary, registered_at, last_active_at."
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1042,
+        1135
+      ],
+      "fact": "SectionContent derives active=users from section. State is cursor/page/search/sub/operation/row/dialog/error and row selection. Queries/response map records, not a column set."
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1204,
+        1430
+      ],
+      "fact": "Users header/toolbar offers create, search, refresh, export, filters and row batch actions. AdminDirectoryFilters callbacks update filter URLs; selected/chooseRows refer to row IDs."
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1435,
+        1472
+      ],
+      "fact": "Native table headers and cells both map columns[active] directly. No visibility predicate, response columns, preference array or local mutable column-state consumer is involved."
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        910,
+        913
+      ],
+      "fact": "Undefined/null field data becomes a dash inside an already-emitted table cell; missing authorized response fields do not select/remove table headers."
+    },
+    {
+      "id": "E7",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1829,
+        1839
+      ],
+      "fact": "Export dialog receives access, initialSource and lifecycle callbacks, not a column-state setter; creating an export navigates to jobs. Export field selection is not evidence of table visibility configuration."
+    },
+    {
+      "id": "E8",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+      "lines": [
+        5,
+        49
+      ],
+      "fact": "URL persistence is an explicit list of row/filter keys, not column selection."
+    },
+    {
+      "id": "E9",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+      "lines": [
+        59,
+        281
+      ],
+      "fact": "Filter form emits operational filters; it does not accept a visible-column list or provide a column selection callback."
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        33,
+        87
+      ],
+      "fact": "Preferences implements locale/theme and stores cp_locale/cp_theme, then renders children; no column preference in this observed wrapper."
+    },
+    {
+      "id": "E11",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        89,
+        130
+      ],
+      "fact": "useData snapshots fetched records and request status; it supplies no column schema or visibility state."
+    }
+  ],
+  "dataFlow": [
+    "/users -> Section(section=users) -> SectionContent",
+    "active=users -> columns.users constant",
+    "columns.users -> native thead th map",
+    "same columns.users -> tbody td map -> Value(r[field])",
+    "filters/search/cursor -> URL query -> records; no dependency back into columns.users",
+    "locale/theme -> translation/style preferences only; no dependency into column selection"
+  ],
+  "counterarguments": [
+    {
+      "hypothesis": "Compile-time column schema alone fulfills 列配置",
+      "result": "not substantiated by the read specifications",
+      "reason": "The product locates the requirement in A02 required display/operations, separately from the implementation's static field map. No explicit schema-only interpretation is documented in the read scope. Do not declare FP merely because a variable is named columns."
+    },
+    {
+      "hypothesis": "Permission-based server field projection fulfills 列配置",
+      "result": "does not refute this local consumer gap",
+      "reason": "Authorization is separately required. Regardless of row field presence the frontend still emits all fixed headers/cells and renders missing values as dashes. Backend enforcement itself was not reviewed or called."
+    },
+    {
+      "hypothesis": "Filter selection, selected rows or export field selection are column configuration",
+      "result": "refuted for the observed chain",
+      "reason": "Filters affect record query; selection contains row IDs; export callbacks create/navigate jobs and do not update the native-table column set."
+    },
+    {
+      "hypothesis": "A shared DataTable component could implement this automatically",
+      "result": "not connected in the inspected main users consumer",
+      "reason": "The main import list has no DataTable and users directly emits native table/thead/tbody. Unread modules elsewhere are not declared absent."
+    },
+    {
+      "hypothesis": "CSS, extensions or custom external behavior changes visible columns",
+      "result": "open / not checked",
+      "reason": "All outer stylesheets, browser extensions, injected DOM customization and runtime behavior are out of scope; no global absence claim."
+    }
+  ],
+  "searches": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "pattern": "columns|column|Column|function List|<List|localStorage|sessionStorage|useState|<Route|Object\\.(keys|entries)|setAttribute|querySelector",
+      "result": "Relevant column identifier occurrences: definition L796, header consumer L1440, cell consumer L1450. Other column matches are two-columns layout classes. No main localStorage/sessionStorage occurrence. State and route matches were followed by line reads."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+      "pattern": "列配置|字段|schema|编译|可见|列|保存|偏好",
+      "result": "A02 L71 is the column-configuration requirement; L87/165/183 describe independent field authorization; L218 describes responsive presentation. No schema-only definition established; inspected surrounding and complete requested product ranges."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "pattern": "Preferences|PageHeader|localStorage|sessionStorage|column|Column|useData|DataTable",
+      "result": "Preferences L33; locale/theme storage L35/38/41/50; useData L89; PageHeader definition L218. Cited conclusions use visible reads L33-130, not inferred PageHeader internals."
+    }
+  ],
+  "coverage": {
+    "targetFiles": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+      "D:/dev/copypaste/企业agent/workmate/main/docs/technical/11-admin-control-plane.md",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx"
+    ],
+    "sourceReadRanges": {
+      "main": [
+        [
+          1,
+          180
+        ],
+        [
+          430,
+          619
+        ],
+        [
+          680,
+          1199
+        ],
+        [
+          1200,
+          1889
+        ]
+      ],
+      "directory": [
+        [
+          1,
+          281
+        ]
+      ],
+      "ui": [
+        [
+          1,
+          200
+        ]
+      ]
+    },
+    "requestedSpecRanges": {
+      "srs": [
+        [
+          185,
+          248
+        ]
+      ],
+      "product": [
+        [
+          1,
+          256
+        ]
+      ],
+      "technical": [
+        [
+          1,
+          203
+        ]
+      ]
+    },
+    "noRootGlob": true,
+    "onlySearchedAlreadyReadFiles": true,
+    "skillsLoaded": [
+      "fp-check",
+      "spec-to-code-compliance",
+      "security-review"
+    ],
+    "methodReferenceReads": [
+      "fp-check deep-verification",
+      "fp-check gate-reviews",
+      "spec-to-code-compliance DOMAIN_NOTES"
+    ],
+    "excluded": [
+      "Other source files/CSS/bundles/extension/custom DOM hooks",
+      "backend field-authorization implementation",
+      "tests/QA evidence",
+      "runtime/app/API/DB/browser/network/process/virtualization",
+      "full AdminSR/OS/visual acceptance"
+    ]
+  },
+  "verification": {
+    "executedTests": 0,
+    "executedBuilds": 0,
+    "appRuns": 0,
+    "dbCalls": 0,
+    "apiCalls": 0,
+    "processInspectionOrLaunch": 0,
+    "networkCalls": 0,
+    "browserCalls": 0,
+    "virtualizationCalls": 0,
+    "productionChanges": 0,
+    "testChanges": 0,
+    "qaChanges": 0,
+    "pseudocodeOnly": "Choose a different authorized displayed-field subset -> no reviewed UI state/callback reaches columns.users -> native table still emits fixed columns. This is a static dependency argument, not an executed reproduction.",
+    "securityGateCaveat": "fp-check counterhypotheses applied. Attacker control, exploit PoC and direct security impact are not established and no security TP is issued."
+  },
+  "acceptance": {
+    "AdminSR": "open",
+    "OS": "open",
+    "visual": "open",
+    "REQ098FullAcceptance": "open"
+  },
+  "writeScope": [
+    "D:/dev/copypaste/企业agent/analysis/development-220/column-spec-refutation.md",
+    "D:/dev/copypaste/企业agent/analysis/development-220/column-spec-refutation.json"
+  ]
+}

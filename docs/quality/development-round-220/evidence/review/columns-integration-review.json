@@ -1,0 +1,327 @@
+{
+  "reviewer": "columns-integration-review",
+  "reviewType": "bounded-static-source-review",
+  "verdict": "PASS_WITH_NOTES",
+  "summary": "未发现已证实的列集成阻断问题；账户原地切换重置和 disabled 视觉反馈存在有限范围说明。",
+  "root": "D:/dev/copypaste/企业agent",
+  "skillsLoaded": [
+    "ui-ux-pro-max",
+    "security-review"
+  ],
+  "actualSourceFilesRead": [
+    "D:/dev/copypaste/企业agent/workmate/admin/src/directory-columns.ts",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/admin.css"
+  ],
+  "sourceFileCount": 4,
+  "sourceFileLimit": 6,
+  "execution": {
+    "types": false,
+    "tests": false,
+    "build": false,
+    "app": false,
+    "db": false,
+    "api": false,
+    "process": false,
+    "network": false,
+    "browser": false,
+    "virtualization": false
+  },
+  "productionFilesModified": false,
+  "testFilesModified": false,
+  "checks": [
+    {
+      "id": "native-controls",
+      "result": "PASS_STATIC",
+      "detail": "原生 details/summary、fieldset/legend、嵌套 label 与 checkbox；还原按钮 type=button。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+          "startLine": 9,
+          "endLine": 20
+        }
+      ]
+    },
+    {
+      "id": "finite-eight-field-allowlist",
+      "result": "PASS_STATIC",
+      "detail": "仅返回固定八字段，过滤非字符串及未知字段，去重并按固定顺序输出；未知 toggle key 不生效。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-columns.ts",
+          "startLine": 1,
+          "endLine": 15
+        }
+      ]
+    },
+    {
+      "id": "at-least-one-column",
+      "result": "PASS_STATIC",
+      "detail": "normalize 恒加入 display_name；toggle 不允许移除；checkbox 禁用且标记 Required，空数组也保留至少此列。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-columns.ts",
+          "startLine": 5,
+          "endLine": 14
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+          "startLine": 13,
+          "endLine": 15
+        }
+      ]
+    },
+    {
+      "id": "declaration-scope-order",
+      "result": "PASS_STATIC",
+      "detail": "模块导入与 columns/headers 先于 SectionContent 执行；userColumns 在 SectionContent hook 中声明，active 先于 tableColumns；createRoot 在模块末尾。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 4,
+          "endLine": 5
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 798,
+          "endLine": 902
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1040,
+          "endLine": 1094
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 3012,
+          "endLine": 3016
+        }
+      ]
+    },
+    {
+      "id": "header-body-consistency",
+      "result": "PASS_STATIC",
+      "detail": "头部和每行 body 均迭代同一 tableColumns；选择框和操作列在其外独立渲染。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1433,
+          "endLine": 1468
+        }
+      ]
+    },
+    {
+      "id": "headers-and-errors",
+      "result": "PASS_STATIC",
+      "detail": "八字段都有 headers 中英映射；picker 与 th 共用 headers/t；ErrorNotice 仍使用 error ?? err；Value 对 null/undefined 显示占位，不增加错误详情输出。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 848,
+          "endLine": 902
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 903,
+          "endLine": 906
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1417,
+          "endLine": 1418
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1436,
+          "endLine": 1438
+        }
+      ]
+    },
+    {
+      "id": "no-extra-api-or-export-coupling",
+      "result": "PASS_STATIC",
+      "detail": "picker 仅调用 setUserColumns；directoryQuery、useData URL/refresh、AdminDataComposer 入参均未使用列偏好；没有列值形成请求参数或 export 字段。无历史 diff，结论限当前源码数据流而非基线比较。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+          "startLine": 13,
+          "endLine": 18
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1094,
+          "endLine": 1118
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1386,
+          "endLine": 1397
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1825,
+          "endLine": 1835
+        }
+      ]
+    },
+    {
+      "id": "permissions-and-filters",
+      "result": "PASS_FRONTEND_ONLY",
+      "detail": "picker 仅 active=users，导航 users 权限为 admin.users.read；筛选分别保留 usage/entitlements/billing 权限布尔值；批量动作及 export 仍各有权限 gate。列选择只读取现有响应 r[f] 或 contact/masked_contact，不构造新的字段获取权限。路由不是后端授权证明，服务器逐字段裁剪未审。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 366,
+          "endLine": 366
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 477,
+          "endLine": 493
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 575,
+          "endLine": 613
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1386,
+          "endLine": 1417
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1422,
+          "endLine": 1424
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1448,
+          "endLine": 1464
+        }
+      ]
+    },
+    {
+      "id": "selection-stability",
+      "result": "PASS_STATIC",
+      "detail": "行 key 仍为 r.id ?? i；selectionContext 仅 active + directoryQuery + refresh，列偏好不参与；setUserColumns 不清理选择或触发数据刷新；列 key 使用字段名而非位置。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1125,
+          "endLine": 1130
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1417,
+          "endLine": 1417
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1435,
+          "endLine": 1447
+        }
+      ]
+    },
+    {
+      "id": "pageview-only-state",
+      "result": "PASS_NORMAL_LIFECYCLE_WITH_NOTE",
+      "detail": "userColumns 为 SectionContent 内 useState，没有持久化调用；离开当前 section/resource key 或正常退出导致卸载后恢复默认。账户原地刷新场景没有显式 principal key，详见 N1。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 161,
+          "endLine": 179
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 228,
+          "endLine": 228
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1035,
+          "endLine": 1048
+        }
+      ]
+    },
+    {
+      "id": "css-disabled",
+      "result": "PASS_BEHAVIOR_VISUAL_NOTE",
+      "detail": "1007-1015 追加规则仅布局与颜色；disabled 原生属性及业务防护有效。追加 CSS 未单独区分固定禁用 label，而通用 label 为 cursor:pointer，属于 N2。未读取更早 CSS，不能断言全局无 disabled/focus 样式。",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/admin.css",
+          "startLine": 1007,
+          "endLine": 1015
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+          "startLine": 13,
+          "endLine": 15
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "N1",
+      "severity": "LOW",
+      "kind": "conditional-lifecycle-hardening",
+      "title": "同一组件树内更换账户未显式重置列偏好",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 161,
+          "endLine": 179
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 228,
+          "endLine": 228
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "startLine": 1035,
+          "endLine": 1048
+        }
+      ],
+      "detail": "SectionContent key 包含 section/resource 而非 a.me.user.id；若 a.refresh() 在未经历 me=null/unmount 的情况下直接返回不同 principal，React 可复用 userColumns。正常退出/session-ended 路径会卸载，未发现 storage 跨用户持久化，也未证实实际可发生的无卸载换号流程。",
+      "recommendation": "若验收要求覆盖原地身份更换，根代理可将账户 ID 加入 SectionContent key 或在账户变化时同步重建 pageview；不要新增 localStorage。"
+    },
+    {
+      "id": "N2",
+      "severity": "LOW",
+      "kind": "ux-polish",
+      "title": "固定禁用项的 label 仍为 pointer 光标",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/admin.css",
+          "startLine": 1013,
+          "endLine": 1014
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-column-picker.tsx",
+          "startLine": 13,
+          "endLine": 15
+        }
+      ],
+      "detail": "禁用 checkbox 加 Required 文本保证功能与信息，不阻断交付；但追加 CSS 的通用 pointer 可能暗示可切换。既有全局 disabled 样式未在范围内读取。",
+      "recommendation": "可选为固定/disabled label 使用 default 或 not-allowed 并保留清晰对比；不要求本审查修改生产文件。"
+    }
+  ],
+  "limitations": [
+    "仅四个实际生产源文件的限定窗口静态阅读；不扩读 uiError/label、不审全站。",
+    "没有执行有限域或 SSR 测试；256 finite 域和 SSR 测试由 lead 编写/验证。",
+    "未运行类型检查、测试、构建、应用、DB/API、进程、网络、浏览器或虚拟环境。",
+    "没有后端响应或权限验证证据；前端只消费原有响应不等同于证明服务器逐字段授权正确。",
+    "未做仓库历史/diff 比较；没有声称所有 API/export 路径已全站证明不变。",
+    "CSS 阅读仅 1007 以后，因此全局禁用、焦点、深浅色对比及真实布局未验证。",
+    "未证明列状态在任意原地跨账户身份替换下重置，N1 为有条件边界而非确认安全漏洞。"
+  ],
+  "writes": [
+    "D:/dev/copypaste/企业agent/analysis/development-220/columns-integration-review.md",
+    "D:/dev/copypaste/企业agent/analysis/development-220/columns-integration-review.json"
+  ]
+}

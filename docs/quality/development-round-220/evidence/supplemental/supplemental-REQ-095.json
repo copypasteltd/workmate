@@ -1,0 +1,233 @@
+{
+  "requirement_id": "REQ-095",
+  "reviewer": "r221-req095",
+  "round": 221,
+  "status": "partial",
+  "new_confirmed_count": 0,
+  "candidate_count": 0,
+  "actual_spec_source_read_cap": 6,
+  "actual_spec_source_reads_used": 6,
+  "stop_reason": "actual spec/source cap reached; stopped without further source searches or callee expansion",
+  "review_mode": "static_only",
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "selector": "unique object id == REQ-095",
+    "exact_full_row_line_range": [
+      296,
+      588
+    ],
+    "binding_method": "accurate full-object line pointer; no hand-transcribed row"
+  },
+  "spec": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 217
+  },
+  "preserved_acceptance": {
+    "original_TC095_twelve_conditions": "accepted",
+    "revoked": false,
+    "reexecuted_this_round": false,
+    "full_operational_SLA": "open",
+    "full_qualification": "open",
+    "published215": "54/20 unchanged",
+    "round220_privacy": "independent; untouched",
+    "original_counts": "102/32/89 unchanged",
+    "REQ061_072": "undetermined unchanged",
+    "REQ059": "optional unchanged"
+  },
+  "actual_reads": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "start": 217,
+      "end": 217
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "start": 1,
+      "end": 500
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/support.tsx",
+      "start": 1,
+      "end": 500
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "start": 408,
+      "end": 1102,
+      "coverage": "read returned; output intentionally selected; later reads cover route and final body guards"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "start": 752,
+      "end": 1102,
+      "coverage": "tool output truncated; body tail read again below; no claims from omitted text"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "start": 988,
+      "end": 1102
+    }
+  ],
+  "positive_chain": [
+    {
+      "step": "UI explicit start",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/support.tsx",
+      "lines": [
+        489,
+        499
+      ],
+      "observed": "POST support sessions sends selected user/tenant/projects, read_only, expiry, reason and optional grant"
+    },
+    {
+      "step": "server permit and create",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        752,
+        827
+      ],
+      "observed": "requireAdmin preHandler; liveAdmin and baseAuthority support.start; expiry rechecked; optional grant checked for current/scope/mode/deadline; records real principal and actor session plus target versions"
+    },
+    {
+      "step": "UI view request",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/support.tsx",
+      "lines": [
+        158,
+        207
+      ],
+      "observed": "explicit session GET and support header; clears view on error/expiry"
+    },
+    {
+      "step": "server view actual callee",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        938,
+        969
+      ],
+      "observed": "GET registered at1092-1100 invokes local view; view calls lockedSession ownView=true with support.read, target and liveAdmin"
+    },
+    {
+      "step": "session bound enforcement",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        408,
+        463
+      ],
+      "observed": "lockedSession uses baseAuthority/liveAdmin; matches real principal and original admin session; target versions/currentSession require active"
+    },
+    {
+      "step": "final snapshot",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        1035,
+        1089
+      ],
+      "observed": "re-reads content after audit, rechecks bindings and active session; response explicitly uses real actor, target, workspace, project list, read_only/as_of; metadata DTO excludes body except independently authorized detail"
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        90,
+        176
+      ],
+      "observed": "liveAdmin rejects expired/revoked/missing MFA/current admin session; deny overrides allow in matching scopes; expiry must be future and within one hour"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        227,
+        263
+      ],
+      "observed": "revoked_at/expiry/target grant actor invalidity classifies session ended; SQL function bodies are not reviewed"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        876,
+        935
+      ],
+      "observed": "revocation handler requires admin.support.revoke via lockedSession, writes revoked_at, records operation/audit; subsequent view checks session active"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        988,
+        1013
+      ],
+      "observed": "body rejects missing task/private task/missing grant/missing independent admin.content.body.read; rejects unavailable original source and stale If-Match revision"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-support.ts",
+      "lines": [
+        1035,
+        1055
+      ],
+      "observed": "re-read after audit and repeated body guard; final independent body permission and currentSession check"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/support.tsx",
+      "lines": [
+        301,
+        342
+      ],
+      "observed": "visible banner contains administrator, customer, workspace, expiry and explicit no credentials/write/billing/VIP statement"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/support.tsx",
+      "lines": [
+        214,
+        249
+      ],
+      "observed": "polling, monotonic countdown and visibility changes clear stale view"
+    }
+  ],
+  "no_new_authority_in_reviewed_path": {
+    "body": "Requires separate existing body permission plus current grant; support view itself does not add the permission",
+    "billing_credit_VIP": "Reviewed start/view DTO path contains no credit/billing/VIP mutation or role grant; separate global financial endpoints not audited",
+    "credentials": "snapshot fields contain no customer login credential; principal stays administrator in reviewed handler"
+  },
+  "unknown_actual": [
+    {
+      "id": "U095-1",
+      "reason": "requireAdmin/requireSensitiveAdmin implementations, app registration and assertSupportContext global hook attachment were not read; no global read-only claim",
+      "boundary": "unread caller/auth integration"
+    },
+    {
+      "id": "U095-2",
+      "reason": "support_target_current/support_grant_current/content_source_manifest SQL bodies and concurrency enforcement were not read",
+      "boundary": "unread SQL callees"
+    },
+    {
+      "id": "U095-3",
+      "reason": "frontend line501 onward, API helper, isolated credit/VIP routes and role seeding not read",
+      "boundary": "bounded caller and privilege coverage"
+    },
+    {
+      "id": "U095-4",
+      "reason": "Runtime revocation latency, all original twelve conditions, and operational SLA not reexecuted",
+      "boundary": "static review only"
+    }
+  ],
+  "candidates": [],
+  "dual_refutation": {
+    "required_before_any_confirmation": true,
+    "performed": 0,
+    "reason": "No concrete divergence candidate raised within the bounded chain"
+  },
+  "writes_only": [
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-095.md",
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-095.json"
+  ],
+  "executions": {
+    "tests": false,
+    "build": false,
+    "app": false,
+    "DB": false,
+    "API": false,
+    "process": false,
+    "network": false,
+    "browser": false,
+    "virtual": false
+  }
+}

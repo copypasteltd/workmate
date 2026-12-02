@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "candidate": "REQ098-COLUMNS",
+  "reviewRole": "independent-code-refutation",
+  "method": "static-source-only",
+  "skills": [
+    "fp-check",
+    "spec-to-code-compliance",
+    "security-review"
+  ],
+  "verdict": "CONFIRMED_SCOPED_DIVERGENCE",
+  "scope": "reviewed native /users main flow",
+  "specCompliance": "column-configuration absent on reviewed flow; full REQ-098 not adjudicated",
+  "securityVerdict": "NOT_A_SECURITY_VULNERABILITY_CLAIM",
+  "normativePriority": "P0",
+  "confidence": "high for reviewed source flow; no global/runtime absence claim",
+  "claim": "The reviewed native users list provides fixed columns but no connected user-operated column configuration",
+  "refutationOutcome": "not_refuted_on_reviewed_flow",
+  "actualFilesRead": [
+    "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/user-resources.ts",
+    "D:/dev/copypaste/企业agent/workmate/admin/src/directory-actions.tsx"
+  ],
+  "actualFileCount": 6,
+  "fileCap": 6,
+  "stopReason": "actual_spec_source_file_cap_reached",
+  "timeBudgetMinutes": 6,
+  "runtimeVerification": false,
+  "productionChanged": false,
+  "testsChanged": false,
+  "qaChanged": false,
+  "prohibitedOperationsExecuted": [],
+  "writtenFiles": [
+    "D:/dev/copypaste/企业agent/analysis/development-220/column-code-refutation.md",
+    "D:/dev/copypaste/企业agent/analysis/development-220/column-code-refutation.json"
+  ],
+  "evidence": [
+    {
+      "id": "SRS-220",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        220,
+        220
+      ],
+      "fact": "REQ-098/P0 explicitly includes table pagination, filters and column configuration"
+    },
+    {
+      "id": "ENTRY",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        364,
+        617
+      ],
+      "fact": "admin.users.read navigation and route fallback to Section(users)"
+    },
+    {
+      "id": "CONTEXT",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        139,
+        193
+      ],
+      "fact": "Admin context exposes me, refresh, has only"
+    },
+    {
+      "id": "STATE",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1042,
+        1143
+      ],
+      "fact": "users active branch, row selection/search/pagination/filter state, data query"
+    },
+    {
+      "id": "HEAD",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1191,
+        1290
+      ],
+      "fact": "users header permits create; other actions are other-section gated"
+    },
+    {
+      "id": "CONTROLS",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1312,
+        1430
+      ],
+      "fact": "users toolbar search/refresh/export, filter component, row bulk actions"
+    },
+    {
+      "id": "COLUMN_DEF",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        796,
+        806
+      ],
+      "fact": "eight fixed users fields"
+    },
+    {
+      "id": "SINK",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1435,
+        1472
+      ],
+      "fact": "native table headers and cells directly map columns[active]"
+    },
+    {
+      "id": "PAGING",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1659,
+        1691
+      ],
+      "fact": "pagination changes page/cursors not column set"
+    },
+    {
+      "id": "FILTER",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+      "lines": [
+        1,
+        281
+      ],
+      "fact": "filter controls and URL allowlist; no column configuration output"
+    },
+    {
+      "id": "PREF",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        28,
+        88
+      ],
+      "fact": "locale/theme controls and persistence; no connected column preference"
+    },
+    {
+      "id": "HEADER",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        218,
+        239
+      ],
+      "fact": "PageHeader emits supplied action with no additional chooser"
+    },
+    {
+      "id": "RESOURCE",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/user-resources.ts",
+      "lines": [
+        1,
+        24
+      ],
+      "fact": "resourceUser excludes users section; return only sanitized directory filters/search"
+    },
+    {
+      "id": "COMMAND",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory-actions.tsx",
+      "lines": [
+        1,
+        108
+      ],
+      "fact": "create/delete/status object-command UI, not columns"
+    },
+    {
+      "id": "EXPORT_CALLBACK",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1829,
+        1840
+      ],
+      "fact": "export composer result closes and navigates jobs; no visible-column return path"
+    }
+  ],
+  "legitimateNegativeOperation": {
+    "executed": false,
+    "preconditions": [
+      "valid platform admin session",
+      "admin.users.read permission",
+      "at least one authorized user row"
+    ],
+    "entry": "/users",
+    "goal": "change displayed column subset e.g. hide last_active_at",
+    "observedControlSemantics": [
+      "search",
+      "refresh",
+      "filter rows",
+      "change page size",
+      "page navigation",
+      "row selection",
+      "permission-gated object create/status/delete",
+      "permission-gated export"
+    ],
+    "invariant": "Both th and td derive from fixed columns.users under the observed controls; no read control supplies column selection and no reviewed mapping consumes it",
+    "result": "requested display-column operation cannot be completed through reviewed native controls",
+    "notAssumed": "No chooser click/action is invented from the words column configuration"
+  },
+  "columns": [
+    "display_name",
+    "masked_contact",
+    "state",
+    "tenant_ids",
+    "confirmed_customer_charges",
+    "vip_summary",
+    "registered_at",
+    "last_active_at"
+  ],
+  "columnPersistence": {
+    "connectedPathObserved": false,
+    "normativeCrossSessionPersistenceRequired": "not established by SRS220",
+    "persistenceActuallyObserved": [
+      "cp_locale",
+      "cp_theme",
+      "URL directory filters/search"
+    ]
+  },
+  "positiveControlsNotMitigations": [
+    "filters",
+    "pagination",
+    "row selection"
+  ],
+  "refutationAttempts": [
+    {
+      "hypothesis": "filter drawer is column chooser",
+      "result": "rejected for reviewed drawer; full form inspected",
+      "evidence": [
+        "FILTER",
+        "CONTROLS",
+        "SINK"
+      ]
+    },
+    {
+      "hypothesis": "PageHeader or Preferences injects chooser",
+      "result": "rejected for these inspected components; header passes action, preferences locale/theme only",
+      "evidence": [
+        "PREF",
+        "HEADER",
+        "HEAD"
+      ]
+    },
+    {
+      "hypothesis": "selection state selects columns",
+      "result": "rejected; IDs identify rows",
+      "evidence": [
+        "STATE",
+        "SINK",
+        "COMMAND"
+      ]
+    },
+    {
+      "hypothesis": "shared DataTable supplies chooser",
+      "result": "rejected for sink; native table with direct dual maps",
+      "evidence": [
+        "SINK"
+      ]
+    },
+    {
+      "hypothesis": "API schema configures columns",
+      "result": "not API-audited; page field list is local fixed array independent of response schema",
+      "evidence": [
+        "COLUMN_DEF",
+        "STATE",
+        "SINK"
+      ]
+    },
+    {
+      "hypothesis": "export composer configures visible list columns",
+      "result": "composer internals open; call callback does not update table columns",
+      "evidence": [
+        "EXPORT_CALLBACK",
+        "SINK"
+      ]
+    },
+    {
+      "hypothesis": "external CSS/side-effect modules/extensions inject functionality",
+      "result": "open, not excluded; do not generalize global absence",
+      "evidence": []
+    }
+  ],
+  "searches": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "pattern": "columns|localStorage|sessionStorage|createContext|useContext|addEventListener|querySelector|setAttribute|onContextMenu|column|Column|列配置|欄位",
+      "matchedLines": [
+        40,
+        41,
+        139,
+        144,
+        175,
+        796,
+        1076,
+        1440,
+        1450,
+        2924,
+        2934,
+        2957
+      ],
+      "notes": "layout-class matches at 2924/2934/2957 not relied on as functional evidence"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "pattern": "columns|column|Column|localStorage|sessionStorage|addEventListener|querySelector|createContext|useContext",
+      "matchedLines": [
+        3,
+        4,
+        28,
+        35,
+        38,
+        41,
+        50,
+        51,
+        88,
+        201,
+        211
+      ],
+      "notes": "all relevant surrounding implementations read"
+    }
+  ],
+  "notChecked": [
+    "full AdminSR",
+    "OS acceptance",
+    "visual acceptance",
+    "admin product chapter",
+    "outer CSS",
+    "entry HTML and all side-effect imports",
+    "extensions/custom-column injection",
+    "export composer internals",
+    "runtime DOM",
+    "cross-session column persistence policy"
+  ],
+  "limitations": [
+    "source/spec cap triggered; no more actual files read",
+    "some earlier read outputs elided; not all returned lines treated as inspected",
+    "no browser or runtime verification",
+    "not sitewide absence",
+    "functional requirement gap not exploit claim"
+  ],
+  "recommendation": "Keep the users column-configuration child item open; route an in-product chooser into a shared authorized visible-column derivation for headers and cells, then separately authorize any runtime/visual verification"
+}

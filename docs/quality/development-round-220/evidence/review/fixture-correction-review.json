@@ -1,0 +1,203 @@
+{
+  "schema": "development-220-fixture-correction-review/v1",
+  "reviewer": "r220-fixture-refuter",
+  "review_type": "bounded static falsification review",
+  "started_at": "2026-12-02T21:52:06+08:00",
+  "reported_at": "2026-12-02T13:56:28.844Z",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent/",
+    "maximum_source_files": 6,
+    "source_files_read": 6,
+    "skills_loaded": [
+      "security-review",
+      "fp-check"
+    ],
+    "write_allowlist": [
+      "analysis/development-220/fixture-correction-review.md",
+      "analysis/development-220/fixture-correction-review.json"
+    ],
+    "product_or_test_edits": false,
+    "process_db_test_app_network_browser_virtualization_execution": false
+  },
+  "summary": {
+    "observed_run": {
+      "tests": 52,
+      "pass": 48,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 157218.7679,
+      "source": "analysis/development-220/native-v1-b5730a2d-a0d4-4019-a202-b31a4cb121b6/tests.stdout.log",
+      "lines": [
+        1056,
+        1065
+      ]
+    },
+    "product_bug_true_positives": 0,
+    "product_bug_false_positives": 4,
+    "fixture_correction_categories": 3,
+    "rerun_performed": false,
+    "rerun_pass_claim": false,
+    "verdict": "The four observed failures are explained by fixture/path precondition mismatches, not demonstrated product defects. Bounded fixture-only correction is compatible with preserving obligations; final patch and runtime verification belong to lead."
+  },
+  "independent_policy": {
+    "highest": "Builtin super_admin exact key, active/enrolled matching-auth-version principal, global allow null-scope unexpired binding; an equal-permission distinct nonbuiltin role is not highest under SQL160.",
+    "session": "SQL160 direct context requires original live admin session/auth revision and MFA within ten minutes. Account decision keeps nonhighest self-review403, deadline, actor authority, frozen payload, policy and target checks.",
+    "version_trigger_fields": [
+      "name",
+      "locale",
+      "status",
+      "auth_version",
+      "labels",
+      "admin_closed_at"
+    ],
+    "version_trigger": "039 BEFORE UPDATE sets NEW.version=OLD.version+1 when the tuple changes; name uppercasing cannot validly preserve version.",
+    "runtime_policy_helper_limitation": "admin-execution-policy.ts was not opened. Account call sites, SQL160 and observed succeeded results were reviewed; helper internals not separately verified."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "tap": 1,
+      "verdict": "FALSE_POSITIVE_AS_PRODUCT_BUG",
+      "classification": "contract-path-fixture",
+      "actual": "ENOENT root/docs/contracts/openapi.json",
+      "evidence": [
+        "tests.stdout.log:172-186",
+        "admin-accounts.test.ts:203-211"
+      ],
+      "correction": "Replace only ../../../docs/contracts/openapi.json with ../../main/docs/contracts/openapi.json; preserve schema equality and all original command assertions.",
+      "independent_evidence": "Glob located workmate/main/docs/contracts/openapi.json; its contents were not opened."
+    },
+    {
+      "id": "F2",
+      "tap": 7,
+      "verdict": "FALSE_POSITIVE_AS_PRODUCT_BUG",
+      "classification": "highest-admin-actor-fixture",
+      "actual": "succeeded, expected pending_approval at test line 510",
+      "evidence": [
+        "tests.stdout.log:218-241",
+        "admin-accounts.test.ts:503-549",
+        "160-highest-admin-direct-execution.sql:3-10",
+        "admin-accounts.ts:433-479,580-657"
+      ],
+      "correction": "Only actor fixtures a and fresh in this case use a nonbuiltin distinct-key role copied from super_admin permissions. Reviewer remains builtin super_admin. Do not change any assertion or operation/session logic."
+    },
+    {
+      "id": "F3",
+      "tap": 9,
+      "verdict": "FALSE_POSITIVE_AS_PRODUCT_BUG",
+      "classification": "highest-admin-actor-fixture",
+      "actual": "succeeded, expected pending_approval at test line 614",
+      "evidence": [
+        "tests.stdout.log:249-272",
+        "admin-accounts.test.ts:577-633",
+        "160-highest-admin-direct-execution.sql:3-10",
+        "admin-accounts.ts:580-657"
+      ],
+      "correction": "Only actor fixture a in this case uses the same nonbuiltin copied-permission role; reviewer remains builtin super_admin. Keep bulk provenance, idempotency, auth_version, pending closure and ACCOUNT_CLOSED assertions byte-identical."
+    },
+    {
+      "id": "F4",
+      "tap": 21,
+      "verdict": "FALSE_POSITIVE_AS_PRODUCT_BUG",
+      "classification": "invalid-nonversioned-mutation-fixture",
+      "actual": "version 2, expected 1 at test line 202 after UPDATE users SET name=upper(name)",
+      "evidence": [
+        "tests.stdout.log:509-530",
+        "admin-contact-projection-220.test.ts:199-206",
+        "039-admin-account-lifecycle.sql:11-20"
+      ],
+      "correction": "Use a real nonversioned, nonprojected stored source field rather than name; retain unchanged version/public alias and 409 PREVIEW_STALE. Preserve all risky-name projection cases.",
+      "root_followup": {
+        "provenance": "lead message, not independently opened or verified within six-file budget",
+        "rejected_candidate": "last_login_at is reportedly part of users export row, so it would not isolate raw-source hashing.",
+        "selected_candidate": "registration_source=admin (lead reports migration 161 allows it and export row does not project it)",
+        "strengthening": "Lead reports fresh sample and original sample will be deep-equal in addition to version unchanged and PREVIEW_STALE.",
+        "application_and_inverse_hash_status": "Lead reports bounded actor edits and inverse preservation; child has not inspected final edits or executed their inverse verification."
+      }
+    }
+  ],
+  "source_byte_evidence": [
+    {
+      "path": "workmate/backend/tests/admin-accounts.test.ts",
+      "bytes": 28102,
+      "sha256": "681b618238e1de0a7a14c2baa5815a27625af06a4221ed7dc2fbc7d47246283a"
+    },
+    {
+      "path": "workmate/backend/tests/admin-contact-projection-220.test.ts",
+      "bytes": 16974,
+      "sha256": "40c8fa7072491a873b86e28d843c51c45751f2782073e27fb434cfa52fcafa4e"
+    },
+    {
+      "path": "analysis/development-220/native-v1-b5730a2d-a0d4-4019-a202-b31a4cb121b6/tests.stdout.log",
+      "bytes": 51574,
+      "sha256": "e586acd444a13bc60d94d51ae901475bd02ab51d319ac2c4906c7ba5a4e053c6"
+    },
+    {
+      "path": "workmate/backend/migrations/160-highest-admin-direct-execution.sql",
+      "bytes": 8356,
+      "sha256": "e81221562d22fafdc3a07b9d09c25e455094fafe3254ee2b65448b04a23123d0"
+    },
+    {
+      "path": "workmate/backend/migrations/039-admin-account-lifecycle.sql",
+      "bytes": 1585,
+      "sha256": "6fcc732540bb833dbb4422e7988cf47eda9ececf1ac6ea302507500837e1fda9"
+    },
+    {
+      "path": "workmate/backend/src/admin-accounts.ts",
+      "bytes": 27831,
+      "sha256": "918e01045b64038db5943e6798aa7ada03c94e22a54da43dae53d446f47086e8"
+    }
+  ],
+  "protected_original_byte_ranges": [
+    {
+      "path": "workmate/backend/tests/admin-accounts.test.ts",
+      "original_lines": [
+        509,
+        544
+      ],
+      "sha256": "e19c1bcd6632c4a3f68fc55218908d55bc43757fa1377cd9aa6c56af6f30a6d8"
+    },
+    {
+      "path": "workmate/backend/tests/admin-accounts.test.ts",
+      "original_lines": [
+        547,
+        549
+      ],
+      "sha256": "1844d71d499e4e50fbd82181ad390bbb52612454192b3fac7e88a461ad590335"
+    },
+    {
+      "path": "workmate/backend/tests/admin-accounts.test.ts",
+      "original_lines": [
+        593,
+        632
+      ],
+      "sha256": "13a58c7bf054d4d9291155f12b1e7b171f630846096521663584d83a665a5948"
+    },
+    {
+      "path": "workmate/backend/tests/admin-accounts.test.ts",
+      "original_lines": [
+        744,
+        797
+      ],
+      "sha256": "d90a34266b3da30e23881a9d53c25d4d83c6e03a16b367f1aa58dadf3b60a254"
+    }
+  ],
+  "negative_test_obligations": [
+    "Original pending_approval assertions must not be removed or changed to succeeded.",
+    "Reviewer remains builtin super_admin, a different principal; copied permission role must not confer builtin highest identity.",
+    "Self-review403 and original-session revocation rejection/cancellation/fresh-session success remain unchanged.",
+    "Target/policy/deadline/original-permission rejection case remains byte-identical.",
+    "Raw source negative control must preserve version and projected output, genuinely change stored source bytes, and retain409 PREVIEW_STALE; do not disable triggers or reset version.",
+    "Do not remove historical raw-name PREVIEW_STALE case or risky-name classification cases."
+  ],
+  "limits": [
+    "No test, application, database, process, network, browser or virtualization launched.",
+    "No new pass claim. Original run was52/48/4 and must remain intact.",
+    "Only initial six source files opened; no seventh source body.",
+    "SQL040 last_login_at definition, migration161 registration_source allowance and data export row/hash implementation were not opened; selected registration_source and sample-equality strengthening are lead-provided followup, not independent child verification.",
+    "Log shows fixture reclamation cleanup exit0 at1065; four database normal stops are user-provided context, not independently verified here.",
+    "Hashes are pre-parent-edit original bytes. Final inverse-original hash equality has not been performed by this child and must be retained by lead."
+  ]
+}

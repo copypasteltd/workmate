@@ -1,0 +1,49 @@
+2026-12-02 13:55:09.122 GMT [145456] LOG:  starting PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit
+2026-12-02 13:55:09.123 GMT [145456] LOG:  listening on IPv4 address "127.0.0.1", port 52881
+2026-12-02 13:55:10.136 GMT [127544] LOG:  database system was shut down at 2026-12-02 13:50:25 GMT
+2026-12-02 13:55:10.894 GMT [145456] LOG:  database system is ready to accept connections
+2026-12-02 13:55:58.028 GMT [135208] WARNING:  there is no transaction in progress
+2026-12-02 13:55:58.209 GMT [145852] LOG:  checkpoint starting: immediate force wait
+2026-12-02 13:55:59.351 GMT [145852] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.102 s, sync=0.807 s, total=1.142 s; sync files=14, longest=0.209 s, average=0.058 s; distance=26068 kB, estimate=26068 kB; lsn=0/31B733A0, redo lsn=0/31B73348
+2026-12-02 13:56:18.297 GMT [145852] LOG:  checkpoint starting: immediate force wait
+2026-12-02 13:56:19.703 GMT [145852] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.016 s, sync=0.954 s, total=1.407 s; sync files=13, longest=0.356 s, average=0.074 s; distance=25799 kB, estimate=26041 kB; lsn=0/334A5288, redo lsn=0/334A5230
+2026-12-02 13:57:05.196 GMT [91744] ERROR:  Completed items cannot execute again
+2026-12-02 13:57:05.196 GMT [91744] CONTEXT:  PL/pgSQL function guard_admin_data_item() line 13 at RAISE
+2026-12-02 13:57:05.196 GMT [91744] STATEMENT:  UPDATE admin_data_items SET state='pending' WHERE job_id=$1 AND state='failed'
+2026-12-02 13:57:10.678 GMT [133052] ERROR:  controlled serialization fault
+2026-12-02 13:57:10.678 GMT [133052] CONTEXT:  PL/pgSQL function data_job_fail_once() line 1 at RAISE
+2026-12-02 13:57:10.678 GMT [133052] STATEMENT:  UPDATE users SET status=$2,admin_closed_at=CASE WHEN $3='closed' THEN coalesce(admin_closed_at,now()) ELSE NULL END,version=version+1,auth_version=auth_version+1 WHERE id=$1
+2026-12-02 13:57:49.971 GMT [124444] ERROR:  Frozen data job definitions are immutable and revisions advance once
+2026-12-02 13:57:49.971 GMT [124444] CONTEXT:  PL/pgSQL function guard_admin_data_job() line 5 at RAISE
+2026-12-02 13:57:49.971 GMT [124444] STATEMENT:  UPDATE admin_data_jobs SET command='{}'::jsonb,revision=revision+1 WHERE id=$1
+2026-12-02 13:57:50.966 GMT [115428] ERROR:  Completed items cannot execute again
+2026-12-02 13:57:50.966 GMT [115428] CONTEXT:  PL/pgSQL function guard_admin_data_item() line 13 at RAISE
+2026-12-02 13:57:50.966 GMT [115428] STATEMENT:  UPDATE admin_data_items SET state='pending' WHERE job_id=$1
+2026-12-02 13:57:51.529 GMT [144596] ERROR:  Only expired encrypted job payloads can be erased
+2026-12-02 13:57:51.529 GMT [144596] CONTEXT:  PL/pgSQL function guard_admin_data_item() line 8 at RAISE
+2026-12-02 13:57:51.529 GMT [144596] STATEMENT:  UPDATE admin_data_items SET payload_ciphertext=NULL WHERE job_id=$1
+2026-12-02 13:57:51.631 GMT [126340] ERROR:  Data job events are immutable
+2026-12-02 13:57:51.631 GMT [126340] CONTEXT:  PL/pgSQL function guard_admin_data_event() line 2 at RAISE
+2026-12-02 13:57:51.631 GMT [126340] STATEMENT:  UPDATE admin_data_events SET detail='{}' WHERE job_id=$1
+2026-12-02 13:57:51.636 GMT [125344] ERROR:  permission denied for table admin_data_items
+2026-12-02 13:57:51.636 GMT [125344] STATEMENT:  SELECT * FROM admin_data_items
+2026-12-02 13:57:51.718 GMT [144184] ERROR:  permission denied for table admin_data_previews
+2026-12-02 13:57:51.718 GMT [144184] STATEMENT:  SELECT * FROM admin_data_previews
+2026-12-02 13:57:52.031 GMT [137304] ERROR:  Item attempt counters advance monotonically
+2026-12-02 13:57:52.031 GMT [137304] CONTEXT:  PL/pgSQL function guard_admin_data_item() line 10 at RAISE
+2026-12-02 13:57:52.031 GMT [137304] STATEMENT:  UPDATE admin_data_items SET attempts=0 WHERE job_id=$1
+2026-12-02 13:57:52.222 GMT [126344] ERROR:  A job must retain its exact owner, preview and selection
+2026-12-02 13:57:52.222 GMT [126344] CONTEXT:  PL/pgSQL function guard_admin_data_job_insert() line 10 at RAISE
+2026-12-02 13:57:52.222 GMT [126344] STATEMENT:  INSERT INTO admin_data_jobs(preview_id,principal_id,command,definition_hash,access_hash,policy_version_id,auth_version,session_id,state,total,manifest,idempotency_key,request_hash)
+	    SELECT preview_id,$2,command,definition_hash,access_hash,policy_version_id,auth_version,session_id,'queued',total,manifest,$3,request_hash FROM admin_data_jobs WHERE id=$1
+2026-12-02 13:57:55.599 GMT [145852] LOG:  checkpoint starting: immediate force wait
+2026-12-02 13:57:57.863 GMT [145852] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=0.570 s, sync=0.880 s, total=2.264 s; sync files=11, longest=0.329 s, average=0.080 s; distance=59695 kB, estimate=59695 kB; lsn=0/36EF1140, redo lsn=0/36EF10E8
+2026-12-02 13:59:15.350 GMT [145852] LOG:  checkpoint starting: immediate force wait
+2026-12-02 13:59:16.739 GMT [145852] LOG:  checkpoint complete: wrote 42 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.929 s, total=1.390 s; sync files=12, longest=0.217 s, average=0.078 s; distance=27097 kB, estimate=56435 kB; lsn=0/389678F0, redo lsn=0/38967898
+2026-12-02 13:59:20.057 GMT [145456] LOG:  received fast shutdown request
+2026-12-02 13:59:20.187 GMT [145456] LOG:  aborting any active transactions
+2026-12-02 13:59:20.457 GMT [145456] LOG:  background worker "logical replication launcher" (PID 133228) exited with exit code 1
+2026-12-02 13:59:20.458 GMT [145852] LOG:  shutting down
+2026-12-02 13:59:20.548 GMT [145852] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 13:59:20.943 GMT [145852] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.067 s, total=0.486 s; sync files=2, longest=0.045 s, average=0.034 s; distance=6 kB, estimate=50792 kB; lsn=0/38969290, redo lsn=0/38969290
+2026-12-02 13:59:21.170 GMT [145456] LOG:  database system is shut down

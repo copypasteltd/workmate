@@ -1,0 +1,32 @@
+{
+  "source": "workmate/backend/tests/admin-accounts.test.ts",
+  "original_sha256": "5de2f39900b22fda4f3959362d0e095a842e75accc4cfe3d3d2785ba8ad51eaf",
+  "current_sha256": "681b618238e1de0a7a14c2baa5815a27625af06a4221ed7dc2fbc7d47246283a",
+  "original_test_count": 12,
+  "original_assertion_text_inverse_preserved": true,
+  "changes": [
+    {
+      "old_string": "new URL(\"../../../docs/contracts/openapi.json\", import.meta.url)",
+      "new_string": "new URL(\"../../main/docs/contracts/openapi.json\", import.meta.url)"
+    },
+    {
+      "old_string": "async function workspace(o: Client) {",
+      "new_string": "/** Same current business permissions, but not the builtin highest-admin identity:\n * these historical cases explicitly exercise the ordinary approval path. */\nasync function approvalActor() {\n  const role = \"account_approval_fixture_\" + randomUUID();\n  await s.db.control.query(\"INSERT INTO admin_roles(key,name,permissions) SELECT $1,'Synthetic non-highest account reviewer',permissions FROM admin_roles WHERE key='super_admin'\", [role]);\n  return admin(undefined, role);\n}\nasync function workspace(o: Client) {"
+    },
+    {
+      "old_string": "test(\"closing and reopening require a different reviewer; exact original session, target revision and current policy are rechecked\", async () => {\n  const u = await user(),\n    a = await admin(undefined, \"super_admin\"),",
+      "new_string": "test(\"closing and reopening require a different reviewer; exact original session, target revision and current policy are rechecked\", async () => {\n  const u = await user(),\n    a = await approvalActor(),"
+    },
+    {
+      "old_string": "  const fresh = await admin(undefined, \"super_admin\"),\n    another = await call(fresh, \"POST\", path, statusChange(\"active\", 2));",
+      "new_string": "  const fresh = await approvalActor(),\n    another = await call(fresh, \"POST\", path, statusChange(\"active\", 2));"
+    },
+    {
+      "old_string": "test(\"legacy bulk freeze has immutable policy provenance and cannot reopen closed accounts or bypass rechecked scopes\", async () => {\n  const u = await user(),\n    a = await admin(undefined, \"super_admin\"),",
+      "new_string": "test(\"legacy bulk freeze has immutable policy provenance and cannot reopen closed accounts or bypass rechecked scopes\", async () => {\n  const u = await user(),\n    a = await approvalActor(),"
+    }
+  ],
+  "production_policy_or_database_constraints_changed": false,
+  "scope": "Only canonical independent-clone document path and explicitly non-highest actors for ordinary approval assertions; all original assertions and case titles unchanged",
+  "final_readback_at": "2026-12-02T14:12:24.709Z"
+}

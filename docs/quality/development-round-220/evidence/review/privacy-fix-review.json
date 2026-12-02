@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "status": "FINAL",
+  "reviewer": "privacy-fix-review",
+  "generated_at": "2026-12-02T13:35:11.563Z",
+  "mode": "static_only",
+  "verdict": "NO_CONFIRMED_NEW_FINDING_IN_BOUNDED_PRIVACY_BATCH",
+  "summary": {
+    "new_true_positives": 0,
+    "scoped_refuted_hypotheses": 5,
+    "runtime_or_coverage_holds": 2,
+    "runtime_acceptance": "UNKNOWN",
+    "historical_control": "REQ084-C1 TRUE_POSITIVE_STATIC; prior report only"
+  },
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "actual_source_files": [
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-user-projection.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-read-scope.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts"
+    ],
+    "actual_source_file_count": 6,
+    "actual_source_file_cap": 6,
+    "time_cap_seconds": 420,
+    "started_at": "2026-12-02T21:27:17+08:00",
+    "source_review_stopped_at": "2026-12-02T21:31:33+08:00",
+    "report_first_finalized_at": "2026-12-02T21:35:24+08:00",
+    "source_review_elapsed_seconds": 256,
+    "total_elapsed_seconds_before_reporting_correction": 487,
+    "total_time_cap_met": false,
+    "overrun_note": "Reporting exceeded seven-minute total cap by about 67 seconds; source review and expansion had already stopped at six files.",
+    "stopped_at_source_cap": true,
+    "source_reads_absolute": true,
+    "only_outputs": [
+      "D:/dev/copypaste/企业agent/analysis/development-220/privacy-fix-review.md",
+      "D:/dev/copypaste/企业agent/analysis/development-220/privacy-fix-review.json"
+    ],
+    "forbidden_actions_executed": [],
+    "product_or_test_modifications": [],
+    "skills_loaded": [
+      "security-review",
+      "fp-check",
+      "variant-analysis"
+    ],
+    "immutable_snapshot": false,
+    "concurrent_change": "admin-accounts.ts observed 792 then 808 lines; final outward helper and uses reread"
+  },
+  "control_reports": [
+    "D:/dev/copypaste/企业agent/analysis/development-218/contact-code-refutation.json",
+    "D:/dev/copypaste/企业agent/analysis/development-218/contact-spec-refutation.json"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Repeated projection/contact SQL shifts placeholders or interpolates attacker search/name",
+      "verdict": "FALSE_POSITIVE_SCOPED",
+      "severity": "informational",
+      "confidence": "high_static",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-read-scope.ts",
+          "lines": [
+            8,
+            11
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+          "lines": [
+            382,
+            405
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+          "lines": [
+            131,
+            142
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            150,
+            161
+          ]
+        }
+      ],
+      "reason": "One arg allocation yields reusable numbered references; q/name remain bound values. Actual PostgreSQL preparation not executed."
+    },
+    {
+      "id": "H2",
+      "claim": "Known raw default-name/email search oracle remains after DTO projection",
+      "verdict": "FALSE_POSITIVE_SCOPED",
+      "severity": "informational",
+      "confidence": "high_static_runtime_unknown",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-user-projection.ts",
+          "lines": [
+            4,
+            10
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+          "lines": [
+            383,
+            410
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+          "lines": [
+            52,
+            76
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+          "lines": [
+            251,
+            257
+          ]
+        }
+      ],
+      "reason": "Same public display and contact-authorized email predicates feed search before LIMIT; same row projection feeds preview. Not exhaustive Unicode/historical-data proof."
+    },
+    {
+      "id": "H3",
+      "claim": "Extraction weakens field denies or grants contact to no-membership global users-read",
+      "verdict": "FALSE_POSITIVE_SCOPED",
+      "severity": "informational",
+      "confidence": "medium_high_static",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-read-scope.ts",
+          "lines": [
+            12,
+            63
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+          "lines": [
+            52,
+            75
+          ]
+        }
+      ],
+      "reason": "Global deny blocks has; noDeniedMembership veto retained; no-membership fields require both global field and global users.read. Original exact move supplied by parent, not independently diff-authenticated."
+    },
+    {
+      "id": "H4",
+      "claim": "Old affected export bytes served after a projection-only fix",
+      "verdict": "FALSE_POSITIVE_SCOPED",
+      "severity": "informational",
+      "confidence": "high_static",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+          "lines": [
+            138,
+            155
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+          "lines": [
+            147,
+            154
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+          "lines": [
+            427,
+            438
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+          "lines": [
+            720,
+            768
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+          "lines": [
+            807,
+            815
+          ]
+        }
+      ],
+      "reason": "row participates in fingerprint; download recaptures under download authority and compares before decoding old CSV payload, throwing EXPORT_CHANGED on affected projections."
+    },
+    {
+      "id": "H5",
+      "claim": "Added projection changes stored name/auth/id or creates direct accounts-directory helper cycle",
+      "verdict": "FALSE_POSITIVE_SCOPED",
+      "severity": "informational",
+      "confidence": "high_static_for_observed_edges",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-user-projection.ts",
+          "lines": [
+            4,
+            10
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-read-scope.ts",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+          "lines": [
+            14,
+            15,
+            46,
+            47,
+            165,
+            175
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-accounts.ts",
+          "lines": [
+            26,
+            27,
+            150,
+            161,
+            473,
+            480,
+            519,
+            552,
+            708,
+            744,
+            792,
+            797
+          ]
+        }
+      ],
+      "reason": "Helper is SELECT-expression only; stable namespace+id alias; DTO id unchanged; leaves imported directly; binding import is type-only; outward copies sanitize before while internal raw snapshot/compare remain."
+    }
+  ],
+  "holds": [
+    {
+      "id": "U1",
+      "status": "UNKNOWN",
+      "category": "native_postgresql_admission",
+      "detail": "No execution of sha256/convert_to/encode, PG regex, ESCAPE, collation/ILIKE, placeholder preparation or field-scope matrix; SQL mocks not proof.",
+      "owner": "lead_native_tests"
+    },
+    {
+      "id": "U2",
+      "status": "UNKNOWN",
+      "category": "coverage_and_regression_acceptance",
+      "detail": "Six-file bounded review; no broad history/transitive imports/full-admin sweep. Native fixture and old-export rejection verification still required; deployment reachability and affected counts unknown.",
+      "owner": "lead"
+    }
+  ],
+  "methodology": {
+    "actual_source_limit_reached": true,
+    "search_scope": "six exact named source files; initial admin*.ts filename discovery only",
+    "failed_search": "one malformed grep regex with hash(; rejected then corrected once",
+    "mock_results_used": false,
+    "executed_poc": false,
+    "recommended_gate": "Native PostgreSQL-backed public projection/search/deny/no-membership/export recapture invariant; static shared-helper rule is only supplemental"
+  }
+}

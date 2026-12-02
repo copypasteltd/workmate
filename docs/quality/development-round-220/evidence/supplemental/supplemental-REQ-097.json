@@ -1,0 +1,223 @@
+{
+  "requirement": "REQ-097",
+  "status": "partial",
+  "mode": "static_only",
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "start_line": 589,
+    "end_line": 879,
+    "representation": "exact_full_row_pointer",
+    "validation": "Entire 291-line object read and JSON.parse verified id REQ-097; row is not manually transcribed"
+  },
+  "spec": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 219
+  },
+  "budget": {
+    "max_actual_spec_source_files": 6,
+    "actual_spec_source_files": 5,
+    "max_elapsed_minutes": 5,
+    "started_at": "2026-12-02T13:13:25Z",
+    "finished_at": "2026-12-02T13:19:15.203Z",
+    "source_review_stopped_at": "2026-12-02T13:17:58.814Z",
+    "source_review_elapsed_seconds": 273.814,
+    "report_serialization_elapsed_seconds": 350.203,
+    "cap_compliance": "source_review_stopped_before_cap_but_report_finalization_exceeded_5min",
+    "stop": "partial_0_unknownactual_immediate_final_no_more_source_reads"
+  },
+  "skills": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "confirmed_count": 0,
+  "candidate_count": 0,
+  "actual_files": [
+    "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-model.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts"
+  ],
+  "positive_chain": [
+    {
+      "step": "create preview freezes identity/version/filter/field projection",
+      "evidence": [
+        {
+          "file": "admin-data-jobs.ts",
+          "lines": [
+            147,
+            154,
+            178,
+            214
+          ]
+        },
+        {
+          "file": "admin-data-snapshot.ts",
+          "lines": [
+            22,
+            36,
+            52,
+            76,
+            131,
+            155
+          ]
+        }
+      ],
+      "observation": "users SQL captures source hash plus permission-dependent projection; optional ids become SQL ANY constraint; manifest/definition include command, access, target facts, filters."
+    },
+    {
+      "step": "confirm preserves reviewed set and queues encrypted frozen rows",
+      "evidence": [
+        {
+          "file": "admin-data-jobs.ts",
+          "lines": [
+            386,
+            438,
+            447,
+            482
+          ]
+        }
+      ],
+      "observation": "Checks preview hash/session/auth/expiry/current access, decodes frozen snapshot, recaptures frozen ids and compares id/version/fingerprint; persists queued job and per-item frozen facts."
+    },
+    {
+      "step": "queue function execution rechecks each exact id",
+      "evidence": [
+        {
+          "file": "admin-data-jobs.ts",
+          "lines": [
+            887,
+            941,
+            967,
+            1022
+          ]
+        }
+      ],
+      "observation": "Current access/expiry gate before item; each pending item recaptured by target_id; changed version/fingerprint fails TARGET_CHANGED. Savepoint, outcome, bounded transient retry and completion state are explicit."
+    },
+    {
+      "step": "download rechecks permission and current projection",
+      "evidence": [
+        {
+          "file": "admin-data-jobs.ts",
+          "lines": [
+            720,
+            768,
+            807,
+            836
+          ]
+        }
+      ],
+      "observation": "load/fresh plus download permit; only successful frozen ids recaptured downloading=true; sameTargets mismatch rejects EXPORT_CHANGED. Partial requires explicit acceptance. Header and every cell use dataCsvCell."
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "scenario": "permission or authorization state differs after preview or before worker/download",
+      "lines": {
+        "admin-data-jobs.ts": [
+          73,
+          99,
+          293,
+          302,
+          395,
+          397,
+          724,
+          734,
+          895,
+          905
+        ]
+      },
+      "result": "Explicit fresh authorization and accessHash checks, denial or needs_authorization; deeper auth implementation remains unknown."
+    },
+    {
+      "scenario": "record or current field projection changed",
+      "lines": {
+        "admin-data-jobs.ts": [
+          432,
+          438,
+          747,
+          768,
+          921,
+          940
+        ],
+        "admin-data-snapshot.ts": [
+          137,
+          155
+        ]
+      },
+      "result": "Exact frozen IDs recaptured; version/fingerprint mismatch fails. New matching records cannot enter existing job."
+    },
+    {
+      "scenario": "expired snapshot/job",
+      "lines": {
+        "admin-data-jobs.ts": [
+          155,
+          169,
+          301,
+          302,
+          853,
+          877
+        ]
+      },
+      "result": "Missing cipher/expired job rejects; maintenance erases expired payload and cancels pending items."
+    },
+    {
+      "scenario": "retry after partial success",
+      "lines": {
+        "admin-data-jobs.ts": [
+          672,
+          701,
+          179,
+          184,
+          411,
+          425
+        ]
+      },
+      "result": "Only failed item IDs selected. Export retains filters but explicit IDs constrain selection; missing failed target rejects RETRY_SELECTION_CHANGED. Parent revision plus one-child checks prevent stale/duplicate child; successes excluded."
+    },
+    {
+      "scenario": "CSV formula prefix",
+      "lines": {
+        "admin-data-model.ts": [
+          90,
+          98
+        ],
+        "admin-data-jobs.ts": [
+          807,
+          822
+        ]
+      },
+      "result": "Actual CSV sink calls sanitizer on all headers and values; leading whitespace/control followed by = + @ - and leading tab/CR/LF receive apostrophe; quotes doubled and every cell quoted. No concrete bypass established."
+    }
+  ],
+  "unknown_actual": [
+    {
+      "area": "maintenance registration / real asynchronous scheduling",
+      "reason": "advanceAdminDataJobs body read, but its external caller was outside selected chain/file budget; actual dispatch not verified."
+    },
+    {
+      "area": "deeper authority/session and concurrent locking enforcement",
+      "reason": "readScope and ReadScope predicates read, but bindings/permit/requireSensitiveAdmin/lockAdminAccess bodies not read; static caller checks are evidence only."
+    },
+    {
+      "area": "transaction implementation and crypto primitive correctness",
+      "reason": "db.tx, canonical/hash/seal/unseal implementations not read or executed."
+    },
+    {
+      "area": "full product acceptance",
+      "reason": "No runtime, DB, tests, UI or scale evidence; all source/field/role/concurrent-revocation matrix remains open."
+    }
+  ],
+  "excluded": [
+    "Known email/name privacy defect and shared projection remediation are not re-reported.",
+    "215 published54/20 and independent220 privacy development untouched.",
+    "Original102/32/89;061-072 undecided;059 optional;REQ095 original12accepted unchanged."
+  ],
+  "acceptance": {
+    "full_qualification": "open",
+    "changed": false
+  },
+  "mutations": "Only supplemental-REQ-097.md and supplemental-REQ-097.json; no prod/tests/QA changes; no execution/build/app/DB/API/process/network/browser/virtualization."
+}

@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "status": "FINAL",
+  "mode": "static_design_only",
+  "finding": "REQ084-C1",
+  "generated_at": "2026-12-02T13:10:18.068Z",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent/",
+    "actual_source_limit": 7,
+    "actual_source_count": 7,
+    "actual_sources": [
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-jobs.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/lib.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-snapshot.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-data-model.ts"
+    ],
+    "stop_reason": "actual_source_cap_reached",
+    "time_budget_seconds": 360,
+    "budget_result": "source_review_stopped_at_cap_within_budget; artifact_finalization_exceeded_six_minutes",
+    "artifact_first_final_write_completed_at": "2026-12-02T13:10:18.329Z",
+    "source_cap_observed_at": "2026-12-02T13:05:43.914Z",
+    "product_or_test_writes": [],
+    "executed_tests": [],
+    "runtime_db_api_process_network_browser_virtualization_actions": [],
+    "only_outputs": [
+      "analysis/development-220/privacy-design.md",
+      "analysis/development-220/privacy-design.json"
+    ],
+    "skills_loaded": [
+      "variant-analysis",
+      "audit-context-building",
+      "security-review"
+    ],
+    "unexamined": [
+      "raw profile/calculated-name paths",
+      "any helper outside the seven listed sources",
+      "deployed reachability",
+      "schema constraints and test harness"
+    ]
+  },
+  "inputs": [
+    "analysis/development-218/contact-code-refutation.json",
+    "analysis/development-218/contact-spec-refutation.json"
+  ],
+  "root_cause": "Contact-derived names are treated as ordinary public names in projection and raw-name search, bypassing the row contact boundary.",
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/backend/src/admin-directory.ts",
+      "lines": [
+        235,
+        246
+      ],
+      "fact": "userDto unconditionally returns name-or-email-local and domain-retaining masked_contact; only contact property is gated."
+    },
+    {
+      "id": "E2",
+      "path": "workmate/backend/src/auth.ts",
+      "lines": [
+        383,
+        388
+      ],
+      "fact": "Successful non-admin OTP INSERT defaults name to email local; ON CONFLICT does not update name."
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/admin-directory.ts",
+      "lines": [
+        443,
+        468,
+        486,
+        508,
+        524
+      ],
+      "fact": "List/detail call userDto; list search gates email but not u.name ILIKE."
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/admin-data-snapshot.ts",
+      "lines": [
+        52,
+        58,
+        69,
+        70,
+        71,
+        75,
+        135,
+        141
+      ],
+      "fact": "Users export repeats raw-name search and local fallback projection while independently gating contact."
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/src/admin-data-jobs.ts",
+      "lines": [
+        73,
+        90,
+        102,
+        108,
+        171,
+        179,
+        346,
+        352,
+        395,
+        432,
+        438,
+        708,
+        724,
+        734,
+        747,
+        764
+      ],
+      "fact": "Preview/create/download invoke capture or captureDataExport and recheck current authorization/fingerprints."
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/src/admin-directory.ts",
+      "lines": [
+        97,
+        104,
+        122,
+        128
+      ],
+      "fact": "ReadScope.userField includes read/contact intersection and overlapping denies; readScope locks access and checks live sensitive admin."
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/src/admin-access.ts",
+      "lines": [
+        259,
+        265,
+        358,
+        378
+      ],
+      "fact": "Bindings require active enrolled principal/current auth version/unexpired binding; sensitive action checks live session/revocation/expiry/recent ten-minute MFA."
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/src/lib.ts",
+      "lines": [
+        25,
+        28
+      ],
+      "fact": "Existing SHA-256 hash and HMAC helpers are distinct; alias must hash public user ID, never email."
+    }
+  ],
+  "variants": [
+    {
+      "id": "V1",
+      "severity": "medium",
+      "confidence": "high_static",
+      "caller": "GET /v1/admin/users -> readScope -> WHERE -> userDto",
+      "issue": "raw u.name ILIKE lets hidden local/full-email names affect result membership and pagination",
+      "fix": "Match the effective SQL display expression, plus the existing row-authorized email branch."
+    },
+    {
+      "id": "V2",
+      "severity": "medium",
+      "confidence": "high_static",
+      "caller": "POST /v1/admin/data-jobs/previews -> preview -> capture -> captureDataExport(users); create and download recapture",
+      "issue": "SQL export projection and search duplicate both root patterns",
+      "fix": "Use the same effective display SQL for jsonb projection and search at all recapture phases."
+    }
+  ],
+  "design": {
+    "minimal_product_batch": [
+      "workmate/backend/src/admin-directory.ts",
+      "workmate/backend/src/admin-data-snapshot.ts"
+    ],
+    "new_migrations": 0,
+    "auth_or_stored_name_changes": false,
+    "helper": "Export one fixed-alias-u SQL expression builder from admin-directory.ts; import in existing snapshot->directory dependency. Avoid a second JS implementation.",
+    "contact_authority": "Exact existing ReadScope.userField(admin.users.contact.read), under readScope/lockAdminAccess/requireSensitiveAdmin; never ReadScope.has/global alone.",
+    "risk_without_contact": [
+      "name null/empty/ASCII-whitespace-only",
+      "ASCII-trimmed, ASCII-case-folded name equals email local-part",
+      "ASCII-case-insensitive name contains the complete stored email",
+      "name contains an ordinary complete email token (nonempty local@domain.tld), including a third-party email"
+    ],
+    "normalization": "One SQL implementation: trim ASCII SP, HT, LF, VT, FF, CR; fold A-Z using translate; do not silently NFKC/Unicode-fold. Use literal position for stored-email containment, not LIKE. Generic email-token matcher uses the same explicit ASCII whitespace boundaries.",
+    "alias": {
+      "format": "用户-<24 lowercase hex>",
+      "algorithm": "SHA-256(UTF8(\"admin-user-display:v1:\" + canonical lowercase UUID)), first 24 hex",
+      "sql": "'用户-' || left(encode(sha256(convert_to('admin-user-display:v1:' || u.id::text,'UTF8')),'hex'),24)",
+      "stable_over": [
+        "email changes",
+        "stored name changes while still risky",
+        "contact grant changes for the same no-contact view",
+        "directory/detail/export reads",
+        "process restart"
+      ],
+      "notes": [
+        "No secret/MASTER_KEY or email/name input. Public user ID is already returned; alias is a neutral label, not anonymization.",
+        "96-bit suffix collision is not an identity guarantee; use id for identity.",
+        "Do not reuse source_hash/payload_hash/definition_hash as display alias."
+      ]
+    },
+    "projection": "CASE WHEN contact_allowed THEN existing name-or-local fallback WHEN risky THEN neutral_alias ELSE original stored name END",
+    "directory_integration": [
+      "Generate contact_allowed and effective display in the same SELECT snapshot in list/detail, using the existing row userField predicate.",
+      "userDto consumes these explicitly named internal fields; remove its separate contact re-query, and build contact from the same boolean. Fail closed if computed fields are missing; no raw/local fallback.",
+      "Keep u.* internal and construct the existing DTO allowlist; never spread raw row into response."
+    ],
+    "search": "For each readable row: effective_display ILIKE escaped_term OR (contact_allowed AND u.email ILIKE escaped_term). Apply before LIMIT/cursor, keep scopes and escaping. Do not filter in JS after pagination.",
+    "origin_ambiguity": "No current provenance distinguishes OTP default from explicit user-chosen identical local-part. Conservatively alias BOTH without row contact permission; preserve original for authorized row views and storage. registration_source=email_otp is not name provenance.",
+    "preserved_names": "Nonempty ordinary public names outside the limited risk predicate remain byte-for-byte unchanged; no blanket ban on public nicknames or all @ characters.",
+    "out_of_scope": [
+      "raw profile and calculated-name routes not inspected; do not mechanically change unrelated name surfaces",
+      "all possible partial nickname/email correlations",
+      "Unicode confusables/obfuscated email discovery",
+      "anonymity or prevention of independent guesses from masked_contact"
+    ]
+  },
+  "search_semantics": {
+    "authorized": "Existing complete-email and raw-name searches remain, because effective display preserves current raw name/local behavior.",
+    "unauthorized": "Only visible effective names, including neutral aliases, are searchable; hidden raw name/local/full email has no independent match branch.",
+    "mixed_scope": "Evaluate contact per row; a contact grant in tenant A must not enable raw search or original-name projection for B, or through an overlapping project deny.",
+    "export": "Preview target totals, selected IDs, create recapture, download recapture and CSV use the same policy. Existing stale preview/export rejection remains fail-closed."
+  },
+  "future_validation": {
+    "executed": false,
+    "environment": "After publish freeze is lifted and root authorizes codebatch: existing real PostgreSQL integration harness and actual registered Fastify HTTP handlers. No SQL substring mocks or recreated policy as sole oracle.",
+    "fixtures": [
+      {
+        "id": "00000000-0000-4000-8000-000000000220",
+        "email": "mira.quill@example.test",
+        "name": "mira.quill",
+        "expected_no_contact": "alias"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000221",
+        "email": "mira.quill2@example.test",
+        "name": "",
+        "expected_no_contact": "alias"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000222",
+        "email": "mira.quill3@example.test",
+        "name": "Mira Q / 张三",
+        "expected_no_contact": "exact name"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000223",
+        "email": "mira.quill4@example.test",
+        "name": "联系 <MIRA.QUILL4@EXAMPLE.TEST>",
+        "expected_no_contact": "alias"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000224",
+        "email": "mira.quill5@example.test",
+        "name": "mira.quill5",
+        "explicit_user_choice": true,
+        "expected_no_contact": "alias; origin indistinguishable"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000225",
+        "email": "other@example.test",
+        "name": "mira.quill club",
+        "expected_no_contact": "exact name; permits control comparison"
+      }
+    ],
+    "matrix": [
+      {
+        "id": "T1",
+        "layer": "PostgreSQL + HTTP",
+        "run": "Query generated real SQL and GET list/detail for each fixture with users.read but no contact; include operations view.",
+        "expect": "Alias for risky rows, exact ordinary names, contact absent, unchanged mask; authorized view keeps original/current empty-name fallback."
+      },
+      {
+        "id": "T2",
+        "layer": "PostgreSQL + HTTP",
+        "run": "GET /v1/admin/users?q=mira.quill and q=MIRA.QUILL4%40EXAMPLE.TEST; compare actual returned IDs and next_cursor with real SQL results.",
+        "expect": "Hidden-name row absent without contact; visible control nickname may match; no blanket empty-results assertion."
+      },
+      {
+        "id": "T3",
+        "layer": "PostgreSQL + HTTP",
+        "run": "Search literal %, _, backslash, alias and ordinary nickname; paginate at limit=1.",
+        "expect": "Existing literal escaping preserved; display search and list selection agree before pagination."
+      },
+      {
+        "id": "T4",
+        "layer": "PostgreSQL + HTTP",
+        "run": "Fixture-scoped contact allow A, no contact B, global allow plus overlapping project/tenant deny, membershipless global case; repeat list/detail/search.",
+        "expect": "Row authority unchanged; original name/email only where original userField says true."
+      },
+      {
+        "id": "T5",
+        "layer": "HTTP export real SQL",
+        "run": "POST /v1/admin/data-jobs/previews export users with matching q/user_id; POST /v1/admin/data-jobs using returned preview_id/definition_hash and Idempotency-Key; use existing real job executor, GET /v1/admin/data-jobs/{id}/download.",
+        "expect": "Risky alias consistent with directory; raw hidden q cannot affect target selection; ordinary names preserved; CSV no raw default/local/full email through display_name."
+      },
+      {
+        "id": "T6",
+        "layer": "HTTP lifecycle real SQL",
+        "run": "Revoke/expire contact binding or insert overlapping deny after preview; invalidate session/auth_version or age MFA beyond 10 minutes; try create/download/cursor continuation.",
+        "expect": "Existing access/MFA/stale failures; no previously authorized names served under unauthorized current state."
+      },
+      {
+        "id": "T7",
+        "layer": "HTTP old snapshots",
+        "run": "Use pre-change risky no-contact preview or succeeded frozen export without changing stored record.",
+        "expect": "Projection fingerprint change rejects create as PREVIEW_STALE/download as EXPORT_CHANGED where that comparison is reached; no old bytes served. Safe unchanged snapshots may remain usable."
+      },
+      {
+        "id": "T8",
+        "layer": "PostgreSQL readback",
+        "run": "Read users(name,email,version,auth_version) before/after reads; change email only within rollback fixture transaction, keep id and risky status.",
+        "expect": "Read endpoints do not rewrite names/auth history; alias same by ID. Independently verify alias using existing SHA-256 helper or pinned expected digest."
+      }
+    ],
+    "schema_note": "users name nullability, membership fixture constraints, exact test authentication setup and job executor were not read under cap; use existing approved harness, do not migrate schema or invent auth APIs. Null risk can be tested by a PostgreSQL VALUES row even if real users.name is NOT NULL."
+  },
+  "limitations": [
+    "Static source evidence only, no end-to-end deployed reachability claim.",
+    "Two strong same-root variants; not a repository-wide penetration assessment.",
+    "No actualsource beyond the seven-file cap; proposed files are unmodified."
+  ]
+}

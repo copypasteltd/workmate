@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "round": 219,
+  "requirement_id": "REQ-088",
+  "srs_line": 210,
+  "status": "partial",
+  "wholepass": false,
+  "candidate_count": 0,
+  "candidates": [],
+  "confirmed_findings": [],
+  "created_at": "2026-12-02T13:03:30.252Z",
+  "scope": {
+    "method": "bounded_static_read_only",
+    "actual_source_spec_files": 7,
+    "actual_source_spec_file_cap": 7,
+    "time_cap_minutes": 6,
+    "stop_reason": "source_spec_file_cap_reached",
+    "skills_loaded": [
+      "spec-to-code-compliance",
+      "audit-context-building",
+      "security-review"
+    ],
+    "outputs_only": [
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-088.md",
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-088.json"
+    ],
+    "runtime_executed": false,
+    "tests_executed": false,
+    "build_executed": false,
+    "app_executed": false,
+    "db_api_process_network_browser_virtualization_used": false,
+    "product_tests_qa_modified": false,
+    "whole_tree_hash": false
+  },
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-219/authority-bindings.json",
+    "json_pointer": "/requirements/0",
+    "line_range": [
+      5,
+      295
+    ],
+    "id_match": true,
+    "programmatically_parsed_and_saved": true,
+    "copy_semantics": "Complete JSON row values parsed from read response; not a manually transcribed or byte-identical raw text claim",
+    "original_row": {
+      "id": "REQ-088",
+      "title": "人工 VIP",
+      "priority": "P0",
+      "origin": "existing_requirement",
+      "optional": false,
+      "mandatory": true,
+      "confirmed_scope": true,
+      "scope_identity": "confirmed_mandatory",
+      "scope_decision": "confirmed_requirement",
+      "spec": "VIP 人工开通：支持个人或企业主体开通、延期、换方案、撤销和到期，展示来源、精确生效时段、授予者及操作原因；重叠规则可预览，人工授予默认不自动续费或扣款。",
+      "spec_line": 210,
+      "mapping": {
+        "original_group_ids": [
+          "19"
+        ],
+        "suggested_group_ids": [],
+        "view_group_ids": [
+          "19"
+        ],
+        "status": "original",
+        "note": "沿用205原有组映射。"
+      },
+      "owner": "财务＋供应商＋计费QA",
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "预留/费用/VIP已实现；三笔历史unknown不占槽，仍需供应商凭据对账和全组合验收",
+        "remaining": "取得三笔历史请求的真实供应商发票/用量凭据并审计结清，而非以重复请求探测或把unknown当0\n完整退款/修订/差额/预留/方案变更/个人企业权益叠加/媒体团队调度及并发生产财务矩阵\n历史授信来源对账及用户/付款方/企业/项目/时间/能力钻取和未知内部成本口径核验",
+        "close_criteria": [
+          "三笔原请求分别有可追溯用量/金额/供应商凭据/审核人及最终账务状态，历史unknown不被抹改",
+          "财务矩阵每项关联原任务/资金来源/预留/实际用量/退款或差额及审计；容量状态单独核验"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "development_round_206": {
+        "status": "documentation_implemented_pending_unified_verification",
+        "work_item_ids": [],
+        "does_not_close_full_acceptance": true
+      },
+      "external_open_item_ids": [
+        "B08"
+      ],
+      "decision_open_item_ids": [],
+      "historical": {
+        "historical_167_assessment": "partial_verified",
+        "historical_167_acceptance": "open",
+        "implemented_scope_at_167": "开通/延期/换方案/暂停/撤销/到期及明确赠额组合",
+        "historical_remaining_scope": "旧授予迁移、个人/企业重叠全状态和生产运营矩阵。",
+        "current_194_overlay": "本轮未独立重做此项完整验收；保留原范围及后续证据，不把开放状态当作新发现缺陷。",
+        "current_group_references": [
+          "19"
+        ],
+        "full_acceptance_reclassified_this_round": false,
+        "round195_overlay": [
+          {
+            "group": "19",
+            "status": "保留194开放范围",
+            "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+          }
+        ],
+        "round196_overlay": [
+          {
+            "group": "19",
+            "status": "本轮人工编辑和原生费用已核对，完整财务矩阵开放",
+            "update": "人工编辑无模型费用；本机实际HK$0.057310结算。首次零请求测试预留经现有审计流程释放；不改写旧未知费用。"
+          }
+        ],
+        "round198_overlay": [],
+        "round199_overlay": [
+          {
+            "group": "19",
+            "update": "服务器预览、编辑及本地功能夹具无模型调用／账务写入；真实云端任务原单次HK$0.038898费用已核对，没有为后续编辑重复调模型。全账务组合与生产验收保留。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round200_overlay": [
+          {
+            "group": "19",
+            "update": "模板／人工编辑／草稿预览／导出不产生模型费用；隔离完整旅程模型请求0、账务0。线上未新建模型任务，原真实云任务费用核对不变；全账务组合和生产验收继续。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round201_overlay": [
+          {
+            "group": "19",
+            "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round202_overlay": [
+          {
+            "group": "19",
+            "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round203_overlay": [
+          {
+            "group": "19",
+            "update": "明确预算后创建；存储失败零付费POST；模型失败不伪称免费。原任务按全部已知真实调用核账，客户生成费和公司计数费分开，财务并发／外部账单验收保持开放。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round204_overlay": [
+          {
+            "group": "19",
+            "update": "真实用量不因工具失败归零；未知结果保留预留且不重放。实际营销样例费用和关联父任务单列。财务生产验收不由样例替代。",
+            "full_acceptance_closed": false
+          }
+        ],
+        "round205_overlay": {
+          "full_acceptance_closed": false,
+          "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+        }
+      },
+      "updates": [
+        {
+          "round": 195,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "status": "保留194开放范围",
+              "update": "本轮不以已有代码替代真实外部接入、专业或生产验收。"
+            }
+          ]
+        },
+        {
+          "round": 196,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "status": "本轮人工编辑和原生费用已核对，完整财务矩阵开放",
+              "update": "人工编辑无模型费用；本机实际HK$0.057310结算。首次零请求测试预留经现有审计流程释放；不改写旧未知费用。"
+            }
+          ]
+        },
+        {
+          "round": 198,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": []
+        },
+        {
+          "round": 199,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "服务器预览、编辑及本地功能夹具无模型调用／账务写入；真实云端任务原单次HK$0.038898费用已核对，没有为后续编辑重复调模型。全账务组合与生产验收保留。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "模板／人工编辑／草稿预览／导出不产生模型费用；隔离完整旅程模型请求0、账务0。线上未新建模型任务，原真实云任务费用核对不变；全账务组合和生产验收继续。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 201,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "沿用上一轮完整范围与开放边界，本轮未新增此组验收结论。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 202,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "保留上轮完整范围及开放边界；本轮没有此组的新增完整验收。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 203,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "明确预算后创建；存储失败零付费POST；模型失败不伪称免费。原任务按全部已知真实调用核账，客户生成费和公司计数费分开，财务并发／外部账单验收保持开放。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 204,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": [
+            {
+              "group": "19",
+              "update": "真实用量不因工具失败归零；未知结果保留预留且不重放。实际营销样例费用和关联父任务单列。财务生产验收不由样例替代。",
+              "full_acceptance_closed": false
+            }
+          ]
+        },
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "branch": "main",
+          "path": "docs/quality/integrated-round-205/requirements-overlay.json",
+          "line_ranges": [
+            [
+              8601,
+              8675
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "205原需求身份、原文历史、映射及逐轮updates（历史不改写）",
+          "evidence_scope": "repository_record_not_reexecuted",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/quality/integrated-round-205/requirements-overlay.json#L8601-L8675"
+          ],
+          "repository_relative": "docs/quality/integrated-round-205/requirements-overlay.json"
+        },
+        {
+          "branch": "main",
+          "path": "docs/requirements/01-srs.md",
+          "line_ranges": [
+            [
+              210,
+              210
+            ]
+          ],
+          "revision": "5bfcc568b1313484ce51182bd81229eed4376d30",
+          "claim": "原始需求与完成条件；来源身份另见SRS第113行",
+          "evidence_scope": "specification_not_acceptance",
+          "github_branch": "main",
+          "github_urls": [
+            "https://github.com/copypasteltd/workmate/blob/5bfcc568b1313484ce51182bd81229eed4376d30/docs/requirements/01-srs.md#L210"
+          ],
+          "repository_relative": "docs/requirements/01-srs.md"
+        }
+      ],
+      "group_evidence_ids": [
+        "19"
+      ],
+      "latest_updates": [
+        {
+          "round": 205,
+          "evidence_scope": "historical_repository_overlay_not_rerun",
+          "data": {
+            "full_acceptance_closed": false,
+            "update": "See205 exact-call delivery evidence and retained original professional/external/production scope."
+          }
+        },
+        {
+          "round": 206,
+          "status": "documentation_implemented_pending_unified_verification",
+          "update": "叠加205原记录与206开发状态；工程开发状态不等同完整验收。",
+          "evidence_scope": "new_documentation_implementation_not_acceptance"
+        }
+      ]
+    }
+  },
+  "read_coverage": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "read_ranges": [
+        [
+          202,
+          219
+        ]
+      ],
+      "claim_ranges": [
+        [
+          210,
+          210
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+      "read_ranges": [
+        [
+          1,
+          1200
+        ],
+        [
+          436,
+          687
+        ],
+        [
+          952,
+          1216
+        ]
+      ],
+      "claim_ranges": [
+        [
+          56,
+          111
+        ],
+        [
+          176,
+          462
+        ],
+        [
+          466,
+          684
+        ],
+        [
+          965,
+          1214
+        ]
+      ],
+      "limitations": "Initial batched delivery was visually truncated; claims use explicitly inspected targeted sections. No assertion of complete file review."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+      "read_ranges": [
+        [
+          1,
+          218
+        ]
+      ],
+      "claim_ranges": [
+        [
+          13,
+          51
+        ],
+        [
+          63,
+          117
+        ],
+        [
+          122,
+          218
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+      "read_ranges": [
+        [
+          1,
+          900
+        ],
+        [
+          1,
+          220
+        ],
+        [
+          899,
+          940
+        ]
+      ],
+      "claim_ranges": [
+        [
+          70,
+          218
+        ],
+        [
+          583,
+          749
+        ],
+        [
+          899,
+          925
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "claim_ranges": [
+        [
+          89,
+          138
+        ],
+        [
+          151,
+          157
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/db.ts",
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "claim_ranges": [
+        [
+          24,
+          63
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+      "read_ranges": [
+        [
+          1,
+          156
+        ]
+      ],
+      "claim_ranges": [
+        [
+          69,
+          90
+        ],
+        [
+          129,
+          155
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "specification",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+          "lines": [
+            210,
+            210
+          ]
+        }
+      ],
+      "observation": "个人或企业人工 VIP 开通、延期、换方案、撤销、到期；来源、精确时段、授予者和原因；重叠预览；默认不续费或扣款。"
+    },
+    {
+      "id": "E2",
+      "kind": "caller",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            660,
+            749
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            899,
+            925
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            70,
+            108
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            111,
+            218
+          ]
+        }
+      ],
+      "observation": "实际管理调用器提交 subject/固定方案/ISO时段/来源/auto_renew=false/原因；请求服务端 preview 后以原 command、preview ID 和幂等键 commit；页面展示来源、授予者、时段及预览原因。"
+    },
+    {
+      "id": "E3",
+      "kind": "server_inspect",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            176,
+            217
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            218,
+            462
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            13,
+            51
+          ]
+        }
+      ],
+      "observation": "同一 inspect 计算预览及提交事实；subject锁、版本、服务端时间、结束在未来、精确固定方案与重叠检查。extend_same_plan 要求唯一 canonical grant、同 plan version/source/payment，延期须推进结束；revoked/replaced terminal。schema要求auto_renew字面false。"
+    },
+    {
+      "id": "E4",
+      "kind": "server_commit",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            965,
+            1072
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            1073,
+            1204
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            619,
+            684
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+          "lines": [
+            89,
+            138
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/db.ts",
+          "lines": [
+            24,
+            63
+          ]
+        }
+      ],
+      "observation": "preview与commit同用inspect；commit重验权限、预览所属principal/会话/auth version/模式/命令hash/有效期/消费状态、当前policy及before事实。审批路径再次重验actor/reviewer并inspect；replay检查input hash；Database.tx在失败时rollback。被调用的permission helper、审批外围和数据库约束未展开。"
+    },
+    {
+      "id": "E5",
+      "kind": "mutation_and_revocation",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            493,
+            618
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            63,
+            89
+          ]
+        }
+      ],
+      "observation": "execute创建/延期/替换/撤销 canonical vip_grants，写主体version及revision/outbox；revoke置state=revoked；普通结果显式creates_credit=false、creates_charge=false；audit包含reason。vipSelect用数据库now()计算scheduled/active/expired/replaced/revoked。"
+    },
+    {
+      "id": "E6",
+      "kind": "live_server_gate",
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            69,
+            90
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            129,
+            155
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            122,
+            178
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+          "lines": [
+            151,
+            157
+          ]
+        }
+      ],
+      "observation": "authorizeExecutionPlan→effectivePlan→effectiveVip；effectiveVip从entitlement_access只选state=active、starts_at<=now、ends_at>now，缺绑定定义则409，按个人/企业scope组合。authorizeExecutionPlan根据当前capabilities/role_keys拒绝；authorizeTaskPlan再检查budget。activePlans也在server筛选有效期。"
+    }
+  ],
+  "chain": {
+    "id": "CHAIN-088-01",
+    "classification": "bounded_positive_evidence_not_candidate",
+    "caller": {
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            660,
+            749
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+          "lines": [
+            899,
+            925
+          ]
+        }
+      ],
+      "description": "VIP management modal → server preview → unchanged command commit"
+    },
+    "callee": {
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            965,
+            1072
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            1073,
+            1204
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            218,
+            462
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+          "lines": [
+            493,
+            618
+          ]
+        }
+      ],
+      "description": "route closures → inspect → execute canonical vip_grants with overlap/subject/policy checks"
+    },
+    "enforcement": {
+      "refs": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            129,
+            155
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            69,
+            70
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            122,
+            141
+          ]
+        }
+      ],
+      "description": "authorizeExecutionPlan → effectivePlan → effectiveVip uses server current time/state then capability gate"
+    },
+    "same_source_boundary": {
+      "status": "unknown",
+      "writer": "vip_grants",
+      "reader": "entitlement_access",
+      "reason": "View/migration definition was not among the seven allowed source/spec files. No claim that this projection is absent, stale, incorrect or proven equivalent."
+    },
+    "negative_or_revocation": [
+      {
+        "scenario": "Commit command differs from frozen preview, preview expired/consumed, actor session/auth version changes, policy/before changes",
+        "result": "409 PREVIEW_INVALID/POLICY_CHANGED/TARGET_CHANGED before execute",
+        "refs": [
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+            "lines": [
+              1102,
+              1152
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "Overlapping default reject, invalid matching extension or terminal revoked/replaced grant",
+        "result": "409 ENTITLEMENT_OVERLAP/EXTEND_SAME_PLAN_INVALID/GRANT_TERMINAL",
+        "refs": [
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+            "lines": [
+              288,
+              322
+            ]
+          },
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+            "lines": [
+              359,
+              418
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "Revoke existing grant then later server authorization",
+        "result": "Writer sets state=revoked; reader excludes non-active rows and expired/not-yet-started intervals; cross-projection connection remains unknown",
+        "refs": [
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+            "lines": [
+              575,
+              588
+            ]
+          },
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+            "lines": [
+              129,
+              141
+            ]
+          },
+          {
+            "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+            "lines": [
+              146,
+              154
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "refutation_review": {
+    "strong_candidate_found": false,
+    "candidate_gate": "exact legal sequence + missing enforcement + examined counterevidence required before lead notification",
+    "counterevidence": [
+      "auto_renew is literal false in server schema, not solely a UI flag",
+      "ordinary execute performs VIP mutations and reports both creates_credit and creates_charge false",
+      "same inspect function is invoked during preview, commit and approval decision",
+      "server effectiveVip filters current time and active state; UI time is not the only gate",
+      "extend_same_plan compares original source/payment/version and terminal grant changes are rejected"
+    ],
+    "not_promoted": [
+      "No projection finding: entitlement_access definition is unread, so neither absence nor a missing guard is established",
+      "No reason-display candidate: preview explicitly displays command.reason; revision history mapping beyond the read range is unknown",
+      "No provider-unknown candidate: original criteria already open; historical unknowns do not become zero or a newly discovered code defect"
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "U088-1",
+      "topic": "same-source projection",
+      "status": "unknown",
+      "detail": "vip_grants/legacy_vip_replacements → entitlement_access view and canonical/legacy cutoffs not read. Static writer and reader facts do not prove this edge."
+    },
+    {
+      "id": "U088-2",
+      "topic": "all live enforcement entrances",
+      "status": "unknown",
+      "detail": "One authorizeExecutionPlan call chain observed; task claims, tool/output gates, concurrency production matrix and all entry paths not exhaustively reviewed."
+    },
+    {
+      "id": "U088-3",
+      "topic": "authority helpers and approval envelope",
+      "status": "unknown",
+      "detail": "vipAuthority invocation read, but its external helper definitions, self-approval/queue policy envelope, middleware and DB constraints not read under cap."
+    },
+    {
+      "id": "U088-4",
+      "topic": "original acceptance",
+      "status": "open",
+      "detail": "Original owner/current.remaining/current.close_criteria/acceptance preserved in complete authority row. Supplier evidence, historical unknown reconciliation and complete financial matrix remain open."
+    },
+    {
+      "id": "U088-5",
+      "topic": "runtime and historical migration",
+      "status": "unknown",
+      "detail": "No runtime revalidation, DB query, API call, test/build/app/process/network/browser/virtualization executed. Old grant migration and complete personal/tenant overlap/revoke matrix not certified."
+    }
+  ],
+  "carry_forward": {
+    "original_acceptance_changed": false,
+    "owner_remaining_close_criteria_acceptance_source": "authority_binding.original_row",
+    "req047": "Earlier snippets do not close REQ-088 original provider-unknown criteria",
+    "original_102_32_89": "unchanged",
+    "req061_072_undecided": "unchanged",
+    "req059_optional": "unchanged",
+    "req095_12_accepted": "unchanged",
+    "readiness_215": {
+      "frozen": true,
+      "caller_provided_previous_verification": "54 cases / six endpoints 20",
+      "reexecuted": false,
+      "modified": false
+    }
+  },
+  "lead_notification": {
+    "sent": true,
+    "recipient": "lead",
+    "content": "Candidate count 0; positive chain; cap reached; same-source projection unknown; original acceptance open."
+  }
+}

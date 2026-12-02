@@ -1,0 +1,215 @@
+{
+  "round": 221,
+  "requirement_id": "REQ-101",
+  "status": "partial",
+  "confirmed": 0,
+  "candidates": [],
+  "actual_runtime_checks": 0,
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "json_pointer": "/requirements/5",
+    "row_line_range": [
+      1578,
+      1868
+    ],
+    "binding_method": "Program parsed the full row; referenced exact JSON Pointer; no manually transcribed exact row"
+  },
+  "spec": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 223
+  },
+  "skills": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "bounds": {
+    "max_actual_spec_source_files": 6,
+    "actual_spec_source_files": 6,
+    "max_minutes": 5,
+    "stop_reason": "actual spec/source cap reached; no further source reads",
+    "static_only": true
+  },
+  "source_inventory": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        [
+          223,
+          223
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-payments.ts",
+      "lines": [
+        [
+          1,
+          300
+        ],
+        [
+          210,
+          415
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-refunds.ts",
+      "lines": [
+        [
+          1,
+          464
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-fees.ts",
+      "lines": [
+        [
+          1,
+          130
+        ],
+        [
+          130,
+          464
+        ],
+        [
+          470,
+          865
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/billing-refunds.ts",
+      "lines": [
+        [
+          1,
+          386
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/payment-records.ts",
+      "lines": [
+        [
+          1,
+          125
+        ]
+      ]
+    }
+  ],
+  "positive_chain": [
+    {
+      "claim": "Receipt recording/confirmation posts no credit. Receipt requires subject-bound active evidence, reference, amount and actual time; confirmation rechecks reference/version/digest. Same-person verification has an explicit enableSuperAdminDirect exception, not an unconditional two-person guarantee.",
+      "evidence": [
+        "admin-payments.ts:38-54,64-109,224-289,314-399",
+        "payment-records.ts:27-51"
+      ]
+    },
+    {
+      "claim": "Top-up calls confirmedPayment; callee rejects wrong account/mode, unconfirmed or already-posted receipt, unequal amount, invalid/changed evidence. Gift is a separate command; preview says no payment received. Actual fund implementation remains unread.",
+      "evidence": [
+        "admin-fees.ts:47-62,289-301,397-415,583-588",
+        "payment-records.ts:86-124"
+      ]
+    },
+    {
+      "claim": "Refund write caller locks account, checks current authority and inspectRefund. Cash callee requires original posted confirmed top-up, matching account/mode/evidence and paid lot. Cumulative ceiling subtracts paid and held refunds; availability/reserves also limit it. Apply only reserves cash and returns reconciling.",
+      "evidence": [
+        "admin-fees.ts:157-201,335-336,601-690",
+        "billing-refunds.ts:41-125,271-320"
+      ]
+    },
+    {
+      "claim": "Cash outcome requires known amount/reference/evidence/time; balance compensation is rejected as external cash. Closed/version/future-date checks apply; over-remaining or invalid observed outcomes become mismatch. Unknown/mismatch append events and remain reconciling. Only paid/not_paid release holds; paid appends negative ledger entry linked to original and closure.",
+      "evidence": [
+        "admin-refunds.ts:31-50,186-311,313-449"
+      ]
+    },
+    {
+      "claim": "Balance fallback requires original consumption and complete source attribution, caps cumulative refunds, handles unpaid credit cancellation or original repayment sources, appends compensation/source-part records, and separately expires already-expired gifts. It is represented as compensated, with no cash payout.",
+      "evidence": [
+        "billing-refunds.ts:127-269,322-385",
+        "admin-refunds.ts:62-99,225-230"
+      ]
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "claim": "Approval path rechecks reviewer authority and original actor authority, expiry, policy, frozen payload and source snapshot; reject cancels without apply. Lower permit/session helper internals and decision caller were not opened.",
+      "evidence": [
+        "admin-fees.ts:786-855"
+      ]
+    },
+    {
+      "claim": "Refund outcome authority precedes replay and checks both reconcile/refund; stale or missing evidence is rejected by actual paymentEvidence callee. enableSuperAdminDirect is explicit counterevidence against asserting universally independent reviewers.",
+      "evidence": [
+        "admin-refunds.ts:193-216,238-270",
+        "admin-payments.ts:339-344",
+        "payment-records.ts:27-51"
+      ]
+    },
+    {
+      "claim": "Invalid source, spent/reserved funds, incomplete historical attribution, legacy credit and unallocatable credit are rejected rather than silently treated as cash/zero.",
+      "evidence": [
+        "billing-refunds.ts:48-110,127-154,173-257"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "funding-journal-lower-callees",
+      "detail": "billing.ts fund/billingAccount and billing-events.ts billingEvent not opened due six-file cap. Full append-only accounting, grant internals and every alternate funding entry point are unknown."
+    },
+    {
+      "id": "authority-lower-callees",
+      "detail": "permit, requireSensitiveAdmin, lockAdminAccess, current actor/session validation, enableSuperAdminDirect and outer approval decision caller not independently read. Full revocation/concurrency guarantees remain unknown."
+    },
+    {
+      "id": "database-runtime",
+      "detail": "No schema/migrations/transaction isolation/runtime inspected. Concurrent cumulative cap and rollback behavior are not dynamically verified."
+    },
+    {
+      "id": "supplier-historical-three",
+      "detail": "Three historical supplier unknowns remain open. Only genuine request-specific supplier invoice/usage/amount/reviewer/final accounting evidence may close; no API or vault accessed."
+    },
+    {
+      "id": "full-qualification",
+      "detail": "Full refund/revision/difference/reservation/plan/individual-enterprise/media-team/production financial matrix and original full acceptance stay open."
+    }
+  ],
+  "candidate_policy": {
+    "positive_chain_is_not_candidate": true,
+    "confirmed_requires_two_independent_refutations": true,
+    "independent_refutations_performed": 0,
+    "new_divergence_supported": false
+  },
+  "preserved": {
+    "published_215": "54/20 unchanged",
+    "privacy_220": "independent development untouched",
+    "original_counts": "102/32/89 unchanged",
+    "requirements_061_072": "undetermined unchanged",
+    "requirement_059": "optional unchanged",
+    "REQ095_original_12": "accepted unchanged",
+    "full_qualification": "open"
+  },
+  "execution": {
+    "tests": 0,
+    "builds": 0,
+    "app": 0,
+    "database": 0,
+    "api": 0,
+    "process": 0,
+    "network": 0,
+    "browser": 0,
+    "virtualization": 0,
+    "vault": 0,
+    "production_or_test_changes": 0,
+    "tree_hashing": false
+  },
+  "limitations": [
+    "Initial authority read unintentionally returned non-target rows; corrected to full REQ-101 row and exact pointer, other rows not used as evidence.",
+    "A read limit 2163 was rejected before reading; corrected to 291-line exact row.",
+    "Two bounded funding-name globs in backend/src returned no paths; this is not evidence of funding absence. Actual imports led to billing-refunds.ts; no root glob."
+  ]
+}

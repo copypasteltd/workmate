@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "round": 221,
+  "requirement_id": "REQ-099",
+  "agent": "r221-req099",
+  "status": "partial",
+  "confirmed_new_findings": 0,
+  "candidate_findings": [],
+  "candidate_count": 0,
+  "qualification_status": "open",
+  "runtime_reverified": false,
+  "authority_binding": {
+    "kind": "exact_source_pointer",
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "row_selector": {
+      "id": "REQ-099"
+    },
+    "row_line_start": 1287,
+    "row_line_end": 1577,
+    "copy_method": "No row transcription; use complete source row selected by id at this exact line interval.",
+    "spec_path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "spec_line": 221,
+    "original_bounded_status": "open",
+    "full_scope_status": "open"
+  },
+  "scope": {
+    "mode": "bounded_static_only",
+    "started_at": "2026-12-02T21:13:25+08:00",
+    "finalized_at": "2026-12-02T13:20:26.530Z",
+    "stop_reason": "six_actual_spec_source_paths_touched_conservative_cap",
+    "max_actual_spec_source_paths": 6,
+    "actual_spec_source_paths_touched": 6,
+    "actual_spec_source_bodies_read": 5,
+    "time_limit_minutes": 5,
+    "execution": "none",
+    "write_allowlist": [
+      "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-099.md",
+      "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-099.json"
+    ]
+  },
+  "files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "kind": "spec",
+      "coverage": "lines 218-223; authority REQ-099 line 221"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "kind": "source",
+      "coverage": "read requests 1-1000,97-506,388-500,1209-1286,1519-1678; broad read output was truncated, and only concrete visible cited lines support conclusions"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-verification.ts",
+      "kind": "source",
+      "coverage": "read requested 1-800 (file 405 lines); delivery truncated; report relies only on visible lines 23-155"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/runtime-profiles.ts",
+      "kind": "source",
+      "coverage": "read requested 1-330 (file 224 lines); delivery truncated; report relies on visible lines 156-175"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts",
+      "kind": "source",
+      "coverage": "read requested 1-500 (file 512 lines), plus 312-432; first delivery truncated; report relies on visible lines 101-198,312-403"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/db.ts",
+      "kind": "source_search_only",
+      "coverage": "exact-path grep capability_publications|capability_heads|lock_task_capability|migrat|append returned 0; no body read; counted conservatively toward six-path cap",
+      "meaning": "Zero regex matches in this file is not absence of DB enforcement."
+    }
+  ],
+  "positive_evidence": [
+    {
+      "id": "P1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        1523,
+        1589
+      ],
+      "claim": "Publication and rollback preview route body parses exact expected_version/reason, calls capabilityAuthority then inspect, and stores a five-minute preview without business effect."
+    },
+    {
+      "id": "P2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        1591,
+        1664
+      ],
+      "claim": "Commit rereads preview with FOR UPDATE; checks consumed/expiry/target/hash/session/auth version; reruns inspect; checks policy and exact before snapshot; dispatches approval or publish."
+    },
+    {
+      "id": "P3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        248,
+        352
+      ],
+      "claim": "inspect obtains profile-head advisory lock, checks exact release version/state, latest validation passed+expires_at>now(), active runtime ID and version, gateway fingerprint, definition/data mode/Codex version/binary hash, then locks capability versions and rejects absent/revoked/not-ready/fingerprint mismatch."
+    },
+    {
+      "id": "P4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-verification.ts",
+      "lines": [
+        23,
+        40
+      ],
+      "claim": "Document schema common fields require kernel=codex and gateway_policy=company_internal_only; text document uses strict object schema."
+    },
+    {
+      "id": "P5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-verification.ts",
+      "lines": [
+        112,
+        155
+      ],
+      "claim": "codexBinaryHash requires absolute configured binary path and hashes that file. Verification evidence binds definition hash, gateway fingerprint, data mode, Codex version and binary SHA256. This audit did not execute it."
+    },
+    {
+      "id": "P6",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/runtime-profiles.ts",
+      "lines": [
+        156,
+        175
+      ],
+      "claim": "activeRuntimeProfile reloads selected DB profile and rejects absent/disabled/non-Codex/non-stdio/fallback/version drift."
+    },
+    {
+      "id": "P7",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        388,
+        439
+      ],
+      "claim": "publish issues parameterized INSERT to capability_publications with predecessor and operation, then INSERT/UPDATE capability_heads with incremented revision and operation result/audit. Database trigger/privilege guarantees remain unexamined."
+    },
+    {
+      "id": "P8",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        464,
+        499
+      ],
+      "claim": "Approved operation rechecks actor authority, current policy, inspect, and exact before snapshot before publish."
+    },
+    {
+      "id": "P9",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        1221,
+        1272
+      ],
+      "claim": "Validation persistence rechecks actor/runtime context, only creates capability for passed and authorized result, refuses previously revoked fingerprint, and assigns 24-hour expiry only to passed validations."
+    },
+    {
+      "id": "P10",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts",
+      "lines": [
+        129,
+        198
+      ],
+      "claim": "Usable capability resolve locks binding versions, reloads current runtime/capability records, rejects runtime policy/version drift, body/fingerprint/data-mode mismatch and revoked capability, then requires concrete text ready/model/protocol/rates/limits."
+    },
+    {
+      "id": "P11",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts",
+      "lines": [
+        380,
+        403
+      ],
+      "claim": "taskCapabilities loads task_runtime_bindings by task and tenant and resolves the frozen runtime/capability IDs; missing binding fails instead of selecting current model/prices."
+    }
+  ],
+  "negative_paths": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        286,
+        327
+      ],
+      "conditions": [
+        "latest validation absent/not passed/expired",
+        "runtime mismatch",
+        "gateway mismatch",
+        "document/Codex/binary evidence mismatch",
+        "capability absent/revoked/not ready/body fingerprint mismatch"
+      ],
+      "outcome": "CAPABILITY_VERIFICATION_REQUIRED or CAPABILITY_VERSION_UNAVAILABLE before publication write"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        1619,
+        1647
+      ],
+      "conditions": [
+        "preview consumed/expired or target/session/auth version/hash mismatch",
+        "policy changed",
+        "before snapshot changed"
+      ],
+      "outcome": "PREVIEW_INVALID/POLICY_CHANGED/TARGET_CHANGED before publish dispatch"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-releases.ts",
+      "lines": [
+        1250,
+        1272
+      ],
+      "conditions": [
+        "verification passed but persisted capability fingerprint already revoked",
+        "authority/runtime recheck denied"
+      ],
+      "outcome": "failed CAPABILITY_VERSION_REVOKED or cancelled; no new usable passed capability"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/capability-bindings.ts",
+      "lines": [
+        139,
+        185
+      ],
+      "conditions": [
+        "usable runtime unavailable or policy/version differs",
+        "bound capability revoked",
+        "gateway changed"
+      ],
+      "outcome": "runtime/binding/gateway unavailable; static guard only, actual worker entry caller not traced"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "status": "unknown_actual",
+      "detail": "Controlled SQL function lock_task_capability_versions, publication/head trigger invariants, grants/RLS, transaction isolation and append-only DB constraints were not read. Parameterized application SQL proves only those statements."
+    },
+    {
+      "id": "U2",
+      "status": "unknown_actual",
+      "detail": "Actual revoke writer and complete role qualification ledger/role opening path not traced. ready or 215 readiness is not role qualification."
+    },
+    {
+      "id": "U3",
+      "status": "unknown_actual",
+      "detail": "Actual worker/task caller of taskCapabilities and full request execution chain not traced; only resolver and frozen-binding callee body read."
+    },
+    {
+      "id": "U4",
+      "status": "unknown_actual",
+      "detail": "Admin UI and client vendor-key input boundaries not read. No global claim that every client cannot upload provider credentials."
+    },
+    {
+      "id": "U5",
+      "status": "unknown_actual",
+      "detail": "Skill management and every version/price/alias adoption combination not traced. No cross-component complete REQ-099 verdict."
+    },
+    {
+      "id": "U6",
+      "status": "unknown_actual",
+      "detail": "Authorization helper globalPlanAuthority and approval independence caller not expanded; observed calls are not complete permission proof."
+    },
+    {
+      "id": "U7",
+      "status": "unknown_actual",
+      "detail": "Internal AI transport implementation and deployment kernel pin were not executed or expanded; existing known DOC kernel-pin remains untouched."
+    }
+  ],
+  "refutation": {
+    "new_candidates": 0,
+    "independent_double_refutations_requested": 0,
+    "confirmed": false,
+    "note": "No concrete legal sequence + missing-gate divergence established; positive chain is not a candidate. Unknown coverage is not a finding."
+  },
+  "preserved": {
+    "round215_published": "54/20 unchanged",
+    "round220_privacy": "independent development unchanged",
+    "original_102_32_89": "unchanged",
+    "req061_072": "undecided unchanged",
+    "req059": "optional unchanged",
+    "req095": "original 12 accepted unchanged",
+    "full_qualification": "open",
+    "production_tests_qa_modified": false,
+    "tests_build_app_db_api_process_network_browser_virtual_executed": false
+  },
+  "conclusion": "partial / 0 confirmed new / 0 candidates / unknown actual outside bounded chain; REQ-099 full qualification remains open."
+}

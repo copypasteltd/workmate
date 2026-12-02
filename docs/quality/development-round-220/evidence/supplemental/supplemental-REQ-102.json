@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "requirement_id": "REQ-102",
+  "reviewer": "r221-req102",
+  "status": "partial",
+  "final": true,
+  "confirmed_findings": 0,
+  "candidate_findings": [],
+  "actual_runtime_status": "unknown_not_executed",
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "pointer_kind": "exact_line_range_and_id",
+    "line_start": 1869,
+    "line_end": 2159,
+    "id_line": 1870,
+    "selector": "complete object whose id is exactly REQ-102",
+    "row_manually_reproduced": false,
+    "central_spec": {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "line": 224
+    },
+    "original_bounded_acceptance": "open",
+    "full_scope_acceptance": "open",
+    "closes_acceptance": false
+  },
+  "bounds": {
+    "started_no_later_than": "2026-12-02T13:13:18Z",
+    "source_inspection_stopped_at": "2026-12-02T13:18:15.823Z",
+    "max_elapsed_minutes": 5,
+    "max_actual_spec_source_files": 6,
+    "actual_spec_source_files_read": 6,
+    "stop_reason": "sixth_actual_spec_source_file_reached",
+    "further_source_reads_after_cap": 0,
+    "mode": "static_only",
+    "symbol_discovery": "One bounded authorizeExecutionPlan/authorizeTaskPlan grep under absolute backend/src; returned other caller paths are discovery only, not audited. No root glob."
+  },
+  "files_read": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          224,
+          224
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+      "ranges": [
+        [
+          1,
+          156
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+      "ranges": [
+        [
+          1,
+          218
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+      "ranges": [
+        [
+          1,
+          130
+        ],
+        [
+          460,
+          614
+        ],
+        [
+          570,
+          617
+        ],
+        [
+          740,
+          755
+        ],
+        [
+          1100,
+          1204
+        ],
+        [
+          1178,
+          1283
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-service.ts",
+      "ranges": [
+        [
+          220,
+          324
+        ]
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/provider-request-control.ts",
+      "ranges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "claim_limit": "Only permit interface/admission guard and uncertain-request preservation relied on; full send-side invocation and settlement chain not closed."
+    }
+  ],
+  "positive_chain": [
+    {
+      "step": "new-task admission and snapshot",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-service.ts",
+          "lines": [
+            242,
+            251
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/task-service.ts",
+          "lines": [
+            267,
+            312
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            81,
+            90
+          ]
+        }
+      ],
+      "observation": "Creation awaits authorizeTaskPlan; this awaits authorizeExecutionPlan and checks current budget limit. The admitted plan is stored as plan_snapshot, not used by the inspected worker live gates."
+    },
+    {
+      "step": "actual entitlement evaluator",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            69,
+            70
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            129,
+            155
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            122,
+            147
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            157,
+            178
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            204,
+            216
+          ]
+        }
+      ],
+      "observation": "authorizeExecutionPlan calls effectivePlan then actual effectiveVip. Effective rows require active state, starts_at<=DB now() and ends_at>DB now(). Plan body parsed, version IDs/provenance and next boundary returned. Missing bound body rejects; no active rows use published starter definition. Capabilities and allowed role membership are required."
+    },
+    {
+      "step": "task start",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            478,
+            509
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            526,
+            556
+          ]
+        }
+      ],
+      "observation": "Queued cloud task checks current resource/catalog/source gates and live plan before claimCapacity/task.started. Authorization exception cancels or reconciles via settleIdleTask and returns null before claim."
+    },
+    {
+      "step": "strongest inspected paid inference entry",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            740,
+            750
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            1131,
+            1176
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            1178,
+            1239
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/provider-request-control.ts",
+          "lines": [
+            118,
+            128
+          ]
+        }
+      ],
+      "observation": "Runtime requestAuthority wires authorizeInference. It calls authorizeTaskRequest (current plan/resource/capability/fence checks), verifies exact request scope and a still-reserved reservation, then admits; providerRequestPermit is supplied another authorize closure. This is a positive static callback chain, not a defect candidate. Invocation at the actual network-send boundary remains unverified."
+    }
+  ],
+  "negative_and_revocation": [
+    {
+      "sequence": "Create while eligible -> queued task reaches a later transaction at/after grant end -> no active row for that grant -> evaluate remaining/default plan -> if required capability or role is absent, throw PLAN_CAPABILITY_REQUIRED -> task-start catch returns before capacity claim.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            131,
+            147
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            146,
+            154
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            503,
+            543
+          ]
+        }
+      ],
+      "limit": "Expiry does not mean blanket denial: legitimate starter or another active grant may still authorize. No claim that all schedules/native callers were inspected."
+    },
+    {
+      "sequence": "Retain old plan_snapshot and reserved money -> revoke/suspend grant so view exposes non-active state -> next inspected request authorization re-evaluates current plan -> if no current capability/role, request is denied before admitProviderRequest; a second current-authorization closure is wired into permit.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            131,
+            147
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+          "lines": [
+            146,
+            154
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            1142,
+            1148
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+          "lines": [
+            1184,
+            1239
+          ]
+        }
+      ],
+      "limit": "Actual administrative mutation/view mapping and downstream dispatch closure invocation were not inspected. Reservation existence is necessary, never sufficient, in this chain."
+    },
+    {
+      "sequence": "Future-dated grant with starts_at>DB now() is excluded; historical grant with null plan_body rejects PLAN_RECONCILIATION_REQUIRED rather than silently widening.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+          "lines": [
+            131,
+            147
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U102-1",
+      "text": "entitlement_access view definition and publishedLegacyDefinition callee not read: original granted-version/body immutability, revoked-state projection and fallback exact behavior not independently closed."
+    },
+    {
+      "id": "U102-2",
+      "text": "Exact paid transport invocation of returned permit callback, complete taskCapabilities/resource/local-authorization callees and all kernel/native gates not covered."
+    },
+    {
+      "id": "U102-3",
+      "text": "Frozen inflight reservation pricing, charges/refunds/unknown reconciliation and settlement implementation not covered. Storing plan_snapshot and checking reserved status do not establish frozen financial correctness."
+    },
+    {
+      "id": "U102-4",
+      "text": "No actual runtime, expiry/revocation race, concurrent financial matrix, future-schedule dispatch or production qualification observed."
+    }
+  ],
+  "candidate_handling": {
+    "new_candidates": 0,
+    "confirmed": 0,
+    "independent_code_refutations": 0,
+    "independent_spec_refutations": 0,
+    "confirmation_without_two_refutations": false,
+    "missing_coverage_is_not_a_defect": true
+  },
+  "preserved": {
+    "round215": "published54/20 unchanged",
+    "round220_privacy": "independent development unchanged",
+    "original_102_32_89": "unchanged",
+    "requirements_061_072": "undecided unchanged",
+    "REQ059": "optional unchanged",
+    "REQ095": "original12accepted unchanged",
+    "full_qualification": "open",
+    "historical_unknown_amounts": "not zeroed or reclassified"
+  },
+  "prohibited_actions_executed": {
+    "tests": 0,
+    "build": 0,
+    "app": 0,
+    "db": 0,
+    "api": 0,
+    "process": 0,
+    "network": 0,
+    "browser": 0,
+    "virtualization": 0,
+    "tree_hash": 0
+  },
+  "writes": [
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-102.md",
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-102.json"
+  ]
+}

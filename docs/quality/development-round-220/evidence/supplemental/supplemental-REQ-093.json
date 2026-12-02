@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "requirement_id": "REQ-093",
+  "status": "partial0unknownactualFINAL",
+  "verdict": "partial",
+  "actual_confirmed_findings": 0,
+  "candidates": [],
+  "independent_refutations": [],
+  "full_qualification": "open",
+  "full_acceptance_closed": false,
+  "runtime_reverified": false,
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "json_pointer": "/requirements/0",
+    "id_guard": "REQ-093",
+    "row_start_line": 5,
+    "method": "exact_pointer_no_manual_row_copy"
+  },
+  "specification": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 215
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "limits": {
+    "actual_spec_source_files": 6,
+    "max_files": 6,
+    "max_minutes": 5,
+    "stop_reason": "actual_spec_source_file_cap_reached",
+    "source_reading_stopped": true,
+    "method": "static_only"
+  },
+  "actual_files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "coverage": "L215"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "coverage": "catalog grep; L694-966 visible, delivery tail truncated"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/web/src/client-content.tsx",
+      "coverage": "L1-57"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content-revisions.ts",
+      "coverage": "targeted grep only; bodies unreviewed"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-content.ts",
+      "coverage": "unrelated moderation module; truncated, not relied upon"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/client-content.ts",
+      "coverage": "L1-280 visible, delivery truncated thereafter"
+    }
+  ],
+  "positive_evidence": [
+    {
+      "id": "P1",
+      "file": "D:/dev/copypaste/企业agent/workmate/web/src/client-content.tsx",
+      "lines": "15-56",
+      "observation": "Actual caller derives web/desktop and user/tenant/project scope; GET /v1/client-content includes tenant header and optional project; errors/session end/scope mismatch clear content; timer 15 seconds and focus refresh.",
+      "limit": "Mount, API helper and help renderer unreviewed."
+    },
+    {
+      "id": "P2",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/client-content.ts",
+      "lines": "57-107;209-258",
+      "observation": "Head joins current publication/release. Effective selects rollout/baseline. Anonymous targeted release gets baseline. Authenticated route validates query, calls tenant/project access and derives user_id from principal.",
+      "limit": "Actual audience matcher, full-audience predicate and projector imported callees unreviewed."
+    },
+    {
+      "id": "P3",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/client-content.ts",
+      "lines": "37-77;128-205",
+      "observation": "Authority helper calls lock/permit/sensitive gate and explicitly rejects deny. Legacy content writes reject when versioned head exists. Subject validation queries active users/tenants with corresponding read authority. Rollback baseline helper requires previously published version; overlapping targeted rollout rejected.",
+      "limit": "Publish and rollback caller/head mutation outside delivered visible portion; helper behavior is not complete transition proof."
+    },
+    {
+      "id": "P4",
+      "file": "D:/dev/copypaste/企业agent/workmate/backend/src/admin.ts",
+      "lines": "700-819;939-966",
+      "observation": "Legacy draft uses version allocation and permission/legacy guard. Role publish resolves existing catalog.role and strictly accepts enabled/display_name/description only; Skill must exist in catalog list. Legacy rollback has permission/MFA calls and excludes role/skill/policy/plan.",
+      "limit": "catalog.ts qualification/fixed-kernel implementation not read. Published does not establish qualified."
+    }
+  ],
+  "chain": {
+    "selected_content": "help path family; no runtime record",
+    "complete": false,
+    "observed": [
+      "web caller -> /v1/client-content -> head -> effective",
+      "anonymous targeted release -> baseline",
+      "legacy content mutation -> guard -> current head"
+    ],
+    "unclosed": [
+      "draft -> preview/validation -> publish -> head write",
+      "effective -> actual audience matcher/projector",
+      "rollback caller -> baseline helper -> head mutation",
+      "catalog.ts qualification and Codex fixed-kernel gate"
+    ]
+  },
+  "unknown_actual": [
+    "Canonical publication/head transaction not delivered before cap.",
+    "Actual audience/client/time matcher and document projector not read.",
+    "Actual rollback transition caller and state write not reviewed.",
+    "catalog.ts gate and Codex/qualification not independently re-read.",
+    "No rendered UI, revoked-admin session or cross-client matrix runtime proof."
+  ],
+  "prohibited_actions_performed": [],
+  "writes": [
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-093.md",
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-093.json"
+  ],
+  "preserved": {
+    "development_215": "published54/20 unchanged",
+    "development_220": "independent privacy work unchanged",
+    "original_counts": "102/32/89 unchanged",
+    "requirements_061_072": "undecided unchanged",
+    "requirement_059": "optional unchanged",
+    "requirement_095": "original 12 accepted unchanged",
+    "full_qualification": "open"
+  },
+  "completed_at": "2026-12-02T13:19:40.182Z"
+}

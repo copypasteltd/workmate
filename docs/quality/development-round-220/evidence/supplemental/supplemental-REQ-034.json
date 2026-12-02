@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "round": 222,
+  "requirement_id": "REQ-034",
+  "title": "外部写入幂等",
+  "priority": "P0",
+  "generated_at": "2026-12-02T13:54:03.229Z",
+  "review_mode": "static_read_only_single_publication_worker_chain",
+  "status": "partial",
+  "status_meaning": "所选发布链已有正向及负向源码证据；未发现强候选。完整需求覆盖仍 unknown，不把未知或验收开放当作缺陷。",
+  "candidate_count": 0,
+  "candidates": [],
+  "strong_candidate": false,
+  "full_requirement_verdict": "unknown",
+  "full_acceptance_closed": false,
+  "runtime_reverified_this_round": false,
+  "specification": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "lines": [
+      156,
+      156
+    ],
+    "text": "外部写入幂等：调用前落库执行意图，结果未知时查询或交人工处理；不自动重放不确定的发布/预算变更。"
+  },
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "requirement_row_lines": [
+      11076,
+      11452
+    ],
+    "actually_read_complete_row": true,
+    "source_role": "original_authority_not_summary",
+    "owner": "Meta发布管理员＋客户；工作流负责人＋客户系统管理员",
+    "mandatory": true,
+    "optional": false,
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "current": {
+      "status": "已有实现/证据；原完整验收未全部闭合",
+      "implemented": "发布/确认/unknown不重放已有；真实目标授权、发布回执和对账待验收；版本化/调度/输入输出与幂等已有；真实事件、动作、失败补偿和跨端矩阵待验收",
+      "remaining": "正式publication app与所需权限/targets的真实客户授权。\n真实预览/审批/发布/媒体拉取/回执闭环；unknown原回执对账、撤权与异常恢复。；真实客户流程中的事件提供方、时区边界、授权过期、重复触发/暂停停用、未知外部动作原结果对账和失败补偿的专业/生产验收。\n跨登录族、机器/节点、真实Codex崩溃/断电、离线依赖和部分产物的完整恢复矩阵。\n其余外部动作覆盖需按实际已承诺连接器逐项核定；不能因发布路径有证据就泛化所有写入，也不能因未全验收说幂等未开发。",
+      "close_criteria": [
+        "真实已授权目标的预览/审批/发布/可追溯回执和媒体权限完整。",
+        "重复确认/进程恢复不重复副作用，unknown仅原回执证明或明确风险处置；撤权可阻断。",
+        "同次触发/原键仅一run与一份计费，错过/重叠/DST/停用符合明确策略；失权阻止执行，未知副作用不重放；恢复后身份/预算/部分产物一致且客户接受交付。"
+      ],
+      "evidence_scope": "repository_static_review_and_historical_receipts",
+      "runtime_reverified_this_round": false
+    },
+    "external_open_item_ids": [
+      "B04",
+      "B09"
+    ],
+    "decision_open_item_ids": [],
+    "mutation_performed": false
+  },
+  "budget": {
+    "source_file_cap": 6,
+    "source_files_read": 6,
+    "started_at": "2026-12-02T21:48:49+08:00",
+    "maximum_minutes": 6,
+    "scope_stopped_after_single_chain": true,
+    "documentation_files_read": 2
+  },
+  "source_files": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-service.ts",
+      "read_lines": [
+        1,
+        239
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "read_lines": [
+        1,
+        212
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-plan.ts",
+      "read_lines": [
+        1,
+        163
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-authority.ts",
+      "read_lines": [
+        1,
+        133
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+      "read_lines": [
+        365,
+        429
+      ]
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-provider.ts",
+      "read_lines": [
+        1,
+        220
+      ],
+      "total_lines": 249,
+      "coverage": "selected_range_not_full_file"
+    }
+  ],
+  "entry_chain": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/worker.ts",
+      "lines": [
+        398,
+        403
+      ],
+      "symbol": "Worker maintenance -> advancePublications",
+      "fact": "stopping/publicationRun gate and actual caller"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        97,
+        128
+      ],
+      "symbol": "advancePublications -> nextPublicationStep",
+      "fact": "read persisted effects, invoke pure planner, persist encrypted prepared intent with request_sha256"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        159,
+        199
+      ],
+      "symbol": "advancePublications -> publicationContext -> executePublicationWrite",
+      "fact": "recheck authority and exact intent in awaited admission transaction, mark dispatched before actual provider call"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-provider.ts",
+      "lines": [
+        184,
+        193
+      ],
+      "symbol": "executePublicationWrite -> publicationJSON",
+      "fact": "one POST with frozen command parameters"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-provider.ts",
+      "lines": [
+        55,
+        103
+      ],
+      "symbol": "publicationJSON -> fetch",
+      "fact": "single fetch; transport/incomplete/malformed/nondefinite outcomes classified unknown; no local retry loop"
+    }
+  ],
+  "positive_evidence": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-service.ts",
+      "lines": [
+        151,
+        183
+      ],
+      "fact": "prepare parses preview, binds owner/hash/task and inserts awaiting_confirmation operation; unresolved duplicate operation blocks new prepare"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-service.ts",
+      "lines": [
+        185,
+        208
+      ],
+      "fact": "decide requires original author, exact version/state/hash, current authority and explicit previous-unknown acknowledgement, then queues operation"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        119,
+        128
+      ],
+      "fact": "prepared effect and request digest/encrypted command inserted before dispatch admission"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        168,
+        190
+      ],
+      "fact": "only prepared exact command admitted, dispatched state assigned before executePublicationWrite"
+    }
+  ],
+  "negative_and_revocation_evidence": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-plan.ts",
+      "lines": [
+        43,
+        49
+      ],
+      "fact": "dispatched or unknown effect immediately yields unknown, not a new write"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        39,
+        60
+      ],
+      "fact": "expired dispatched lease becomes unknown; claim selects only queued/preparing/waiting_media/publishing/processing, excluding unknown"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        204,
+        209
+      ],
+      "fact": "after network dispatch, failed response commit is not replaced by a second write"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-authority.ts",
+      "lines": [
+        58,
+        92
+      ],
+      "fact": "disconnected/missing secrets/disabled target/expired credential or changed auth/policy versions reject write context"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-worker.ts",
+      "lines": [
+        159,
+        169
+      ],
+      "fact": "publicationContext invoked again at final write admission before dispatch"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/publication-service.ts",
+      "lines": [
+        210,
+        224
+      ],
+      "fact": "cancel after dispatched/applied/unknown publish rejects with PUBLICATION_ALREADY_DISPATCHED; earlier cancellation revokes media grants"
+    }
+  ],
+  "unknowns": [
+    "Database.tx commit implementation and SQL uniqueness constraints were not independently read; awaited transaction ordering is source evidence, not live durability/crash proof.",
+    "Receipt outbox persistence/recovery, explicit reconciliation/manual-resolution implementation, HTTP route registration and connection-revoke mutation were not read; no absence claim.",
+    "Only the worker publication entry was selected; budget changes and other connectors/workflows were not audited or generalized.",
+    "Real customer authorization, receipt/media-fetch loop, revoke races, failure recovery and production/cross-machine matrices remain the unchanged original remaining scope."
+  ],
+  "coverage": {
+    "before_user_supplied": "88 source + REQ-034 spec-only",
+    "this_requirement": "bounded_actual_source_chain_read",
+    "global_recomputed": false,
+    "positive_chain_is_not_candidate": true
+  },
+  "preserved": {
+    "scope_counts": "102/32/89 unchanged",
+    "requirements_061_072": "undecided unchanged",
+    "requirement_059": "optional unchanged",
+    "requirement_095": "12 accepted unchanged",
+    "round220_native_privacy": "execution freeze retained",
+    "owner_remaining_criteria_acceptance": "unchanged",
+    "authority_written": false
+  },
+  "operations": {
+    "product_tests_qa_modified": false,
+    "tests_build_app_db_api_process_network_browser_virtual_run": false,
+    "whole_tree_hash": false,
+    "source_mutations": false,
+    "search_limitations": [
+      "One malformed regex search failed before completion; corrected to literal advancePublications.",
+      "Scoped backend searches produced candidates including test filenames; test files were not read or used as verification."
+    ]
+  }
+}

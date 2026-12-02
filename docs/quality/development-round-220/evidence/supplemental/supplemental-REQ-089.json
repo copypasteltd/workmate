@@ -1,0 +1,377 @@
+{
+  "schema": "development-219-supplemental-review/v1",
+  "round": 219,
+  "requirement_id": "REQ-089",
+  "title": "方案与权益",
+  "verdict": "partial",
+  "whole_pass": false,
+  "candidate_count": 0,
+  "candidates": [],
+  "runtime_reverified": false,
+  "scope": "有界静态补充：发布→固定版本标识授予存储→实时准入权益链与拒绝/撤销分支；不关闭原完整验收",
+  "authority_binding": {
+    "mode": "reference_exact_authority_row_for_lead_binding",
+    "path": "D:/dev/copypaste/企业agent/analysis/development-219/authority-bindings.json",
+    "json_pointer": "/requirements/1",
+    "row_id": "REQ-089",
+    "line_range": [
+      296,
+      586
+    ],
+    "read_complete": true,
+    "preserve_fields": [
+      "owner",
+      "current.remaining",
+      "current.close_criteria",
+      "acceptance"
+    ],
+    "lead_action": "从此权威整row程序绑定原值；本报告不手抄长原文，不修改或替代这些字段。",
+    "acceptance_update": "none"
+  },
+  "spec": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 211,
+    "read_range": [
+      207,
+      215
+    ],
+    "requirement": "方案与权益版本：方案明确功能、角色、席位、并发、存储及额度规则，已授予权益固定版本；VIP、余额、促销额度、信用上限和预算分别管理，修改目录不追溯改变历史交易。"
+  },
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "skill_application": "按单REQ委派上下文有界取证；遵守直接用户限定的产物路径、文件/时间上限及禁止再委派、禁止运行要求。未启动技能脚本或扫描器。",
+  "file_budget": {
+    "cap": 7,
+    "actual_source_spec_files": 7,
+    "stopped_at_cap": true,
+    "files": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+        "read_ranges": [
+          [
+            207,
+            215
+          ]
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-plans.ts",
+        "read_ranges": [
+          [
+            1,
+            699
+          ]
+        ],
+        "coverage": "完整工具读取；打印输出中段被交付截断，结论只引用可见完整片段"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/commercial-plans.ts",
+        "read_ranges": [
+          [
+            1,
+            233
+          ]
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+        "read_ranges": [
+          [
+            1,
+            218
+          ]
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/user-entitlements.ts",
+        "read_ranges": [
+          [
+            1,
+            248
+          ]
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+        "read_ranges": [
+          [
+            1,
+            156
+          ]
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+        "read_ranges": [
+          [
+            1,
+            1274
+          ]
+        ],
+        "coverage": "完整工具读取；保留并审查 grant存储、版本选取、撤销等相关片段"
+      }
+    ],
+    "authority_file_exempt": "首读分析权威文件，不作为产品源码/规格扩展"
+  },
+  "chain": {
+    "status": "partial_static_chain",
+    "candidate": false,
+    "sequence": [
+      {
+        "step": 1,
+        "role": "publication caller / callee",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-plans.ts",
+        "lines": [
+          [
+            583,
+            649
+          ],
+          [
+            669,
+            683
+          ],
+          [
+            119,
+            158
+          ],
+          [
+            204,
+            239
+          ],
+          [
+            415,
+            426
+          ]
+        ],
+        "observed": "发布POST重检预览、当前权限、expected_version、draft状态、版本前进及目标/策略未变，再调用publish；draft INSERT保存allowances和runtimeDefinition，publish追加publication并仅更新commercial_plans当前指针。",
+        "limits": "requireAdmin/globalPlanAuthority的外部鉴权callee、replay事务及数据库约束未独立展开。"
+      },
+      {
+        "step": 2,
+        "role": "version interpretation",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/commercial-plans.ts",
+        "lines": [
+          [
+            21,
+            53
+          ],
+          [
+            60,
+            93
+          ],
+          [
+            202,
+            207
+          ],
+          [
+            214,
+            232
+          ]
+        ],
+        "observed": "规格允许量显式列出功能、角色、席位、并发、存储及额度政策；planSelect按具体v.id返回版本，runtimeDefinition转换功能/角色/并发；legacy绑定INSERT保存runtime_body，已存在binding不重新插入。",
+        "limits": "不可变性不能由表名/注释推断；DDL/trigger和历史交易未读。"
+      },
+      {
+        "step": 3,
+        "role": "actual grant storage callee",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+        "lines": [
+          [
+            260,
+            276
+          ],
+          [
+            514,
+            531
+          ],
+          [
+            559,
+            588
+          ],
+          [
+            590,
+            599
+          ]
+        ],
+        "observed": "inspect只允许当前published版本或曾发布版本的extend_same_plan；execute实际INSERT vip_grants.plan_version_id=c.plan_version_id。extend只改ends_at，revoke/suspend只改state及版本/operation；此路径结果标记creates_credit=false及creates_charge=false。",
+        "limits": "没有把只在schema/DTO出现的plan_version_id当成落库证明；本次读取了实际INSERT。未核验所有其他写入口或DB防改约束。"
+      },
+      {
+        "step": 4,
+        "role": "grant read / live entitlement callee",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts",
+        "lines": [
+          [
+            63,
+            69
+          ],
+          [
+            122,
+            147
+          ],
+          [
+            148,
+            160
+          ],
+          [
+            179,
+            216
+          ]
+        ],
+        "observed": "vipSelect按g.plan_version_id联接commercial_plan_versions；effectiveVip从entitlement_access仅取active及服务端有效时窗，缺plan_body抛PLAN_RECONCILIATION_REQUIRED，有授予时用g.plan_body，无授予才查starter当前发布定义；能力/角色并集合并、quota取最大而不累加。",
+        "limits": "entitlement_access定义未读，不能断言其plan_body必然对应canonical grant固定版本，或其state已正确吸收revoked/replaced。"
+      },
+      {
+        "step": 5,
+        "role": "admission caller → callee → enforcement",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+        "lines": [
+          [
+            69,
+            90
+          ],
+          [
+            114,
+            126
+          ],
+          [
+            129,
+            155
+          ]
+        ],
+        "observed": "authorizeTaskPlan调用authorizeExecutionPlan→effectivePlan→effectiveVip；缺必要text/image或role_keys不含role抛403 PLAN_CAPABILITY_REQUIRED；超方案单任务预算抛403 PLAN_BUDGET_LIMIT；活动任务数达到max_active_tasks抛409 PLAN_TASK_LIMIT。",
+        "limits": "调用authorizeTaskPlan的产品任务路由/worker未读，不能声称所有真实准入或运行时入口覆盖；余额/信用/促销/项目预算交集在其他callee中，未核验。"
+      },
+      {
+        "step": 6,
+        "role": "user projection",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/user-entitlements.ts",
+        "lines": [
+          [
+            63,
+            102
+          ]
+        ],
+        "observed": "有效权益API经tenantAccess后调用同一effectiveVip并返回plan_version_ids、entitlement_version以及独立resource/budget检查标记。",
+        "limits": "此返回标记不是预算或资源权限实际执行证明。"
+      }
+    ]
+  },
+  "negative_and_revocation": [
+    {
+      "kind": "publication negative",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-plans.ts",
+      "lines": [
+        [
+          129,
+          149
+        ],
+        [
+          609,
+          649
+        ]
+      ],
+      "evidence": "非draft、expected_version不符、发布不前进、预览/目标/策略变化均有显式拒绝；只静态观察。"
+    },
+    {
+      "kind": "admission negative",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/plans.ts",
+      "lines": [
+        [
+          85,
+          90
+        ],
+        [
+          120,
+          125
+        ],
+        [
+          146,
+          154
+        ]
+      ],
+      "evidence": "能力/角色、预算、并发拒绝分支存在；未运行任何case。"
+    },
+    {
+      "kind": "revocation partial",
+      "paths": [
+        "D:/dev/copypaste/企业agent/workmate/backend/src/admin-vip.ts",
+        "D:/dev/copypaste/企业agent/workmate/backend/src/vip.ts"
+      ],
+      "lines_by_path": {
+        "admin-vip.ts": [
+          [
+            575,
+            588
+          ]
+        ],
+        "vip.ts": [
+          [
+            65,
+            69
+          ],
+          [
+            131,
+            141
+          ]
+        ]
+      },
+      "evidence": "撤销写入revoked并增加版本；vipSelect将其投影为revoked；effectiveVip仅读active。但中间entitlement_access视图未读，传播闭合为unknown；撤销后可能回到starter是显式fallback，不能据此当作绕过。"
+    }
+  ],
+  "counterevidence_review": {
+    "candidate": false,
+    "reason": "正向机制与拒绝分支不列candidate；当前没有exact合法seq、已读缺门且排除反证的强偏离。",
+    "observed_counterevidence": [
+      "发布只更新当前指针，未在已读publish函数中更新旧grant。",
+      "grant实际存储具体plan_version_id，vipSelect按grant版本联接，不以目录head代替。",
+      "缺历史plan_body会拒绝而非静默套用新head；存在授予时不会附加starter扩大权益。",
+      "legacy绑定明确保留recorded_grant_snapshot或evaluated_fallback_at_binding来源，不伪称原始历史已完整还原。"
+    ]
+  },
+  "unknowns": [
+    {
+      "id": "U089-1",
+      "status": "unknown",
+      "scope": "实际有效权益视图版本来源与撤销传播",
+      "why": "未读取entitlement_access定义及其canonical/legacy分支，尚不能把版本固定、撤销过滤与admission完整连通；不是absence。"
+    },
+    {
+      "id": "U089-2",
+      "status": "unknown",
+      "scope": "数据库层不可变版本和全部历史交易不追溯",
+      "why": "未读取DDL/trigger及全部写入路径、交易快照callee；已读发布/授予路径的正向证据不能替代。"
+    },
+    {
+      "id": "U089-3",
+      "status": "unknown",
+      "scope": "生产准入caller覆盖及完整权益/财务交集",
+      "why": "未读取任务路由/worker、席位存储callee或余额/促销/信用/预算全部交集；本次不新增文件、不运行验证。"
+    }
+  ],
+  "retained_scope": {
+    "full_financial_matrix": "open_original_unchanged",
+    "original_full_acceptance_closed": false,
+    "original_bounded_acceptance_closed": false,
+    "B08": "retained_open",
+    "no_ledger_reclassification": true,
+    "freeze_instruction": "原102/32/89、061–072未定、059optional、095 12 accepted不变；215 readiness gate既有54cases/六端20结论仅按指令保留，未重跑且禁止修改。"
+  },
+  "operations": {
+    "product_modified": false,
+    "tests_qa_modified": false,
+    "tests_run": false,
+    "build_run": false,
+    "app_run": false,
+    "db_api_process_network_browser_virtual_run": false,
+    "whole_tree_hash": false,
+    "source_scope_expanded_after_cap": false,
+    "output_files": [
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-089.md",
+      "D:/dev/copypaste/企业agent/analysis/development-219/supplemental-REQ-089.json"
+    ]
+  }
+}

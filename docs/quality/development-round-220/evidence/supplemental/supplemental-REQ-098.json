@@ -1,0 +1,282 @@
+{
+  "requirement": "REQ-098",
+  "round": 221,
+  "reviewer": "r221-req098",
+  "status": "partial",
+  "confirmed_count": 0,
+  "candidate_count": 1,
+  "actual_verdict": "unknownActual",
+  "full_qualification": "open",
+  "authority_binding": {
+    "path": "D:/dev/copypaste/企业agent/analysis/development-221/authority-bindings.json",
+    "selector_type": "exact_contiguous_lines",
+    "start_line": 880,
+    "end_line": 1286,
+    "id": "REQ-098",
+    "method": "Reference original complete contiguous authority row; no manually reconstructed row; lead notified."
+  },
+  "spec": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 220
+  },
+  "scope": "Static users directory primary flow only: route/SectionContent → filters/cursor/native table → useData/api negative/session-end + Field/ErrorNotice.",
+  "bounds": {
+    "max_actual_spec_source_files": 6,
+    "actual_files_read": 5,
+    "actual_files": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/api.ts"
+    ],
+    "search_only_matched_files": [
+      "D:/dev/copypaste/企业agent/workmate/admin/src/vip.tsx",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/plans.tsx"
+    ],
+    "search_only_note": "One admin/src *.tsx content search returned aria-invalid matches in these two files; no surrounding/source read or finding asserted for them. These are disclosed separately from five files read.",
+    "max_minutes": 5,
+    "start_sample": "2026-12-02T21:13:25+08:00",
+    "observed_time_at_last_read_batch": "2026-12-02T21:18:54.031+08:00",
+    "time_cap_exceeded_before_stop": true,
+    "observed_overrun_seconds": 29.031,
+    "stop_reason": "Time cap observed; stopped all additional actual spec/source reads and retained partial status. Earlier elapsed-time checks were insufficient; no claim of completing within five minutes."
+  },
+  "implementation_resolution": {
+    "requested_name": "DataTable",
+    "actual": "Inline native <table> in SectionContent, not an imported DataTable component.",
+    "caller": {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        573,
+        611,
+        1042,
+        1047
+      ]
+    },
+    "imports": {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        32,
+        38,
+        98,
+        113,
+        127
+      ]
+    },
+    "table": {
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1435,
+        1436,
+        1440,
+        1450
+      ]
+    },
+    "warning": "Component-name expectations are not evidence; use actual caller and imports."
+  },
+  "positive_evidence": [
+    {
+      "id": "P1",
+      "claim": "Users filters feed URL/query and cursor pagination; filtering/search/reset clears previous cursor stack.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+          "lines": [
+            33,
+            48,
+            92,
+            117
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            1057,
+            1058,
+            1080,
+            1093,
+            1103,
+            1123,
+            1371,
+            1379,
+            1405,
+            1419,
+            1667,
+            1685
+          ]
+        }
+      ],
+      "classification": "positive_static_chain_not_candidate"
+    },
+    {
+      "id": "P2",
+      "claim": "Failure/key change clears useData data; cleanup aborts former request; selected rows are scoped to query/refresh and disabled by loading/error.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+          "lines": [
+            101,
+            130
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            1130,
+            1135,
+            1422,
+            1433
+          ]
+        }
+      ],
+      "classification": "positive_static_chain_not_candidate"
+    },
+    {
+      "id": "P3",
+      "claim": "API checks session generation and aborted signal before committing results; protected 401 clears CSRF and dispatches session-end; non-2xx throws ApiError. This supports observed failure/session-end logic only, not a live revocation guarantee.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/api.ts",
+          "lines": [
+            8,
+            12,
+            58,
+            60,
+            79,
+            87
+          ]
+        }
+      ],
+      "classification": "positive_static_negative_session_end_chain_not_candidate"
+    },
+    {
+      "id": "P4",
+      "claim": "Filter validation rejects invalid range/combination before onApply. Field labels its child and optional hint; ErrorNotice renders role=alert and structured path/message. These are source mechanisms, not real assistive-technology acceptance.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/directory.tsx",
+          "lines": [
+            74,
+            78,
+            92,
+            117
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+          "lines": [
+            132,
+            157,
+            349,
+            378
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            1369,
+            1439,
+            1449,
+            1669,
+            1677
+          ]
+        }
+      ],
+      "classification": "positive_static_accessibility_support_not_acceptance"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CAND-REQ098-COLUMNS",
+      "status": "unconfirmed_requires_independent_code_and_spec_refutation",
+      "requirement_line": 220,
+      "legal_sequence": "An administrator authorized to read users opens /users, applies supported filters and/or advances a page, then tries to configure which table columns are visible.",
+      "missing_gate_or_mechanism": "No user-controlled column selection/state/configuration mechanism was established in the bounded users table flow. Both header and body directly map the fixed columns[active] array.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "start_line": 796,
+          "end_line": 806
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "start_line": 1435,
+          "end_line": 1450
+        }
+      ],
+      "searches": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "pattern": "DataTable|columns|cursor",
+          "result": "No DataTable symbol; fixed columns plus cursor state/render matches."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/",
+          "include": "*.tsx",
+          "pattern": "DataTable|export.*Table|column.*(visible|config)|visible.*[Cc]olumn|aria-invalid|errorfield",
+          "result": "No DataTable/visible-column configuration match; search returned aria-invalid only in plans/vip. Not global absence proof."
+        }
+      ],
+      "counterevidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            855,
+            866
+          ],
+          "meaning": "Stable bilingual column labels exist; lack of a selector does not mean tables are wholly unimplemented."
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+          "lines": [
+            1405,
+            1419,
+            1667,
+            1685
+          ],
+          "meaning": "Actual permission-aware filters and pagination exist and satisfy separate parts of SRS220."
+        },
+        {
+          "meaning": "Server field authorization and other pages were not analyzed; neither can be claimed absent. Column configuration may have a documented scope interpretation or other wiring outside this bounded flow."
+        }
+      ],
+      "lead_notified_before_artifact": true,
+      "independent_refutations_completed": 0,
+      "confirmed": false
+    }
+  ],
+  "unknown_actual": [
+    "Real OS keyboard behavior, native input interactions and screenreader announcements/focus.",
+    "All pages × states × languages × themes × viewport/OS/browser zoom matrices.",
+    "End-to-end backend filtering/cursor response guarantees and live permission revocation timing.",
+    "Field-specific error association/focus for the full admin form set.",
+    "Column configuration requirement interpretation/alternate wiring until independent code and spec refutation."
+  ],
+  "prohibited_actions_executed": [],
+  "actions_not_performed": [
+    "tests",
+    "build",
+    "application execution",
+    "DB",
+    "API invocation",
+    "process inspection/execution",
+    "network",
+    "browser",
+    "virtualization",
+    "whole-tree hashing"
+  ],
+  "baseline_preserved": {
+    "published_215": "54/20 unchanged",
+    "privacy_220": "independent development untouched",
+    "original": "102/32/89 unchanged",
+    "REQ-061–072": "undecided unchanged",
+    "REQ-059": "optional unchanged",
+    "REQ-095": "original 12 accepted retained",
+    "full_qualification": "open"
+  },
+  "writes": [
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-098.md",
+    "D:/dev/copypaste/企业agent/analysis/development-221/supplemental-REQ-098.json"
+  ]
+}
