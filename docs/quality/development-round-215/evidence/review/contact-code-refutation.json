@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "FINAL",
+  "requirement": "REQ084-C1",
+  "authority": {
+    "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+    "line": 206,
+    "quote": "联系资料按字段授权展示"
+  },
+  "verdict": "TRUE_POSITIVE_STATIC",
+  "refutation_verdict": "NOT_REFUTED",
+  "spec_contact_clause": "contradicted_on_default_email_derived_display_name_path",
+  "confidence": "high_for_reviewed_static_path; deployment_unverified",
+  "summary": "合法且成功的 email-OTP 新用户省略 name 时，系统将邮箱 local-part 存入 users.name；无 contact.read 的 users.read 管理员仍取得该 display_name 与保留完整域名的 masked_contact。在未改名默认子集上，两字段可重组完整规范化邮箱。",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "mode": "static_only",
+    "time_limit_seconds": 480,
+    "actual_spec_source_file_limit": 7,
+    "actual_spec_source_file_count": 7,
+    "stopped_reason": "actual_spec_source_file_cap_reached",
+    "cap_observed_at": "2026-12-02T20:55:35+08:00",
+    "source_paths": [
+      "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "D:/dev/copypaste/企业agent/workmate/backend/src/lib.ts",
+      "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx"
+    ],
+    "skills_loaded": [
+      "fp-check",
+      "security-review",
+      "spec-to-code-compliance"
+    ],
+    "forbidden_actions_executed": [],
+    "product_files_modified": [],
+    "qa_files_modified": [],
+    "test_files_modified": [],
+    "outputs_only": [
+      "D:/dev/copypaste/企业agent/analysis/development-218/contact-code-refutation.md",
+      "D:/dev/copypaste/企业agent/analysis/development-218/contact-code-refutation.json"
+    ]
+  },
+  "claim_boundary": {
+    "included": "联系字段的组合保密边界；用户未传 name、默认姓名仍未更改、管理员可读对象但无 contact.read。",
+    "excluded": [
+      "不将用户主动公开且合法授权展示的 display_name 偶然同于 local-part 自动认定为漏洞",
+      "不认定任意 display_name+domain 必然是真实邮箱",
+      "不认定所有旧账户或所有 OTP 账户均使用默认姓名",
+      "不主张匿名、普通用户、企业 Owner 获得平台后台权限",
+      "不声称现有部署、数据库、邮件、网络或浏览器中攻击已成功"
+    ],
+    "overall_req084": "not_assessed_as_a_whole"
+  },
+  "static_witness": {
+    "fictional": true,
+    "executed": false,
+    "email": "mira.quill@example.test",
+    "registration": {
+      "preconditions": [
+        "新地址完成合法 OTP 验证且用户创建成功、状态 active",
+        "name 省略，之后不改 name"
+      ],
+      "legacy": {
+        "challenge": "POST /v1/auth/challenge {email}",
+        "verify": "POST /v1/auth/verify {challenge_id,code}"
+      },
+      "canonical_note": "/v1/auth/challenges 与 /v1/auth/sessions 使用同一保存逻辑；canonical sessions 的 strict pick 不接收 name，authRequest wrapper 未展开。",
+      "stored_fields": {
+        "email": "mira.quill@example.test",
+        "name": "mira.quill",
+        "registration_source": "email_otp"
+      }
+    },
+    "admin": {
+      "preconditions": [
+        "独立、active、enrolled 的 admin 会话，当前 auth_version，有效且未撤销",
+        "最近十分钟内 MFA",
+        "有效全局 allow permissions=[admin.users.read]，没有 contact.read allow，没有 read deny",
+        "目标通过用户范围过滤；不使用需额外权限的费用/VIP过滤"
+      ]
+    },
+    "dto_with_contact_permission_false": {
+      "display_name": "mira.quill",
+      "masked_contact": "m***@example.test",
+      "contact_property_present": false
+    },
+    "reconstruction": "display_name + masked_contact.substring(masked_contact.indexOf('@'))",
+    "reconstructed": "mira.quill@example.test",
+    "qualification": "只在已知默认来源且未改名的构造状态上等于完整规范化邮箱；任意真实账户的来源/未改名状态不由 DTO 保证。"
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        206,
+        206
+      ],
+      "observation": "REQ-084：联系资料按字段授权展示；C1 是本次审查标签，不是新增规格。"
+    },
+    {
+      "id": "E02",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/lib.ts",
+      "lines": [
+        21,
+        23
+      ],
+      "observation": "name 为 trim/min1/max160 字符串；email 为 trim/toLowerCase/email/max254，无公开昵称语义或公开同意标志。"
+    },
+    {
+      "id": "E03",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        213,
+        245
+      ],
+      "observation": "用户 challenge 接收严格 email 对象，保存规范化 email 与摘要；用户/admin audience 分开。"
+    },
+    {
+      "id": "E04",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        297,
+        354
+      ],
+      "observation": "注册登录 verify schema 的 name optional；canonical sessions 使用 strict schema.pick({challenge_id,code})，没有 name 字段；验证码、有效期、attempts、flow 均被检查。"
+    },
+    {
+      "id": "E05",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        382,
+        427
+      ],
+      "observation": "用户分支 INSERT users(email,name,registration_source='email_otp') RETURNING *，name=body.name??c.email.split('@')[0]；成功路径要求 active，返回 person.email 与 person.name。ON CONFLICT 仅更新 email，不强制替换旧 name。"
+    },
+    {
+      "id": "E06",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        438,
+        457
+      ],
+      "observation": "canonical 成功返回 user.email 和 display_name=result.user.name；verify 返回 user.name；路由 /v1/auth/verify、/v1/auth/sessions 均实际注册。"
+    },
+    {
+      "id": "E07",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        520,
+        567
+      ],
+      "observation": "/me 返回 principal.name 作为 display_name；self patch name 可选，不是后续目录读取之前的强制改名步骤。"
+    },
+    {
+      "id": "E08",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        259,
+        265
+      ],
+      "observation": "bindings 直接读取有效 admin_bindings JOIN admin_roles 的 permissions，校验 active/enrolled/auth_version/expiry；未见 users.read 隐式蕴含 contact.read。"
+    },
+    {
+      "id": "E09",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-access.ts",
+      "lines": [
+        358,
+        379
+      ],
+      "observation": "目录 requireSensitiveAdmin 真实要求有效独立 admin session 与最近 10 分钟 MFA，不是匿名或普通客户可读。"
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        45,
+        108
+      ],
+      "observation": "ReadScope 按精确 permission 字符串做 allow/deny/global/member/userField；可令全局 users.read=true、contact.read=false。"
+    },
+    {
+      "id": "E11",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        122,
+        128
+      ],
+      "observation": "readScope 锁住权限、检查敏感管理员，再仅检查调用方指定 users.read。"
+    },
+    {
+      "id": "E12",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        218,
+        257
+      ],
+      "observation": "DTO 对 contact.read 发独立 SQL；display_name=row.name||row.email.split('@')[0]、masked_contact=mask(row.email) 无条件赋值，只有 contact 属性受 contact rowCount 控制。"
+    },
+    {
+      "id": "E13",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        40,
+        43
+      ],
+      "observation": "mask(email)=email.replace(/^(.).*(@.*)$/, '$1***$2')，对普通单 @ 邮箱保留首字母与完整 @domain。"
+    },
+    {
+      "id": "E14",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        304,
+        316
+      ],
+      "observation": "userDto 返回原 dto 及 memberships；没有对 display_name 的第二次授权、别名替换或遮罩。"
+    },
+    {
+      "id": "E15",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        442,
+        506
+      ],
+      "observation": "GET /v1/admin/users 检查 requireAdmin/readScope(users.read)，SQL 为 SELECT u.* ... FROM users u；每行调用 userDto 后直接返回 items。搜索 u.email 分支 gated，但 u.name 分支未 gated。"
+    },
+    {
+      "id": "E16",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        507,
+        556
+      ],
+      "observation": "GET /v1/admin/users/:user_id 同样 SELECT u.*，随后调用同一 userDto 并返回 user:dto；row.email 在 DTO 前没有 CASE/mask/contact 权限投影。"
+    },
+    {
+      "id": "E17",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        796,
+        806
+      ],
+      "observation": "users 列固定包含 display_name 与 masked_contact，没有按 contact 权限剔除此两列。"
+    },
+    {
+      "id": "E18",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1094,
+        1129
+      ],
+      "observation": "users 列表请求 /v1/admin/users?limit=50&view=operations，useData 结果对普通 users 直接 rawData→data。"
+    },
+    {
+      "id": "E19",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        89,
+        131
+      ],
+      "observation": "useData 存储 api 返回 data，不检查 contact 权限或变换 display_name；包含 abort/key stale-response 隔离。底层 api helper 因 7 文件上限未展开。"
+    },
+    {
+      "id": "E20",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        1447,
+        1468
+      ],
+      "observation": "列表直接渲染 r.display_name；masked_contact 列采用 r.contact??r.masked_contact，无 contact.read guard。"
+    },
+    {
+      "id": "E21",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        2323,
+        2351
+      ],
+      "observation": "详情请求 /v1/admin/users/:id?view=operations，标题 display_name、描述 contact??masked_contact。"
+    },
+    {
+      "id": "E22",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        2397,
+        2405
+      ],
+      "observation": "详情 profile 卡也将完整 display_name 与 contact??masked_contact 相邻显示。"
+    },
+    {
+      "id": "E23",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/ui.tsx",
+      "lines": [
+        218,
+        237
+      ],
+      "observation": "PageHeader 直接渲染 title/description，不增加权限或掩码。"
+    },
+    {
+      "id": "E24",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        910,
+        969
+      ],
+      "observation": "Value 对普通 masked_contact 字符串最后 String(value) 原样渲染，不再掩码。"
+    }
+  ],
+  "refutation_attempts": [
+    {
+      "hypothesis": "display_name 是用户主动公开、恰与邮箱 local-part 相同，故不是泄露",
+      "result": "仅对主动设置并独立授权公开的名字成立，不能反驳未传 name 的新用户。注册服务主动把受限 contact 的 local-part 持久化；canonical 请求甚至无 name 输入。",
+      "evidence": [
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ]
+    },
+    {
+      "hypothesis": "users.read 自动附带 contact.read，前提不成立",
+      "result": "已读 bindings 和 ReadScope 均按精确字符串判定；以有效全局 users.read allow、无 contact.read allow 的前提可分别得到 true/false。未检查现有部署角色与绑定，不断言该管理员已经存在。",
+      "evidence": [
+        "E08",
+        "E10",
+        "E11"
+      ]
+    },
+    {
+      "hypothesis": "查询已把 row.email 脱敏，DTO 不可拿到域名",
+      "result": "列表和详情实际 SQL 均 SELECT u.*；未见 CASE、掩码列或联系权限投影。mask 使用完整行 email，返回完整 @domain。",
+      "evidence": [
+        "E13",
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "hypothesis": "DTO 有 contact gate，因此名字也被保护",
+      "result": "gate 仅决定 contact 属性；display_name 和 masked_contact 无条件产生；userDto 返回前没有第二次保护。",
+      "evidence": [
+        "E12",
+        "E14"
+      ]
+    },
+    {
+      "hypothesis": "用户名前另有 public-profile gate、安全别名或必须改名",
+      "result": "已读实际路径使用 users.name 并以 email local-part fallback，无单独 public_profile/username 字段门、provenance 判定或安全别名；/me PATCH 可选。范围外 helper/DDL 未检查，不作全仓不存在声明。",
+      "evidence": [
+        "E05",
+        "E07",
+        "E12",
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "hypothesis": "消费端只展示掩码或者会再次截断姓名",
+      "result": "固定列表列、直传 useData、Value 以及详情标题/卡片均显示两部分；已读 hook/header 不增加门控。底层 api helper 未展开，故 UI 结论为实际消费表达式的静态证据而非浏览器验证。后端 DTO 暴露边界不依赖前端。",
+      "evidence": [
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "hypothesis": "MFA、对象范围与 no-store 已阻止问题",
+      "result": "这些机制真实存在并限制攻击者前提；本反例保留它们，采用合格有权限管理员与可读对象，不主张认证或对象级越权。",
+      "evidence": [
+        "E09",
+        "E10",
+        "E11",
+        "E15",
+        "E16"
+      ]
+    }
+  ],
+  "limitations": [
+    "严格限 7 个实际规格/源码文件，达到即停止新增或继续源码读取；未使用根目录 glob。",
+    "所有 read 与 grep 均为绝对且含 workmate 的精确文件路径。",
+    "未打开 DB、DDL/trigger、迁移或运行配置，未调用 API/进程/网络/浏览器、未执行测试/构建/应用或虚拟化。",
+    "authRequest、底层前端 api helper、全局序列化钩子未展开；不宣称全仓不存在补偿门控。",
+    "报告为当前读到的源码条件证明，不是发布快照认证或生产利用验证。",
+    "技能已加载；其补充引用在允许的 workmate 读取根外，未为遵循低优先级工作流越界读取或启动额外审查代理。"
+  ],
+  "recommendations": [
+    "默认显示标识应独立于 email：随机/不透明安全别名或显式用户选择的公开名称；不要把 local-part 自动降级为公开名字。",
+    "在服务端保留名称来源与公开意图；无 contact 权限时拒绝/替换 email 派生 display_name，且检查 name 搜索分支的一致保密边界。",
+    "历史系统默认姓名需要可审计迁移与来源识别；不能把 name 等于 local-part 的所有用户一律判为默认，避免误伤主动公开名称。",
+    "不能只移除 contact 属性、只缩短 masked_contact 或仅在前端隐藏；应在源数据分类与 DTO 联合输出处消除派生泄露。"
+  ]
+}

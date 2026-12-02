@@ -1,0 +1,303 @@
+{
+  "status": "FINAL",
+  "finding_id": "REQ084-C1",
+  "role": "independent_spec_refuter",
+  "review_mode": "static_only",
+  "generated_at": "2026-12-02T12:58:52.599Z",
+  "verdict": "NOT_REFUTED",
+  "security_verdict": "CONDITIONAL_TRUE_POSITIVE_STATIC",
+  "end_to_end_verdict": "UNKNOWN",
+  "spec_verdict": "partial_on_described_path",
+  "confidence": {
+    "email_reconstruction_from_projected_values": "high",
+    "explicit_normative_contact_boundary": "high",
+    "deployed_reachability_with_only_users_read": "unknown"
+  },
+  "summary": "规范允许显示名与脱敏邮箱共存，但完整联系方式另需权限。OTP未提供name时系统将完整email local-part保存为name；目录投影无条件暴露该派生值和保留域名的masked_contact，可无损重建email。该派生路径不能被普通显示名授权反证。最终DTO尾段、敏感管理员前置实现和实际部署未完全核验，故保留条件性静态发现，不能声称端到端运行确认。",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "all_read_paths_absolute_and_contain_workmate": true,
+    "root_glob": false,
+    "actual_spec_source_files": 7,
+    "actual_spec_source_cap": 7,
+    "stopped_at_cap": true,
+    "not_performed": [
+      "tests",
+      "build",
+      "application_execution",
+      "database_access",
+      "API_requests",
+      "process_inspection_or_execution",
+      "network",
+      "browser",
+      "virtualization",
+      "product_or_test_or_QA_writes"
+    ],
+    "only_output_files": [
+      "D:/dev/copypaste/企业agent/analysis/development-218/contact-spec-refutation.md",
+      "D:/dev/copypaste/企业agent/analysis/development-218/contact-spec-refutation.json"
+    ]
+  },
+  "authority": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+      "line": 206,
+      "quote": "联系资料按字段授权展示",
+      "interpretation": "主权威要求联系资料在字段授权边界内展示。"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+      "line": 91,
+      "quote": "字段包括显示名、脱敏邮箱/电话……完整联系方式另有 reveal 权限并记录访问。",
+      "interpretation": "这是反证最有利条款：明确允许一般显示名与脱敏联系字段并列，同时要求完整联系资料另授权。未明确授权可逆email派生显示名。"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+      "line": 165,
+      "quote": "字段单独区分联系方式、客户正文、客户计费、内部成本和导出。global 是明确授予的数据范围，不等于数据库超级用户。"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+      "line": 183,
+      "quote": "admin.users | read、contact.read、profile.write、status.write、sessions.revoke",
+      "interpretation": "users.read与contact.read是分开的动作，global范围本身不能合并两者。"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/07-security-and-permissions.md",
+      "line": 59,
+      "quote": "正文、文件下载、联系字段、内部成本和导出敏感列独立控制。"
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/11-admin-control-plane.md",
+      "line": 82,
+      "quote": "联系方式、成本、正文、下载和导出是独立字段/动作权限，不允许通过搜索索引绕开。",
+      "interpretation": "该条直接针对搜索索引；本发现不把其文字扩张为专门的拼接禁令，而以独立联系权限和完整联系方式reveal边界裁决。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        310,
+        314,
+        327,
+        328
+      ],
+      "observation": "name为optional，canonical schema只pick challenge_id/code；合法canonical会话提交不含name。"
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts",
+      "lines": [
+        331,
+        335,
+        348,
+        354,
+        385,
+        386
+      ],
+      "observation": "有效且未消费的login challenge通过OTP校验后，INSERT users(email,name,registration_source)使用[c.email, body.name ?? c.email.split('@')[0]]；registration_source=email_otp。ON CONFLICT不覆盖已有name，故论证限于新账号/仍保留默认名的账号。"
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        42
+      ],
+      "observation": "mask = email.replace(/^(.).*(@.*)$/, '$1***$2')；对普通单@邮箱保留完整@domain。"
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        53,
+        62,
+        94,
+        98,
+        122,
+        128,
+        238,
+        246
+      ],
+      "observation": "目录users.read与contact.read独立；无contact binding时userField(contact.read)为false。DTO构造仍无条件包含display_name=row.name||email.localPart和masked_contact；仅contact:row.email本身有条件。"
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts",
+      "lines": [
+        443,
+        448,
+        460,
+        480,
+        485,
+        486,
+        495,
+        500,
+        508,
+        516,
+        519,
+        524,
+        530,
+        546,
+        550
+      ],
+      "observation": "GET users/GET users/:id显式读取门槛为admin.users.read，列表items和详情user使用同一userDto。"
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx",
+      "lines": [
+        797,
+        799,
+        1452,
+        1457,
+        1464,
+        1466,
+        2332,
+        2350,
+        2351
+      ],
+      "observation": "用户表同时配置display_name和masked_contact列；列表展示display_name与contact??masked_contact；详情标题和说明也并列两值。"
+    }
+  ],
+  "symbolic_counterexample": {
+    "executed": false,
+    "email": "alex.chan+ops@sample.example",
+    "provided_name": false,
+    "persisted_name": "alex.chan+ops",
+    "projected_display_name": "alex.chan+ops",
+    "projected_masked_contact": "a***@sample.example",
+    "contact_property_when_permission_missing": "omitted",
+    "reconstruction": "display_name + substring(masked_contact, first '@')",
+    "reconstructed_email": "alex.chan+ops@sample.example",
+    "preconditions": [
+      "新用户完成正常email OTP验证；邮箱为普通单@合法地址",
+      "提交不含name，默认派生姓名未被后来修改",
+      "目标用户属于管理员users.read可见范围",
+      "管理员满足有效AdminSession/MFA等既有前置条件，但未获contact.read",
+      "最终返回链保留已观察DTO构造值"
+    ],
+    "impact": "在以上条件下，完整邮箱字节可由同一记录两字段重建，contact属性缺失不再形成有效脱敏边界。"
+  },
+  "refutation_attempts": [
+    {
+      "argument": "规范明确允许显示名+脱敏邮箱，因此没有漏洞",
+      "result": "rejected_for_system_derived_name",
+      "reason": "该条可支持普通显示名共存，但没有明示允许系统把受限email全量local-part作为显示名公开，且同句完整联系方式需另reveal。不能以字段命名取代数据来源授权。"
+    },
+    {
+      "argument": "客户主动公开用户名恰等于local-part也能拼接",
+      "result": "valid_limitation_not_applicable_to_default_path",
+      "reason": "若用户主动选择并公开该值，单凭相等不足以证明泄露。当前路径无需提交name，系统按email生成；未观察到显式发布/同意步骤。两者必须分开。"
+    },
+    {
+      "argument": "contact.read检查已存在且contact属性省略",
+      "result": "insufficient",
+      "reason": "检查保护一个属性，但default display_name+masked_contact保留了同一受限信息的完整组成部分。"
+    },
+    {
+      "argument": "没有逐字禁止拼接或email-derived name属于PII的条款",
+      "result": "not_a_refutation",
+      "reason": "已读规范未逐字分类email派生姓名，也未明示允许可逆组合；但完整联系方式的授权规则可直接对照恢复出的email。缺少拼接禁句不能把受限结果变成获准结果。"
+    },
+    {
+      "argument": "global users.read可读取全部姓名",
+      "result": "insufficient",
+      "reason": "global是数据范围，规范仍分离contact.read；默认姓名的来源信息不会因字段名/范围变更自动授权。"
+    },
+    {
+      "argument": "不是所有姓名都等于local-part",
+      "result": "accepted_scope_restriction",
+      "reason": "发现只覆盖系统默认邮箱派生且未变更的姓名，以及目录name为空的fallback；不主张任意显示名或所有用户都泄露。"
+    },
+    {
+      "argument": "上游/下游仍可能存在补偿",
+      "result": "unknown",
+      "reason": "受7文件/静态预算限制，requireSensitiveAdmin、bindings、app全局hook/响应schema及userDto后续尾段未全面核验，不以函数名字认定这些前置只检查MFA，也不宣称部署可达已证明。"
+    }
+  ],
+  "unknowns": [
+    "已读规范中未找到明确把email-derived display_name划为PII的逐字条款；也没有找到明确允许可逆组合绕过完整联系方式reveal的例外。结论仅针对已读定向规范，非全仓缺失声明。",
+    "requireSensitiveAdmin与bindings实现位于未读取文件；仅users.read身份是否通过全部运行前置为UNKNOWN。",
+    "userDto构造后至return的所有尾段未在模型可见片段完整核验；未排除后续清洗/修改。",
+    "未读取应用挂载、全局hooks、响应schema和数据库触发器；部署、真实角色分配、受影响账号数为UNKNOWN。",
+    "没有运行OTP、GET users、详情UI或任何PoC；示例为纸面符号推导。"
+  ],
+  "coverage": {
+    "files": [
+      {
+        "key": "srs",
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md"
+      },
+      {
+        "key": "adminSpec",
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md"
+      },
+      {
+        "key": "security",
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/07-security-and-permissions.md"
+      },
+      {
+        "key": "control",
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/11-admin-control-plane.md"
+      },
+      {
+        "key": "auth",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/auth.ts"
+      },
+      {
+        "key": "directory",
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/admin-directory.ts"
+      },
+      {
+        "key": "ui",
+        "path": "D:/dev/copypaste/企业agent/workmate/admin/src/main.tsx"
+      }
+    ],
+    "targeted_doc_searches": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/requirements/01-srs.md",
+        "pattern": "Admin|字段|PII|隐私|安全|姓名|联系|用户名"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/product/08-admin-dashboard.md",
+        "pattern": "联系|字段|PII|姓名|用户名|display.?name|masked|contact|默认.*(名|邮)|邮箱|脱敏|公开"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/07-security-and-permissions.md",
+        "pattern": "联系|字段|PII|姓名|用户名|display.?name|masked|contact|默认.*(名|邮)|邮箱|脱敏|公开"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/main/docs/technical/11-admin-control-plane.md",
+        "pattern": "联系|字段|PII|姓名|用户名|display.?name|masked|contact|默认.*(名|邮)|邮箱|脱敏|公开"
+      }
+    ],
+    "bounded_discovery": [
+      "仅docs/product/*.md和docs/technical/*security*.md定向路径发现；未rootglob或全tree内容搜索。"
+    ],
+    "failed_path_probes": [
+      "初次误用workmate/main/backend/src/auth.ts、workmate/main/backend/src/admin-directory.ts、workmate/main/admin/src/main.tsx，均not found且未读到内容；后依据自动注入工作区说明改为实际独立仓库。"
+    ]
+  },
+  "skills": {
+    "loaded": [
+      "fp-check",
+      "security-review",
+      "spec-to-code-compliance"
+    ],
+    "adaptation": "独立子代理仅核对一个已提出候选；按用户静态、7文件和唯一输出范围裁剪动态/脚本/进一步代理建议。外部技能参考文件不符合所有read含workmate的限制，未读取。"
+  },
+  "disposition": {
+    "retain_finding": true,
+    "false_positive": false,
+    "classification": "redaction_boundary_bypass_via_system_derived_display_name",
+    "candidate_cwe": [
+      "CWE-200",
+      "CWE-201"
+    ],
+    "severity": "Medium conditional; no evidence for higher severity",
+    "suggested_remediation": "保留一般公开显示名。对系统生成/缺失名fallback采用与email无可逆关系的中性显示名，或根据来源在无contact.read时重新投影；同一响应组合结果不能恢复完整email。不要将所有恰好匹配local-part的用户自选名一律禁止。",
+    "handoff": "父代理可结合自身已读userDto尾段/管理员前置证据提升或维持可达性结论；不得仅凭本报告宣称已运行复现。"
+  }
+}
