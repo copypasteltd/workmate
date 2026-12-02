@@ -1,0 +1,384 @@
+TAP version 13
+# Subtest: reader unit: fragmented positive short reads fill exactly the declared byte range
+ok 1 - reader unit: fragmented positive short reads fill exactly the declared byte range
+  ---
+  duration_ms: 3.8728
+  type: 'test'
+  ...
+# Subtest: reader unit: zero-byte EOF after a short read reports one exact range failure
+ok 2 - reader unit: zero-byte EOF after a short read reports one exact range failure
+  ---
+  duration_ms: 0.9115
+  type: 'test'
+  ...
+# Subtest: reader unit: dispose joins pending read, chained callback and callback settlement before one close
+ok 3 - reader unit: dispose joins pending read, chained callback and callback settlement before one close
+  ---
+  duration_ms: 8.5305
+  type: 'test'
+  ...
+# Subtest: reader unit: native-close rejection is propagated unchanged and repeated disposal closes once
+ok 4 - reader unit: native-close rejection is propagated unchanged and repeated disposal closes once
+  ---
+  duration_ms: 1.2063
+  type: 'test'
+  ...
+# Subtest: reader stream unit: real Readable uses 64 KiB chunks and exact nonzero-start byte range
+ok 5 - reader stream unit: real Readable uses 64 KiB chunks and exact nonzero-start byte range
+  ---
+  duration_ms: 7.3054
+  type: 'test'
+  ...
+# Subtest: reader stream unit: destroy while physical read is pending cannot close the handle early
+ok 6 - reader stream unit: destroy while physical read is pending cannot close the handle early
+  ---
+  duration_ms: 1.2666
+  type: 'test'
+  ...
+# Subtest: withPackageFile real FS: tiny level-0 ZIP metadata and streams survive four ownership rounds unchanged
+ok 7 - withPackageFile real FS: tiny level-0 ZIP metadata and streams survive four ownership rounds unchanged
+  ---
+  duration_ms: 2419.5814
+  type: 'test'
+  ...
+# Subtest: withPackageFile real FS: malformed ZIP fails at open and finally permits rename/unlink
+ok 8 - withPackageFile real FS: malformed ZIP fails at open and finally permits rename/unlink
+  ---
+  duration_ms: 116.2832
+  type: 'test'
+  ...
+# Subtest: withPackageFile unit: already-aborted signal beats a nonexistent path with exact immutable reason
+ok 9 - withPackageFile unit: already-aborted signal beats a nonexistent path with exact immutable reason
+  ---
+  duration_ms: 1.2654
+  type: 'test'
+  ...
+# Subtest: withPackageFile real FS: immutable visit primary is preserved exactly and source is released
+ok 10 - withPackageFile real FS: immutable visit primary is preserved exactly and source is released
+  ---
+  duration_ms: 187.2874
+  type: 'test'
+  ...
+# Subtest: 213 request-local creative package obligations
+    # Subtest: every legal page count generates exactly once across first and post-validation takes, with private immutable snapshots
+    ok 1 - every legal page count generates exactly once across first and post-validation takes, with private immutable snapshots
+      ---
+      duration_ms: 12.3275
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed actor before generation and before retained delivery
+    ok 2 - fresh live scope must reject a changed actor before generation and before retained delivery
+      ---
+      duration_ms: 0.8275
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed tenant before generation and before retained delivery
+    ok 3 - fresh live scope must reject a changed tenant before generation and before retained delivery
+      ---
+      duration_ms: 0.3033
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed project before generation and before retained delivery
+    ok 4 - fresh live scope must reject a changed project before generation and before retained delivery
+      ---
+      duration_ms: 0.2525
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed creative before generation and before retained delivery
+    ok 5 - fresh live scope must reject a changed creative before generation and before retained delivery
+      ---
+      duration_ms: 0.2242
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed version before generation and before retained delivery
+    ok 6 - fresh live scope must reject a changed version before generation and before retained delivery
+      ---
+      duration_ms: 0.2044
+      type: 'test'
+      ...
+    # Subtest: the request scope is captured by value rather than a mutable caller-owned object
+    ok 7 - the request scope is captured by value rather than a mutable caller-owned object
+      ---
+      duration_ms: 0.3276
+      type: 'test'
+      ...
+    # Subtest: changed live dependency identity cannot reuse a preview even when scope is unchanged
+    ok 8 - changed live dependency identity cannot reuse a preview even when scope is unchanged
+      ---
+      duration_ms: 0.2452
+      type: 'test'
+      ...
+    # Subtest: clear is terminal and idempotent for empty, ready and consumed request state
+    ok 9 - clear is terminal and idempotent for empty, ready and consumed request state
+      ---
+      duration_ms: 0.4725
+      type: 'test'
+      ...
+    # Subtest: a concurrent take is rejected while building without a second generation or corruption of the first
+    ok 10 - a concurrent take is rejected while building without a second generation or corruption of the first
+      ---
+      duration_ms: 0.4147
+      type: 'test'
+      ...
+    # Subtest: clear while awaiting generation prevents late delivery and forbids resurrection
+    ok 11 - clear while awaiting generation prevents late delivery and forbids resurrection
+      ---
+      duration_ms: 0.2898
+      type: 'test'
+      ...
+    # Subtest: generator rejection preserves the original error and permanently invalidates that request
+    ok 12 - generator rejection preserves the original error and permanently invalidates that request
+      ---
+      duration_ms: 0.2289
+      type: 'test'
+      ...
+    # Subtest: separate requests with identical scope and identity never share generation, content, consumption or clear state
+    ok 13 - separate requests with identical scope and identity never share generation, content, consumption or clear state
+      ---
+      duration_ms: 0.4247
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (zero pages) is rejected and cannot be retried into reuse
+    ok 14 - invalid preview set (zero pages) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.2156
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (21 pages) is rejected and cannot be retried into reuse
+    ok 15 - invalid preview set (21 pages) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.2157
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (duplicate names) is rejected and cannot be retried into reuse
+    ok 16 - invalid preview set (duplicate names) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.1536
+      type: 'test'
+      ...
+    # Subtest: aggregate preview bytes accept the exact 100MiB hard boundary without widening the page bound
+    ok 17 - aggregate preview bytes accept the exact 100MiB hard boundary without widening the page bound
+      ---
+      duration_ms: 141.7867
+      type: 'test'
+      ...
+    # Subtest: 100MiB plus one aggregate byte is rejected even though each of 20 pages is individually smaller
+    ok 18 - 100MiB plus one aggregate byte is rejected even though each of 20 pages is individually smaller
+      ---
+      duration_ms: 1.9227
+      type: 'test'
+      ...
+    # Subtest: an already disconnected request invokes no preview generator and is not a timeout by reason name
+    ok 19 - an already disconnected request invokes no preview generator and is not a timeout by reason name
+      ---
+      duration_ms: 1.8132
+      type: 'test'
+      ...
+    # Subtest: disconnect while generation awaits suppresses late content and clears all future reuse
+    ok 20 - disconnect while generation awaits suppresses late content and clears all future reuse
+      ---
+      duration_ms: 0.7942
+      type: 'test'
+      ...
+    # Subtest: a cached post-validation take still checks the current operation and cannot deliver after disconnect
+    ok 21 - a cached post-validation take still checks the current operation and cannot deliver after disconnect
+      ---
+      duration_ms: 0.5527
+      type: 'test'
+      ...
+    # Subtest: synchronous CPU budget is allowed at 179999ms and rejected exactly at 180000ms before native timers fire
+    ok 22 - synchronous CPU budget is allowed at 179999ms and rejected exactly at 180000ms before native timers fire
+      ---
+      duration_ms: 0.5595
+      type: 'test'
+      ...
+    # Subtest: synchronous generator work crossing the CPU deadline cannot publish or retain its completed preview
+    ok 23 - synchronous generator work crossing the CPU deadline cannot publish or retain its completed preview
+      ---
+      duration_ms: 0.3857
+      type: 'test'
+      ...
+    # Subtest: first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    ok 24 - first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 0.323
+      type: 'test'
+      ...
+    # Subtest: first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    ok 25 - first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 0.1805
+      type: 'test'
+      ...
+    # Subtest: native deadline signal expiry while awaiting generation suppresses delivery without sleeping 180 seconds
+    ok 26 - native deadline signal expiry while awaiting generation suppresses delivery without sleeping 180 seconds
+      ---
+      duration_ms: 0.2795
+      type: 'test'
+      ...
+    # Subtest: rethrow preserves original errors including DOMException/name-only TimeoutError when the operation is live
+    ok 27 - rethrow preserves original errors including DOMException/name-only TimeoutError when the operation is live
+      ---
+      duration_ms: 0.2214
+      type: 'test'
+      ...
+    1..27
+ok 11 - 213 request-local creative package obligations
+  ---
+  duration_ms: 169.099
+  type: 'suite'
+  ...
+# Subtest: 213 owned ZIP helper lifecycle (no integration/auth claims)
+    # Subtest: already-aborted signal never calls acquire or visit, preserving exact reason
+    ok 1 - already-aborted signal never calls acquire or visit, preserving exact reason
+      ---
+      duration_ms: 1.0838
+      type: 'test'
+      ...
+    # Subtest: abort during acquire still owns the eventual ZIP and waits for close completion
+    ok 2 - abort during acquire still owns the eventual ZIP and waits for close completion
+      ---
+      duration_ms: 6.3227
+      type: 'test'
+      ...
+    # Subtest: pending next rejects with the original abort reason, not an archive wrapper
+    ok 3 - pending next rejects with the original abort reason, not an archive wrapper
+      ---
+      duration_ms: 2.2533
+      type: 'test'
+      ...
+    # Subtest: unexpected live close terminates a pending next instead of hanging
+    ok 4 - unexpected live close terminates a pending next instead of hanging
+      ---
+      duration_ms: 1.5508
+      type: 'test'
+      ...
+    # Subtest: normal end returns visit result only after explicit ZIP close event
+    ok 5 - normal end returns visit result only after explicit ZIP close event
+      ---
+      duration_ms: 1.5118
+      type: 'test'
+      ...
+    # Subtest: normal entry iteration preserves order, real stream bytes, and exact readEntry count
+    ok 6 - normal entry iteration preserves order, real stream bytes, and exact readEntry count
+      ---
+      duration_ms: 2.1488
+      type: 'test'
+      ...
+    # Subtest: late open callback after abort joins opening, slow stream close and ZIP fd completion
+    ok 7 - late open callback after abort joins opening, slow stream close and ZIP fd completion
+      ---
+      duration_ms: 4.8527
+      type: 'test'
+      ...
+    # Subtest: slow input destroy callback and close precede owner rejection / directory-cleanup eligibility
+    ok 8 - slow input destroy callback and close precede owner rejection / directory-cleanup eligibility
+      ---
+      duration_ms: 0.7718
+      type: 'test'
+      ...
+    # Subtest: metadata Problem identity survives later ZIP cleanup errors
+    not ok 9 - metadata Problem identity survives later ZIP cleanup errors
+      ---
+      duration_ms: 3.9422
+      type: 'test'
+      location: 'D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\creative-package-zip-213.test.ts:1:11567'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected "actual" to be reference-equal to "expected":
+        + actual - expected
+        
+        + [PackageZipCleanupFailure [Error]: The package could not release its input; its temporary files were retained for recovery] {
+        +   code: 'CREATIVE_PACKAGE_CLEANUP_INCOMPLETE',
+        +   details: undefined,
+        +   primary: Problem [Error]: metadata rejected
+        +       at TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\creative-package-zip-213.test.ts:267:20)
+        +       at Test.runInAsyncScope (node:async_hooks:227:14)
+        +       at Test.run (node:internal/test_runner/test:1402:25)
+        +       at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+        +       at Test.postRun (node:internal/test_runner/test:1542:19)
+        +       at Test.run (node:internal/test_runner/test:1467:12)
+        +       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+        +     code: 'CREATIVE_PACKAGE_METADATA_LIMIT',
+        +     details: {
+        +       limit: 12
+        +     },
+        +     status: 413
+        - [Problem [Error]: metadata rejected] {
+        -   code: 'CREATIVE_PACKAGE_METADATA_LIMIT',
+        -   details: {
+        -     limit: 12
+            },
+        +   status: 503
+        -   status: 413
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        status: 413
+        code: 'CREATIVE_PACKAGE_METADATA_LIMIT'
+        details:
+          limit: 12
+      actual:
+        status: 503
+        code: 'CREATIVE_PACKAGE_CLEANUP_INCOMPLETE'
+        primary:
+        error: 'metadata rejected'
+        stack: |-
+          TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\creative-package-zip-213.test.ts:267:20)
+          Test.runInAsyncScope (node:async_hooks:227:14)
+          Test.run (node:internal/test_runner/test:1402:25)
+          Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+          Test.postRun (node:internal/test_runner/test:1542:19)
+          Test.run (node:internal/test_runner/test:1467:12)
+          async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\creative-package-zip-213.test.ts:270:12)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+      ...
+    # Subtest: cancel wins cancel-vs-ZIP-error race without overwriting primary reason
+    ok 10 - cancel wins cancel-vs-ZIP-error race without overwriting primary reason
+      ---
+      duration_ms: 0.4083
+      type: 'test'
+      ...
+    # Subtest: zip-error wins cancel-vs-ZIP-error race without overwriting primary reason
+    ok 11 - zip-error wins cancel-vs-ZIP-error race without overwriting primary reason
+      ---
+      duration_ms: 0.192
+      type: 'test'
+      ...
+    # Subtest: late stream / ZIP errors while draining are handled, then ownership listeners dispose
+    ok 12 - late stream / ZIP errors while draining are handled, then ownership listeners dispose
+      ---
+      duration_ms: 0.5319
+      type: 'test'
+      ...
+    # Subtest: dispose preserves caller listeners and removes the owner's AbortSignal listener
+    ok 13 - dispose preserves caller listeners and removes the owner's AbortSignal listener
+      ---
+      duration_ms: 0.2973
+      type: 'test'
+      ...
+    1..13
+not ok 12 - 213 owned ZIP helper lifecycle (no integration/auth claims)
+  ---
+  duration_ms: 27.5012
+  type: 'suite'
+  location: 'D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\creative-package-zip-213.test.ts:1:3548'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..12
+# tests 50
+# suites 2
+# pass 49
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102388.2441

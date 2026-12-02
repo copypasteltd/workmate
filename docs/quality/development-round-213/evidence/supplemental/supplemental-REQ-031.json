@@ -1,0 +1,203 @@
+{
+  "schema": "supplemental-requirement-review/1",
+  "development_round": 213,
+  "requirement_id": "REQ-031",
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 153,
+    "text": "创意反馈：品牌素材、活动、平台 creative ID 和分析结论可关联；不确定匹配交由用户确认。"
+  },
+  "review": {
+    "mode": "read_only_static_single_requirement",
+    "timebox_minutes": 5,
+    "verdict": "partial",
+    "finding_count": 0,
+    "findings": [],
+    "candidate_count": 0,
+    "independent_refutation": {
+      "status": "not_requested_no_strong_candidate",
+      "reason": "未形成包含完整合法 sequence 的可疑偏差，不能将未验证范围写为缺陷。"
+    },
+    "runtime_pass_count": 0,
+    "tests_executed": false,
+    "evidence_segments": 8,
+    "source_revision": {
+      "declared_frozen": "ea2c188",
+      "independently_verified": false,
+      "changes_made": false
+    },
+    "conclusion": "窄链路静态证据支持用户显式确认、来源冻结及广告级 snapshot 与素材/creative ID/活动条件的绑定；未发现可确认偏差。覆盖未到完整品牌实体及专业/外部验收，故 partial/0 finding，未验证部分保留 unknown。"
+  },
+  "sequence": [
+    {
+      "step": 1,
+      "evidence": [
+        "E2",
+        "E8"
+      ],
+      "action": "CreativeFeedback -> Candidate；用户选数据源/广告/素材版本、填 creative ID、依据和备注；保存候选。"
+    },
+    {
+      "step": 2,
+      "evidence": [
+        "E3",
+        "E4",
+        "E6"
+      ],
+      "action": "POST /creative-feedback/mappings -> authorizeWrite -> creativeSources -> freezeCreativeMapping -> INSERT 默认 candidate。"
+    },
+    {
+      "step": 3,
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "action": "用户必选确认单一 creative 分配并提交 expected_version/expected_sha256；POST /mappings/:id/confirm；来源/状态/重叠广告冲突检查后 confirmed；withdraw 可撤回候选或已确认映射。"
+    },
+    {
+      "step": 4,
+      "evidence": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "action": "POST /reports -> 当前来源及映射可用性检查 -> calculateCreativeFeedback；未确认/来源正文改变/事实冲突拒绝；按 mapping 中 channel/campaign/ad/date 分析并保存 JSON 及 mapping_version。"
+    },
+    {
+      "step": 5,
+      "evidence": [
+        "E7"
+      ],
+      "action": "只读现存断言可见候选拒绝、确认后版本/资产/creative/account/ad/摘要/来源绑定，未执行。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "topic": "来源读取辅助与底层指标",
+      "detail": "creativeSources/availableMapping 的调用和本文件相关实现已读，但未穷尽 content_source_manifest、task_asset_version_sources_available、saveAsset、metrics 的所有实现与后续 SQL 覆盖；不据函数名称证明全路径行为。"
+    },
+    {
+      "id": "U2",
+      "topic": "品牌活动与实际平台身份",
+      "detail": "已读链路关联共享素材版本，并使用 campaign/channel/ad/date 匹配快照；未穷尽独立品牌实体/品牌库绑定、正式平台 creative 身份核实及真实客户改进结果，不作 absent 判定。"
+    },
+    {
+      "id": "U3",
+      "topic": "Desktop 与运行",
+      "detail": "Desktop 同名文件和入口仅搜索定位，未完整逐段审查，也未运行 UI/DB/API/tests；不能宣称双端运行闭合或测试通过。"
+    }
+  ],
+  "retained_scope": {
+    "owner": "连接器/数据负责人＋客户财务/营销",
+    "remaining": "正式Google/Meta授权/生产账户字段对照，与相关接入组协作，不在本组重复列缺API。\n全官方导出语言/数字格式、币种/时区/归因/缺失值和重复修订组合的客户原报表核对。\n正式平台creative身份核实、专业归因判断及创意修改后的真实客户结果；单个受控CSV或技术succeeded不算闭合。",
+    "close_criteria": [
+      "真实来源身份与字段可追溯；重复修订不重复计数；币种/时区/归因/缺失值与原报表同口径一致；创意映射经核实，客户接受分析及改进结果，费用与文件绑定。"
+    ],
+    "acceptance": {
+      "original_bounded": {
+        "status": "open",
+        "scope": "original_requirement",
+        "reexecuted_this_round": false,
+        "revoked": false
+      },
+      "full_scope": {
+        "status": "open",
+        "closed_this_round": false,
+        "original_TC095_acceptance_retained": false,
+        "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+      }
+    },
+    "external_open_item_ids": [
+      "B03",
+      "B04",
+      "B05"
+    ],
+    "full_acceptance_closed": false,
+    "original_102_32_89_owner_remaining_closecriteria": "unchanged_not_reviewed_or_written",
+    "REQ095_bounded_accepted": "unchanged_not_reviewed_or_written"
+  },
+  "limitations": {
+    "formal_professional_external_open_not_absent": true,
+    "unique_api_job_owner": "r212-qa-host",
+    "api_job_interfered": false,
+    "prohibited_actions_performed": [],
+    "writes": [
+      "analysis/development-213/supplemental-REQ-031.md",
+      "analysis/development-213/supplemental-REQ-031.json"
+    ],
+    "root_glob_used": false,
+    "notes": [
+      "一次 backend/test 路径探测不存在，随后仅定位 backend/tests；未由此推断测试缺失。",
+      "一次 backend 范围 creative-feedback 文件 glob 超时，未重跑；后续仅对已定位文件静态读取。",
+      "current-scope 仅对 requirements.find(x => x.id === \"REQ-031\") 使用与呈现，不审查其他需求。"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "start_line": 153,
+      "end_line": 153,
+      "kind": "specification",
+      "claim": "创意反馈：品牌素材、活动、平台 creative ID 和分析结论可关联；不确定匹配交由用户确认。"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/web/src/creative-feedback.tsx",
+      "start_line": 116,
+      "end_line": 159,
+      "kind": "actual_ui_caller",
+      "claim": "选择广告级数据、具体广告、共享素材和固定版本；creative ID 明示用户声明；候选单独保存；确认有必选声明；创建报告发送所选 mapping_ids。"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/creative-feedback.ts",
+      "start_line": 137,
+      "end_line": 209,
+      "kind": "actual_backend_caller_and_sql",
+      "claim": "写入前 authorizeWrite/creativeSources；freezeCreativeMapping 后参数化 INSERT；confirm/withdraw 检查版本摘要、当前状态、重叠广告分配；报告重新取来源并计算、保存 JSON 资产及 mapping_version 绑定。"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/creative-feedback-model.ts",
+      "start_line": 47,
+      "end_line": 94,
+      "kind": "callee",
+      "claim": "要求 Google/Meta ad-level、account、归因/转化定义及摘要；精确 channel/campaign/ad/date 取事实；固定资产/数据摘要；报告拒绝未确认或缺少确认人的映射。"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/src/creative-feedback-model.ts",
+      "start_line": 101,
+      "end_line": 147,
+      "kind": "callee",
+      "claim": "重新冻结并比较正文，变化拒绝；按广告/日期取事实，冲突拒绝、相同事实去重；分组输出来源、资产版本和 creative ID，保存确认版本且限制因果解读。"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/migrations/099-confirmed-creative-feedback.sql",
+      "start_line": 3,
+      "end_line": 106,
+      "kind": "sql_definition_read_only",
+      "claim": "映射默认 candidate；关系绑定租户/项目；来源可用性核验共享资产、保留状态及数据摘要；冻结正文不可重写，变更状态保留历史。未执行迁移或 SQL。"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/tests/creative-feedback.test.ts",
+      "start_line": 90,
+      "end_line": 113,
+      "kind": "existing_assertions_not_executed",
+      "claim": "现存断言要求 candidate 报告 409/CREATIVE_CONFIRMATION_REQUIRED；确认后报告绑定 mapping_version、asset_version_id、creative_id、account、ad_ids、精确指标、JSON 字节摘要与来源 manifest。未运行，不计 pass。"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/web/src/creative-feedback.tsx",
+      "start_line": 47,
+      "end_line": 84,
+      "kind": "actual_ui_selection",
+      "claim": "组件从工作区 base 调用 options/mappings/reports；明确同名仅候选，只有 confirmed 映射可勾选进入报告；显示来源摘要。"
+    }
+  ]
+}

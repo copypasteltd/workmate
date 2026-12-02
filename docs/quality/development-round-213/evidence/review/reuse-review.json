@@ -1,0 +1,211 @@
+{
+  "schema": "development-213-scoped-security-review-1",
+  "reviewer": "r213-reuse-review",
+  "status": "partialreview0",
+  "strong_candidate_count": 0,
+  "confirmed_findings": [],
+  "started_at": "2026-12-02T07:51:19.000Z",
+  "completed_at": "2026-12-02T07:58:38.782Z",
+  "method": "static source review and independent counterexample analysis; no execution",
+  "skills": [
+    "security-review",
+    "audit-context-building"
+  ],
+  "product_files_read": [
+    "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/editable-project-source.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/editable-design-render.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/brand-production.ts",
+    "D:/dev/copypaste/企业agent/workmate/backend/src/business.ts"
+  ],
+  "product_file_count": 6,
+  "scope": [
+    "request-scoped preview reuse",
+    "actor/tenant/project/creative/version binding",
+    "state and closure-private Buffer copies",
+    "source/brand/profile live revalidation",
+    "preview dependency fingerprint",
+    "revocation versus cached authorization",
+    "async concurrency and deadline checkpoints"
+  ],
+  "excluded": [
+    "route integration under active lead edits",
+    "tests and QA",
+    "DB connections or SQL execution",
+    "API/runtime/network/browser",
+    "product changes"
+  ],
+  "observations": [
+    {
+      "id": "scope",
+      "verdict": "locally supported; caller authentication not proven",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "22-38"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "134-148"
+        }
+      ],
+      "detail": "Scope canonicalizes all five identity fields; actual selected tenant/project/creative/version feed fingerprint. Caller-supplied scope is not authentication."
+    },
+    {
+      "id": "state-buffer",
+      "verdict": "locally supported",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "28-53"
+        }
+      ],
+      "detail": "No module-wide page store. Copy-in and copy-out use Buffer.from. Rejects building, consumed and cleared; post-await state check defeats clear during generation. One generated read plus one reuse; failure clears."
+    },
+    {
+      "id": "live-dependencies",
+      "verdict": "locally supported with transitive authorization unknowns",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "101-140"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/editable-project-source.ts",
+          "lines": "22-35,54-97"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/brand-production.ts",
+          "lines": "188-215,318-397"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/business.ts",
+          "lines": "109-197"
+        }
+      ],
+      "detail": "Resource rows and storage bytes are reread before take; active/shared/retention/erased/source-availability conditions and length/hash are checked. Brand version/channel/locale/font rights and logo rules are invoked again. No cached authorization shortcut found."
+    },
+    {
+      "id": "fingerprint",
+      "verdict": "no omitted preview dependency demonstrated in bounded trace",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "124-148"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/editable-project-source.ts",
+          "lines": "49-52"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/editable-design-render.ts",
+          "lines": "261-287,469-531"
+        }
+      ],
+      "detail": "Fingerprint covers cleaned input, mode, profile, brand requirements, evidence provenance, archive metadata, actual source/image hashes and chart resources. PNG renderer consumes input/resources/verified fonts. Profile has VF/license/static face digests; font files reread and verified."
+    },
+    {
+      "id": "operation",
+      "verdict": "cooperative budget checks supported; hard preemption unverified",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "7-19,32-51"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "101-151"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/editable-project-source.ts",
+          "lines": "22-35,54-97"
+        }
+      ],
+      "detail": "180000 ms timer plus wall-clock check; caller-supplied disconnect joined to timeout; rethrow checks before preserving other error. Signals surround resource storage reads. Native render/storage/brand helpers do not uniformly accept cancellation, so in-flight work is not shown to stop exactly at 180 s."
+    }
+  ],
+  "counterchecks": [
+    {
+      "hypothesis": "Mutation of first returned PNG poisons second pass",
+      "disposition": "rejected in scoped code",
+      "reason": "Prepared bytes copied from generated bytes; both returned lists copy again; private hashes checked before reuse.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "35-50"
+        }
+      ]
+    },
+    {
+      "hypothesis": "Concurrent take or clear during await resurrects stale pages",
+      "disposition": "rejected in scoped code",
+      "reason": "building is set before await; second take rejects; clear makes post-await state mismatch and catch erases prepared.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "34-53"
+        }
+      ]
+    },
+    {
+      "hypothesis": "Reuse bypasses a revoked source/brand or renderer change",
+      "disposition": "rejected for observed selector path; DB authorization internals remain unknown",
+      "reason": "The selector unconditionally performs fresh load/brand/profile/font checks before reuse.take; fingerprint mismatch fails closed.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "101-148"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/editable-project-source.ts",
+          "lines": "22-35,54-97"
+        }
+      ]
+    },
+    {
+      "hypothesis": "Actor missing from fingerprint permits cross-actor reuse",
+      "disposition": "not established",
+      "reason": "Actor is included in canonical expectedScope/current equality, while selected resource identities are in fingerprint. Caller must derive both scopes from same authenticated request; route not examined.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "22-34"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "134-148"
+        }
+      ]
+    },
+    {
+      "hypothesis": "Async timer delay permits successful output after synchronous budget overrun",
+      "disposition": "not established under specified caller checks",
+      "reason": "Date.now check detects elapsed deadline even before timeout callback turns; selector checks after render/take. Hard interruption of in-flight work remains outside proven coverage.",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+          "lines": "8-19"
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+          "lines": "141-151"
+        }
+      ]
+    }
+  ],
+  "caller_obligations_not_findings": [
+    "Create operation and reuse closure once per authenticated request; never cache/share either across requests.",
+    "Bind scopes from authenticated actor/tenant and actual selected project/creative/version, not client claims.",
+    "Retain real second selectProject, current p/version and membership checks, canonical manifest comparison.",
+    "Pass per-request operation through selectors/writer/stream; check before and after async boundaries; catch uses operation.rethrow; clear in cleanup."
+  ],
+  "limitations": [
+    "Six-file static review only; no route, transaction/RLS definitions, source-availability SQL functions, storage implementation or imported evidence helper bodies inspected.",
+    "No tests, DB, QA, browser, API, server or network execution. No product changes.",
+    "Prepared-package plan could not be located by bounded attempts; root recursive glob timed out and two candidate locations were absent. Source is authority.",
+    "Skill context-builder dispatch could not be used because this delegated agent has no remaining subagent depth; context mapping and hypothesis pass performed sequentially here.",
+    "Five-minute reporting target missed: tool latency and failed plan discovery consumed wall time; report timestamps disclose actual duration.",
+    "No strong candidate is not a green approval or end-to-end security assurance."
+  ]
+}

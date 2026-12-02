@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "candidate_id": "REQ038-C1",
+  "verdict": "INCONCLUSIVE",
+  "confirmed_new_vulnerabilities": 0,
+  "runtime_pass_claim": false,
+  "review": {
+    "kind": "independent bounded static refutation",
+    "started_at": "2026-12-02T14:49:43+08:00",
+    "completed_at": "2026-12-02T06:55:25.692Z",
+    "elapsed_seconds_including_report": 343,
+    "time_limit_met": false,
+    "time_limit_overrun_seconds": 43,
+    "overrun_note": "Report generation/recording exceeded five-minute bound; no additional source investigation after initial report write",
+    "max_minutes": 5,
+    "max_actual_input_files": 6,
+    "actual_input_files": 6,
+    "skills": [
+      "fp-check",
+      "security-review",
+      "audit-context-building"
+    ],
+    "constraints": [
+      "read-only product/spec",
+      "only host-session-refutation.md/json written",
+      "no tests/DB/API/host/native/browser/network/virtualization",
+      "no tree hash; no runtime touched; no 212/QA changes"
+    ]
+  },
+  "input_files": [
+    {
+      "path": "analysis/development-213/supplemental-REQ-038.md",
+      "lines": [
+        [
+          1,
+          220
+        ],
+        [
+          210,
+          273
+        ]
+      ],
+      "authority": "candidate report; embedded extension snippets secondary only"
+    },
+    {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "lines": [
+        [
+          135,
+          176
+        ]
+      ],
+      "authority": "primary SRS; REQ-036 L158, REQ-038 L160 retained"
+    },
+    {
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "lines": [
+        [
+          1,
+          98
+        ]
+      ],
+      "authority": "primary CLIENT01; priority L40; original 102 requirements retained"
+    },
+    {
+      "path": "workmate/desktop/src/native-host.ts",
+      "lines": [
+        [
+          1,
+          146
+        ]
+      ],
+      "authority": "primary source; complete"
+    },
+    {
+      "path": "workmate/desktop/src/files.ts",
+      "lines": [
+        [
+          1,
+          349
+        ]
+      ],
+      "authority": "primary source; complete"
+    },
+    {
+      "path": "workmate/desktop/src/main.ts",
+      "lines": [
+        [
+          1,
+          177
+        ],
+        [
+          315,
+          361
+        ],
+        [
+          557,
+          655
+        ],
+        [
+          810,
+          897
+        ],
+        [
+          969,
+          1027
+        ]
+      ],
+      "authority": "primary source; bounded ranges plus targeted same-file search"
+    }
+  ],
+  "claim": "Trusted installed extension with nativeMessaging and existing unexpired explicit local folder grant may submit Host file.read after Extension cloud logout while Desktop remains signed in/connected; is SRS session/device verification breached?",
+  "static_findings": [
+    {
+      "id": "H1",
+      "fact": "Native Host uses an independent LocalFiles instance with encrypted journal and enablement checks, not Desktop files:execute IPC tokens wrapper",
+      "evidence": [
+        "native-host.ts:19-38",
+        "native-host.ts:82-96",
+        "main.ts:826-836"
+      ]
+    },
+    {
+      "id": "H2",
+      "fact": "Host creates grants through native local folder consent; random ID, operations and one-hour expiry; checks active grant and root on read",
+      "evidence": [
+        "native-host.ts:39-80",
+        "files.ts:40-52",
+        "files.ts:137-148",
+        "files.ts:169-184",
+        "files.ts:234-247",
+        "files.ts:293-338"
+      ]
+    },
+    {
+      "id": "H3",
+      "fact": "Desktop session change is wired to revokeAll and local authority withdrawal; Desktop logout awaits reset",
+      "evidence": [
+        "main.ts:149-165",
+        "main.ts:821-824"
+      ]
+    },
+    {
+      "id": "H4",
+      "fact": "Explicit disconnect is wired to signout/reset, clear registered extensions and unregister helper",
+      "evidence": [
+        "main.ts:326-350"
+      ]
+    },
+    {
+      "id": "H5",
+      "fact": "Installed-package registration uses explicit OS consent and fixed allowed origin; concrete registry/launcher implementation uninspected",
+      "evidence": [
+        "main.ts:839-876"
+      ]
+    },
+    {
+      "id": "H6",
+      "fact": "Cloud device-command caller has separate session_epoch/pairing/signature-envelope layer; it is not the Host caller",
+      "evidence": [
+        "main.ts:559-580",
+        "main.ts:585-640"
+      ]
+    },
+    {
+      "id": "H7",
+      "fact": "Electron main rejects native-origin argv path and instructs use registered launcher",
+      "evidence": [
+        "main.ts:981-988"
+      ]
+    }
+  ],
+  "legal_sequence": {
+    "status": "conditional static reachability; no runtime execution",
+    "preconditions": [
+      "official registered extension and nativeMessaging (extension caller supported by candidate report only)",
+      "native Host enabled and registered origin decryptable",
+      "Desktop not signed out/disconnected",
+      "explicit local folder grant active, operation allowed and root unchanged",
+      "same usable profile/store/lock; ordinary small safe-path file; journal save succeeds",
+      "Extension cloud signout does not itself revoke local grant (candidate report premise)"
+    ],
+    "chain": [
+      "candidate extension NativeSession.signOut removes cloud store",
+      "candidate HOST route sends allowed file.read via sendNativeMessage",
+      "native-host.ts:82 validates enabled state and registered origin",
+      "native-host.ts:96 calls LocalFiles.execute",
+      "files.ts:169-184 verifies command/grant/root",
+      "files.ts:234-247 resolves and reads; later checks/save precede return",
+      "native-host.ts:98 enforces response limit"
+    ],
+    "excludes": [
+      "arbitrary webpage/content-script capability",
+      "unregistered extension authority",
+      "cross OS user or cross installation access",
+      "cloud attachment upload success",
+      "runtime read/logout/Host success"
+    ]
+  },
+  "authority_gaps": [
+    {
+      "id": "SPEC_SESSION",
+      "gap": "SRS REQ-038 does not define whether Host session is Extension cloud session, Desktop signed session or an identity-bound local grant lifetime; CLIENT01 retains requirement without explicit logout-to-grant coupling",
+      "evidence": [
+        "01-srs.md:160",
+        "03-client-execution-amendment.md:40",
+        "03-client-execution-amendment.md:55",
+        "03-client-execution-amendment.md:68-75",
+        "03-client-execution-amendment.md:83-88"
+      ],
+      "consequence": "neither mandatory per-read cloud token nor grant-as-session compliance is established"
+    },
+    {
+      "id": "SPEC_DEVICE",
+      "gap": "Need accepted device/user-binding contract and LocalVault OS key/owner plus launcher/registry implementation; encrypt/decrypt call and default profile path alone do not prove binding",
+      "evidence": [
+        "native-host.ts:9-38",
+        "main.ts:79-117",
+        "main.ts:839-876"
+      ],
+      "unread_dependencies": [
+        "desktop LocalVault implementation",
+        "registered native-host launcher and registry helper implementation"
+      ],
+      "consequence": "cannot certify perOS-profile/key mechanism satisfies device verification; no claim these controls are absent"
+    },
+    {
+      "id": "EXT_CALLER",
+      "gap": "Extension NativeSession.signOut/background HOST originals not independently read under six-input limit; candidate snippets remain secondary",
+      "evidence": [
+        "supplemental-REQ-038.md:54-94",
+        "supplemental-REQ-038.md:195-210"
+      ],
+      "consequence": "full extension-to-host logout chain conditional"
+    },
+    {
+      "id": "CALLEE_AND_CLI",
+      "gap": "Lifecycle/lock/root-identity/controller implementation and actual registered CLI launcher not independently read; native-host caller sites and Electron argv rejection read",
+      "evidence": [
+        "native-host.ts:7",
+        "native-host.ts:37",
+        "native-host.ts:114-142",
+        "files.ts:13",
+        "main.ts:981-988"
+      ],
+      "consequence": "no full callee guarantee, arbitrary CLI-bypass claim or teardown-race acceptance"
+    },
+    {
+      "id": "EXTERNAL_ACCEPTANCE",
+      "gap": "No native/browser/OS execution authorized; professional OS and real external acceptance stay open",
+      "consequence": "runtime_pass_claim false"
+    }
+  ],
+  "resolution": {
+    "falsepositive_requires": [
+      "authoritative policy accepts identity-bound perOS local grant lifetime as Host session, including Extension cloud logout survival",
+      "static implementation evidence establishes required user/device/store/launcher binding and no stronger logout contract"
+    ],
+    "static_truepositive_requires": [
+      "authoritative contract requires each Host read to bind an active Extension signed session/device",
+      "complete bounded caller/dependency evidence proves no equivalent enforcement and allowed trigger violates that contract"
+    ]
+  },
+  "preserved_open": [
+    "REQ-038 original partial/open status",
+    "all original SRS/TC and CLIENT01 acceptance",
+    "professional OS",
+    "real external acceptance"
+  ]
+}

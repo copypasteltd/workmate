@@ -1,0 +1,145 @@
+{
+  "reviewer": "r213-zip-owned-review",
+  "mode": "independent_readonly_delta_review",
+  "status": "actual_FINAL",
+  "snapshot_at": "2026-12-02T17:36:48+08:00",
+  "prior_reports_preserved": [
+    "analysis/development-213/zip-owned-review.md",
+    "analysis/development-213/zip-owned-review.json"
+  ],
+  "root": "D:/dev/copypaste/企业agent/",
+  "source_budget": {
+    "authorized_total": 5,
+    "read_total": 5,
+    "new_file_authorized_by_lead": true,
+    "paths": [
+      "workmate/backend/src/creative-package-zip.ts",
+      "workmate/backend/src/creative-package-reader.ts",
+      "workmate/backend/src/creative-package-file.ts",
+      "workmate/backend/node_modules/yauzl/index.js",
+      "workmate/backend/node_modules/yauzl/fd-slicer.js"
+    ]
+  },
+  "execution": {
+    "source_changes": false,
+    "poc": false,
+    "runtime": false,
+    "tests": false,
+    "build": false,
+    "network": false,
+    "browser": false,
+    "database": false,
+    "api": false,
+    "docker": false,
+    "wsl": false,
+    "virtualization": false
+  },
+  "verdict": "prior_core_gaps_and_new_wrapper_gap_addressed_static_in_current_reader_native_adapter_path",
+  "prior_findings": [
+    {
+      "id": "F1",
+      "status": "addressed_static_current_reader_path",
+      "evidence": [
+        "creative-package-file.ts:59-77,13-32,47-55"
+      ],
+      "reason": "outer finally awaits native dispose even acquisition failure; tracked metadata callback chain drained before real handle.close"
+    },
+    {
+      "id": "F2",
+      "status": "addressed_static_current_reader_path",
+      "evidence": [
+        "creative-package-zip.ts:31-45,60-67,90-100",
+        "creative-package-file.ts:18-32,47-51"
+      ],
+      "reason": "independent directoryRead drains after logical cancellation; native active tracks physical reads and callbacks"
+    },
+    {
+      "id": "F3",
+      "status": "addressed_static_with_closeFile_hook_only",
+      "evidence": [
+        "creative-package-zip.ts:27,41,96-106",
+        "creative-package-file.ts:47-55,69-77"
+      ],
+      "reason": "native handle close barrier authoritative despite yauzl emittedError suppression; close failure classified not success",
+      "limit": "optional helper fallback without hook not universally fixed"
+    },
+    {
+      "id": "C1",
+      "status": "addressed_static",
+      "evidence": [
+        "creative-package-zip.ts:40,60-71"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "addressed_static",
+      "evidence": [
+        "creative-package-zip.ts:42"
+      ]
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "V2-F1",
+      "priority": "P3",
+      "status": "addressed_static_by_final_targeted_reread",
+      "title": "Repeated cleanup-failure wrapping changes direct primary identity",
+      "evidence": [
+        "creative-package-zip.ts:99,105",
+        "creative-package-file.ts:75-77"
+      ],
+      "sequence": [
+        "abort reason R stored as helper failure",
+        "dispose cached Promise rejects on native close error",
+        "helper throws A=PackageZipCleanupFailure(R)",
+        "withPackageFile catches A into primary",
+        "outer finally awaits same rejected dispose",
+        "outer finally throws B=PackageZipCleanupFailure(A)"
+      ],
+      "result": "pre-fix B.primary was A; final fix preserves A with A.primary===R",
+      "counterevidence": [
+        "original cause remains nested",
+        "cleanup-incomplete classification remains",
+        "route effect not inspected"
+      ],
+      "suggestion": "preserve or flatten existing cleanup wrapper at outer finally",
+      "resolution": {
+        "evidence": "creative-package-file.ts:77",
+        "verified_by": "reviewer_actual_targeted_read",
+        "at": "2026-12-02T17:41:17+08:00",
+        "behavior": "outer finally rethrows existing PackageZipCleanupFailure unchanged; primary wrapper no longer nested; original direct primary retained",
+        "runtime_tested": false
+      }
+    }
+  ],
+  "stream_barrier": {
+    "caller_visible_endpoint_close": "joined by helper streams map",
+    "physical_handle_reads_and_metadata_callbacks": "drained by adapter active",
+    "native_handle_close": "awaited by dispose",
+    "internal_generator_close_event": "not independently joined; strict timing unknown",
+    "new_handle_read_after_stopping": "blocked",
+    "confirmed_late_stream_error_exploit": false
+  },
+  "reader_integrity_preserved": [
+    "entry allowlist/count/policy/limits",
+    "exclusive private member files",
+    "SHA256/exact bytes",
+    "JSON/schema/brand calls",
+    "manifest coverage/checksum coverage",
+    "media/evidence/reference coverage",
+    "PNG/WAV/MP3 header signatures",
+    "font coverage",
+    "canonical preview digest"
+  ],
+  "unknowns": [
+    "runtime scheduling and real close-error behavior",
+    "all internal generator/wrapper close events before owner return",
+    "route retainDirectory/timeout/499/504/rm/inflight integration",
+    "schema/model implementations",
+    "historical presentation422 cause",
+    "lead revisions after snapshot"
+  ],
+  "lead_notified_immediately": true,
+  "final_delta_read_at": "2026-12-02T17:41:17+08:00",
+  "remaining_confirmed_findings_current_path": 0
+}

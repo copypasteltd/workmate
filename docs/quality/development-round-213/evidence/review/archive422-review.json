@@ -1,0 +1,138 @@
+{
+  "title": "R213 archive 422 bounded read-only review",
+  "sampled_at": "2026-12-02T08:56:11.758Z",
+  "status": "DIAGNOSIS_PARTIAL_NO_REPRO_ROOT_CAUSE_UNPROVEN",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "skills_loaded": [
+      "security-review",
+      "audit-context-building"
+    ],
+    "product_source_files_read": [
+      "workmate/backend/tests/editable-project-packages-isolated-213.test.ts",
+      "workmate/backend/src/creative-package-reader.ts",
+      "workmate/backend/src/creative-packages.ts",
+      "workmate/backend/src/creative-package-model.ts"
+    ],
+    "log": "analysis/development-213/native-v1-047e0f45-c648-417b-a153-9b266c11a75b/tests.stdout.log",
+    "forbidden_actions_performed": false,
+    "existing_native_job_touched": false,
+    "tests_run": false,
+    "db_runtime_browser_network_access": false,
+    "only_writes": [
+      "analysis/development-213/archive422-review.md",
+      "analysis/development-213/archive422-review.json"
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Failure at test line 117 is the SECOND restore POST with identical body and idempotency key, not the first restore.",
+      "evidence": [
+        "tests.stdout.log:781-800",
+        "editable-project-packages-isolated-213.test.ts:114-117"
+      ]
+    },
+    {
+      "claim": "This test already completed upload preview and first restore; first restore returned new ID and imported_assets=2. The failing request is the third upload-reader invocation in this flow: preview, first restore, repeated restore.",
+      "evidence": [
+        "editable-project-packages-isolated-213.test.ts:68-76",
+        "editable-project-packages-isolated-213.test.ts:109-117",
+        "creative-packages.ts:703-740"
+      ]
+    },
+    {
+      "claim": "Every preview/brand-preview/restore POST executes openUploaded before entering the replay check; successful replay still depends on repeated archive I/O, ZIP extraction, reader validation and font verification.",
+      "evidence": [
+        "creative-packages.ts:627-702",
+        "creative-packages.ts:732-744",
+        "creative-packages.ts:826-839"
+      ]
+    },
+    {
+      "claim": "The observed generic error text is the reader invalid factory; the same factory covers both explicit invalid input and non-Problem failures normalized inside fail. It does not identify a particular failing predicate.",
+      "evidence": [
+        "creative-package-reader.ts:15-51",
+        "tests.stdout.log:788"
+      ]
+    },
+    {
+      "claim": "POST timeout is 180000 ms per request, combined with request-aborted/reply-close signals. No POST operation.rethrow wrapper is present. Overall presentation test duration 235118.0956 ms and vector duration 189807.5272 ms are not per-request timings.",
+      "evidence": [
+        "creative-packages.ts:723-740",
+        "creative-packages.ts:1073-1078",
+        "tests.stdout.log:775-796"
+      ]
+    },
+    {
+      "claim": "Current request-local preview reuse is created/used/cleared in GET archive export, not the POST upload/restore path.",
+      "evidence": [
+        "creative-packages.ts:498-565",
+        "creative-packages.ts:607-613",
+        "creative-packages.ts:703-740"
+      ]
+    },
+    {
+      "claim": "Vector/presentation references are deduplicated by fixed source ID; conflicting role/digest has a distinct message. Presentation repeating the same scene is not by itself proof of invalid media cardinality.",
+      "evidence": [
+        "creative-package-model.ts:56-65",
+        "creative-package-reader.ts:79-84",
+        "editable-project-packages-isolated-213.test.ts:56-64"
+      ]
+    }
+  ],
+  "specific_branches_and_instrumentation": [
+    {
+      "id": "A",
+      "branch": "Unconditional pre-replay work on a duplicate restore",
+      "certainty": "CONFIRMED_CONTROL_FLOW_NOT_CONFIRMED_RUNTIME_CAUSE",
+      "locations": [
+        "creative-packages.ts:715-740",
+        "creative-packages.ts:826-839",
+        "creative-packages.ts:627-700"
+      ],
+      "instrument_proposal_only": "After freeze is lifted, correlate request_id/operation ordinal and same-key fingerprint; monotonic timestamps at entry, openUploaded begin/end, reader begin/end, fonts begin/end, replay begin/result. Record archive selected digest and verified byte count, not body/content or absolute temp paths.",
+      "reject_if": "Reject as causal explanation if authenticated failure-time source differs or trace reaches replay before the reported failing validation. Repeated work alone does not establish timeout or invalid bytes."
+    },
+    {
+      "id": "B",
+      "branch": "Streaming/entry errors lose their original type through fail(error instanceof Problem ? error : invalid())",
+      "certainty": "CONFIRMED_COLLAPSE_POSSIBLE_TIMEOUT_OR_IO_NOT_OBSERVED",
+      "locations": [
+        "creative-package-reader.ts:20-45",
+        "creative-package-reader.ts:23-30",
+        "creative-packages.ts:723-730"
+      ],
+      "instrument_proposal_only": "At reader open callback, entry catch/fail and ZIP close/abort, record stage/member ordinal, elapsed_ms, original error name/code (sanitized), signal.aborted, reason name, abort source and which promise settlement occurred first. Distinguish metadata predicate, openReadStream, pipeline, wx creation/write, ZIP error. No instrumentation is installed now.",
+      "reject_if": "Reject timeout when the original failure is non-abort with signal false at failure; reject specifically 180000-ms deadline when reason/event ordering shows request-aborted or reply-close instead. Reject all-aborts-become-422: close handler can reject signal.reason first; throws at reader lines 23/47 are outside fail and may propagate unchanged. Reject any asserted I/O subtype without its original error."
+    },
+    {
+      "id": "C",
+      "branch": "Explicit structural/content rejection shares the exact same generic message",
+      "certainty": "CONFIRMED_VALIDATION_BRANCHES_NOT_OBSERVED_SELECTION",
+      "locations": [
+        "creative-package-reader.ts:25-37",
+        "creative-package-reader.ts:48-65",
+        "creative-package-reader.ts:66-96",
+        "creative-package-model.ts:26-37",
+        "creative-package-model.ts:56-65"
+      ],
+      "instrument_proposal_only": "Assign internal predicate tags for ZIP entry policy/size, JSON/schema parsing, manifest/checksum mismatch, reference/evidence coverage and content signature. Capture only tag, counts, expected/actual sizes or hashes and abort status. For schema failures use issue path/code without document values.",
+      "reject_if": "Reject deterministic corrupt-archive attribution unless a specific predicate or verified-byte mismatch is recorded. Preview and first restore passed the same selection; upload digest is rechecked before each reader call. Reject presentation-two-pages-implies-duplicate-ref: model deduplicates fixed IDs and reader evidence uses an ID Set. If readers succeed and font verification fails, the font helper is outside inspected scope and this candidate is not established."
+    }
+  ],
+  "rejected_conclusions": [
+    "Same CREATIVE_PACKAGE_INVALID code proves the same root cause.",
+    "235118 ms total test duration proves one POST exceeded 180000 ms.",
+    "GET preview memo changes fix or directly caused the repeated POST reader failure.",
+    "Current source/log alone proves abort, disk exhaustion, malformed ZIP, bad fonts or a presentation-specific model bug.",
+    "Idempotency replay implies the archive is not re-read before replay."
+  ],
+  "unknowns": [
+    "Exact predicate/original exception and failure-stage timings are absent.",
+    "No per-request abort source or reason is in this log.",
+    "Log source revision was not authenticated against current source; source conclusions describe the inspected current files.",
+    "Font helper and general error-handler internals were not read to respect the four-file cap; no font/root error-mapper verdict.",
+    "Wholebatch outcome belongs to lead; current native job was neither queried nor controlled."
+  ],
+  "recommendation": "Keep product frozen; retain current wholebatch as sole running work. Do not change timeout, validation, replay ordering, tests or QA based on this review. If authorization follows the batch, capture one bounded correlated trace with A/B/C points; do not weaken archive validation or bypass authority checks merely to make replay pass."
+}

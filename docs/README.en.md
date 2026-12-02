@@ -1,3 +1,9 @@
+<!-- development-round-213 -->
+
+213: generate request-local previews once, then revalidate live authority and sources. Explicit first-abort deadlines and joined native ZIP cleanup passed129 scoped checks and20 build steps; original acceptance remains open.
+
+[213 evidence / 证据](quality/development-round-213/README.md) · [Remaining / 未闭合](quality/development-round-213/remaining-work.json)
+
 <!-- development-round-212 -->
 
 212: recheck a new-line grapheme against its actual pinned-font box width, preserving original errors and editable copy. Real-font boundary, API and six-component source qualification stay separate from complete original acceptance.

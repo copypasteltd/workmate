@@ -1,0 +1,150 @@
+{
+  "schema": "development-213-font-repro-review-v1",
+  "scope": "partial_runtime_helper",
+  "verdict": "NOT_REPRODUCED_FOR_EXACT_AUTHORIZED_SEQUENCE",
+  "candidate": "213-FL-01",
+  "severity": "informational; no confirmed security impact",
+  "confidence": "high for one observed sequence; no global or end-to-end claim",
+  "summary": "Pinned VF path registration remained present with identical 40px metrics after real outlineBrandSVG registered the exact same bytes under the production-style brand alias and removed only its own keys. The later loadVideoFont returned identical family and SHA. Do not promote the prior static candidate to a confirmed runtime variant.",
+  "actualMetrics": {
+    "elapsedChildMs": 14825.802,
+    "elapsedSubprocessMs": 16708,
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "probeRuns": 1,
+    "has": [
+      true,
+      true,
+      true
+    ],
+    "widths": [
+      {
+        "stage": "first loadVideoFont",
+        "中": 39.999969482421875,
+        "i中W文": 126.11988830566406,
+        "AAAA": 96.14712524414062
+      },
+      {
+        "stage": "after production outline cleanup / before reload",
+        "中": 39.999969482421875,
+        "i中W文": 126.11988830566406,
+        "AAAA": 96.14712524414062
+      },
+      {
+        "stage": "second loadVideoFont same input",
+        "中": 39.999969482421875,
+        "i中W文": 126.11988830566406,
+        "AAAA": 96.14712524414062
+      }
+    ],
+    "temporaryAliasAfterCleanup": false,
+    "sameReturnedFamily": true,
+    "sameReturnedSHA": true
+  },
+  "input": {
+    "path": "workmate/backend/assets/fonts/noto-sans-tc/NotoSansTC-VF.ttf",
+    "bytes": 11941968,
+    "sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+    "headerHex": "00010000",
+    "underBrandLimit": true,
+    "underUploadLimit": true,
+    "inspectBrandFontAccepted": true,
+    "cmapContainsU4E2D": true,
+    "allOutlineGlyphsAccepted": true,
+    "alias": "CPBrand_864727d210d54f2537bbe23b",
+    "text": "中 & < > \" '",
+    "escapedText": "中 &amp; &lt; &gt; &quot; &apos;"
+  },
+  "authority": [
+    {
+      "path": "workmate/backend/src/brand-font.ts",
+      "sha256": "a328e85794b4ff641d0a717d739b09b1b19194c9c4f31b8df3c011c3c5b6f99b"
+    },
+    {
+      "path": "workmate/backend/src/video-font.ts",
+      "sha256": "64f09dc92cae5b87fc43e418d9d539165beaff3bf1de5b1a761393cb87dc8a3c"
+    },
+    {
+      "path": "workmate/backend/src/lib.ts",
+      "sha256": "5d6b20c4a7b95fb1b57ab638e029df975505037f9eaef37868632aa17f0b7ac5"
+    },
+    {
+      "path": "workmate/backend/src/brand-production.ts",
+      "sha256": "8ad0df720b003767ee8570a23d8027204c23c9f1252758e9a179ff60642d57c7"
+    },
+    {
+      "path": "workmate/backend/src/business.ts",
+      "sha256": "058928d356edf204bd2a6a82c628ce34b18da9ac6d721a9e666310d070b75221"
+    },
+    {
+      "path": "workmate/backend/src/assets.ts",
+      "sha256": "ab21521e8b753022d187d0666b98fcbc23f092b9f26f9c71da9f67cfa9da1876"
+    }
+  ],
+  "authorityPaths": [
+    {
+      "path": "workmate/backend/src/assets.ts",
+      "lines": "159-206",
+      "fact": "Authenticated project-write upload accepts up to 25 MiB, reads Buffer and forwards bytes unchanged at this caller to saveAsset; font MIME is normalized to application/octet-stream."
+    },
+    {
+      "path": "workmate/backend/src/brand-production.ts",
+      "lines": "27-37,158-186,249-291,316,386-395,404-421",
+      "fact": "Config accepts builtin noto-sans-tc or a versioned project asset with declared rights. Asset must be active/shared, <=20,000,000 bytes, allowed font/octet-stream MIME, matching stored length/SHA; inspectBrandFont runs. Builtin uses the same fixed font loader/path. prepare builds CPBrand_<SHA-prefix> and assertBrandGlyphs."
+    },
+    {
+      "path": "workmate/backend/src/business.ts",
+      "lines": "149-196",
+      "fact": "Actual caller prepares brand fonts then passes generated poster SVG and prepared.fonts to outlineBrandSVG."
+    },
+    {
+      "path": "workmate/backend/src/brand-font.ts",
+      "lines": "10-53,161-190,195-214,220-230",
+      "fact": "Bounded SFNT/cmap/glyph checks; real outline helper register(Buffer, alias), text-to-path conversion, finally removeBatch only returned keys."
+    },
+    {
+      "path": "workmate/backend/src/video-font.ts",
+      "lines": "79-128,130-154",
+      "fact": "Checks original file and license integrity; registersFromPath only if JS registered cache is empty, returns cached family metadata."
+    },
+    {
+      "path": "workmate/backend/src/lib.ts",
+      "lines": "11-26",
+      "fact": "Problem and SHA implementation imported by both executed production helper modules; no DB or provider import."
+    }
+  ],
+  "limits": [
+    "One Windows x64 / Node v24.21.0 / @napi-rs/canvas 1.0.13 run; no other native alias combinations or concurrency exercised.",
+    "No typefaceId equality measured for this VF path/Buffer pairing; prior static-face native shared-identity evidence remains separate.",
+    "Upload and configuration caller compatibility established statically; saveAsset/storage implementation, real authorization/DB/API execution and full victim-render chain were not inspected or exercised within six-source-file cap.",
+    "No conclusion about full business flow, overflow, victim output corruption or a security vulnerability.",
+    "Product revision ea2c188... was supplied by parent; independent git rev-parse failed because shell ran at non-repository root. No retries or source-freeze changes; actual source SHA authority recorded instead."
+  ],
+  "artifacts": {
+    "probe": "font-lifetime-child.mjs",
+    "runner": "run-probe.cjs",
+    "rawStdout": "stdout.txt",
+    "rawStderr": "stderr.txt",
+    "rawResult": "result.json",
+    "execution": "execution.json",
+    "inputSVG": "input.svg",
+    "actualOutlineSVG": "outlined.svg"
+  },
+  "policy": {
+    "writesOnly": "analysis/development-213/repro/",
+    "tests": false,
+    "productEdits": false,
+    "priorEvidenceEdits": false,
+    "db": false,
+    "service": false,
+    "provider": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false,
+    "push": false,
+    "fontInstall": false,
+    "registryRemoveAll": false,
+    "manualRegistryRemoval": false
+  },
+  "leadAction": "Carry exact-sequence NOT_REPRODUCED with observed metrics into the next batch; preserve 212 known-native result and freeze without mixing or modifying them."
+}

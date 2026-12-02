@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "development_round": 213,
+  "requirement_id": "REQ-030",
+  "srs_line": 152,
+  "spec_text": "GEO：固定问句集与观测配置，保存模型/产品、地区、语言、时间和检索状态；样本观察不等同全网排名。",
+  "reviewer": "r213-req030",
+  "mode": "bounded_read_only_static_review",
+  "verdict": "partial",
+  "finding_count": 0,
+  "findings": [],
+  "strong_candidates": [],
+  "independent_refutation": {
+    "required_for_strong_candidate": true,
+    "status": "not_applicable_no_strong_candidate"
+  },
+  "runtime_reverified": false,
+  "tests_executed": false,
+  "assertions_are_runtime_passes": false,
+  "source_baseline": {
+    "round212_frozen_revision": "ea2c188",
+    "provenance": "user_declared_frozen_baseline_not_independently_git_verified",
+    "modified": false
+  },
+  "proof_count": 8,
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "start_line": 152,
+      "end_line": 152,
+      "kind": "spec",
+      "claim": "REQ-030 原文"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "selector": "requirements.find(r => r.id === \"REQ-030\")",
+      "kind": "scope",
+      "claim": "仅提取自己的 owner/remaining/close_criteria/open 状态"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/geo-model.ts",
+      "start_line": 1,
+      "end_line": 78,
+      "kind": "source",
+      "claim": "固定问题和人工元数据校验、geoPrompt、geoDigest、geoAnalysis、compareGeo 实际函数"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/geo-observations.ts",
+      "start_line": 61,
+      "end_line": 248,
+      "kind": "source",
+      "claim": "freezeHarness → 实验/运行/样本参数化SQL → answerFile；capture读取成功任务原文和时间"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/src/geo-observations.ts",
+      "start_line": 264,
+      "end_line": 278,
+      "kind": "source",
+      "claim": "比较实际caller authorizeRead → readRun(left/right) → compareGeo"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/web/src/geo-observations.tsx",
+      "start_line": 59,
+      "end_line": 145,
+      "kind": "source",
+      "claim": "新实验/运行/人工保存实际UI调用、哈希/地区语言时间显示、样本及比较限制"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/tests/geo-model.test.ts",
+      "start_line": 1,
+      "end_line": 31,
+      "kind": "existing_assertion_not_executed",
+      "claim": "同hash重复、不同hash/不同surface隔离、缺失答案unknown、固定问题唯一及无品牌提示断言"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/tests/geo-observations.test.ts",
+      "start_line": 98,
+      "end_line": 200,
+      "kind": "existing_assertion_not_executed",
+      "claim": "冻结配置及旧版本不改写、样本原文哈希/时间、人工来源及缺失样本、同hash及异配置比较断言"
+    }
+  ],
+  "actual_sequence": [
+    {
+      "step": 1,
+      "action": "ExperimentForm posts spec plus previous_id/expected_sha256 when versioning",
+      "proofs": [
+        "E6"
+      ]
+    },
+    {
+      "step": 2,
+      "action": "POST experiments → freezeHarness → geoDigest(body) → INSERT geo_experiments;固定questions、region/language和模型alias/runtime/protocol/retrieval配置纳入body",
+      "proofs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": "本次选人工保存分支：ManualForm → POST experiments/:id/manual → geoManual.parse → own(experiment) → 固定question_key检查 → INSERT geo_runs(effective_config,config_hash) → INSERT geo_samples(question)",
+      "proofs": [
+        "E3",
+        "E4",
+        "E6"
+      ]
+    },
+    {
+      "step": 4,
+      "action": "answerFile → geoAnalysis → saveAsset(UTF-8原文) → UPDATE geo_samples(asset_version_id,answer_sha256,analysis,observed_at,captured_at)",
+      "proofs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "GET compare → authorizeRead → readRun(left/right) → compareGeo；同surface且同config_hash判repeat_observation，否则different_configuration，aggregate=null",
+      "proofs": [
+        "E3",
+        "E5"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "UI显示配置/来源、观测时间、原始回答和哈希；不同配置分开解读，人工/API不合并，字面命中不等排名",
+      "proofs": [
+        "E6"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "固定问题与harness",
+      "status": "static_supported",
+      "proofs": [
+        "E3",
+        "E4",
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "requirement": "产品/模型、地区语言、retrieval、观测时间和样本原文保存",
+      "status": "static_supported_manual_branch",
+      "proofs": [
+        "E3",
+        "E4",
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "requirement": "同hash重复及不兼容配置隔离",
+      "status": "static_supported_semantic_separation",
+      "detail": "不同配置可返回并列比较结果，但same_configuration=false、different_configuration、aggregate=null；不能称作HTTP拒绝。SRS没有规定必须4xx，因此不报缺陷。",
+      "proofs": [
+        "E3",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "requirement": "样本不等全网排名",
+      "status": "static_supported",
+      "proofs": [
+        "E3",
+        "E4",
+        "E6"
+      ]
+    }
+  ],
+  "unknowns": [
+    "专业真实provider/消费者产品及地区语言样本验收继续open，未以开放状态判absent。",
+    "未运行tests/DB/API/provider/网络/OAuth/vault/browser/services/渲染/虚拟化/push；现有断言仅为源码证据。",
+    "仅追人工保存与比较主链；enqueueTask/taskCapabilities/runtimeSelection、saveAsset、授权helper及SQL触发器未继续深追，不声称所有执行面已验证。",
+    "API harness实际无检索运行、模型alias最终解析及真实provider处理地区未运行验证；代码将处理地区和人工来源标unknown/unverified。",
+    "Desktop仅定位到对应入口及限制文案，未展开本机原生执行链，也未做视觉验证。"
+  ],
+  "preserved_acceptance": {
+    "owner": "站点客户＋SEO/GEO负责人",
+    "original_bounded_status": "open",
+    "full_scope_status": "open",
+    "remaining": "正式站点DNS/TLS、Search Console组合、真实页面原始证据及前后同口径诊断效果签收。\n真实提供方/消费者产品、地区/语言样本与专业业务价值验收，不承诺排名提升。\ninventory保留获授权CMS写回闭环，而SRS仅规定写回另行授权；需产品确认目标CMS和交付承诺。尚未证明此范围缺口等于现有工具违反规格。",
+    "close_criteria": [
+      "真实站点证据/定位/复查与SC范围可追溯，客户接受诊断；GEO同hash配置比较保留采集时间、surface/地区/语言/检索限制与费用；若承诺CMS写回，需另有精确授权、版本冲突、未知结果对账和回滚验收。"
+    ],
+    "external_open_item_ids": [
+      "B03",
+      "B05"
+    ],
+    "decision_open_item_ids": [
+      "DEC-04"
+    ],
+    "other_requirement_states": "原102/32/89 owner/remaining/closecriteria及REQ095 bounded accepted不变"
+  },
+  "prohibited_activity_performed": false,
+  "write_scope": [
+    "analysis/development-213/supplemental-REQ-030.md",
+    "analysis/development-213/supplemental-REQ-030.json"
+  ]
+}

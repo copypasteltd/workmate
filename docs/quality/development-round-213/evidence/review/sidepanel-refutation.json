@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "candidate": "supplemental-REQ-036",
+  "reviewer": "r213-sidepanel-refuter",
+  "scope": "bounded-independent-static-refutation",
+  "verdict": "INCONCLUSIVE",
+  "verdictReason": "缺少 origin permissions.request 是已读捕获链的静态事实，但 SRS 未指定此 API；跨站无授权应 fail closed，不能由此推出越权或已确认规格违反。",
+  "security": {
+    "verdict": "FALSEPOSITIVE",
+    "claim": "A 站 toolbar 授权被全局侧栏隐式扩张到未授权 B 站，造成越权网页读取",
+    "qualification": "仅限用户给定的 B 无有效站点权限且 Chrome 正常执行权限边界这一分支；不是对全部扩展路径或真实 Chrome 行为的全局证明。",
+    "reason": "全局 panel 可见性与页面读取权限是不同边界；捕获依赖 Chrome tabs/scripting API，未观察到绕过路径；失败返回错误，附件创建在成功返回之后。"
+  },
+  "requirements": {
+    "verdict": "INCONCLUSIVE",
+    "staticFact": "chat-capture -> capture callback -> send(CAPTURE) -> message dispatch -> capturePage -> tabs.query -> URL guard -> executeScript；此链没有显式当前 origin permissions.request。",
+    "specInterpretation": "REQ-036 的权限按站点请求不等于明确强制 optional_host_permissions + permissions.request；若 Chrome toolbar activeTab 是合格的按站点授权方式，则再次 toolbar 可以是合法授权流程。",
+    "uxQualification": "已读处理器没有专用的再次点击当前站点 toolbar 提示或专用权限恢复分支；但未读 HTML/README/clientFailureMessage 实现，不能据此声称产品中不存在该提示。",
+    "notEstablished": [
+      "Current page 点击必然授予新的 activeTab",
+      "切 B 后必然到达 executeScript 而非因 tab.url 不可见先报错",
+      "重新 toolbar 的真实开关/授权及恢复结果",
+      "SRS 强制使用 permissions.request 而不接受 activeTab",
+      "所有客户环境中的可用性/验收通过"
+    ]
+  },
+  "scenario": {
+    "preconditions": [
+      "A 与 B 为不同站点/不同 origin；切换后的目标标签没有独立有效 activeTab 或其他站点授权",
+      "B 不是 manifest 已配置的公司 API origin，也不是用户或管理策略另行授权的站点",
+      "保留面板并点击 Current page，未再次通过 B 的 toolbar 授权"
+    ],
+    "outcomes": [
+      "tabs.query 若不给 tab.url，HTTP(S) 检查可先报 Open a regular web page to capture；未授权不等于必定得到精确权限错误",
+      "若取得 URL 但 executeScript 被拒绝，则返回 ok:false/error；前端抛错交 showError，不能进入本次新网页附件创建",
+      "若 B 原来有有效授权，成功捕获不能证明跨站越权；该情形不满足候选前提"
+    ]
+  },
+  "authorityGaps": [
+    {
+      "id": "G1",
+      "missing": "本地已读文件未携带 Chrome 对 activeTab 按 tab/origin 授权、撤销、跨标签/导航以及 sidePanel 内点击是否构成授予动作的官方权威定义。",
+      "effect": "只能在用户明确指定的无 B 权限/Chrome fail-closed 前提下驳回越权，不能把平台行为写成实测事实。"
+    },
+    {
+      "id": "G2",
+      "missing": "SRS/CLIENT01 未定义按站点请求是否必须由 Current page 自行弹 permissions.request，或是否接受 toolbar activeTab + 恢复指导。",
+      "effect": "不能仅凭 API 缺失判 TRUEPOSITIVE_STATIC 的规格实现违约。"
+    },
+    {
+      "id": "G3",
+      "missing": "六文件额度内未读静态 HTML、README 和 client-failure.ts 的文案映射实现。",
+      "effect": "未证明全产品没有 B 站再次 toolbar 的说明；已证明的仅是已读点击/捕获函数无专门恢复步骤。"
+    },
+    {
+      "id": "G4",
+      "missing": "未验证已安装 artifact、Chrome 版本/站点设置、A/B 的真实授权状态和实际交互。",
+      "effect": "可用性 qualification 保持 unknown，不宣称 runtime pass/fail。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "ranges": [
+        [
+          135,
+          189
+        ]
+      ],
+      "keyLines": [
+        158,
+        160
+      ],
+      "fact": "REQ-036 要求原生右侧全局保留侧栏、主动页面上下文、权限按站点请求；REQ-038 为独立原生桥接要求。"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/main/docs/requirements/03-client-execution-amendment.md",
+      "ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "keyLines": [
+        40,
+        48,
+        55,
+        83,
+        88,
+        96,
+        98
+      ],
+      "fact": "CLIENT01 保留既有侧栏要求；Extension 为云端 Codex，网页上下文须用户主动添加；EXT-C01–C06 尚未完整验收。"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/extension/scripts/build.mjs",
+      "ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "keyLines": [
+        26,
+        55,
+        63,
+        64,
+        65,
+        67,
+        68,
+        74
+      ],
+      "fact": "生产器声明 activeTab/scripting/sidePanel；固定 host_permissions 仅 api.origin；optional_permissions 仅 nativeMessaging；整个 manifest 对象已读。"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/extension/src/background.ts",
+      "ranges": [
+        [
+          1,
+          343
+        ]
+      ],
+      "keyLines": [
+        196,
+        197,
+        198,
+        200,
+        216,
+        229,
+        232,
+        244,
+        247,
+        278,
+        333,
+        336,
+        337
+      ],
+      "fact": "CAPTURE 仅可信扩展 URL 消息可达；查询当前标签、HTTP(S) 检查后执行 Chrome executeScript；失败回 ok:false/error；不绕过 Chrome 调用。"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/extension/src/panel.ts",
+      "ranges": [
+        [
+          1,
+          246
+        ],
+        [
+          1454,
+          1508
+        ],
+        [
+          1580,
+          1683
+        ]
+      ],
+      "keyLines": [
+        66,
+        67,
+        131,
+        134,
+        144,
+        156,
+        159,
+        234,
+        236,
+        1467,
+        1496,
+        1497
+      ],
+      "fact": "注入 capture 回调直发 CAPTURE；send 失败抛错；showError 展示错误；已读 permissions.request 是原生目录 nativeMessaging 授权，与网页 origin 不同。"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/extension/src/chat-panel.ts",
+      "ranges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "keyLines": [
+        65,
+        67,
+        68,
+        69,
+        90,
+        92,
+        109,
+        113
+      ],
+      "fact": "Current page 点击先 await capture，成功且作用域未变才创建网页附件；run 捕获错误交 report；按钮及公司云端去向文案可见。"
+    }
+  ],
+  "limits": {
+    "actualEvidenceFilesRead": 6,
+    "codeSpecInspectionStarted": "2026-12-02T14:49:47+08:00",
+    "codeSpecInspectionStopped": "2026-12-02T14:51:59.693+08:00",
+    "fileDiscovery": "仅指定 extension/src 文件名与 main/docs 内 amendment 文件名；后者 glob 超时后使用已给定的 requirements 精确路径；未 rootglob。",
+    "candidateFilesRead": false,
+    "candidateInput": "使用委派消息中的精确候选描述；未额外读取 supplemental MD/JSON，避免超过六个实际证据文件。",
+    "prohibitedActionsPerformed": [],
+    "notRun": [
+      "tests",
+      "build",
+      "DB",
+      "API",
+      "native host",
+      "browser",
+      "network",
+      "virtualization",
+      "runtime inspection",
+      "whole-tree hash"
+    ],
+    "unchangedAreas": [
+      "workmate",
+      "analysis/development-212",
+      "QA",
+      "runtime"
+    ],
+    "skillsLoaded": [
+      "fp-check",
+      "security-review",
+      "audit-context-building"
+    ],
+    "methodAdaptation": "按直接委派约束在当前独立子代理内做 source/spec/callerchain 反证；不扩组、不追加技能引用文件或自动化验证。"
+  },
+  "acceptance": {
+    "professionalOS": "OPEN",
+    "realExternalAcceptance": "OPEN",
+    "runtimePassClaim": false
+  },
+  "outputs": [
+    "analysis/development-213/sidepanel-refutation.md",
+    "analysis/development-213/sidepanel-refutation.json"
+  ]
+}

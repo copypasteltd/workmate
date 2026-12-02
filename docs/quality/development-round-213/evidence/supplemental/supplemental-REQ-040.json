@@ -1,0 +1,243 @@
+{
+  "requirement": "REQ-040",
+  "round": 213,
+  "status": "FINAL",
+  "assessment": "partial",
+  "candidate_count": 0,
+  "confirmed_divergence_count": 0,
+  "all_accepted": false,
+  "runtime_reverified": false,
+  "started_at": "2026-12-02T14:41:01+08:00",
+  "closed_at": "2026-12-02T06:46:50.722Z",
+  "authority": {
+    "spec_file": "workmate/main/docs/requirements/01-srs.md",
+    "spec_line": 162,
+    "spec": "本地调度：授权目录内监听、批量处理及批准程序调用；规范化路径、拒绝越界、检测冲突并支持撤销。",
+    "catalog_file": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r => r.id === \"REQ-040\")",
+    "owner": "产品＋Desktop/Runtime＋实机QA",
+    "remaining": "冻结Codex Desktop对标版本、目标应用/动作清单，再验收冲突/撤权/离线重连/休眠恢复/OS与DPI。\n统一native逐调用持久repair见NATIVE-DEV-01；不能凭获准程序启动宣称任意应用支持。",
+    "close_criteria": [
+      "批准的应用/动作/权限/异常矩阵具本机进程/实际文件/操作/撤权及费用回执，unknown不重放。"
+    ],
+    "acceptance_preserved": "original_bounded=open; full_scope=open; no acceptance changes; original 102/32/89 owner/remaining/close criteria and REQ095 original twelve accepted conditions unchanged"
+  },
+  "sequence": [
+    "main IPC schedule.create/activate input -> native folder selection and explicit enable confirmation",
+    "LocalScheduleController.create/activate -> canonical workspace/input identity, grant owner+revision+expiry checks",
+    "watch/poll -> bounded stable scan -> serial queue -> snapshot preparation and persisted dispatching",
+    "main ScheduleIO.dispatch -> LocalAgent.dispatch durable dispatchId+digest -> execute beforeNative input/snapshot recheck -> assertOwner",
+    "LocalCodexSession.dynamicTool program namespace -> full-access check -> hooks.programTool -> programs.call -> approved program identity recheck -> execute/spawn(shell:false)",
+    "schedule.revoke -> persist revoked, unlisten/cancel queued -> localAgent.stop -> abort+runtime interrupt/close; whole-session revoke additionally revokes program and runtime authority"
+  ],
+  "boundaries": {
+    "rootgrant": "Actual native folder picker; canonical root device/inode captured and rechecked. local-agent.permission grants mode only after native consent, bumps revision; expiresAt Number.MAX_SAFE_INTEGER (source831-854), so explicit revocation/revision change matters; no short TTL claim.",
+    "capability": "Schedule requires workspace-write/full-access. Program tool requires full-access plus approved executable and live matching owner. Permission grant is wider than a schedule output folder.",
+    "fence": "resolveInGrant rejects absolute/traversal/NUL/ADS/reserved names and links then checks realpath containment. directory identity and open-handle fingerprint checks cover snapshot source. Snapshot-only/output-only prompt text is instruction, not an independent OS fence. localPermissionPolicy(full-access) is dangerFullAccess; workspace-write uses workspaceWrite with networkAccess false. Arbitrary approved executable filesystem behavior is not established by cwd.",
+    "time": "Grant expiry/revision checked around awaits and before dispatch; native abort signals are carried to programs. No dynamic claim about zero-time TOCTOU or finished effects being undone. Actual host/OS stop timing remains unknown.",
+    "unknown": "Schedule receipt uncertain -> job uncertain plus reconciliation required; program prepared/running exception after pid/hostPid remains unknown, unreviewed unknown receipt blocks fresh runs. Duplicate dispatch id with matching digest returns existing receipt. No unknown automatic replay assertion beyond read path."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "role": "main caller/input and dispatch wiring",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/main.ts",
+          "start": 273,
+          "end": 295
+        },
+        {
+          "file": "workmate/desktop/src/main.ts",
+          "start": 803,
+          "end": 807
+        }
+      ],
+      "snippet": "dispatch: (id, jobId, prompt, budget, beforeNative) => updateAdmission.run(() => localAgent.dispatch(id, jobId, prompt, budget, beforeNative)), stop: id => localAgent.stop(id),"
+    },
+    {
+      "id": "E2",
+      "role": "owner root grant revision time guard",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-schedule.ts",
+          "start": 99,
+          "end": 107
+        }
+      ],
+      "snippet": "if (owner.revoked || ![\"workspace-write\", \"full-access\"].includes(owner.permission ?? \"\") || owner.expiresAt <= Date.now()\n  || owner.grantRevision !== rule.owner.grantRevision) throw new ScheduleError(\"LOCAL_SCHEDULE_PERMISSION_CHANGED\");"
+    },
+    {
+      "id": "E3",
+      "role": "canonical selected input and containment",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-schedule-files.ts",
+          "start": 22,
+          "end": 64
+        },
+        {
+          "file": "workmate/desktop/src/files.ts",
+          "start": 54,
+          "end": 103
+        }
+      ],
+      "snippet": "const relative = path.relative(workspace.path, selected);\nif (path.isAbsolute(relative) || relative.split(/[\\\\/]/).includes(\"..\")) throw new ScheduleFileError(\"LOCAL_SCHEDULE_PATH_INVALID\");"
+    },
+    {
+      "id": "E4",
+      "role": "dispatch snapshot/original conflict and unknown fence",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-schedule.ts",
+          "start": 248,
+          "end": 295
+        }
+      ],
+      "snippet": "if (snapshot.fingerprint.sha256 !== job.input.sha256 || original.fingerprint.sha256 !== job.input.sha256\n  || original.fingerprint.inode !== job.input.inode || original.fingerprint.device !== job.input.device) throw new ScheduleError(\"LOCAL_SCHEDULE_FILE_CONFLICT\");"
+    },
+    {
+      "id": "E5",
+      "role": "actual native admission and tool hook caller",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 1238,
+          "end": 1303
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 1723,
+          "end": 1789
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 2055,
+          "end": 2088
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 831,
+          "end": 854
+        }
+      ],
+      "snippet": "await beforeNative?.();\nawait assertOwner();"
+    },
+    {
+      "id": "E6",
+      "role": "runtime capability and program dispatch",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "start": 188,
+          "end": 200
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "start": 633,
+          "end": 721
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "start": 135,
+          "end": 141
+        }
+      ],
+      "snippet": "if (this.grant.mode !== \"full-access\") throw new LocalProgramError(\"LOCAL_PROGRAM_FULL_ACCESS_REQUIRED\");"
+    },
+    {
+      "id": "E7",
+      "role": "approved program callee checks before effect",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "start": 105,
+          "end": 140
+        },
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "start": 163,
+          "end": 187
+        },
+        {
+          "file": "workmate/desktop/src/local-programs.ts",
+          "start": 213,
+          "end": 279
+        }
+      ],
+      "snippet": "const current = await inspectProgram(program.path);\nif ([\"path\", \"sha256\", \"size\", \"dev\", \"ino\", \"mtimeMs\"].some(key => current[key as keyof Identity] !== program[key as keyof Identity])) throw new LocalProgramError(\"LOCAL_PROGRAM_CHANGED\");\nawait check();\nif (activeSignal.aborted || program.revokedAt) throw new LocalProgramError(\"LOCAL_PROGRAM_INTERRUPTED\", false);\nawait this.execute(program, receipt, owner.workspace, activeSignal);"
+    },
+    {
+      "id": "E8",
+      "role": "schedule revoke and actual stop/revoke callees",
+      "refs": [
+        {
+          "file": "workmate/desktop/src/local-schedule.ts",
+          "start": 311,
+          "end": 325
+        },
+        {
+          "file": "workmate/desktop/src/main.ts",
+          "start": 791,
+          "end": 807
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 2635,
+          "end": 2670
+        },
+        {
+          "file": "workmate/desktop/src/local-agent.ts",
+          "start": 2738,
+          "end": 2759
+        },
+        {
+          "file": "workmate/desktop/src/local-codex.ts",
+          "start": 1037,
+          "end": 1046
+        }
+      ],
+      "snippet": "rule.state = \"revoked\"; rule.reason = \"LOCAL_SCHEDULE_REVOKED\"; this.unlisten(rule.id);\nfor (const job of rule.jobs) if (job.state === \"queued\" || job.state === \"preparing\") job.state = \"cancelled\";\nawait this.persist(); if (this.runningRule === rule.id) await this.io.stop(sessionId); return this.view(rule);"
+    }
+  ],
+  "existing_test_references": [
+    {
+      "file": "workmate/desktop/tests/local-schedule.test.ts",
+      "start": 59,
+      "end": 104
+    },
+    {
+      "file": "workmate/desktop/tests/local-schedule.test.ts",
+      "start": 116,
+      "end": 150
+    },
+    {
+      "file": "workmate/desktop/tests/local-schedule-files.test.ts",
+      "start": 28,
+      "end": 56
+    }
+  ],
+  "test_execution": "not run; existing test source read only; no pass claim",
+  "unknowns": [
+    "Frozen target application/action matrix and professional/external/production acceptance remain open.",
+    "OS/DPI/install matrix, real host cancellation latency, sleep/offline/reconnect combinations not reverified; unknown is not absent.",
+    "Native host implementation was not executed or independently verified in this bounded source pass.",
+    "Exact runtime behavior of a fully approved program outside the workspace not simulated; broad full-access grant is explicit.",
+    "The main-process io.program factory adapter itself was not independently read in this bounded pass; program hook/controller dispatch is source-observed and conditional, not a runtime end-to-end proof."
+  ],
+  "independent_refutation": {
+    "candidate_submitted": false,
+    "reason": "No reportable candidate survived bounded context building; sent spec/caller/callee/sequence and broad-grant boundary to lead. Do not invent a hard hunt.",
+    "lead_notified": true
+  },
+  "constraints": {
+    "only_outputs": [
+      "analysis/development-213/supplemental-REQ-040.md",
+      "analysis/development-213/supplemental-REQ-040.json"
+    ],
+    "product_tests_catalog_QA_modified": false,
+    "tests_DB_API_host_browser_network_virtualization_push_executed": false,
+    "root_glob": false,
+    "source212_hash": "No child hash job. Root sole-job pre-hashing precondition belongs to lead and was not asserted satisfied by this report."
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "status": "FINAL",
+  "review_type": "bounded_read_only_export_get_security_review",
+  "generated_at": "2026-12-02T08:15:45.936Z",
+  "reviewer": "r213-final-route-review",
+  "root": "D:/dev/copypaste/企业agent",
+  "scope": {
+    "route": "GET /v1/tenants/:tenant/projects/:project/creative-project-packages/:id?expected_version=...",
+    "primary": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-packages.ts",
+        "ranges": [
+          "111-142",
+          "498-613"
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+        "ranges": [
+          "1-56"
+        ]
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+        "ranges": [
+          "99-160"
+        ]
+      }
+    ],
+    "actual_source_files_read": 4,
+    "sources": [
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-packages.ts",
+        "direct_ranges": [
+          "1-180",
+          "111-315",
+          "313-361",
+          "470-634",
+          "614-701"
+        ],
+        "scope": "Export GET 498-613; selector 111-142; nearby guard/manifest/capacity context only"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-operation.ts",
+        "direct_ranges": [
+          "1-56"
+        ],
+        "scope": "Entire operation deadline and request-local reuse helper"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/creative-package-editable.ts",
+        "direct_ranges": [
+          "1-168"
+        ],
+        "scope": "Selector 99-160 and direct local brand context"
+      },
+      {
+        "path": "D:/dev/copypaste/企业agent/workmate/backend/src/access.ts",
+        "direct_ranges": [
+          "1-145"
+        ],
+        "scope": "tenantAccess/projectAccess 7-79; adjacent context not an all-repo audit"
+      }
+    ],
+    "exclusions": [
+      "Other preview and restore controllers are not findings in this review",
+      "No repository-wide audit",
+      "No tests, DB, APIs, target runtime or network executed",
+      "No source or test modification",
+      "Prior standalone reuse report is not route qualification"
+    ]
+  },
+  "summary": {
+    "confirmed_new_vulnerabilities": 0,
+    "strong_new_candidates": 0,
+    "whole_route_pass": false,
+    "whole_repository_pass": false,
+    "verdict": "No new strong export-GET security candidate substantiated in the reviewed changes; limited static evidence, not a security approval or green test result."
+  },
+  "direct_checks": [
+    {
+      "id": "AUTH",
+      "evidence": [
+        "creative-packages.ts:343-360,498,528-541,554-588",
+        "creative-packages.ts:111-141",
+        "access.ts:7-79"
+      ],
+      "result": "Real requireUser(db) preHandler wiring remains. Each selectProject awaits projectAccess with req.principal and explicit tenant/project before reading. tenantAccess sets transaction-local actor and checks active membership/tenant/user and authVersion; projectAccess checks current unarchived project and membership binding except intended owner/admin branch.",
+      "limitation": "requireUser implementation, db.tx tenant context and RLS policies not independently read."
+    },
+    {
+      "id": "SCOPED_LIVE",
+      "evidence": [
+        "creative-packages.ts:121-141",
+        "creative-package-editable.ts:101-140"
+      ],
+      "result": "Parameterized creative id/tenant/project query, active/retention filters and exact version check run on both selections. Editable resources, service mode, renderer profile, font bytes/license/faces and brand description are recomputed before reuse.take; cache is not an authorization result.",
+      "limitation": "Nested resource SQL and availability internals are secondary lead excerpts, not independently read."
+    },
+    {
+      "id": "MANIFEST",
+      "evidence": [
+        "creative-packages.ts:545-589",
+        "creative-package-editable.ts:134-158"
+      ],
+      "result": "Archive finishes before second selector; second manifest is canonical-compared against first, then audit, then operation.check, then stream creation. Dependency identity binds input/mode/profile/brand/files/source bytes/metadata/charts/image hashes before preview reuse."
+    },
+    {
+      "id": "DEADLINE",
+      "evidence": [
+        "creative-package-operation.ts:6-20",
+        "creative-packages.ts:511-516,527-553,555-566,589,607-611",
+        "creative-package-editable.ts:101-151"
+      ],
+      "result": "180000ms timeout combined with disconnect; signal.reason preserves first abort source (timeout=504, disconnect=499); wall-clock check catches synchronous work that delayed the timer; rethrow normalizes operation errors. Calls must settle or yield before check can run; not a hard preemption guarantee."
+    },
+    {
+      "id": "STREAM_CLEANUP",
+      "evidence": [
+        "creative-packages.ts:517-525,590-612"
+      ],
+      "result": "No response stream exists until archive/revalidation/audit/deadline checks. clear occurs in finally and cleanup; pre-handoff errors await cleanup, handed streams own close cleanup. In-flight released and listeners detached by cleanup, temporary directory removed. No new streaming lifecycle change substantiated."
+    },
+    {
+      "id": "LIMITS_COST",
+      "evidence": [
+        "creative-packages.ts:350-360,499-510,573-587,614-624",
+        "creative-package-operation.ts:44-48",
+        "creative-package-editable.ts:108-130,158"
+      ],
+      "result": "At most two operations per registration, one per principal; guard max8/min keyed by principal. UUID scope and strict positive integer expected_version; <=20 unique preview names and aggregate preview bound; JSON <=4MiB; final package <=creativePackageLimit with 1MiB allowance; temp free-space >=3x limit. GET visible business path adds no asset/project/job/charge write, only existing audit; access set_config is transaction-local, not durable content write.",
+      "limitation": "creativePackageLimit definition, archive writer internals, audit implementation and renderer transitive side effects not independently inspected; cannot certify all transitive writes absent."
+    },
+    {
+      "id": "NO_CROSS_REQUEST_CACHE",
+      "evidence": [
+        "creative-packages.ts:511-514,520,610",
+        "creative-package-operation.ts:22-56"
+      ],
+      "result": "Reuse factory called inside each GET; actor/tenant/project/creative/version scope fixed, one generated preview set plus one verified take, fresh buffer copies, hash-integrity check, state rejects building/consumed/cleared reuse. No module-global preview bytes/promise/query cache in inspected helper."
+    }
+  ],
+  "candidate_dispositions": [
+    {
+      "id": "C1",
+      "claim": "Revocation or dependency changes bypassed by cached preview",
+      "sequence": [
+        "Authenticated A starts export with current source/permissions",
+        "Writer completes while membership/source/brand/font changes",
+        "Second selectProject + live resources rerun before take"
+      ],
+      "counterevidence": [
+        "projectAccess rereads current authorities",
+        "creative query rereads active/retention/version state",
+        "Resource/brand/font live work precedes identity match and take",
+        "Canonical post-manifest comparison precedes stream"
+      ],
+      "disposition": "Not substantiated as a new strong candidate; nested reader claims partly secondary."
+    },
+    {
+      "id": "C2",
+      "claim": "TOCTOU immediately after final validation or mid-response",
+      "sequence": [
+        "Final selector and audit complete",
+        "Revocation occurs after last relevant read or after stream begins",
+        "Prepared ZIP may continue to be sent"
+      ],
+      "counterevidence": [
+        "No per-chunk auth loop in current tail",
+        "Lead's old-v6 source comparison reports the identical final select/manifest/audit/send/close boundary",
+        "New reuse removes second render, not final authorization/live resource work"
+      ],
+      "disposition": "Residual boundary, not a demonstrated new-vs-old regression. No new finding; no assertion of instantaneous revocation during response."
+    },
+    {
+      "id": "C3",
+      "claim": "Preview memory reused across requests/users or poisoned after cleanup",
+      "sequence": [
+        "Request A prepares previews",
+        "Attempt reuse under another scope or third take, or later request B"
+      ],
+      "counterevidence": [
+        "Factory local to GET",
+        "Scope canonical binding and finite states",
+        "Stored and returned buffers copied; stored hashes checked",
+        "clear finally and cleanup"
+      ],
+      "disposition": "Rejected for visible implementation; not a cross-request cache."
+    },
+    {
+      "id": "C4",
+      "claim": "180s timeout mislabeled interruption or cancellation bypass",
+      "sequence": [
+        "Timeout/disconnect first event aborts combined signal",
+        "A resource operation throws or synchronous phase returns",
+        "operation.check/rethrow chooses outcome before send"
+      ],
+      "counterevidence": [
+        "Checks compare combined first reason with timeout.reason",
+        "Wall-clock expiry fallback",
+        "Final pre-stream check"
+      ],
+      "disposition": "No new strong source-level candidate. Lead reports one helper cancellation-order assertion under fresh-process investigation; not resolved or declared passed by this review."
+    },
+    {
+      "id": "C5",
+      "claim": "Missing controller changes in other preview/restore routes",
+      "sequence": [],
+      "counterevidence": [
+        "Explicit export-GET-only scope",
+        "Other existing controllers are not this change"
+      ],
+      "disposition": "Excluded, not a finding."
+    }
+  ],
+  "secondary_evidence": [
+    {
+      "origin": "Lead message; not independent file inspection",
+      "facts": [
+        "Old v6 production route used AbortSignal.any(controller,AbortSignal.timeout(180000)); first full render -> writer -> second full render -> canonical manifest -> audit -> signal.throwIfAborted -> stream. handed/send/close cleanup structure unchanged.",
+        "readEditableAsset parameterized SQL scopes v.id and a.project_id, requires public/shared owner, active retention, unerased version and task source availability, FOR SHARE OF a NOWAIT; storage bytes length/hash checked.",
+        "loadEditableResources reruns current brand policy/locale/channel, PNG decode and chart evidence selection; no cached availability.",
+        "requireUser implementation unchanged; current route still uses it.",
+        "Lead reports real HTTP withdrawal/504 tests added, but one helper first-cancel ordering test is being investigated. Reviewer neither read nor ran these tests."
+      ]
+    }
+  ],
+  "limitations": [
+    "Not a whole-route or whole-repository security pass; zero candidates does not prove absence.",
+    "Only four actual source files read; auth implementation, DB wrapper/RLS, resource-reader source, archive writer and test files not independently inspected.",
+    "Old/new equivalence relies on lead's source excerpt, not reviewer-owned byte comparison; original v6 bytes retained by lead.",
+    "No runtime results claimed. Caller-reported tests are secondary and a cancellation-order assertion was still pending at report time.",
+    "Deadline is cooperative; blocked I/O cannot be interrupted by checks until it yields; final response streaming is outside the current checked pre-send phase. These are not demonstrated new regressions.",
+    "5-minute requested deadline was exceeded before final write; no claim of on-time completion."
+  ],
+  "actions": {
+    "source_edits": 0,
+    "test_edits": 0,
+    "target_execution": 0,
+    "network_calls": 0,
+    "db_or_api_calls": 0,
+    "report_files": [
+      "D:/dev/copypaste/企业agent/analysis/development-213/final-route-review.md",
+      "D:/dev/copypaste/企业agent/analysis/development-213/final-route-review.json"
+    ]
+  }
+}

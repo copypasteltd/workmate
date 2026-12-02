@@ -1,0 +1,262 @@
+{
+  "requirement_id": "REQ-038",
+  "round": 213,
+  "status": "FINAL",
+  "review_kind": "bounded_read_only_single_requirement_supplement",
+  "requirement_verdict": "partial",
+  "new_confirmed_findings": 0,
+  "candidate_count": 1,
+  "candidate_status": "pending_refutation",
+  "refutation_queue": "lead; separate cloud-session purpose from local-grant Windows-account/root identity binding",
+  "full_acceptance_closed": false,
+  "all_accepted": false,
+  "authority": {
+    "srs": "workmate/main/docs/requirements/01-srs.md:160",
+    "current_scope": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(r => r.id === \"REQ-038\")",
+    "spec": "原生桥接：扩展可连接已安装 host，核验扩展来源、会话、设备和命令；大文件通过授权传输通道处理。"
+  },
+  "preserved": {
+    "owner": "Extension/Host负责人＋QA",
+    "remaining": "Chrome/Edge/OS/worker休眠、Host安装/协议兼容、目录撤权/文件变化冲突/断线恢复矩阵。\n商店发行/ZIP摩擦为发行及范围决策；扩展大文件入口合同见NATIVE-DEV-02。",
+    "close_criteria": [
+      "支持浏览器/Host安装升级/撤权重启/文件变化恢复有回执；商店/大文件范围明示，picker降级不冒充Host分块。"
+    ],
+    "original_bounded_acceptance": {
+      "status": "open",
+      "scope": "original_requirement",
+      "reexecuted_this_round": false,
+      "revoked": false
+    },
+    "full_scope_acceptance": {
+      "status": "open",
+      "closed_this_round": false,
+      "original_TC095_acceptance_retained": false,
+      "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+    },
+    "other_requirement_owners_and_close_criteria": "REQ-102/032/089 unchanged; not inspected",
+    "REQ095_original_twelve_accepted_conditions": "unchanged; not inspected"
+  },
+  "bounded_context": {
+    "caller": "panel.ts native/localCommand 1515-1535 → background.ts HOST 279-294 → host 218-226",
+    "callee": "native-host.ts message 82-101 → files.execute 169-184 → file.read 239-246",
+    "enforced": [
+      "official extension sender and registered origin",
+      "nativeMessaging browser permission and explicit native registration consent",
+      "six operation names in extension; grant operations in local file execution",
+      "nonexpired folder grant, path/root identity, optional command expiry, request-id and digest",
+      "pause/removal fence",
+      "file read SHA-256 and size cap; separate private upload scope/part/hash/final ownership checks"
+    ],
+    "unresolved": [
+      "Whether REQ-038 session/device means cloud-session/device binding or Windows-account/local-grant lifetime in the current accepted bridge policy",
+      "Explicit handshake/schema-version/transfer-token and filetransfer-bound-authority protocol was not identified in bounded named-source searches; not a repository-wide absence finding",
+      "Native >900KB response picker policy is explicit; host large-file contract remains DEC-03/NATIVE-DEV-02 decision/open scope, not a newly proven universal missing feature"
+    ]
+  },
+  "candidate": {
+    "id": "REQ038-C1",
+    "title": "HOST file route has no observed extension cloud-session/device binding",
+    "classification": "spec/caller/callee static candidate, not confirmed vulnerability",
+    "spec_evidence": "E1",
+    "evidence_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    "bounded_sequence": [
+      "Preconditions: official installed extension registered for native host, nativeMessaging granted, Desktop host enabled, valid explicit folder grant persists. Desktop itself is not signed out/disconnected.",
+      "Extension LOGOUT runs NativeSession.signOut: extension tokens removed and refresh token revoked (E6); changed callback in background.ts79 is empty apart from storage notification.",
+      "A trusted extension page sends HOST file.read with existing grant_id, safe relative path and a fresh valid request_id (panel.ts1515-1535 supplies such fields).",
+      "background HOST executes operation whitelist then host(message); host checks browser permission and forwards message without getTokens/session_epoch/device_id (E2).",
+      "native-host message validates enablement and registered origin, then files.execute; LocalFiles checks active grant/operation/root but no cloud session/device field in FileCommand (E3,E4).",
+      "A small permitted file can reach read/hash result path. This is static reachability only; no invocation or runtime success claimed."
+    ],
+    "counterevidence": [
+      "Source/command/explicit folder grant/expiry/root and removal controls exist and limit the sequence.",
+      "Desktop registration dialog says helper is for the Windows account and folders need separate local grants (E5); that policy may mean local grant lifetime intentionally survives extension cloud logout.",
+      "Desktop logout/localAccessReset is a separate path (main.ts821-824); sequence does not assume that it fails.",
+      "No content script, arbitrary web page, unregistered extension, revoked grant or arbitrary OS file access was established."
+    ],
+    "refutation_request": "Lead independently check session/device meaning in authoritative current bridge policy and caller/global local-session fence. Reject candidate if local authorization lifetime is the intended session/device binding.",
+    "sent_to_lead": true
+  },
+  "file_transfer": {
+    "observed": "Native host rejects response JSON above 900000 bytes with picker guidance; LocalFiles read caps at 5000000 bytes and returns SHA256. PrivateChatUploads is a separate authenticated selected-file path with UUID scope, 5MiB limit, canonical base64, manifest/part/final SHA256+ownership checks.",
+    "token_boundary": "Authenticated cloud request path uses getTokens/Bearer (background.ts147-152); it is separate from HOST route. No native-host bound-transfer token identified in this pass.",
+    "verdict": "bounded controls observed; original large-file/installation matrix remains open and unknown, not absent"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line_ranges": [
+        [
+          160,
+          160
+        ]
+      ],
+      "claim": "权威需求",
+      "actual_snippet": "160: | REQ-038 | P1 | 原生桥接：扩展可连接已安装 host，核验扩展来源、会话、设备和命令；大文件通过授权传输通道处理。 |"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/extension/src/background.ts",
+      "line_ranges": [
+        [
+          218,
+          226
+        ],
+        [
+          244,
+          254
+        ],
+        [
+          279,
+          294
+        ]
+      ],
+      "claim": "HOST caller：来源检查、命令白名单、nativeMessaging权限；无该路由会话读取",
+      "actual_snippet": "218: async function host(message: unknown) {\n219:   if (\n220:     !(await chrome.permissions.contains({ permissions: [\"nativeMessaging\"] }))\n221:   )\n222:     throw new Error(\"Allow Native Messaging from the folder button first\");\n223:   return chrome.runtime.sendNativeMessage(\n224:     settings.nativeHost,\n225:     message as object,\n226:   );\n...\n244: chrome.runtime.onMessage.addListener((message, sender, respond) => {\n245:   if (\n246:     sender.id !== chrome.runtime.id ||\n247:     !sender.url?.startsWith(`chrome-extension://${chrome.runtime.id}/`)\n248:   )\n249:     return false;\n250:   (async () => {\n251:     if (!message || typeof message.type !== \"string\")\n252:       throw new Error(\"Invalid message\");\n253:     if (message.type === \"LOGIN\") return login();\n254:     if (message.type === \"LOGOUT\") return nativeSession.signOut();\n...\n279:     if (message.type === \"HOST\") {\n280:       if (\n281:         ![\n282:           \"grant.choose\",\n283:           \"grant.list\",\n284:           \"grant.revoke\",\n285:           \"file.list\",\n286:           \"file.read\",\n287:           \"file.write\",\n288:         ].includes(message.payload?.operation)\n289:       )\n290:         throw new Error(\"Native operation not allowed\");\n291:       return host({\n292:         ...message.payload,\n293:         request_id: message.payload.request_id ?? crypto.randomUUID(),\n294:       });"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/desktop/src/native-host.ts",
+      "line_ranges": [
+        [
+          82,
+          101
+        ]
+      ],
+      "claim": "Host callee：停用栅栏、注册来源、grant/文件dispatch与900KB响应上限",
+      "actual_snippet": "82: async function message(body: Buffer) {\n83:   let response: unknown;\n84:   try {\n85:     if (stopping) throw new Error(\"DESKTOP_DISCONNECTED\");\n86:     await assertNativeHostEnabled(root);\n87:     if (!origin || !(await load<string[]>(\"extensions\", [])).includes(origin))\n88:       throw new Error(\"Unregistered extension origin\");\n89:     const m = JSON.parse(body.toString(\"utf8\"));\n90:     let data: unknown;\n91:     if (m.operation === \"grant.choose\") data = await choose();\n92:     else if (m.operation === \"grant.list\") data = await files.grants();\n93:     else if (m.operation === \"grant.revoke\") {\n94:       await files.revoke(m.grant_id);\n95:       data = { revoked: true };\n96:     } else data = await files.execute(m);\n97:     response = { ok: true, data };\n98:     if (Buffer.byteLength(JSON.stringify(response)) > 900000)\n99:       throw new Error(\n100:         \"Native result exceeds 900 KB. Use the file picker for larger files.\",\n101:       );"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/desktop/src/files.ts",
+      "line_ranges": [
+        [
+          24,
+          30
+        ],
+        [
+          169,
+          184
+        ],
+        [
+          239,
+          246
+        ]
+      ],
+      "claim": "FileCommand边界：有效grant/operation、request及过期检查，读取上限与SHA256",
+      "actual_snippet": "24: export interface FileCommand {\n25:   operation: \"file.list\" | \"file.read\" | \"file.write\";\n26:   grant_id: string;\n27:   path: string;\n28:   content?: string;\n29:   request_id: string;\n30:   expires_at?: string;\n...\n169:   async execute(command: FileCommand) {\n170:     return this.serial(async () => {\n171:       if (!/^[\\w-]{16,100}$/.test(command.request_id)) throw new Error(\"Invalid request identifier\");\n172:       const checkExpiry = () => {\n173:         if (command.expires_at && (!Number.isFinite(Date.parse(command.expires_at)) || Date.parse(command.expires_at) <= Date.now()))\n174:           throw new Error(\"Command expired\");\n175:       };\n176:       checkExpiry();\n177:       let j = await this.load();\n178:       const g = j.grants.find(g => g.id === command.grant_id && Date.parse(g.expires_at) > Date.now());\n179:       if (!g || !g.operations.includes(command.operation)) throw new Error(\"Folder permission expired, revoked or denied\");\n180:       const d = digest(command);\n181:       const uncertainDigest = this.uncertainWrites.get(command.request_id);\n182:       if (uncertainDigest !== undefined) throw new Error(uncertainDigest === d ? fileWriteUnknownMessage\n183:         : \"Folder write outcome unknown; request identifier reused with different input\");\n184:       await assertRootIdentity(g.root, g.root_identity);\n...\n239:         } else if (command.operation === \"file.read\") {\n240:           const f = await open(target, constants.O_RDONLY | constants.O_NOFOLLOW);\n241:           try {\n242:             const stat = await f.stat();\n243:             if (!stat.isFile() || stat.size > 5_000_000) throw new Error(\"Choose a regular file smaller than 5 MB\");\n244:             const bytes = await f.readFile();\n245:             result = { name: path.basename(target), base64: bytes.toString(\"base64\"), bytes: bytes.length,\n246:               sha256: createHash(\"sha256\").update(bytes).digest(\"hex\") };"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/desktop/src/main.ts",
+      "line_ranges": [
+        [
+          844,
+          860
+        ],
+        [
+          865,
+          870
+        ]
+      ],
+      "claim": "安装后注册来源与Windows账户/目录授权告知",
+      "actual_snippet": "844:     const consent = await dialog.showMessageBox({\n845:       type: \"question\",\n846:       buttons: [\"Connect Chrome\", \"Cancel\"],\n847:       defaultId: 1,\n848:       cancelId: 1,\n849:       title: \"CopyPaste · Chrome\",\n850:       message:\n851:         \"Allow the official CopyPaste Chrome extension to request your explicitly selected folders?\",\n852:       detail:\n853:         \"Each folder still requires a separate local grant. This registers the native helper for your Windows account.\",\n854:     });\n855:     if (consent.response !== 0) return { registered: false };\n856:     return exclusive(userDir, async () => {\n857:     await assertLocalEnabled(userDir);\n858:     const origins = [`chrome-extension://${deployment.extensionId}/`];\n859:     await mkdir(userDir, { recursive: true });\n860:     await save(\"extensions\", origins);\n...\n865:         {\n866:           name: \"hk.copypaste.agent\",\n867:           description: \"CopyPaste explicitly authorized local files\",\n868:           path: path.join(process.resourcesPath, \"native-host.cmd\"),\n869:           type: \"stdio\",\n870:           allowed_origins: origins,"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/extension/src/native-session.ts",
+      "line_ranges": [
+        [
+          214,
+          223
+        ]
+      ],
+      "claim": "扩展退出仅移除该会话store并撤销refresh token",
+      "actual_snippet": "214:   async signOut(): Promise<{ remote_revoked: boolean }> {\n215:     ++this.revision;\n216:     const removed = await this.exclusive(async () => {\n217:       const current = await this.store.read();\n218:       await this.store.write(null);\n219:       return current;\n220:     });\n221:     // Local sign-out completes before any network work; late login/refresh is fenced.\n222:     this.store.changed();\n223:     return { remote_revoked: await this.revoke(removed) };"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/extension/src/chat-upload.ts",
+      "line_ranges": [
+        [
+          27,
+          36
+        ],
+        [
+          59,
+          80
+        ]
+      ],
+      "claim": "私有附件独立传输：scope/schema、size/hash、part及completion归属",
+      "actual_snippet": "27:     if (![scope?.actor, scope?.tenant, scope?.project, task?.id ?? conversationId].every(id => typeof id === \"string\" && uuid.test(id)))\n28:       throw new Error(\"Invalid private upload scope\");\n29:     if (!file || typeof file.name !== \"string\" || !file.name || file.name.length > 180 || /[\\x00-\\x1f\\\\/]/.test(file.name)\n30:       || typeof file.type !== \"string\" || file.type.length > 120 || typeof file.base64 !== \"string\"\n31:       || !file.base64.length || file.base64.length > 7_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(file.base64))\n32:       throw new Error(\"Choose a non-empty file up to 5 MiB / 請選擇不超過 5 MiB 的非空檔案\");\n33:     const raw = atob(file.base64), bytes = Uint8Array.from(raw, c => c.charCodeAt(0));\n34:     if (!bytes.length || bytes.length > 5 * 1024 * 1024 || encoded(bytes) !== file.base64) throw new Error(\"Invalid selected file bytes\");\n35:     const digest = await sha(bytes), type = file.type || \"application/octet-stream\";\n36:     const identity = await sha(new TextEncoder().encode(JSON.stringify([scope.actor, scope.tenant, scope.project, task ? \"task:\"+task.id : conversationId, file.name, type, digest, bytes.length])));\n...\n59:       const current = await this.io.request(scope, path);\n60:       if (task && current?.source_task_id !== task.id) throw new Error(\"Task upload scope changed\");\n61:       if (current?.upload_id !== receipt.uploadId || current.size_bytes !== bytes.length || current.sha256 !== digest\n62:         || !Number.isInteger(current.part_size_bytes) || current.part_size_bytes < 1 || current.part_size_bytes > 4 * 1024 * 1024\n63:         || ![\"pending\", \"completed\"].includes(current.state) || !Array.isArray(current.parts)) throw new Error(\"Private upload manifest could not be verified\");\n64:       const parts = new Map<number, any>(), count = Math.ceil(bytes.length / current.part_size_bytes);\n65:       for (const part of current.parts) {\n66:         if (!Number.isInteger(part.part_index) || part.part_index < 0 || part.part_index >= count || parts.has(part.part_index)) throw new Error(\"Invalid retained upload parts\");\n67:         parts.set(part.part_index, part);\n68:       }\n69:       for (let index = 0; index < count; index++) {\n70:         const chunk = bytes.subarray(index * current.part_size_bytes, (index + 1) * current.part_size_bytes), hash = await sha(chunk), old = parts.get(index);\n71:         if (old && (old.sha256 !== hash || old.size_bytes !== chunk.length)) throw new Error(\"Retained upload bytes do not match this selected file\");\n72:         if (current.state === \"pending\" && !old) await this.io.request(scope, path + \"/parts/\" + index, \"POST\", { sha256: hash, base64: encoded(chunk) }, receipt.createKey);\n73:         if (current.state === \"completed\" && !old) throw new Error(\"Completed upload is missing verified parts\");\n74:       }\n75:       // Completion rechecks current ownership, source state and conversation on the server.\n76:       const asset = await this.io.request(scope, path + \"/complete\", \"POST\", { sha256: digest, size_bytes: bytes.length }, receipt.createKey);\n77:       if (!uuid.test(asset?.id) || !uuid.test(asset?.version?.id) || asset.private_owner !== (task && !task.private ? null : scope.actor)\n78:         || asset.tenant_id !== scope.tenant || asset.project_id !== scope.project\n79:         || (task ? asset.version.metadata?.input_task_id !== task.id : asset.version.metadata?.conversation_id !== conversationId)\n80:         || asset.version.sha256 !== digest || Number(asset.version.bytes) !== bytes.length) throw new Error(\"Private file ownership was not confirmed / 未能確認檔案的私人會話歸屬\");"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/desktop/src/native-host-lifecycle.ts",
+      "line_ranges": [
+        [
+          9,
+          20
+        ]
+      ],
+      "claim": "Host暂停/移除栅栏；这是实存边界，不能忽略",
+      "actual_snippet": "9: export async function nativeHostDisabled(root: string) {\n10:   if (await removalMarked(root)) return true;\n11:   try {\n12:     await lstat(path.join(root, pauseFile));\n13:     return true;\n14:   } catch (error: any) {\n15:     if (error.code === \"ENOENT\") return false;\n16:     throw error;\n17:   }\n18: }\n19: export async function assertNativeHostEnabled(root: string) {\n20:   if (await nativeHostDisabled(root)) throw new Error(\"DESKTOP_DISCONNECTED\");"
+    }
+  ],
+  "actual_snippet_count": 8,
+  "validation": {
+    "method": "static source reads only",
+    "tests_executed": false,
+    "host_processes_started": false,
+    "DB_API_network_browser_virtualization_used": false,
+    "source_or_test_or_catalog_or_QA_modified": false,
+    "hashing": "212 sourcecode hashing reserved to root sole job; no worker hashing run",
+    "searches": [
+      {
+        "roots": [
+          "workmate/desktop/src",
+          "workmate/extension/src",
+          "workmate/backend/src",
+          "workmate/desktop/renderer/src"
+        ],
+        "patterns": [
+          "handshake",
+          "allowedCommands/allowed_commands",
+          "boundAuthority/bound_authority",
+          "schemaHash/schema_hash",
+          "transferToken/transfer_token"
+        ],
+        "result": "no exact terminology matches in bounded searches; absence not inferred"
+      },
+      {
+        "root": "workmate/extension/src",
+        "patterns": [
+          "connectNative",
+          "sendNativeMessage"
+        ],
+        "result": "background.ts223 sendNativeMessage; caller read"
+      },
+      {
+        "root": "workmate/desktop/src",
+        "patterns": [
+          "native-host",
+          "extensions"
+        ],
+        "result": "main.ts839-879 registration; native-host.ts82-146 dispatch/framing read"
+      }
+    ],
+    "limitations": [
+      "No tests/assertions executed or modified; no runtime transport, Chrome/Edge/OS installation or recovery matrix verified.",
+      "Five minute bounded review; some exploratory glob calls in analysis/development-212 timed out and produced no baseline evidence; no retry, no baseline mutation.",
+      "Independent lead refutation pending at report cutoff."
+    ]
+  }
+}

@@ -1,3 +1,9 @@
+<!-- development-round-213 -->
+
+213：请求内预览只生成一次，归档后仍实时重验权限与实际来源；首因期限和原生ZIP句柄收尾经129项限定检查、六端20构建步骤验证，原资格仍开放。
+
+[213 evidence / 证据](quality/development-round-213/README.md) · [Remaining / 未闭合](quality/development-round-213/remaining-work.json)
+
 <!-- development-round-212 -->
 
 212：固定字体换行后必须重新核验新grapheme自身宽度，原错误码和可编辑文字保留；真实字体边界回归、API与六端构建统一核查，原完整范围不缩减。

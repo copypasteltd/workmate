@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: 213 request-local creative package obligations
+    # Subtest: first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    not ok 1 - first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 5.8032
+      type: 'test'
+      location: 'D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\creative-package-operation-213.test.ts:1:13181'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected "actual" to be reference-equal to "expected":
+        + actual - expected
+        
+        + [Error: connection closed]
+        - [object DOMException]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (D:\dev\copypaste\企业agent\workmate\backend\tests\creative-package-operation-213.test.ts:301:14)
+        Test.runInAsyncScope (node:async_hooks:227:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        node:internal/test_runner/test:1903:71
+        node:internal/per_context/primordials:504:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:478:3)
+        node:internal/per_context/primordials:504:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    ok 2 - first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 0.9726
+      type: 'test'
+      ...
+    1..2
+not ok 1 - 213 request-local creative package obligations
+  ---
+  duration_ms: 8.5107
+  type: 'suite'
+  location: 'D:\\dev\\copypaste\\企业agent\\workmate\\backend\\tests\\creative-package-operation-213.test.ts:1:1767'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278860.7546

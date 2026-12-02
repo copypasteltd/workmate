@@ -1,0 +1,58 @@
+{
+  "source": "workmate/backend/tests/editable-projects-143-v6.test.ts",
+  "source_sha256": "4809d9e0c7e964f4086481f417bd44f6df5c5b90c5061b3f9c273aa89fa392dd",
+  "destination": "workmate/backend/tests/editable-project-packages-isolated-213.test.ts",
+  "destination_sha256": "45c025249f9e96e5f42715a4a77d0f744646e77939fc92acea5686db7b7a7e0a",
+  "original_assertions_restored_byte_for_byte_by_inverse": true,
+  "selected_template_identity_and_installation_assertions": true,
+  "only_changed": "Explicit isolated titles plus synthetic-model role setup through public agent route; all ZIP/restore assertions preserved",
+  "original_native_template_qualification_passed": false,
+  "fixture_old": "  const args = { project_id: f.targetId, template_version: template.version };\n  ok(await call(f.user, \"POST\", `/v1/agent-templates/${template.id}/preflights`, args));\n  const agent = ok(await call(f.user, \"POST\", `/v1/agent-templates/${template.id}/instances`, args)), conversation = ok(await call(f.user, \"POST\", f.target + \"/conversations\", { name: \"Restored chart revision\", agent_id: agent.id }));\n",
+  "fixture_new": "  // Isolated synthetic model only: ordinary authenticated creation, exact selected catalog identity.\n  const selected = await s.db.tx(async (tx) => {\n    const row = (await tx.query(\"SELECT * FROM agent_template_versions WHERE template_id=$1 AND version=$2\", [template.id, template.version])).rows[0];\n    assert.ok(row); assert.equal(row.body.role_key, \"presentation\");\n    assert.equal(row.body.role_hash, s.catalog.digest(s.catalog.role(\"presentation\")));\n    assert.equal(row.runtime_profile_id, s.catalog.runtimeProfile.id);\n    assert.ok(row.body.preset_definition);\n    const capabilities = await s.catalog.currentCapabilities(tx);\n    return { row, capability_ids: s.catalog.role(\"presentation\").model_bindings.map((x: any) => capabilities.get(x.profile_key)?.id).filter(Boolean).sort() };\n  }, f.tenant);\n  const preset = selected.row.body.preset_definition;\n  assert.deepEqual([...preset.tool_ids].sort(), [...s.catalog.role(\"presentation\").tool_ids].sort());\n  const agent = ok(await call(f.user, \"POST\", f.target + \"/agents\", {\n    name: selected.row.body.name,\n    role_key: \"presentation\",\n    instructions: selected.row.body.role_description,\n    tool_ids: [...preset.tool_ids],\n  }));\n  assert.equal(agent.body.role_hash, selected.row.body.role_hash);\n  assert.deepEqual([...agent.body.tool_ids].sort(), [...preset.tool_ids].sort());\n  assert.equal(agent.body.runtime_profile_id, selected.row.runtime_profile_id);\n  assert.equal(agent.body.runtime_version, s.db.config.CODEX_VERSION);\n  assert.deepEqual([...agent.body.capability_version_ids].sort(), selected.capability_ids);\n  const expectedSkills = preset.skill_bindings.map((x: any) => ({ key: x.skill_key, version: x.version, sha256: x.content_hash, skill_version_id: x.skill_version_id, required: x.required })).sort((a: any, b: any) => a.key.localeCompare(b.key));\n  const actualSkills = agent.body.skills.map(({ key, version, sha256, skill_version_id, required }: any) => ({ key, version, sha256, skill_version_id, required })).sort((a: any, b: any) => a.key.localeCompare(b.key));\n  assert.deepEqual(actualSkills, expectedSkills);\n  assert.deepEqual(agent.body.skills.map((x: any) => x.skill_version_id).sort(), [...selected.row.body.skill_version_ids].sort());\n  // Installation IDs are project-scoped; compare persisted bindings rather than invent IDs.\n  await s.db.tx(async (tx) => {\n    const bindings = (await tx.query(\"SELECT installation_id,skill_version_id,required FROM agent_skill_bindings WHERE agent_id=$1 AND agent_version=1\", [agent.id])).rows;\n    const normalized = (xs: any[]) => xs.map(({ installation_id, skill_version_id, required }) => ({ installation_id, skill_version_id, required })).sort((a, b) => a.skill_version_id.localeCompare(b.skill_version_id));\n    assert.deepEqual(normalized(bindings), normalized(agent.body.skills));\n    assert.ok(agent.body.skills.every((x: any) => x.installation_id));\n  }, f.tenant);\n  const conversation = ok(await call(f.user, \"POST\", f.target + \"/conversations\", { name: \"Restored chart revision\", agent_id: agent.id }));\n",
+  "title_changes": [
+    {
+      "original": "`${kind}: real fixed source creates a shared workspace, version history and actual editable image/chart deliverables`",
+      "current": "`[isolated package business / synthetic model] ${kind}: real fixed source creates a shared workspace, version history and actual editable image/chart deliverables`"
+    },
+    {
+      "original": "`${kind}: portable ZIP preserves exact imagery, all fonts, pages, notes and chart precision, restores new IDs and supports another saved delivery`",
+      "current": "`[isolated package business / synthetic model] ${kind}: portable ZIP preserves exact imagery, all fonts, pages, notes and chart precision, restores new IDs and supports another saved delivery`"
+    },
+    {
+      "original": "\"destination brand mapping is explicit for every page, preserves literal copy, replaces only authorized Logo/color and never imports old brand authority\"",
+      "current": "\"[isolated package business / synthetic model] destination brand mapping is explicit for every page, preserves literal copy, replaces only authorized Logo/color and never imports old brand authority\""
+    },
+    {
+      "original": "\"imported data acknowledgement, exact source version, sharing consent, incompatible data scopes and unknown evidence are enforced before writes\"",
+      "current": "\"[isolated package business / synthetic model] imported data acknowledgement, exact source version, sharing consent, incompatible data scopes and unknown evidence are enforced before writes\""
+    },
+    {
+      "original": "\"a self-consistent malicious archive still cannot replace the pinned font, omit chart values, forge media roles or traverse paths\"",
+      "current": "\"[isolated package business / synthetic model] a self-consistent malicious archive still cannot replace the pinned font, omit chart values, forge media roles or traverse paths\""
+    },
+    {
+      "original": "\"tenant boundaries, viewer access and private asset exclusion apply to creation, history, preview, render and receipts\"",
+      "current": "\"[isolated package business / synthetic model] tenant boundaries, viewer access and private asset exclusion apply to creation, history, preview, render and receipts\""
+    },
+    {
+      "original": "\"quarantined sources and projects hide delivery bytes, invalidate result receipts, prevent repeat creation and leave immutable versions intact\"",
+      "current": "\"[isolated package business / synthetic model] quarantined sources and projects hide delivery bytes, invalidate result receipts, prevent repeat creation and leave immutable versions intact\""
+    },
+    {
+      "original": "\"brand withdrawal between reviewed restore and write prevents partial projects or assets\"",
+      "current": "\"[isolated package business / synthetic model] brand withdrawal between reviewed restore and write prevents partial projects or assets\""
+    },
+    {
+      "original": "\"the actual presentation specialist reads restored chart values and emits another editable PPTX with explicit imported-data provenance\"",
+      "current": "\"[isolated package business / synthetic model] the actual presentation specialist reads restored chart values and emits another editable PPTX with explicit imported-data provenance\""
+    },
+    {
+      "original": "\"two overlapping saved-page previews do not reject an immediate save or lose a version\"",
+      "current": "\"[isolated package business / synthetic model] two overlapping saved-page previews do not reject an immediate save or lose a version\""
+    },
+    {
+      "original": "`${kind}: deleting an editable project erases every saved version and physical deliverable without deleting independent customer source files`",
+      "current": "`[isolated package business / synthetic model] ${kind}: deleting an editable project erases every saved version and physical deliverable without deleting independent customer source files`"
+    }
+  ]
+}

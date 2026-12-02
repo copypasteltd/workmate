@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "round": 213,
+  "requirement_id": "REQ-021",
+  "verdict": "partial",
+  "finding_count": 0,
+  "findings": [],
+  "candidate_disposition": "refuted_in_actual_company_tool_path_only",
+  "summary": "公司工具在输入阶段拒绝timestamps:false，底层文字转写及回执读取保留；未建立合法text-only成功产物进入双字幕工具门后失败的完整序列，因此不确认新bug。",
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 143,
+    "text": "音频能力：配音、转写及相关 AI 调用走内部服务；记录授权音源、语言、字幕时序和结果版本。"
+  },
+  "scope": {
+    "source": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "lookup": "requirements.find(x => x.id === \"REQ-021\")",
+    "owner": "公司能力负责人＋音频/Runtime",
+    "remaining": "配置并验证真实speech/transcription能力及实际voice/locales；粤语/语音品质、转写准确率与完整专业交付。\n以已授权音源验证字幕修改、原响应保留、失败/取消/未知费用和真实客户确认。\n独立核对合法timestamps:false与205强制双字幕完成条件的契约；未完成反证前不作为已确认新bug。",
+    "close_criteria": [
+      "真实WAV可解码；授权来源、原转录、修订及约定字幕/时间戳可追溯，粤语和准确率达到约定标准。",
+      "客户明确确认费用，unknown保持不重做且核账一次；text-only合法交付与完成判定契约一致。"
+    ],
+    "unchanged": true,
+    "full_acceptance_closed": false,
+    "other_requirement_owners_remaining_close_criteria_unchanged": [
+      "REQ-102",
+      "REQ-032",
+      "REQ-089"
+    ],
+    "req095_bounded_acceptance_unchanged": true
+  },
+  "freeze": {
+    "catalog_sha256_prefix": "ea2c188",
+    "catalog_path": "analysis/development-212/frozen-source-authorization-v2.json",
+    "catalog_field": "catalog_sha256",
+    "provenance": "lead clarified ea2c188 is catalog SHA256 prefix, not a git revision; catalog not independently read/recomputed by this child",
+    "observed_backend_head": "80c46b7",
+    "source_modified_by_this_review": false,
+    "note": "Initial read-only git comparison using ea2c188 failed bad revision; no checkout/reset/retry/fetch performed. Existing unrelated backend modifications were observed and left untouched."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "start": 143,
+      "end": 143,
+      "kind": "specification",
+      "fact": "REQ-021要求内部音频服务以及授权音源、语言、字幕时序、结果版本记录；该句未要求每次文字转写都生成SRT/VTT。"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/backend/src/audio-production-model.ts",
+      "start": 15,
+      "end": 55,
+      "kind": "source",
+      "fact": "audioProductionRequest的transcription.timestamps为boolean；公司audioProductionToolRequest在false时addIssue，工具JSON schema timestamps enum只有true。"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/backend/src/task-business-tools.ts",
+      "start": 743,
+      "end": 763,
+      "kind": "actual_caller",
+      "fact": "实际audio_produce.run按prepareTool→execute→assertDeliveredToolResult执行；description明确false在source/proposal/reserve/dispatch前拒绝。"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/backend/src/audio-production.ts",
+      "start": 84,
+      "end": 182,
+      "kind": "callee_and_sql",
+      "fact": "prepareTool使用工具parser；prepare使用底层parser；prepareOnce校验能力/授权，按task_id/call_id/specification_hash重放，并调用prepare_ai_audio_job；metadata从ai_audio_job_artifacts联结assets/asset_versions按job_id读取可用产物，不要求必须有srt/vtt，返回job原state和delivery_state。"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/backend/src/tool-outcome-ledger.ts",
+      "start": 97,
+      "end": 110,
+      "kind": "tool_result_gate",
+      "fact": "assertDeliveredToolResult(audio_produce)要求completed/available/confirmed_company_tariff，转写要求transcript+srt+vtt；其直接调用点在E3的execute之后。"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/tests/audio-tool-admission-206-v1.test.ts",
+      "start": 122,
+      "end": 157,
+      "kind": "existing_assertions_not_executed",
+      "fact": "既有断言分别覆盖false公司tool零副作用以及true修正；另一断言以底层prepare(false)→execute返回completed/available，仅raw_response/transcript，timing_source none/cues []，audio.read仍返回同一assets，provider请求json且无timestamp_granularities。本轮未执行。"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/web/src/audio-production.tsx",
+      "start": 25,
+      "end": 55,
+      "kind": "ui_confirmation_caller",
+      "fact": "该组件消费已有request.proposal；确认POST body只有revision/hash/quote及授权字段，不创建或提交timestamps:false。Text only是已有proposal的展示，不能证明创建false的实际UI路径。"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/backend/src/audio-production.ts",
+      "start": 251,
+      "end": 293,
+      "kind": "production_and_status_sql",
+      "fact": "execute按spec.timestamps解析响应，SQL置state completed；保存raw_response并经subtitleArtifacts存转写，随后置delivery_state available，最终通过metadata返回。未在此处调用assertDeliveredToolResult。"
+    }
+  ],
+  "evidence_count": 8,
+  "sequences": [
+    {
+      "name": "actual_company_tool_false",
+      "steps": [
+        "TaskBusinessTools.audio_produce.run",
+        "AudioProduction.prepareTool",
+        "parseToolArguments(audioProductionToolRequest,args)",
+        "timestamps:false → schema validation failure before prepareParsed/prepareOnce",
+        "execute/assertDeliveredToolResult unreachable for that invalid invocation"
+      ],
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "result": "refutes accepted-false-then-double-subtitle-gate sequence in this path"
+    },
+    {
+      "name": "lower_level_text_only",
+      "steps": [
+        "AudioProduction.prepare(audioProductionRequest false)",
+        "prepareOnce with existing capability/authorized source/customer confirmation",
+        "execute parses without segment requirement",
+        "completed/available; retained raw_response/transcript receipt",
+        "audio.read→metadata artifact SQL preserves available receipt"
+      ],
+      "evidence_ids": [
+        "E4",
+        "E6",
+        "E8"
+      ],
+      "result": "existing assertions and source support retained lower-level text-only delivery; not executed this round; actual final task-completion caller remains unknown"
+    },
+    {
+      "name": "ui",
+      "steps": [
+        "AudioConsent consumes request.proposal",
+        "renders Text only when proposal.timestamps is false",
+        "confirmation POST sends expected_revision/specification_hash/quoted_micros and rights confirmation, not timestamps"
+      ],
+      "evidence_ids": [
+        "E7"
+      ],
+      "result": "display is not an actual false-producing UI sequence"
+    }
+  ],
+  "unknowns": [
+    "未读取完整最终taskBusinessCompletion同义实现及其所有caller/SQL；精确symbol搜索无匹配不构成不存在。",
+    "未证明现有真实Web/Desktop UI创建timestamps:false并将底层成功产物纳入最终任务完成门的完整合法路径。",
+    "未执行既有断言；真实speech/transcription能力、粤语/质量/准确率、专业/外部/生产验收继续开放。",
+    "本子代理未独立重算冻结目录SHA256；仅保留lead给定身份与本地HEAD观察。"
+  ],
+  "checks": {
+    "skills_loaded": [
+      "spec-to-code-compliance",
+      "audit-context-building",
+      "security-review"
+    ],
+    "tests_executed": false,
+    "db_api_provider_network_oauth_vault_browser_services_render_virtualization_push_used": false,
+    "root_glob_used": false,
+    "product_tests_scripts_catalog_or_212_modified": false,
+    "only_written": [
+      "analysis/development-213/supplemental-REQ-021.md",
+      "analysis/development-213/supplemental-REQ-021.json"
+    ],
+    "independent_refutation_needed": false,
+    "independent_refutation_note": "No surviving strong candidate sent for confirmation; lead received exact local refutation and unknowns."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "reviewer": "r213-zip-owned-review",
+  "mode": "independent-readonly-static",
+  "snapshot_at": "2026-12-02T17:30:36+08:00",
+  "root": "D:/dev/copypaste/企业agent/",
+  "source_file_count": 4,
+  "scope": [
+    "workmate/backend/src/creative-package-zip.ts",
+    "workmate/backend/src/creative-package-reader.ts",
+    "workmate/backend/node_modules/yauzl/index.js",
+    "workmate/backend/node_modules/yauzl/fd-slicer.js"
+  ],
+  "execution": {
+    "target_code": false,
+    "tests": false,
+    "build": false,
+    "poc": false,
+    "network": false,
+    "browser": false,
+    "database": false,
+    "api": false,
+    "docker": false,
+    "wsl": false,
+    "virtualization": false,
+    "source_changes": false
+  },
+  "verdict": "ownership_barrier_not_proven_all_paths",
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P2",
+      "status": "confirmed_static_ordering_gap",
+      "title": "Failed acquire rejects before yauzl fd-close completion",
+      "evidence": [
+        "creative-package-reader.ts:27-28",
+        "creative-package-zip.ts:18-20",
+        "yauzl/index.js:76-80"
+      ],
+      "sequence": [
+        "fs.open succeeds",
+        "fromFd fails",
+        "fs.close scheduled without joining callback",
+        "open callback rejects acquire",
+        "owner rejects while fd close may remain pending"
+      ],
+      "counterevidence": [
+        "fs.open failure has no acquired fd",
+        "close is attempted; permanent leak not proven",
+        "successful acquisition abort is joined by helper"
+      ],
+      "runtime_impact": "cleanup/fd overlap conditional; not reproduced"
+    },
+    {
+      "id": "F2",
+      "priority": "P1_candidate",
+      "status": "confirmed_missing_physical_next_join_runtime_impact_needs_validation",
+      "title": "Abort rejects next but pending central-directory read may outlive ZIP listeners",
+      "evidence": [
+        "creative-package-zip.ts:26-39,51-58,79-89",
+        "yauzl/index.js:282-340,272-275",
+        "yauzl/fd-slicer.js:23-30,41-55"
+      ],
+      "sequence": [
+        "directory header fs.read A pending",
+        "abort rejects logical next and erases pending",
+        "finally joins opens/streams only",
+        "zip.close schedules fs.close B",
+        "if B callback precedes A JS callback, owner removes listeners and returns",
+        "successful A can schedule second directory read C on closed fd",
+        "C EBADF can produce first ZIP error after error listener removal"
+      ],
+      "counterevidence": [
+        "A or C can finish before close and be handled within owner",
+        "crash depends on runtime event order, not executed"
+      ],
+      "runtime_impact": "possible late unhandled error, unknown actual schedule"
+    },
+    {
+      "id": "F3",
+      "priority": "P2",
+      "status": "conditional_source_error_path",
+      "title": "close error releases closure wait without confirmed close; prior error can instead suppress close error and hang",
+      "evidence": [
+        "creative-package-zip.ts:33-34,85-89",
+        "yauzl/index.js:239-245,262-275",
+        "yauzl/fd-slicer.js:47-54"
+      ],
+      "sequence": [
+        "fs.close reports err",
+        "reader emits error not close",
+        "helper onError fails then resolves closedPromise without closed=true",
+        "if yauzl.emittedError already true, close error is suppressed and closedPromise never resolves"
+      ],
+      "counterevidence": [
+        "not returned as normal success: fail runs first",
+        "normal close success waits actual close event"
+      ],
+      "runtime_impact": "failed close fd state and OS attainability unknown"
+    }
+  ],
+  "contract_observations": [
+    {
+      "id": "C1",
+      "status": "helper_misuse_gap_not_reader_exploit",
+      "title": "late methods lack closing/closed check",
+      "evidence": [
+        "creative-package-zip.ts:32,51-63,80"
+      ],
+      "counterevidence": [
+        "reader never retains owned",
+        "ended next already returns undefined"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "trigger_unknown_not_confirmed_security_finding",
+      "title": "unexpected close ignored after end while visit still live",
+      "evidence": [
+        "creative-package-zip.ts:34"
+      ],
+      "counterevidence": [
+        "current reader does not expose close",
+        "base ref should prevent normal natural close with autoClose:false"
+      ]
+    }
+  ],
+  "verified_present": {
+    "reader_policy": "reader:23,30-48",
+    "schema_and_brand_calls": "reader:51-55",
+    "manifest_hash_and_checksum_coverage": "reader:57-68",
+    "media_and_evidence_mapping": "reader:69-87,98",
+    "content_header_signatures": "reader:89-96",
+    "font_coverage": "reader:99",
+    "preview_digest": "reader:100-102",
+    "sequential_next": "reader:31;helper:53-57",
+    "pending_open_join": "helper:62-72,82-84",
+    "readable_close_join": "helper:43-46,83-84",
+    "abort_identity_after_fail": "helper:26-32,91"
+  },
+  "unknowns": [
+    "OS/libuv callback ordering and crash reproducibility",
+    "close-error fd state/attainability",
+    "route operation timeout/status integration (lead-owned)",
+    "DB rollback/commit and external rm/inflight ordering (out of scope)",
+    "schema/model validators internals",
+    "historical presentation 422 cause",
+    "historical revision comparison",
+    "lead changes after snapshot"
+  ],
+  "notified_lead_immediately": true
+}

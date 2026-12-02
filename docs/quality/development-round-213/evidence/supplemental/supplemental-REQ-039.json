@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "round": 213,
+  "requirement_id": "REQ-039",
+  "status": "FINAL",
+  "review_mode": "independent_single_requirement_read_only_static",
+  "generated_at": "2026-12-02T06:46:20.479Z",
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 161,
+    "text": "Desktop：主窗口无边框、无 Electron 默认边框及菜单，使用品牌自绘标题栏及窗口控制；支持原生安装、登录、工作台、退出、更新与卸载；不要求用户安装 Docker/WSL；系统支持范围有发布矩阵。"
+  },
+  "scope_authority": {
+    "path": "D:\\dev\\copypaste\\企业agent\\workmate\\main\\docs\\quality\\development-round-206\\verified-audio\\current-scope.json",
+    "requirement_selector": "requirements.find(r => r.id === \"REQ-039\")",
+    "line": 13047,
+    "mandatory": true,
+    "owner": "产品＋Desktop/Runtime＋实机QA；客户端发布QA＋运维；无障碍/视觉/客户端QA",
+    "original_bounded_status": "open",
+    "full_scope_status": "open",
+    "remaining": "冻结Codex Desktop对标版本、目标应用/动作清单，再验收冲突/撤权/离线重连/休眠恢复/OS与DPI。\n统一native逐调用持久repair见NATIVE-DEV-01；不能凭获准程序启动宣称任意应用支持。；干净Windows首次安装/覆盖/卸载/回退、默认浏览器、DPI/安全软件/权限降级及旧客户端兼容。\n默认直接出口、正常DNS故障转移与下载体验另行运维验收。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+    "close_criteria": [
+      "批准的应用/动作/权限/异常矩阵具本机进程/实际文件/操作/撤权及费用回执，unknown不重放。",
+      "固定包SHA的干净机矩阵通过；下载完整性、下载体验、OS安装升级分别签收；签名排除保留。",
+      "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+    ],
+    "external_open_item_ids": [
+      "B06",
+      "B10"
+    ],
+    "decision_open_item_ids": [
+      "DEC-02"
+    ]
+  },
+  "verdict": "partial",
+  "bounded_source_result": "implemented_static_chain",
+  "full_acceptance_closed": false,
+  "all_accepted": false,
+  "candidate_count": 0,
+  "confirmed_divergences": [],
+  "source_context": {
+    "entrypoint": "main.ts createWindow()",
+    "caller": "main.ts:658-679",
+    "callee": "window-controls.ts:50-145",
+    "renderer_actual_caller": "preload.cts DOMContentLoaded at line 5; brand creation67-85; commands99-115",
+    "bounded_sequence": [
+      "createWindow spreads windowAppearance into BrowserWindow and installs isolated preload",
+      "attachWindowControls registers main process command handler",
+      "preload DOMContentLoaded appends CopyPaste titlebar and buttons outside React root",
+      "button click invokes window:command with a fixed literal action",
+      "trusted checks living window, sender webContents identity and mainFrame identity",
+      "handler selects minimize/toggle-maximize/close; state events feed preload update"
+    ],
+    "assumptions": [
+      "Electron IPC and BrowserWindow APIs execute according to their contracts; not run in this review.",
+      "Configured preload.cjs and renderer-dist correspond to source after build; package/build equivalence not checked.",
+      "React only owns #root; preload titlebar is appended to document.body."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/desktop/src/window-controls.ts",
+      "start": 10,
+      "end": 14,
+      "claim": "无边框、无厚边框与自动隐藏菜单配置",
+      "snippet": "export const windowAppearance = Object.freeze({\n  frame: false,\n  thickFrame: false,\n  autoHideMenuBar: true,\n});"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/desktop/src/main.ts",
+      "start": 658,
+      "end": 691,
+      "claim": "主窗口使用该配置、启用隔离preload、移除菜单并接线controls，阻止外部导航",
+      "snippet": "async function createWindow() {\n  Menu.setApplicationMenu(null);\n  window = new BrowserWindow({\n    ...windowAppearance,\n    width: 1440,\n    height: 980,\n    minWidth: 800,\n    minHeight: 600,\n    title: \"CopyPaste\",\n    backgroundColor: \"#F6F6F4\",\n    icon: path.join(import.meta.dirname, \"../assets/icon-256.png\"),\n    webPreferences: {\n      preload: path.join(import.meta.dirname, \"preload.cjs\"),\n      contextIsolation: true,\n      nodeIntegration: false,\n      sandbox: true,\n      webviewTag: false,\n    },\n  });\n  window.removeMenu();\n  window.setMenuBarVisibility(false);\n  attachWindowControls(window);\n  await window.webContents.session.protocol.handle(publicationMediaScheme, request => publicationMedia.handle(request));\n  window.webContents.on(\"render-process-gone\", () => publicationMedia.closeAll());\n  window.webContents.on(\"destroyed\", () => publicationMedia.closeAll());\n  window.webContents.setWindowOpenHandler(({ url }) => {\n    if (url.startsWith(config.web + \"/\") || url === \"https://copypaste.hk/\")\n      void shell.openExternal(url);\n    return { action: \"deny\" };\n  });\n  window.webContents.on(\"will-navigate\", (e, url) => {\n    const expected = new URL(\"../renderer-dist/index.html\", import.meta.url);\n    if (url.split(\"#\")[0] !== expected.href) e.preventDefault();\n  });"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/desktop/src/window-controls.ts",
+      "start": 50,
+      "end": 80,
+      "claim": "主window/mainFrame身份守卫及窗口命令白名单",
+      "snippet": "export function attachWindowControls(win: BrowserWindow) {\n  const trusted = (e: IpcMainEvent | IpcMainInvokeEvent) =>\n    !win.isDestroyed() &&\n    e.sender === win.webContents &&\n    e.senderFrame === win.webContents.mainFrame;\n  const state = () => ({\n    maximized: win.isMaximized(),\n    minimized: win.isMinimized(),\n    fullscreen: win.isFullScreen(),\n  });\n  let drag:\n    | { edge: string; x: number; y: number; bounds: Rectangle }\n    | undefined;\n  const publish = () => {\n    drag = undefined;\n    if (!win.isDestroyed()) win.webContents.send(\"window:state\", state());\n  };\n  const command = (e: IpcMainInvokeEvent, action: unknown) => {\n    if (!trusted(e))\n      throw new Error(\n        \"Window control is restricted to the main application frame\",\n      );\n    if (action === \"state\") return state();\n    if (action === \"minimize\") win.minimize();\n    else if (action === \"toggle-maximize\") {\n      if (win.isFullScreen()) win.setFullScreen(false);\n      else if (win.isMaximized()) win.unmaximize();\n      else win.maximize();\n    } else if (action === \"close\") win.close();\n    else throw new Error(\"Unknown window command\");\n    return { ok: true };"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/desktop/src/window-controls.ts",
+      "start": 130,
+      "end": 145,
+      "claim": "IPC注册、状态事件及窗口关闭时清理",
+      "snippet": "  ipcMain.handle(\"window:command\", command);\n  ipcMain.on(\"window:resize\", resize);\n  win.on(\"maximize\", publish);\n  win.on(\"unmaximize\", publish);\n  win.on(\"minimize\", publish);\n  win.on(\"restore\", publish);\n  win.on(\"enter-full-screen\", publish);\n  win.on(\"leave-full-screen\", publish);\n  win.on(\"blur\", () => {\n    drag = undefined;\n  });\n  win.on(\"closed\", () => {\n    drag = undefined;\n    ipcMain.removeHandler(\"window:command\");\n    ipcMain.removeListener(\"window:resize\", resize);\n  });"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/desktop/src/preload.cts",
+      "start": 67,
+      "end": 85,
+      "claim": "真实renderer DOM品牌标题栏与更新/卸载路由入口",
+      "snippet": "  const bar = document.createElement(\"header\");\n  bar.id = \"copypaste-titlebar\";\n  const brand = document.createElement(\"span\");\n  brand.className = \"window-brand\";\n  const logo = document.createElement(\"img\");\n  logo.src = new URL(\"./icon-32.png\", location.href).href;\n  logo.alt = \"\";\n  brand.append(logo, \"CopyPaste\");\n  const updates = document.createElement(\"button\");\n  updates.textContent = \"↻\";\n  updates.setAttribute(\"aria-label\", \"應用程式更新 / Application updates\");\n  updates.style.cssText = \"-webkit-app-region:no-drag;width:28px;height:28px;border-radius:8px;font-size:18px;margin-left:5px;\";\n  updates.addEventListener(\"click\", () => { location.hash = \"#/updates\"; });\n  brand.append(updates);\n  const device = document.createElement(\"button\");\n  device.textContent = \"⊘\";\n  device.setAttribute(\"aria-label\", \"此電腦與卸載 / This computer and uninstall\");\n  device.style.cssText = \"-webkit-app-region:no-drag;width:28px;height:28px;border-radius:8px;font-size:18px;margin-left:5px;\";\n  device.addEventListener(\"click\", () => { location.hash = \"#/computer\"; });"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/desktop/src/preload.cts",
+      "start": 99,
+      "end": 115,
+      "claim": "最小化、最大化/还原、关闭按钮真实调用window:command",
+      "snippet": "  for (const [action, d] of [\n    [\"minimize\", \"M1 6h10\"],\n    [\"toggle-maximize\", \"M1.5 1.5h9v9h-9z\"],\n    [\"close\", \"M1.5 1.5l9 9m0-9-9 9\"],\n  ]) {\n    const button = document.createElement(\"button\");\n    button.type = \"button\";\n    button.dataset.windowAction = action;\n    button.addEventListener(\"click\", () => {\n      void ipcRenderer.invoke(\"window:command\", action).catch(() => {});\n    });\n    icon(button, d);\n    buttons.set(action, button);\n    actions.append(button);\n  }\n  bar.append(brand, actions);\n  document.body.append(bar);"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/desktop/src/preload.cts",
+      "start": 211,
+      "end": 227,
+      "claim": "状态反馈驱动按钮图标及resize handle状态",
+      "snippet": "  const update = (\n    _: unknown,\n    value: { maximized: boolean; fullscreen: boolean },\n  ) => {\n    maximized = value.maximized || value.fullscreen;\n    bar.dataset.maximized = String(maximized);\n    for (const handle of handles) handle.hidden = maximized;\n    icon(\n      buttons.get(\"toggle-maximize\")!,\n      maximized ? \"M3.5 1.5h7v7m-9-5h7v7h-7z\" : \"M1.5 1.5h9v9h-9z\",\n    );\n    labels();\n  };\n  ipcRenderer.on(\"window:state\", update);\n  void ipcRenderer\n    .invoke(\"window:command\", \"state\")\n    .then((s) => update(null, s));"
+    },
+    {
+      "id": "E8",
+      "path": "workmate/desktop/renderer/src/main.tsx",
+      "start": 2933,
+      "end": 2937,
+      "claim": "React渲染到root，独立preload标题栏不被React根替换",
+      "snippet": "createRoot(document.getElementById(\"root\")!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>,\n);"
+    }
+  ],
+  "snippet_budget": {
+    "maximum": 8,
+    "actual_snippet_count": 8,
+    "existing_test_assert_count": 0
+  },
+  "unknowns": [
+    {
+      "scope": "native installation/update/uninstall/OS/DPI/support matrix",
+      "status": "unknown_open_retained",
+      "reason": "权威条目保留开放；本轮不得运行app、打包或机器验证。不能从unknown推absent，也不把文档open视为fake-complete。"
+    },
+    {
+      "scope": "login/logout/workbench end-to-end",
+      "status": "not_reexecuted_not_fully_traced",
+      "reason": "本次限定窗口控制链。仅旁读到已有UI/bridge入口；不据此判定整条生命周期或网络验收通过。"
+    },
+    {
+      "scope": "Docker/WSL-free native packaging",
+      "status": "not_reverified",
+      "reason": "未执行安装、运行或构建，未扩大到包与运行时依赖检查。"
+    },
+    {
+      "scope": "signed platform support release matrix",
+      "status": "not_reverified_not_absent",
+      "reason": "没有在本次有界链路内证明矩阵缺失；安装和专业外部矩阵继续开放。"
+    }
+  ],
+  "counterevidence": {
+    "renderer_search_no_matches_rebuttal": "renderer/src对titlebar/window:command的无命中由preload.cts实际renderer DOM注入及命令调用反证，不构成absent。",
+    "guard_missing_rebuttal": "window-controls.ts51-54守卫在command68与resize83之前执行；命令是固定白名单。",
+    "forwarded_to": "lead",
+    "independent_refutation_status": "requested_not_received_at_file_close",
+    "promoted_finding": false
+  },
+  "searches": [
+    {
+      "path": "workmate/desktop/src/main.ts",
+      "patterns": "BrowserWindow|frame:|titleBar|Menu\\.|setMenu|window-control|windowControl|trusted",
+      "result": "main createWindow/attachWindowControls located"
+    },
+    {
+      "path": "workmate/desktop/renderer/src",
+      "patterns": "titlebar|title-bar|window:command|toggle-maximize",
+      "result": "no matches; explicitly not absence because actual DOM caller is preload.cts"
+    },
+    {
+      "path": "workmate/desktop/src",
+      "patterns": "glob **/preload*",
+      "result": "src/preload.cts; configured generated preload.cjs is not a source file"
+    }
+  ],
+  "constraints": {
+    "writes_only": [
+      "analysis/development-213/supplemental-REQ-039.md",
+      "analysis/development-213/supplemental-REQ-039.json"
+    ],
+    "product_tests_catalog_qa_modified": false,
+    "tests_run": false,
+    "db_api_host_browser_network_virtualization_push": false,
+    "processes_started": false,
+    "hashing_212_sourcecode": "reserved_to_root_sole_job_not_run_by_this_agent",
+    "other_requirements_read_for_verdict": false,
+    "preserved_other_owner_remaining_closecriteria": "REQ-102/REQ-032/REQ-089 unchanged and outside this single-REQ context",
+    "req095_twelve_conditions_accepted": "unchanged; no reclassification"
+  }
+}

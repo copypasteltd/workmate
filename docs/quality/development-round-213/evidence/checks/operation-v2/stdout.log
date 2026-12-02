@@ -1,0 +1,179 @@
+TAP version 13
+# Subtest: 213 request-local creative package obligations
+    # Subtest: every legal page count generates exactly once across first and post-validation takes, with private immutable snapshots
+    ok 1 - every legal page count generates exactly once across first and post-validation takes, with private immutable snapshots
+      ---
+      duration_ms: 41.7033
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed actor before generation and before retained delivery
+    ok 2 - fresh live scope must reject a changed actor before generation and before retained delivery
+      ---
+      duration_ms: 0.5139
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed tenant before generation and before retained delivery
+    ok 3 - fresh live scope must reject a changed tenant before generation and before retained delivery
+      ---
+      duration_ms: 0.3838
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed project before generation and before retained delivery
+    ok 4 - fresh live scope must reject a changed project before generation and before retained delivery
+      ---
+      duration_ms: 0.5004
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed creative before generation and before retained delivery
+    ok 5 - fresh live scope must reject a changed creative before generation and before retained delivery
+      ---
+      duration_ms: 0.3833
+      type: 'test'
+      ...
+    # Subtest: fresh live scope must reject a changed version before generation and before retained delivery
+    ok 6 - fresh live scope must reject a changed version before generation and before retained delivery
+      ---
+      duration_ms: 0.3916
+      type: 'test'
+      ...
+    # Subtest: the request scope is captured by value rather than a mutable caller-owned object
+    ok 7 - the request scope is captured by value rather than a mutable caller-owned object
+      ---
+      duration_ms: 0.3158
+      type: 'test'
+      ...
+    # Subtest: changed live dependency identity cannot reuse a preview even when scope is unchanged
+    ok 8 - changed live dependency identity cannot reuse a preview even when scope is unchanged
+      ---
+      duration_ms: 1.0582
+      type: 'test'
+      ...
+    # Subtest: clear is terminal and idempotent for empty, ready and consumed request state
+    ok 9 - clear is terminal and idempotent for empty, ready and consumed request state
+      ---
+      duration_ms: 0.5248
+      type: 'test'
+      ...
+    # Subtest: a concurrent take is rejected while building without a second generation or corruption of the first
+    ok 10 - a concurrent take is rejected while building without a second generation or corruption of the first
+      ---
+      duration_ms: 0.621
+      type: 'test'
+      ...
+    # Subtest: clear while awaiting generation prevents late delivery and forbids resurrection
+    ok 11 - clear while awaiting generation prevents late delivery and forbids resurrection
+      ---
+      duration_ms: 0.3497
+      type: 'test'
+      ...
+    # Subtest: generator rejection preserves the original error and permanently invalidates that request
+    ok 12 - generator rejection preserves the original error and permanently invalidates that request
+      ---
+      duration_ms: 0.3018
+      type: 'test'
+      ...
+    # Subtest: separate requests with identical scope and identity never share generation, content, consumption or clear state
+    ok 13 - separate requests with identical scope and identity never share generation, content, consumption or clear state
+      ---
+      duration_ms: 0.4823
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (zero pages) is rejected and cannot be retried into reuse
+    ok 14 - invalid preview set (zero pages) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.2772
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (21 pages) is rejected and cannot be retried into reuse
+    ok 15 - invalid preview set (21 pages) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.2289
+      type: 'test'
+      ...
+    # Subtest: invalid preview set (duplicate names) is rejected and cannot be retried into reuse
+    ok 16 - invalid preview set (duplicate names) is rejected and cannot be retried into reuse
+      ---
+      duration_ms: 0.1847
+      type: 'test'
+      ...
+    # Subtest: aggregate preview bytes accept the exact 100MiB hard boundary without widening the page bound
+    ok 17 - aggregate preview bytes accept the exact 100MiB hard boundary without widening the page bound
+      ---
+      duration_ms: 160.6294
+      type: 'test'
+      ...
+    # Subtest: 100MiB plus one aggregate byte is rejected even though each of 20 pages is individually smaller
+    ok 18 - 100MiB plus one aggregate byte is rejected even though each of 20 pages is individually smaller
+      ---
+      duration_ms: 2.0271
+      type: 'test'
+      ...
+    # Subtest: an already disconnected request invokes no preview generator and is not a timeout by reason name
+    ok 19 - an already disconnected request invokes no preview generator and is not a timeout by reason name
+      ---
+      duration_ms: 1.2287
+      type: 'test'
+      ...
+    # Subtest: disconnect while generation awaits suppresses late content and clears all future reuse
+    ok 20 - disconnect while generation awaits suppresses late content and clears all future reuse
+      ---
+      duration_ms: 0.4326
+      type: 'test'
+      ...
+    # Subtest: a cached post-validation take still checks the current operation and cannot deliver after disconnect
+    ok 21 - a cached post-validation take still checks the current operation and cannot deliver after disconnect
+      ---
+      duration_ms: 0.4446
+      type: 'test'
+      ...
+    # Subtest: synchronous CPU budget is allowed at 179999ms and rejected exactly at 180000ms before native timers fire
+    ok 22 - synchronous CPU budget is allowed at 179999ms and rejected exactly at 180000ms before native timers fire
+      ---
+      duration_ms: 1.0548
+      type: 'test'
+      ...
+    # Subtest: synchronous generator work crossing the CPU deadline cannot publish or retain its completed preview
+    ok 23 - synchronous generator work crossing the CPU deadline cannot publish or retain its completed preview
+      ---
+      duration_ms: 0.5585
+      type: 'test'
+      ...
+    # Subtest: first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    ok 24 - first deadline remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 0.4198
+      type: 'test'
+      ...
+    # Subtest: first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+    ok 25 - first disconnect remains authoritative after both signals abort (504 deadline versus 499 disconnect)
+      ---
+      duration_ms: 0.261
+      type: 'test'
+      ...
+    # Subtest: native deadline signal expiry while awaiting generation suppresses delivery without sleeping 180 seconds
+    ok 26 - native deadline signal expiry while awaiting generation suppresses delivery without sleeping 180 seconds
+      ---
+      duration_ms: 0.439
+      type: 'test'
+      ...
+    # Subtest: rethrow preserves original errors including DOMException/name-only TimeoutError when the operation is live
+    ok 27 - rethrow preserves original errors including DOMException/name-only TimeoutError when the operation is live
+      ---
+      duration_ms: 0.3403
+      type: 'test'
+      ...
+    1..27
+ok 1 - 213 request-local creative package obligations
+  ---
+  duration_ms: 219.1551
+  type: 'suite'
+  ...
+1..1
+# tests 27
+# suites 1
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100331.0753

@@ -1,0 +1,153 @@
+{
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "mode": "read-only source review",
+    "skills": [
+      "security-review",
+      "fp-check"
+    ],
+    "project_source_files": [
+      {
+        "path": "workmate/backend/src/creative-package-reader.ts",
+        "lines": 106
+      },
+      {
+        "path": "workmate/backend/src/creative-packages.ts",
+        "lines": 1080,
+        "post_lines": [
+          703,
+          1080
+        ]
+      },
+      {
+        "path": "workmate/backend/src/creative-package-model.ts",
+        "lines": 101
+      }
+    ],
+    "executed_tests": false,
+    "db_api_app_runtime_network": false,
+    "production_modified": false,
+    "dependency_contracts_inspected": false
+  },
+  "verdict": {
+    "confirmed_source_gaps": 3,
+    "conditional_terminal_event_gap": 1,
+    "demonstrated_security_true_positives": 0,
+    "historical_presentation_second_restore_422": "UNKNOWN",
+    "warning": "Current fixed-stage diagnostics cannot be attributed retroactively to the earlier generic failure; mapping code existence does not establish execution or success."
+  },
+  "findings": [
+    {
+      "id": "RC-1",
+      "status": "CONFIRMED_SOURCE_OWNERSHIP_GAP",
+      "evidence": [
+        "creative-package-reader.ts:25-30",
+        "creative-package-reader.ts:105",
+        "creative-packages.ts:1073-1077"
+      ],
+      "sequence": [
+        "open starts with live signal",
+        "abort occurs while asynchronous open pending",
+        "open returns ZipFile",
+        "throwIfAborted outside try throws",
+        "neither listener nor finally closes acquired zip"
+      ],
+      "counterevidence": "If signal remains live until owning try or library independently guarantees release, this exact consequence may not occur; normal end is not this path.",
+      "impact": "Resource lifetime not guaranteed; actual fd retention/cleanup outcome unmeasured.",
+      "minimum_guarantee": "Enter owning try immediately after acquiring zip and check signal inside; open-before check alone insufficient; await owned close."
+    },
+    {
+      "id": "RC-2",
+      "status": "CONDITIONAL_GAP_REACHABILITY_UNKNOWN",
+      "evidence": [
+        "creative-package-reader.ts:32-34"
+      ],
+      "sequence": [
+        "outer enumeration Promise pending",
+        "close without end/error while signal live",
+        "once-close callback consumes event without settlement",
+        "no later entry task failure",
+        "later timeout may call already-closed zip and cannot replay consumed close event"
+      ],
+      "counterevidence": "Normal end resolves first. All explicit local close callers are abort, fail with reject, or finally after settlement. Dependency guarantee end/error before close would refute live-close reachability.",
+      "impact": "Potential nonsettlement retaining inFlight/tempdir; not observed or proved reachable from archive input.",
+      "minimum_guarantee": "Track end/settlement and reject unexpected close unless already terminal; choose cancel reason first; drain before final settlement."
+    },
+    {
+      "id": "RC-3",
+      "status": "CONFIRMED_UNJOINED_TASK_GAP_CONDITIONAL_FILESYSTEM_RACE",
+      "evidence": [
+        "creative-package-reader.ts:35-51",
+        "creative-package-reader.ts:105",
+        "creative-packages.ts:1073-1077"
+      ],
+      "sequence": [
+        "entry task pending at openReadStream or pipeline/writable teardown",
+        "abort requests zip close and stream destroy",
+        "if zip close occurs before full entry settlement outer Promise rejects",
+        "reader finally does not join task",
+        "caller releases inFlight and starts recursive rm before remaining IO quiesces"
+      ],
+      "counterevidence": "If actual dependency/Node ordering ensures all entry/writable work settles before zip close the described filesystem race does not occur. Normal lazy end follows completed pipeline and is not a demonstrated race.",
+      "impact": "Potential cleanup/IO errors or remnants, not arbitrary-path write or demonstrated corruption.",
+      "minimum_guarantee": "Track and await complete entry tasks including pending open callbacks and output close; stop scheduling; keep listeners through drain; await cleanup before release with nested finally."
+    },
+    {
+      "id": "RC-4",
+      "status": "CONFIRMED_CANCELLATION_CLASSIFICATION_GAP",
+      "evidence": [
+        "creative-package-reader.ts:26-27",
+        "creative-package-reader.ts:33-34",
+        "creative-package-reader.ts:45",
+        "creative-package-reader.ts:57",
+        "creative-package-reader.ts:85"
+      ],
+      "sequence": [
+        "abort triggers pipeline AbortError",
+        "entry catch reaches fail before zip close",
+        "non-Problem becomes 422 entry_stream with aborted diagnostic",
+        "later signal.reason rejection cannot replace first settlement"
+      ],
+      "alternate_sequence": "close wins first and signal.reason is preserved instead",
+      "counterevidence": "A true error while signal is live may reasonably be archive-invalid. Do not classify solely from error.name; current metadata/evidence reads are not signal-enabled so their receipt of AbortError is not asserted.",
+      "minimum_guarantee": "At each conversion boundary check signal.aborted and preserve signal.reason before Problem/invalid conversion; record terminal cause once, drain then settle; retain bounded diagnostics not raw errors."
+    }
+  ],
+  "strict_checks_to_retain": [
+    "lazyEntries/strictFileNames/validateEntrySizes",
+    "stored-only, no encryption/special-file, allowlist/no duplicates",
+    "entry and metadata and total byte limits/count caps",
+    "wx/0600 generated file paths, actual size and hash",
+    "strict schema, brand validation, manifest/checksum completeness",
+    "fixed source key/role/digest and evidence/reference coverage",
+    "MIME/extensions/content signatures/dimensions/fonts",
+    "archive project authority/fixed version/whole archive digest",
+    "preview/evidence/brand confirmations and remap revalidation"
+  ],
+  "historical_attribution": {
+    "known": "Current mapping handles editable source_version_id and preserves asset_version_id/SHA; current reader has fixed-stage diagnostics.",
+    "unknown": [
+      "actual prior request code/stage/cancel state",
+      "runtime build identity at prior failure",
+      "whether prior failure reached remap",
+      "whether archive and keys were valid",
+      "Presentation second restore 422 cause"
+    ],
+    "not_inferred": "No root cause or restore success inferred from source mapping existence."
+  },
+  "future_validation_only": [
+    "abort before/during open",
+    "unexpected live close without end/error",
+    "abort during pending openReadStream",
+    "slow output teardown and cleanup barrier",
+    "both fail/close event orderings",
+    "normal end and all existing strict rejects"
+  ],
+  "limitations": [
+    "No tests or runtime PoC executed",
+    "No DB/API/network/browser/process interactions with application",
+    "No security metadata or complete test results authored",
+    "yauzl/Node event ordering and OS behavior not verified",
+    "pseudocode sequences are falsifiable hypotheses where marked conditional"
+  ]
+}

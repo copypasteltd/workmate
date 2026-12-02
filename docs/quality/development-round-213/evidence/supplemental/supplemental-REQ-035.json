@@ -1,0 +1,192 @@
+{
+  "requirement_id": "REQ-035",
+  "round": 213,
+  "auditor": "r213-req035",
+  "verdict": "partial",
+  "finding_count": 0,
+  "findings": [],
+  "candidate_count": 0,
+  "independent_refutation": {
+    "required_for_strong_candidates": true,
+    "candidates_submitted": 0,
+    "status": "not_applicable_no_legal_candidate"
+  },
+  "spec": {
+    "path": "workmate/main/docs/requirements/01-srs.md",
+    "line": 157,
+    "text": "Web 工作台：以自然语言委派、会话执行及成果工作面板为主路径，项目、Agent/团队、能力、资料、自动化和用量可导航；无需本地安装完成云端工作。"
+  },
+  "scope_source": {
+    "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+    "selection": "requirements.find(x => x.id === \"REQ-035\")",
+    "mandatory": true,
+    "optional": false,
+    "full_acceptance_closed": false,
+    "owner": "Office维护者＋格式QA；工作区负责人＋产品研究/QA；无障碍/视觉/客户端QA",
+    "remaining": "按承诺的Office格式与专业复杂样本核验字体、图表、分页、公式和跨机器一致性，不能从“全部格式未验收”推导缺代码。\n产品明确支持矩阵/大小/加密宏/第三方保真边界，运维保持受支持native runtime与hash资格。；全部角色首单与成果修改、网页/终端/应用/本机依赖跨端语义，以及全部组件状态/键盘/读屏/缩放/对比/动画矩阵的用户验收。\n与WorkBuddy按同一任务/素材/费用和成功标准做盲测，形成证据化交互差距；目前不能把‘全面对标开放’直接当具名代码缺陷。\n维护current/status为194基线的展示解释或派生当前状态，避免历史文本在缺口表误导为最新。；全关键页×状态×双语×主题×375/768/1024/1440×100/200%浏览器/OS缩放×键盘/真实读屏/对比/reduced-motion。\n标清真实与受控证据；源码含ARIA不等于辅助技术验收。",
+    "close_criteria": [
+      "承诺格式的Word/Excel/PPTX中文/字体/图表/分页及约定编辑器/跨机样本验收完成。",
+      "unsupported/setup_required/download_required提示与实际支持一致，运行时/临时文件回收可运维；第三方完全保真不默认承诺。",
+      "各承诺角色/端的附件、任务身份、修改/新工作、部分结果与费用语义一致；未知请求同键恢复，工具失败只由精确修正解除；约定键盘/读屏/缩放等矩阵与同题盲测差距经客户确认关闭或明确排期。",
+      "关键路径键盘/焦点/读屏/对比合格，缩放长内容不遮关键操作；每范围具实机或明示受控证据，隐藏滚动条不损访问。"
+    ],
+    "external_open_item_ids": [
+      "B05",
+      "B06"
+    ]
+  },
+  "source_identity": {
+    "round212_frozen_reference": "ea2c188",
+    "round212_reference_basis": "user_supplied_not_rewritten_or_requalified",
+    "web_observed_head": "9f45629",
+    "backend_observed_head": "80c46b7",
+    "note": "Independent repositories were read at their existing working trees. These observed heads do not assert equality to the 212 reference or clean worktrees."
+  },
+  "method": {
+    "timebox_minutes": 5,
+    "evidence_scope": "bounded_repository_static_review",
+    "retained_source_fragments": 7,
+    "existing_test_assertions": 0,
+    "runtime_tests_run": 0,
+    "api_calls_run": 0,
+    "network_calls_run": 0,
+    "only_writes": [
+      "analysis/development-213/supplemental-REQ-035.md",
+      "analysis/development-213/supplemental-REQ-035.json"
+    ],
+    "runtime_pass_claimed": false
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "workmate/web/src/main.tsx",
+      "start": 186,
+      "end": 219,
+      "claim": "App uses BrowserRouter without window.copyPasteBridge; /app/* routes to Shell."
+    },
+    {
+      "id": "E2",
+      "path": "workmate/web/src/main.tsx",
+      "start": 663,
+      "end": 901,
+      "claim": "Concrete navigation and route declarations cover projects, specialists/teams, skills, files/assets, workflows and usage; Shell gates login/membership/project scope, not installation."
+    },
+    {
+      "id": "E3",
+      "path": "workmate/web/src/persistent-work.tsx",
+      "start": 733,
+      "end": 1035,
+      "claim": "ConversationDetail constructs /conversations/:id/messages, posts natural-language body and budget, selects accepted.task.id, and mounts TaskWorkbench for that task; unknown receipt keeps submission fixed."
+    },
+    {
+      "id": "E4",
+      "path": "workmate/web/src/api.ts",
+      "start": 146,
+      "end": 230,
+      "claim": "api uses native request only when copyPasteBridge exists; otherwise clientFetch(base+path) with credentials, CSRF and idempotency headers."
+    },
+    {
+      "id": "E5",
+      "path": "workmate/web/src/task-workbench.tsx",
+      "start": 16,
+      "end": 55,
+      "claim": "Seven-tab result workspace reads /tasks/:id/workspace; output/files/status/activity and budget/charged/accrued/token fields are displayed; native views are optional."
+    },
+    {
+      "id": "E6",
+      "path": "workmate/backend/src/persistent-work.ts",
+      "start": 1171,
+      "end": 1315,
+      "claim": "Message endpoint validates intent/body/input/budget and project/conversation scope, calls enqueueTask, inserts the message with task ID, and returns task; deeper callees remain unreviewed."
+    },
+    {
+      "id": "E7",
+      "path": "workmate/backend/src/task-workspace.ts",
+      "start": 10,
+      "end": 28,
+      "claim": "Authenticated task workspace calls deliveryTaskAccess/deliverySnapshot, selects immutable asset versions through parameterized SQL, and returns status/output/fees/tool outcomes."
+    }
+  ],
+  "sequence": [
+    {
+      "step": 1,
+      "call": "App -> BrowserRouter -> /app/* Shell -> conversations/:id ConversationDetail",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step": 2,
+      "call": "ConversationDetail onSubmit -> post(endpoint,payload) -> api -> bridge-absent clientFetch",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "boundary": "post wrapper and clientFetch implementation not read; static call edge, not runtime success"
+    },
+    {
+      "step": 3,
+      "call": "POST /conversations/:id/messages -> input schema/projectAccess/ownConversation/replay -> enqueueTask -> message INSERT -> {message,task}",
+      "evidence": [
+        "E6"
+      ],
+      "boundary": "enqueueTask, worker/provider execution, replay and access helper internals not reviewed"
+    },
+    {
+      "step": 4,
+      "call": "accepted.task.id -> selected active task -> TaskWorkbench -> GET /tasks/:id/workspace",
+      "evidence": [
+        "E3",
+        "E5"
+      ]
+    },
+    {
+      "step": 5,
+      "call": "workspace route -> deliveryTaskAccess/deliverySnapshot -> asset_versions SQL -> status/output/charged/accrued/budget -> results/usage panels",
+      "evidence": [
+        "E5",
+        "E7"
+      ],
+      "boundary": "delivery access and snapshot helper internals, state production and settlement not reviewed"
+    }
+  ],
+  "bounded_observations": [
+    "A browser-only route/HTTP branch and optional native display branch support the selected cloud-work UI path without a nativeHost/install precondition in the retained fragments.",
+    "Result and fee fields have an explicit frontend-to-backend static mapping. No claim is made that all accounting semantics or terminal statuses are correct.",
+    "The actual backend action is /conversations/:id/messages, not an inferred /chat endpoint."
+  ],
+  "unknowns": [
+    {
+      "area": "end_to_end_cloud_execution_without_local_install",
+      "reason": "enqueueTask and downstream worker/provider execution not chased or run; static bridge-absent UI branch is bounded support only."
+    },
+    {
+      "area": "partial_state_and_cost_semantics",
+      "reason": "task.status is forwarded into Badge and task selector; partial producer, badge mapping, final settlement and mixed-result state machine not read."
+    },
+    {
+      "area": "existing_test_assertions",
+      "reason": "No actual test assertion was inspected within the timebox. A targeted backend test-file glob timed out; no tests were executed. Search failure is not test absence."
+    },
+    {
+      "area": "visual_accessibility_and_WorkBuddy_blind_test",
+      "reason": "No browser, render, assistive technology, real device or comparison run authorized; ARIA/source presence does not establish acceptance."
+    },
+    {
+      "area": "professional_Office_and_external_full_acceptance",
+      "reason": "Preserve existing owner, remaining, close_criteria and B05/B06; open acceptance is not absent implementation."
+    }
+  ],
+  "preserved": {
+    "original_102_32_89_owner_remaining_close_criteria": "unchanged_not_reassessed",
+    "REQ095_bounded_accepted": "unchanged_not_reassessed",
+    "round212_files_and_frozen_source": "unmodified",
+    "r212_qa_host_exclusive_api_job": "not_touched"
+  },
+  "limitations": [
+    "No product, tests, scripts, catalog or round212 file changed.",
+    "No tests, DB, API, provider, network, OAuth, vault, browser, services, rendering, virtualization or push performed.",
+    "Source-level supporting observations only; no full security or compliance signoff."
+  ]
+}

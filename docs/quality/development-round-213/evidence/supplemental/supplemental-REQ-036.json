@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "phase": "FINAL",
+  "requirement_id": "REQ-036",
+  "round": 213,
+  "review_type": "single_requirement_read_only_static_supplement",
+  "overall_verdict": "partial",
+  "all_accepted": false,
+  "confirmed_candidate_count": 0,
+  "submitted_candidate_count": 1,
+  "unverified_candidate_count": 1,
+  "skills_loaded": [
+    "spec-to-code-compliance",
+    "audit-context-building",
+    "security-review"
+  ],
+  "authority": {
+    "srs": {
+      "path": "workmate/main/docs/requirements/01-srs.md",
+      "line": 158,
+      "text": "扩展网页协作：点击扩展图标打开浏览器原生侧栏，默认右侧、全局保留，参照新版 MetaMask 的出现方式；不以 popup 或新标签代替。用户可发送当前选择或页面上下文，权限按站点请求；内容脚本不获取模型密钥或原生执行权。"
+    },
+    "scope": {
+      "path": "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json",
+      "selection": "requirements.find(r => r.id === \"REQ-036\")",
+      "owner": "Extension/Host负责人＋QA",
+      "current": {
+        "status": "已有实现/证据；原完整验收未全部闭合",
+        "implemented": "SidePanel/私有附件/云任务已有；Chrome/Edge/Host权限生命周期与文件矩阵待验收",
+        "remaining": "Chrome/Edge/OS/worker休眠、Host安装/协议兼容、目录撤权/文件变化冲突/断线恢复矩阵。\n商店发行/ZIP摩擦为发行及范围决策；扩展大文件入口合同见NATIVE-DEV-02。",
+        "close_criteria": [
+          "支持浏览器/Host安装升级/撤权重启/文件变化恢复有回执；商店/大文件范围明示，picker降级不冒充Host分块。"
+        ],
+        "evidence_scope": "repository_static_review_and_historical_receipts",
+        "runtime_reverified_this_round": false
+      },
+      "acceptance": {
+        "original_bounded": {
+          "status": "open",
+          "scope": "original_requirement",
+          "reexecuted_this_round": false,
+          "revoked": false
+        },
+        "full_scope": {
+          "status": "open",
+          "closed_this_round": false,
+          "original_TC095_acceptance_retained": false,
+          "scope": "original_full_acceptance_or_conditional_scope_not_signed_off"
+        }
+      },
+      "external_open_item_ids": [
+        "B06"
+      ],
+      "decision_open_item_ids": [
+        "DEC-03"
+      ]
+    }
+  },
+  "scope_preservation": {
+    "original_102_32_89_owner_remaining_close_criteria": "unchanged; outside this requirement context",
+    "REQ095_original_twelve_conditions": "unchanged; not re-evaluated",
+    "full_acceptance_closed": false,
+    "professional_external_os_install_matrix": "unknown / retained open; never inferred absent"
+  },
+  "static_results": [
+    {
+      "clause": "toolbar opens native global sidePanel; no popup/new-tab substitution",
+      "status": "supported_by_static_source",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "limits": "Manifest producer inspected; built artifact and installed browser not inspected. Explicit OPEN_WEB routes are separate intentional workspace navigation, not action replacement."
+    },
+    {
+      "clause": "default right and global persistence",
+      "status": "partial_static_support_runtime_unknown",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "limits": "Global default_path and no tab-specific setOptions observed in bounded worker/manifest source. Browser placement preference, cross-tab persistence and worker sleep behavior not run."
+    },
+    {
+      "clause": "chosen page context and per-origin permission",
+      "status": "candidate_unverified",
+      "evidence": [
+        "E1",
+        "E3",
+        "E4",
+        "E5",
+        "E7"
+      ],
+      "limits": "Actual Current page caller captured, editable legacy prompt caller at panel.ts:1463-1473 also read. Capture attaches a File; this is not evidence of automatic cloud task execution or absence of attachment upload. Selection-only mode not required because SRS says selection OR page context."
+    },
+    {
+      "clause": "content script gets no model key or native execution authority",
+      "status": "supported_in_bounded_source",
+      "evidence": [
+        "E1",
+        "E2",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limits": "No declared persistent content_scripts in inspected manifest object. Injected capture function reads DOM only; worker rejects non-extension-page sender URL before API/HOST dispatch, session storage restricted to TRUSTED_CONTEXTS. No claim of full hostile-page exploit resistance or whole-source secret scan."
+    }
+  ],
+  "candidate": {
+    "id": "REQ-036-C1",
+    "status": "pending_refutation",
+    "lead_triage": "保留partial candidate、不确认；activeTab拒绝未授权注入是fail-safe而非越权，toolbar手势可能已满足按站点请求。界面说明是否构成偏差仍待独立反证，停止扩读。",
+    "confirmed": false,
+    "spec_line": 158,
+    "claim": "全局侧栏在切换到未授权的新站点后，Current page 调用链没有在当前 origin 请求权限的分支；是否违反按站点请求，需独立反证 activeTab 的浏览器语义与授权手势边界。",
+    "caller": "chat-panel.ts:65-70 → panel.ts:67,131-134",
+    "callee": "background.ts:244-249,278 → capturePage:196-216",
+    "manifest": "scripts/build.mjs:63-68",
+    "bounded_sequence": [
+      "在无预先授权的普通HTTP(S)站点A点击toolbar，打开全局侧栏并取得A的activeTab权限。",
+      "保持侧栏，切换至无预先授权的不同origin站点B。",
+      "点击Current page；caller发CAPTURE，worker检查扩展来源后查询B并直接executeScript。",
+      "静态路径没有current-origin contains/request或再次toolbar授权提示；预期Chrome拒绝未授权脚本。该预期未经运行，不是观察事实。"
+    ],
+    "counterevidence": [
+      "activeTab本身是按用户调用、限当前站点的临时授权；无需永久optional_host_permissions就可能满足规格。",
+      "在B重新点击toolbar可形成新的activeTab授权；规格未明确保证仅点击侧栏按钮就必须获取新站点权限。",
+      "浏览器具体版本与侧栏用户手势对activeTab的影响未验证。"
+    ],
+    "sent_to": "lead",
+    "message_id": "45af22b4-63bf-4abd-9e7d-3fbaab98d23c",
+    "classification": "behavioral_availability_candidate_not_privilege_bypass"
+  },
+  "actual_snippet_count": 7,
+  "actual_snippets": [
+    {
+      "id": "E1",
+      "path": "workmate/extension/scripts/build.mjs",
+      "start": 55,
+      "end": 73,
+      "actual_snippet": "const manifest = {\n  manifest_version: 3,\n  name: \"CopyPaste · Enterprise Workspace\",\n  version: JSON.parse(await readFile(\"package.json\", \"utf8\")).version,\n  description:\n    \"Bring projects, specialist work and explicitly selected local materials into CopyPaste.\",\n  key,\n  minimum_chrome_version: \"120\",\n  permissions: [\"storage\", \"identity\", \"sidePanel\", \"activeTab\", \"scripting\", \"downloads\"],\n  optional_permissions: [\"nativeMessaging\"],\n  host_permissions: [api.origin + \"/*\"],\n  background: { service_worker: \"background.js\" },\n  side_panel: { default_path: \"sidepanel.html\" },\n  action: { default_title: \"Open CopyPaste side panel · 開啟工作側欄\" },\n  icons: { 16: \"icon-16.png\", 48: \"icon-48.png\", 128: \"icon-128.png\" },\n  content_security_policy: {\n    extension_pages: \"script-src 'self'; object-src 'none'; base-uri 'none'\",\n  },\n};"
+    },
+    {
+      "id": "E2",
+      "path": "workmate/extension/src/background.ts",
+      "start": 228,
+      "end": 249,
+      "actual_snippet": "// Reapply on every service-worker start as well as install/browser startup.\n// The action opens Chrome's global native panel; it never opens a popup or tab.\nasync function configureBrowserSurface() {\n  await Promise.all([\n    chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }),\n    chrome.storage.session.setAccessLevel({ accessLevel: \"TRUSTED_CONTEXTS\" }),\n  ]);\n}\nconst restoreBrowserSurface = () => {\n  void configureBrowserSurface().catch(() => {\n    console.error(\"CopyPaste browser surface initialization failed\");\n  });\n};\nrestoreBrowserSurface();\nchrome.runtime.onInstalled.addListener(restoreBrowserSurface);\nchrome.runtime.onStartup.addListener(restoreBrowserSurface);\nchrome.runtime.onMessage.addListener((message, sender, respond) => {\n  if (\n    sender.id !== chrome.runtime.id ||\n    !sender.url?.startsWith(`chrome-extension://${chrome.runtime.id}/`)\n  )\n    return false;"
+    },
+    {
+      "id": "E3",
+      "path": "workmate/extension/src/panel.ts",
+      "start": 131,
+      "end": 134,
+      "actual_snippet": "async function send(type: string, body: Record<string, unknown> = {}) {\n  const revision = workspaceRevision;\n  let r;\n  try { r = await chrome.runtime.sendMessage({ type, ...body }); }"
+    },
+    {
+      "id": "E4",
+      "path": "workmate/extension/src/chat-panel.ts",
+      "start": 65,
+      "end": 70,
+      "actual_snippet": "    el(\"chat-capture\").addEventListener(\"click\", () => void this.run(async () => {\n      const scope = this.state.scope, c = this.state.conversation?.id;\n      const page = await this.capture();\n      if (scope !== this.state.scope || c !== this.state.conversation?.id) return;\n      await this.state.attach(new File([page.title + \"\\n\" + page.url + \"\\n\\n\" + page.text], \"webpage.txt\", { type: \"text/plain\" }));\n    }));"
+    },
+    {
+      "id": "E5",
+      "path": "workmate/extension/src/background.ts",
+      "start": 196,
+      "end": 216,
+      "actual_snippet": "async function capturePage() {\n  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });\n  if (!tab?.id || !/^https?:/.test(tab.url ?? \"\"))\n    throw new Error(\"Open a regular web page to capture\");\n  const result = await chrome.scripting.executeScript({\n    target: { tabId: tab.id },\n    func: () => {\n      const copy = document.body.cloneNode(true) as HTMLElement;\n      copy\n        .querySelectorAll(\n          'script,style,noscript,form,input,textarea,select,[contenteditable],iframe,[hidden],[aria-hidden=\"true\"]',\n        )\n        .forEach((n) => n.remove());\n      return {\n        title: document.title,\n        url: location.href,\n        text: (copy.textContent ?? \"\").replace(/\\s+/g, \" \").slice(0, 50000),\n      };\n    },\n  });\n  return result[0]?.result;"
+    },
+    {
+      "id": "E6",
+      "path": "workmate/extension/src/background.ts",
+      "start": 218,
+      "end": 226,
+      "actual_snippet": "async function host(message: unknown) {\n  if (\n    !(await chrome.permissions.contains({ permissions: [\"nativeMessaging\"] }))\n  )\n    throw new Error(\"Allow Native Messaging from the folder button first\");\n  return chrome.runtime.sendNativeMessage(\n    settings.nativeHost,\n    message as object,\n  );"
+    },
+    {
+      "id": "E7",
+      "path": "workmate/extension/src/background.ts",
+      "start": 276,
+      "end": 294,
+      "actual_snippet": "    if (message.type === \"UPLOAD\") return upload(message.path, message.file);\n    if (message.type === \"CHAT_UPLOAD\") return privateUploads.upload(message.scope, message.conversationId, message.file);\n    if (message.type === \"CAPTURE\") return capturePage();\n    if (message.type === \"HOST\") {\n      if (\n        ![\n          \"grant.choose\",\n          \"grant.list\",\n          \"grant.revoke\",\n          \"file.list\",\n          \"file.read\",\n          \"file.write\",\n        ].includes(message.payload?.operation)\n      )\n        throw new Error(\"Native operation not allowed\");\n      return host({\n        ...message.payload,\n        request_id: message.payload.request_id ?? crypto.randomUUID(),\n      });"
+    }
+  ],
+  "test_assertions_read": 0,
+  "execution": {
+    "tests_run": false,
+    "database": false,
+    "api_calls": false,
+    "host_process": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false,
+    "push": false,
+    "product_modified": false,
+    "tests_modified": false,
+    "catalog_modified": false,
+    "qa_modified": false
+  },
+  "baseline_212": {
+    "read": false,
+    "modified": false,
+    "hashing": "reserved for root sole job prerequisite; not performed by child"
+  },
+  "coverage": {
+    "read_paths": [
+      "workmate/main/docs/requirements/01-srs.md:145-176",
+      "workmate/main/docs/quality/development-round-206/verified-audio/current-scope.json:requirements.find(REQ-036)",
+      "workmate/extension/scripts/build.mjs:45-76",
+      "workmate/extension/src/background.ts:1-343",
+      "workmate/extension/src/panel.ts:45-76,120-151,1460-1589",
+      "workmate/extension/src/chat-panel.ts:59-76",
+      "workmate/extension/src/config.ts:1-7"
+    ],
+    "searched": [
+      {
+        "path": "workmate/extension/src",
+        "pattern": "sidePanel|side_panel|setPanelBehavior"
+      },
+      {
+        "path": "workmate/extension/src",
+        "pattern": "sendMessage|permissions.request|connectNative|apiKey|execute"
+      },
+      {
+        "path": "workmate/extension",
+        "pattern": "manifest_version|side_panel|optional_host_permissions|activeTab|default_popup|content_scripts",
+        "filter": "*.{js,mjs,ts,json}"
+      },
+      {
+        "path": "workmate/extension/src/chat-panel.ts",
+        "pattern": "capture|context|selection|pageContext"
+      }
+    ],
+    "not_checked": [
+      "built extension manifest",
+      "existing tests/assertions",
+      "Chrome/Edge/OS installation and permission lifecycle matrix",
+      "runtime default side placement/persistence",
+      "all backend/desktop source; not needed for bounded sender-to-capture chain"
+    ]
+  },
+  "written_files": [
+    "analysis/development-213/supplemental-REQ-036.md",
+    "analysis/development-213/supplemental-REQ-036.json"
+  ]
+}
