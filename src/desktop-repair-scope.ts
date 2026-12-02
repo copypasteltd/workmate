@@ -55,7 +55,10 @@ async function collect(tx: Tx, t: any, d: any): Promise<Pair[]> {
 }
 /** Read-only scope evidence; callers acquire ancestor locks BEFORE their child. */
 export async function assertDesktopRepairScope(tx: Tx, t: any, d: any) {
-  if (t.attempt !== 1 || d.startup_attempt !== 1) throw unsupported();
+  if (t.attempt !== 1 || ![1, 2].includes(d.startup_attempt)
+    || (d.startup_attempt === 2 && t.parent_id)) throw unsupported();
+  // SQL also revalidates the immutable recovery source after the repair fence rotates.
+  if ((await tx.query("SELECT desktop_repair_startup_source_223($1) AS ok", [t.id])).rows[0]?.ok !== true) throw unsupported();
   const ancestors = await collect(tx, t, d);
   // No locking here: scope assertions also run after the current child is locked.
   for (const a of ancestors) {

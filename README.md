@@ -1,3 +1,11 @@
+<!-- development-round-223 -->
+
+## 223 · 0.5.24 · 启动恢复后的原任务精确修正
+
+仅普通原任务在一次确认的启动恢复1→2后，原首turn留下明确未执行的失败时，可按客户显式修正取得一次原任务续行。SQL170冻结来源启动次数与ready proof摘要，后续换fence仍核对原来源；原hold、累计费用、合同与绝对期限不变。SQL001–169原字节保留。固定Codex实机验收、特殊父链与完整原范围继续开放。
+
+[223 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-223/README.md)
+
 <!-- development-round-220 -->
 
 ## 220 · 0.5.23 · 联系字段授权涵盖派生姓名

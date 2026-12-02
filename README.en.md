@@ -1,3 +1,11 @@
+<!-- development-round-223 -->
+
+## 223 · 0.5.24 · Exact original-task repair after startup recovery
+
+An ordinary root task may receive one explicit corrective continuation after a verified startup1→2 recovery and a completed original first turn with confirmed not-performed failures. SQL170 freezes the source attempt and ready-proof digest across fence rotation. The original hold, cumulative usage, contract and absolute deadline remain. SQL001–169 bytes remain unchanged. Pinned-Codex E2E, special governed lineages and original full acceptance stay open.
+
+[223 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-223/README.md)
+
 <!-- development-round-220 -->
 
 ## 220 · 0.5.23 · Contact-field authority includes email-derived names
