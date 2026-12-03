@@ -40,6 +40,7 @@ export interface DesktopPublicRepair {
   deadline_at:string;remaining_budget_micros:string;
   source_startup_attempt:1|2;source_startup_recovery_sha256:string|null;
   workflow_source:{run_id:string;root_task_id:string;cursor:number;run_revision:number;definition_sha256:string;input_hash:string|null;source_sha256:string}|null;
+  team_source:{group_id:string;run_id:string;coordinator_task_id:string;task_id:string;step_key:string;definition_sha256:string;version:number;source_sha256:string}|null;
 }
 const unavailable=(code="DESKTOP_REPAIR_UNAVAILABLE")=>new Problem(409,code,"This original local task cannot continue. End or reconcile it on its owning desktop.");
 const time=(v:unknown)=>v?new Date(v as string).getTime():0;
@@ -49,7 +50,7 @@ export function desktopPublicRepair(row:any):DesktopPublicRepair|undefined {
   return {protocol:desktopRepairProtocol,id:row.id,state:row.state,revision:row.revision,task_id:row.task_id,
     thread_id:row.thread_id,turn_id:row.turn_id,ledger_sha256:row.ledger_sha256,failures:row.failures,grant:row.grant,
     source_startup_attempt:row.source_startup_attempt,source_startup_recovery_sha256:row.source_startup_recovery_sha256,
-    workflow_source:row.workflow_source ?? null,
+    workflow_source:row.workflow_source ?? null,team_source:row.team_source ?? null,
     deadline_at:new Date(row.deadline_at).toISOString(),remaining_budget_micros:String(Math.max(0,Number(row.original_budget_micros)-Number(row.known_charge_micros)))};
 }
 export async function desktopRepairRecord(tx:Tx,taskId:string,lock=false){
@@ -120,14 +121,17 @@ export function registerDesktopRepairContinuation(app:FastifyInstance,db:Databas
       const workflowSource = t.desktop_workflow_run_id
         ? (await tx.query("SELECT desktop_repair_workflow_source_224($1) AS source", [t.id])).rows[0]?.source : null;
       if (t.desktop_workflow_run_id && !workflowSource) throw unavailable("DESKTOP_REPAIR_PROOF_INVALID");
+      const teamSource = t.agent_group_run_id
+        ? (await tx.query("SELECT desktop_repair_team_source_226($1) AS source", [t.id])).rows[0]?.source : null;
+      if (t.agent_group_run_id && (!teamSource || d.startup_attempt !== 1 || workflowSource)) throw unavailable("DESKTOP_REPAIR_PROOF_INVALID");
       // Invalidate the original inference credential durably BEFORE closing calls.
       // An undisclosed token preserves the original expiry for owner heartbeats.
       const fenceSecret=token();
       await tx.query("UPDATE desktop_executions SET state='repair_suspending',repair_state='suspending',credential_cipher=$2,credential_hash=$3 WHERE task_id=$1",[t.id,seal(db.config.MASTER_KEY!,fenceSecret),hash(fenceSecret)]);
-      await tx.query(`INSERT INTO desktop_repair_continuations(id,task_id,tenant_id,project_id,actor_id,native_family_id,device_id,local_session_id,workspace_hash,runtime_sha256,source_fencing_token,attempt,contract_sha256,thread_id,turn_id,ledger_sha256,"grant",failures,deadline_at,original_budget_micros,checkpoint_key_hash,checkpoint_sha256,state,revision,known_charge_micros,source_startup_attempt,source_startup_recovery_sha256,workflow_source) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,'suspending',0,0,$23,$24,$25)`,
+      await tx.query(`INSERT INTO desktop_repair_continuations(id,task_id,tenant_id,project_id,actor_id,native_family_id,device_id,local_session_id,workspace_hash,runtime_sha256,source_fencing_token,attempt,contract_sha256,thread_id,turn_id,ledger_sha256,"grant",failures,deadline_at,original_budget_micros,checkpoint_key_hash,checkpoint_sha256,state,revision,known_charge_micros,source_startup_attempt,source_startup_recovery_sha256,workflow_source,team_source) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,'suspending',0,0,$23,$24,$25,$26)`,
         [randomUUID(),t.id,t.tenant_id,t.project_id,t.created_by,d.native_family_id,d.device_id,d.local_session_id,d.workspace_hash,d.runtime_sha256,
          t.fencing_token,t.attempt,body.contract_sha256,body.thread_id,body.turn_id,body.ledger_sha256,body.grant,JSON.stringify(body.failures),
-         new Date(Math.min(time(d.startup_deadline_at),time(d.credential_expires_at))),t.budget_micros,requestKey,digest,d.startup_attempt,recoveryDigest,workflowSource]);
+         new Date(Math.min(time(d.startup_deadline_at),time(d.credential_expires_at))),t.budget_micros,requestKey,digest,d.startup_attempt,recoveryDigest,workflowSource,teamSource]);
       return {taskId:t.id,done:false,repair:undefined};
     });
     if(result.done)return {repair:result.repair};

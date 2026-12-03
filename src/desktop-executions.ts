@@ -1,3 +1,5 @@
+import { validateFrozenGroup } from "./agent-groups.js";
+import { lockNativeTeam } from "./native-agent-groups.js";
 import { desktopClientError, isDesktopClientErrorCode } from "./desktop-errors.js";
 import { desktopUnstartedSettlementProof } from "./desktop-unstarted-settlement.js";
 import { desktopRepairProtocol, desktopPublicRepair, desktopRepairRecord, registerDesktopRepairContinuation, assertDesktopRepairAuthority, assertDesktopRepairLive, desktopRepairKnownIdle, closeDesktopRepair } from "./desktop-repair-continuation.js";
@@ -350,6 +352,11 @@ export async function registerDesktopExecutions(
       t.mode,
     );
     await assertTaskContentSources(tx, t);
+    if (t.agent_group_run_id && d.repair_state && d.repair_state !== "none") {
+      const team = await lockNativeTeam(tx, t, true);
+      if (!team) throw denied("DESKTOP_REPAIR_SCOPE_UNSUPPORTED");
+      await validateFrozenGroup(tx, db, catalog, actor, team, desktopLocalRoleKeys);
+    }
     if (d.repair_state && d.repair_state !== "none" && !finalizingWorkflowRepair) await assertDesktopRepairScope(tx, t, d);
     if (t.input_context?.agent_id) {
       const agent = await getAgentVersion(
@@ -1214,10 +1221,14 @@ export async function registerDesktopExecutions(
         if (!["running", "recovering", "repair_suspending", "repair_pending", "stopping"].includes(d.state)) throw denied();
         if (!d.client_report && report.status === "completed" && d.repair_state !== "none" && d.repair_state !== "turn_admitted")
           throw denied("DESKTOP_REPAIR_NOT_COMPLETED");
-        // A successful workflow repair result is still a governed source use.
+        // A successful governed repair result is still a current source use.
         // Cleanup reports remain allowed after withdrawal, but success does not.
         if (!d.client_report && report.status === "completed" && t.desktop_workflow_run_id && d.repair_state !== "none") {
           if (!d.repair_public?.workflow_source) throw denied("DESKTOP_REPAIR_PROOF_INVALID");
+          await authorize(tx, d, t);
+        }
+        if (!d.client_report && report.status === "completed" && t.agent_group_run_id && d.repair_state !== "none") {
+          if (!d.repair_public?.team_source) throw denied("DESKTOP_REPAIR_PROOF_INVALID");
           await authorize(tx, d, t);
         }
         await closeDesktopRepair(tx, t.id);
@@ -1264,8 +1275,22 @@ export async function registerDesktopExecutions(
             await tx.query("RELEASE SAVEPOINT workflow_finish_authority_224");
           }
         }
-        const sourceWithdrawn = workflowRepairResult
-          && (!repairSource || !finishSource || canonical(finishSource) !== canonical(repairSource));
+        const teamRepairResult = report.status === "completed" && !!t.agent_group_run_id && d.repair_state !== "none";
+        let teamFinishValid = false;
+        if (teamRepairResult && d.repair_public?.team_source) {
+          await tx.query("SAVEPOINT team_finish_authority_226");
+          try {
+            await authorize(tx, d, t, false, undefined, true);
+            teamFinishValid = (await tx.query("SELECT desktop_repair_team_finish_valid_226($1) AS ok", [t.id])).rows[0]?.ok === true;
+            await tx.query("RELEASE SAVEPOINT team_finish_authority_226");
+          } catch {
+            await tx.query("ROLLBACK TO SAVEPOINT team_finish_authority_226");
+            await tx.query("RELEASE SAVEPOINT team_finish_authority_226");
+          }
+        }
+        const sourceWithdrawn = (workflowRepairResult
+          && (!repairSource || !finishSource || canonical(finishSource) !== canonical(repairSource)))
+          || (teamRepairResult && !teamFinishValid);
         const status = uncertain
           ? "reconciling"
           : sourceWithdrawn ? "failed"

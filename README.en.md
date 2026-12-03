@@ -1,3 +1,13 @@
+<!-- development-round-226 -->
+
+**226 paused checkpoint: implemented code with passing types/client/source-build gates; only38of106native cases completed. Not full native qualification or production release.**
+
+## 226 · 0.5.27 · Explicit exact correction on the original team task
+
+An ordinary local team member or normally released original coordinator may receive one explicit correction after its original first-turn confirmed-not-performed failure. SQL173 freezes approved identity, source and original reservation while allowing legitimate sibling progress. Cancellation, withdrawal and the original deadline remain authoritative; successful settlement rechecks source in both phases and retains actual costs. SQL001–172 bytes and wider native/professional/production acceptance boundaries remain unchanged.
+
+[226 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-226/README.md)
+
 <!-- development-round-225 -->
 
 ## 225 · 0.5.26 · Original-child correction after workflow startup recovery

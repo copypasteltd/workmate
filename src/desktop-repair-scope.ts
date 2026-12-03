@@ -59,6 +59,10 @@ export async function assertDesktopRepairScope(tx: Tx, t: any, d: any) {
     || (d.startup_attempt === 2 && t.parent_id)) throw unsupported();
   // SQL also revalidates the immutable recovery source after the repair fence rotates.
   if ((await tx.query("SELECT desktop_repair_startup_source_223($1) AS ok", [t.id])).rows[0]?.ok !== true) throw unsupported();
+  if (t.agent_group_run_id) {
+    if (d.startup_attempt !== 1 || (await tx.query("SELECT desktop_repair_team_source_valid_226($1) AS ok", [t.id])).rows[0]?.ok !== true) throw unsupported();
+    return { kind: "team" as const, ancestor_task_ids: [] as string[] };
+  }
   if (t.desktop_workflow_run_id) {
     if ((await tx.query("SELECT desktop_repair_workflow_matches_224($1) AS ok", [t.id])).rows[0]?.ok !== true) throw unsupported();
     return { kind: "workflow" as const, ancestor_task_ids: [] as string[] };
