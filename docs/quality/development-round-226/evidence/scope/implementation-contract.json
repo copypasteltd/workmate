@@ -1,0 +1,85 @@
+{
+  "round": 226,
+  "status": "authorized_product_authoring_after225_verified_published",
+  "baseline": {
+    "backend": "6315478e4061079ed60841276c01b64999b8277d",
+    "desktop": "bce8df71d1412e5cb4f56a5250234f762e24016d",
+    "main_docs": "8027416832ce0ac962015311b968b882e3d6df0d"
+  },
+  "schema": 173,
+  "versions": {
+    "backend": "0.5.27",
+    "desktop": "0.7.28"
+  },
+  "scope": "Only ordinary approved native Desktop team member or normally released original coordinator, startup1/taskattempt1, original completed firstturn exact failed/not_performed/repairable/nonpartial calls, one explicit customer correction. No teamstartup2 or teamworkflow/nested/special-source composition.",
+  "team_source": {
+    "keys": [
+      "group_id",
+      "run_id",
+      "coordinator_task_id",
+      "task_id",
+      "step_key",
+      "definition_sha256",
+      "version",
+      "source_sha256"
+    ],
+    "version": "original run.group_version",
+    "definition_sha256": "original run.definition_hash",
+    "source_sha256": "private stable approved identity payload, excludes mutable run revision, siblingprogress/cost/lease timestamps"
+  },
+  "backend_sql_owner": [
+    "workmate/backend/migrations/173-desktop-team-repair.sql"
+  ],
+  "backend_ts_owner": [
+    "workmate/backend/src/desktop-repair-scope.ts",
+    "workmate/backend/src/desktop-repair-continuation.ts",
+    "workmate/backend/src/desktop-executions.ts"
+  ],
+  "sql_functions": {
+    "core": "desktop_repair_team_source_core_226(p_task uuid,p_finalizing boolean) RETURNS jsonb",
+    "live": "desktop_repair_team_source_226(uuid) RETURNS jsonb privatecontrol",
+    "matches": "desktop_repair_team_source_valid_226(uuid) RETURNS boolean owner-scoped cp_app/control",
+    "finish": "desktop_repair_team_finish_valid_226(uuid) RETURNS boolean privatecontrol",
+    "scope": "desktop_repair_scope_226(uuid) delegates existing scope224 for nonteam, otherwise current teamsource must match saved.team_source"
+  },
+  "sql_guard": "Retain SQL001-172 and all oldfunctions. Add team_source jsonb to repairrow immutable through inherited to_jsonb guards. Derive installedguard224->226 using exact unique anchors: scope224 count2->scope226; explicitconversation/group check bypassONLYcurrentvalidteamsource, cloudworkflow remains excluded; NEWteam_source null for nonteam/exactserverproof for team. Source1only startup_source223 helper unchanged. No NULL placeholder bridge in actualmigration.",
+  "server_capture": "Capture private team_source in firstcheckpoint transaction, server only; publicrepair projects safe8keys+source1 fields. Strict HTTP bodies rejectcallerteam_source. No team source injected into original runtime contract/start receipt needed: client expects public coordinates from original mainprocess approved review/run/assignment.",
+  "server_finish": "Successful teamrepair before firstclose requires fullauthorize and teamproof; after durable stopping/closed successfulreport use privatefinishproof plus current full auth (skip live repair scope only in this finalization savepoint). Ifmissing/withdrawn proof, failed/outputnull while originalreporthash andactualcharges retained. Cleanup failed/unknown reports keep original cleanup rights.",
+  "source_rules": [
+    "Run running/active/currentdeadline and same owner/tenant/project/conversation/nativebinding",
+    "Original groupversion and preflight approval/hash/approvedbudget, retained exact definition/current source availability",
+    "Target exact member node or released coordinator, same agentversion/rolehash/body/budget/session/task source",
+    "Member coordinatorparent is original pausedattempt0prepared task or normalunstarted originalstate, no succeededancestor rule",
+    "Coordinator must have normalrelease and all originalmember receipts succeeded/active; repair cannot release it",
+    "Dependencies exact originaltaskids and succeededactive receipts; no siblings failed/cancelled/reconciling/currentcancel; legitimatesiblingprogress/revision excluded from digest",
+    "Originaltargetreservedhold amount==taskbudget, parent original envelope and all original allocations consistent<=approvedbudget; no new reserve/borrow",
+    "No other workflow/GEO/solution/handoff/schedule/revision/dispatch/persistence sources except expected team+agent context"
+  ],
+  "lock_order": "Existing native own/inference lockNativeWorkflowParent calls lockNativeTeam shared before targettask. Teamadvance/cancel exclusive run beforetask. Pure SQLsourcefunction read-only; never acquire governanceparenttask aftertargettask. Content locks reuse original source protocol.",
+  "client_owner": [
+    "workmate/desktop/src/local-team-repair.ts",
+    "workmate/desktop/src/local-repair-continuation.ts",
+    "workmate/desktop/src/local-agent.ts",
+    "workmate/desktop/src/local-team.ts",
+    "workmate/desktop/tests/local-team-repair-226.test.ts"
+  ],
+  "client_rules": [
+    "Dedicated teamcandidate uses complete memberownledger/rootSessionId, no workflowparentpendingfilter, no standalone=true",
+    "Team mainprocess derives teamExpected from original root.review/run and exactassignment/session/task. Safe8proof learnedonlyfirstservercheckpoint thenfixed acrossreceipts",
+    "No original team_source startreceipt required; no task_attempt added assumed in receipt. Startup1 journal+SQLtaskattempt1 authority",
+    "Source parser in small dependency-free module or localteamhelper must avoid runtime circular imports; original workflow null/absent and standalone snapshot bytes preserved",
+    "Reuse current op.repair explicit correct/inputcard/oncecoord. correct() allows trustedbound teamrepair, not newteam tasks. Parentrootgrant/currentrun rechecked before correct, turn, tools via existingserver",
+    "executeTeam pendingrepair keeps same originaloperation and does not setmemberError or autolaunch sameassignment; parser permits repair_pending/needs_input ONLY when valid original clientjournal exists",
+    "Journalrestore requires teamSource, exact teammarker/root/session/expected/source/budget/contract/startup1; missing/sourcechanged no fallbacks. Startup2/new special alwaysreject",
+    "Lostpermit/turnACK no secondlaunch/turn; unknown/partial no replay; cancelTeam rootgrantwithdrawal aborts waits and runtimes"
+  ],
+  "native_test_owner": [
+    "workmate/backend/tests/desktop-team-repair-226.test.ts"
+  ],
+  "controller_test_owner": [
+    "workmate/desktop/tests/local-team-repair-controller-226.test.ts"
+  ],
+  "authoring_policy": "Product writes only explicit owner paths. No types/tests/build/app/DB/API/process/browser/network execution until lead completes integrated review+freeze. Original tests/SQL001-172/READMEversions ownedlead, unchanged assertions. Use realHTTPfixture heartbeat and terminalvariantcleanup; explicit syntheticprovider/runtime, noCodex binary orrealprovider.",
+  "drafts": "Prior analysis/development-226/drafts artifacts are incomplete references only, never paste placeholder as implementation. Actualmigration must implement source body, remove drafttableprivilegeabort and BEGIN/COMMIT wrapper.",
+  "fullObjectiveComplete": false
+}

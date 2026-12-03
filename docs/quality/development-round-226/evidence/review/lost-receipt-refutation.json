@@ -1,0 +1,227 @@
+{
+  "objective": "只读核验development-226 lost completed member receipt的既定候选；保持原断言和15秒timeout",
+  "status": "bounded_static_verification_complete",
+  "source_cap": {
+    "limit_files": 4,
+    "inspected_files": [
+      "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "D:/dev/copypaste/企业agent/workmate/desktop/src/local-team-repair.ts",
+      "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-team-139-v1.test.ts",
+      "D:/dev/copypaste/企业agent/workmate/desktop/src/local-team.ts"
+    ],
+    "stop_reason": "four source file cap reached; no further source reads",
+    "time_limit_minutes": 4
+  },
+  "execution": {
+    "commands": 0,
+    "tests": 0,
+    "typechecks": 0,
+    "database": 0,
+    "api": 0,
+    "process": 0,
+    "network": 0,
+    "browser": 0,
+    "product_edits": 0,
+    "test_edits": 0,
+    "validation": "static source evidence only; current failing runtime journal not inspected"
+  },
+  "user_supplied_observation": {
+    "before_turn_assertion": 2,
+    "resume_succeeded_within_15s": false,
+    "independently_reproduced": false
+  },
+  "verdicts": [
+    {
+      "id": "C1",
+      "claim": "teamRecord无repair的普通settling被assertTeamRepairRecord要求repair拒绝",
+      "verdict": "FP",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2714,
+            2715,
+            2716
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            1343,
+            1344,
+            1345,
+            1355
+          ]
+        }
+      ],
+      "reason": "入口需要teamRepair freeze及身份一致性，但不要求op.repair；1355仅if(op.repair)才检查repair journal。新建普通operation本身保存teamRepair。",
+      "minimal_correct_fix": "不删除或放宽身份校验，不为普通settling伪造repair。"
+    },
+    {
+      "id": "C2",
+      "claim": "loader把已保存completed settling改成unknown",
+      "verdict": "FP",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            292,
+            294,
+            299,
+            302,
+            309,
+            317
+          ]
+        }
+      ],
+      "reason": "repair恢复分支要求op.repair；通用降级分支只匹配native_running。普通已保存settling不满足这两个条件。",
+      "minimal_correct_fix": "保持completed报告和finishKey；无须放宽loader。"
+    },
+    {
+      "id": "C3",
+      "claim": "丢失finish响应后execute catch覆盖已完成报告",
+      "verdict": "FP",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2078,
+            2079,
+            2081,
+            2090,
+            2091,
+            2092,
+            2106
+          ]
+        }
+      ],
+      "reason": "发送finish前phase已经settling并persist；catch重写报告仅针对native_running或admitted starting/repair_starting，settling走persist保留。",
+      "minimal_correct_fix": "保持现有durable finish replay行为。"
+    },
+    {
+      "id": "C4",
+      "claim": "旧memberError在下一轮advance及start后才检查，导致新分配review先启动再被finally中止",
+      "verdict": "TP",
+      "scope": "control-flow defect is statically established; occurrence in supplied latest run remains unobserved",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2766,
+            2775,
+            2776,
+            2777,
+            2788,
+            2798,
+            2811,
+            2813,
+            2819,
+            2820,
+            2828,
+            2835
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-team-139-v1.test.ts",
+          "lines": [
+            55,
+            56,
+            61,
+            62,
+            63,
+            64,
+            75,
+            76,
+            132,
+            134,
+            135
+          ]
+        }
+      ],
+      "reason": "jobs异步catch设置memberError；while循环开头不检查，下一轮会GET/advance并prepare/start ready，之后2820才抛既有错误。fixture finish先把任务设为succeeded再抛lost response；advance因此可让first/second成功并分配review。before=2仍可同时存在尚未进入turn的review starting。",
+      "minimal_correct_fix": "在下一轮开始、关键await恢复后、任何新teamRecord/新start之前检查memberError。至少将检查放在2819启动循环之前并在每轮开始检查；必要时prepare循环每次await后检查。保持finally对实际active资源的清理，保持既有报告/finishKey/权限边界和原测试断言、15秒deadline。",
+      "not_recommended": "不得靠移除finally清理、重跑已接受turn、放宽repair校验或增大timeout。"
+    },
+    {
+      "id": "C5",
+      "claim": "finally在最新失败中中止的是原始sibling并把它送入unknown/reconciling",
+      "verdict": "unknown",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2831,
+            2832,
+            2833,
+            2834,
+            2835,
+            2836,
+            2838,
+            2091,
+            2094,
+            2096
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-team-139-v1.test.ts",
+          "lines": [
+            55,
+            56,
+            84,
+            85,
+            86
+          ]
+        }
+      ],
+      "reason": "finally确实abort所有仍active记录，accepted native_running异常会形成unknown；但before=2不能证明哪个record仍active。也可能是C4中的后续review starting被中止；实际phase/report快照未读。",
+      "minimal_correct_fix": "先修C4的晚检查；若仍复现，根agent只在既有failure边界获取各task phase/report/uncertain与run task status，区分原sibling和新review。无需修改断言。"
+    },
+    {
+      "id": "C6",
+      "claim": "ordinary completed路径的repair preflight先于候选判定，因sibling reconciling误阻正常settlement",
+      "verdict": "unknown",
+      "evidence": [
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+          "lines": [
+            2061,
+            2062,
+            2063,
+            2064,
+            1381,
+            1382
+          ]
+        },
+        {
+          "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-team-repair.ts",
+          "lines": [
+            55,
+            57,
+            63,
+            64,
+            68
+          ]
+        }
+      ],
+      "reason": "普通team结果在repair候选生成前确实执行repairTeamPreflight，freeze校验拒绝其它failed/cancelled/reconciling任务。最新failure是否经过该条件，缺实际run状态；检查器不要求op.repair本身。",
+      "minimal_correct_fix": "不全局放宽freeze或身份约束。如果根agent现有trace证实此路径，应只把repair资格预检限定于实际repair候选，普通已完成报告仍按原finishKey结算；本次不实施。"
+    }
+  ],
+  "counts": {
+    "TP": 1,
+    "FP": 3,
+    "unknown": 2
+  },
+  "unchanged_requirements": [
+    "before===2",
+    "final turns===4",
+    "four unique starts and starts.length===4",
+    "15000ms bounded wait",
+    "no rerun of accepted native turns"
+  ],
+  "limits": [
+    "Not a security exploitability assessment.",
+    "No running-state evidence or reproduction; TP labels reachable control-flow fault, not confirmed sole cause of latest failure.",
+    "No search outside four caller-selected product source files."
+  ]
+}

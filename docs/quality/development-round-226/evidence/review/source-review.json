@@ -1,0 +1,550 @@
+{
+  "round": 226,
+  "reviewer": "r226-source-review",
+  "mode": "bounded_actual_source_review_authoring_only",
+  "root": "D:/dev/copypaste/企业agent",
+  "completed_at": "2026-12-03T00:36:03.181Z",
+  "verdict": "NO_CONFIRMED_TRUE_POSITIVE_WITHIN_READ_SCOPE",
+  "confirmed_true_positives": [],
+  "scope": {
+    "actual_source_file_count": 6,
+    "contract_read_separately": true,
+    "read_page_max_lines": 100,
+    "runtime_evidence": false,
+    "product_or_test_changes": false,
+    "commands_types_tests_build_db_api_process_browser_network_virtualization": false,
+    "source_freeze_verified": false,
+    "coverage": [
+      {
+        "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+        "ranges": [
+          [
+            1,
+            302
+          ]
+        ],
+        "observed_total_lines": 302
+      },
+      {
+        "file": "workmate/backend/src/desktop-repair-scope.ts",
+        "ranges": [
+          [
+            1,
+            116
+          ]
+        ],
+        "observed_total_lines": 116
+      },
+      {
+        "file": "workmate/backend/src/desktop-repair-continuation.ts",
+        "ranges": [
+          [
+            1,
+            205
+          ]
+        ],
+        "observed_total_lines": 205
+      },
+      {
+        "file": "workmate/backend/src/desktop-executions.ts",
+        "ranges": [
+          [
+            317,
+            400
+          ],
+          [
+            1210,
+            1340
+          ]
+        ],
+        "observed_total_lines": 1626
+      },
+      {
+        "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+        "ranges": [
+          [
+            188,
+            336
+          ]
+        ],
+        "observed_total_lines": 362
+      },
+      {
+        "file": "workmate/backend/migrations/137-native-agent-groups.sql",
+        "ranges": [
+          [
+            1,
+            92
+          ]
+        ],
+        "observed_total_lines": 92
+      }
+    ],
+    "contract": {
+      "file": "analysis/development-226/implementation-contract.json",
+      "ranges": [
+        [
+          1,
+          85
+        ]
+      ]
+    }
+  },
+  "skills": {
+    "loaded": [
+      "security-review",
+      "audit-context-building"
+    ],
+    "adaptation": "User fixed six-source/time/write scope and current subagent depth require direct bounded context mapping; no skill-requested extra files, tools, delegation or tests were run."
+  },
+  "checks": [
+    {
+      "id": "S1",
+      "subject": "First server capture and transition proof",
+      "status": "SUPPORTED_IN_VISIBLE_SOURCE_WITH_INHERITED_GUARD_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 19,
+          "end_line": 32
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 104,
+          "end_line": 134
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 139,
+          "end_line": 150
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 161,
+          "end_line": 200
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 220,
+          "end_line": 249
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 264,
+          "end_line": 300
+        }
+      ],
+      "finding": "Strict bodies have no team_source field. First checkpoint computes private SQL proof before credential fencing and inserts it server-side in the same scoped transaction. Later live scope recomputes proof and compares the saved team_source; SQL173 injects exact insert proof and derives its trigger from guard224. Actual inherited transition/immutability body and successful installation are unobserved."
+    },
+    {
+      "id": "S2",
+      "subject": "Stable source hash and legal sibling progress",
+      "status": "SUPPORTED_IN_VISIBLE_SOURCE",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 123,
+          "end_line": 174
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 195,
+          "end_line": 207
+        }
+      ],
+      "finding": "Digest uses approved identity, target startup contract/session, immutable approved graph and already-succeeded dependency IDs. It excludes run revision, target/sibling state, sibling assignment IDs except actual dependencies, leases and accumulated cost. Unrelated pending/no-task, active/reserved, and succeeded/completed/settled-or-zero-released siblings have accepted branches. Source availability is a separate current predicate."
+    },
+    {
+      "id": "S3",
+      "subject": "Failure/cancellation/withdrawal rejection",
+      "status": "SUPPORTED_IN_VISIBLE_SOURCE_WITH_SOURCE_HELPER_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 32,
+          "end_line": 85
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 128,
+          "end_line": 166
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 169,
+          "end_line": 194
+        }
+      ],
+      "finding": "Inactive/expired run, unavailable original source, failed/cancelled nodes, failed/cancelled/reconciling tasks, cancellation requests, inactive content, missing/changed holds and unavailable agent versions fail the proof. Exact runtime withdrawal/lock behavior depends on unread helpers."
+    },
+    {
+      "id": "S4",
+      "subject": "Paused parent and normal coordinator release",
+      "status": "SUPPORTED_IN_VISIBLE_SOURCE_WITH_RELEASE_REACHABILITY_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/src/desktop-repair-scope.ts",
+          "start_line": 62,
+          "end_line": 70
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 86,
+          "end_line": 121
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 135,
+          "end_line": 174
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 198,
+          "end_line": 227
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 295,
+          "end_line": 306
+        },
+        {
+          "file": "workmate/backend/migrations/137-native-agent-groups.sql",
+          "start_line": 26,
+          "end_line": 46
+        }
+      ],
+      "finding": "Team branch returns before sequential succeeded-ancestor collection. Member proof requires the original coordinator at attempt0, paused/queued, desktop prepared, startup0, repair none. Coordinator proof requires every original member's actual active succeeded task, finished completed report, and valid settled/released hold. Existing guard108 prevents queued/running coordinator before all members complete; SQL137 only extends location/admission comparisons. SQL173 does not release a coordinator."
+    },
+    {
+      "id": "S5",
+      "subject": "Private permission and safe8 projection",
+      "status": "SUPPORTED_FUNCTION_PRIVILEGE_SOURCE_WITH_TABLE_RLS_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 4,
+          "end_line": 9
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 197,
+          "end_line": 218
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 220,
+          "end_line": 262
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 36,
+          "end_line": 54
+        }
+      ],
+      "finding": "Core/live/scope/finish are revoked from PUBLIC/cp_app/cp_queue and granted cp_control. The cp_app-valid helper returns only boolean and verifies tenant/actor/private owner/current content for non-control session users. Raw private hash payload remains local; safe8 source returned. Existing table grants/RLS and actual roles are not re-proved."
+    },
+    {
+      "id": "S6",
+      "subject": "Before-close and after-close finish without new execution authority",
+      "status": "SUPPORTED_IN_VISIBLE_SOURCE_WITH_FULL_AUTH_HELPERS_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 319,
+          "end_line": 399
+        },
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 1222,
+          "end_line": 1247
+        },
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 1278,
+          "end_line": 1327
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 72,
+          "end_line": 85
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 251,
+          "end_line": 262
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 59,
+          "end_line": 65
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 83,
+          "end_line": 85
+        }
+      ],
+      "finding": "First completed repair report requires saved public team marker and full live authorize before durable close. Final savepoint runs current authorize with only live repair scope skipped, then private finish proof requiring stopping/closed/completed and exact saved source. Failure yields failed/output-null when usage is known; uncertain usage retains reconciling and null output. Report hash and actual charges are retained. No reserve, permit, credential or turn is minted in the finalization branch."
+    },
+    {
+      "id": "S7",
+      "subject": "Explicit conversation exception and recursion boundary",
+      "status": "SUPPORTED_FOR_VISIBLE_CALL_GRAPH_WITH_TRANSITIVE_UNKNOWN",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 220,
+          "end_line": 249
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 269,
+          "end_line": 293
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 20,
+          "end_line": 31
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 285,
+          "end_line": 325
+        }
+      ],
+      "finding": "Conversation/group veto exceptions are conditioned on current valid exact team source, not marker presence. Visible call graph guard226 -> valid226 -> scope226 -> live226 -> core226 has no edge back to the record guard or scope; core performs reads. Nonteam delegates scope224. Unknown transitive helper bodies and module import graph remain outside scope."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C1",
+      "hypothesis": "Caller-supplied/stale team marker bypasses first capture or transitions",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "New server-generated team_source is a sensitive authority coordinate.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 25,
+          "end_line": 32
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 124,
+          "end_line": 134
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 227,
+          "end_line": 230
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 286,
+          "end_line": 290
+        }
+      ],
+      "residual_unknown": "Inherited guard224 UPDATE transition field exceptions and installed trigger body were not read or executed."
+    },
+    {
+      "id": "C2",
+      "hypothesis": "Unrelated legitimate sibling progress changes digest and blocks repair",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "Core re-reads the full graph on each source check.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 135,
+          "end_line": 166
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 195,
+          "end_line": 207
+        }
+      ],
+      "residual_unknown": "No runtime interleaving/fixture proof; exact source helper behavior for intermediate states remains unknown."
+    },
+    {
+      "id": "C3",
+      "hypothesis": "Paused coordinator parent is rejected by sequential succeeded-ancestor rule",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "Existing standalone sequential scope requires succeeded/finished ancestors.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/src/desktop-repair-scope.ts",
+          "start_line": 49,
+          "end_line": 51
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-scope.ts",
+          "start_line": 62,
+          "end_line": 70
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 109,
+          "end_line": 112
+        }
+      ],
+      "residual_unknown": "lockNativeWorkflowParent/lockNativeTeam implementations and their ordering were outside permitted reads."
+    },
+    {
+      "id": "C4",
+      "hypothesis": "Coordinator can use repair to release itself before member completion",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "Coordinator uses a different source branch than members.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 105,
+          "end_line": 107
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 135,
+          "end_line": 174
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 223,
+          "end_line": 227
+        },
+        {
+          "file": "workmate/backend/migrations/137-native-agent-groups.sql",
+          "start_line": 41,
+          "end_line": 46
+        }
+      ],
+      "residual_unknown": "Actual release writer and coordinator depends_on shape are not present in approved file ranges. SQL173 requires definition.depends_on array (119); compatibility is unknown, not a proven defect."
+    },
+    {
+      "id": "C5",
+      "hypothesis": "Close converts stale/withdrawn source into successful delivery or new tool authority",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "Final authorization intentionally skips live repair scope after close.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 1230,
+          "end_line": 1247
+        },
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 1278,
+          "end_line": 1308
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 72,
+          "end_line": 76
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 251,
+          "end_line": 262
+        },
+        {
+          "file": "workmate/backend/src/desktop-repair-continuation.ts",
+          "start_line": 59,
+          "end_line": 65
+        }
+      ],
+      "residual_unknown": "Full authorize helper behavior and inference/company consumers of assertDesktopRepairAuthority were not followed outside the read boundary."
+    },
+    {
+      "id": "C6",
+      "hypothesis": "New conversation exception recursively calls its own guard",
+      "disposition": "COUNTEREVIDENCE_FOUND_NO_CONFIRMED_TP",
+      "support": "Derived record guard invokes valid226, which invokes scope226.",
+      "counterevidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 220,
+          "end_line": 249
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 278,
+          "end_line": 293
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 285,
+          "end_line": 325
+        }
+      ],
+      "residual_unknown": "Only the visible SQL call graph is acyclic; complete transitive helper/import-cycle absence is unknown."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "claim": "Successful migration install and exact inherited transition/immutable guards",
+      "reason": "SQL168/172 and installed guard224 were outside six-file scope; pg_get_functiondef anchor counts and inherited to_jsonb immutability are authored expectations, not executed proof.",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 264,
+          "end_line": 300
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "claim": "Lock order/concurrent sibling and cancel safety",
+      "reason": "lockNativeWorkflowParent, lockNativeTeam, validateFrozenGroup, content-source locking implementations and runtime interleavings are outside permitted reads.",
+      "evidence": [
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 321,
+          "end_line": 358
+        },
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 20,
+          "end_line": 21
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "claim": "Every normal coordinator definition satisfies depends_on and approved graph shape",
+      "reason": "SQL173 requires an array at definition.depends_on, while permitted historical ranges do not show its authoring schema. Do not report incompatibility without that definition.",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 119,
+          "end_line": 122
+        },
+        {
+          "file": "workmate/backend/migrations/108-persistent-agent-groups.sql",
+          "start_line": 206,
+          "end_line": 221
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "claim": "Table RLS/grants, inherited cp_control source access and all authorization consumers",
+      "reason": "Only explicit new function grants, owner predicate and selected authorize branches are visible. Existing table policies and external helpers were not read.",
+      "evidence": [
+        {
+          "file": "workmate/backend/migrations/173-desktop-team-repair.sql",
+          "start_line": 209,
+          "end_line": 262
+        },
+        {
+          "file": "workmate/backend/src/desktop-executions.ts",
+          "start_line": 319,
+          "end_line": 399
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "claim": "Runtime behavior, full import-cycle absence and final frozen head identity",
+      "reason": "Authoring-only review; no commands/types/tests/build/DB/API/process/browser/network used. Source reads are not an atomic freeze or a runtime proof."
+    }
+  ],
+  "follow_up": "Parent should resolve unknowns only after integrated review/freeze and within explicit next-phase authorization. This report does not authorize runtime validation or production changes."
+}

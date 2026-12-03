@@ -1,0 +1,68 @@
+{
+  "round": 226,
+  "first_batch": {
+    "types": {
+      "backend": 1,
+      "desktop": 0
+    },
+    "desktop": {
+      "tests": 271,
+      "pass": 270,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "compiler_exit": 2,
+    "original_receipts": "checks/*-v1",
+    "failures": [
+      {
+        "kind": "fixture-type",
+        "location": "backend/tests/desktop-team-repair-226.test.ts:73",
+        "issue": "Default randomUUID inferred narrower UUID template type than optional string input",
+        "fix": "Explicit key:string, no assertions changed"
+      },
+      {
+        "kind": "client-integration",
+        "title": "lost completed member receipt is synchronized without rerunning an accepted native turn",
+        "issue": "Preparing and starting one member at a time can expose a lost first receipt before the approved sibling is journaled and launched",
+        "fix": "Prepare entire validated assignment batch, final root authority check, then start approved records together; per-member native authority checks retained, no replay"
+      }
+    ]
+  },
+  "original_tests_not_modified": true,
+  "full_objective_complete": false,
+  "second_batch": {
+    "types": {
+      "backend": 0,
+      "desktop": 0
+    },
+    "desktop": {
+      "tests": 271,
+      "pass": 270,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "compiler": 0,
+    "failure": "Originallostfinishreceipt had bothoriginalturns but dispatcherappliedoldmemberError onlyafterstart(newreview); diagnosticobservednewreviewcancelledbeforefirstturn, resumeendedfailed",
+    "fix": "CheckmemberError beforeloop/afterkeyawaits/beforeanynewstart; batchpreparedbeforestart; originalfinishreport/key/timeoutassertionspreserved"
+  },
+  "third_batch": {
+    "types": {
+      "backend": 0,
+      "desktop": 0
+    },
+    "desktop": {
+      "tests": 271,
+      "pass": 271,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "compiler": 0,
+    "oldAssertionsUnchanged": true
+  }
+}

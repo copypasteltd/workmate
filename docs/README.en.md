@@ -1,3 +1,9 @@
+<!-- development-round-226 checkpoint -->
+
+226 paused checkpoint: complete types,271client tests and20source-build steps passed. The106-case native run was stopped at the user request after38passes; team native verification is incomplete. Development is paused and original acceptance gaps remain.
+
+[226 checkpoint / 检查点](quality/development-round-226/README.md) · [Current gaps / 当前缺口](quality/development-round-226/current-gaps.md)
+
 <!-- development-round-225 -->
 
 225: one explicit exact correction on the original local workflow child after verified startup recovery, preserving the task, holds and deadline. SQL172 composes recovery and parent-source proofs without changing startup1 digests.246Desktop+89native=335distinct titles and20source-build steps passed; original failures/timeouts and full acceptance boundaries remain.

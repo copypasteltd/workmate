@@ -1,0 +1,147 @@
+{
+  "round": 226,
+  "owner": "r226-controller-tests",
+  "status": "authored_only_unexecuted",
+  "runtimeVerdict": "unknown",
+  "fullObjectiveComplete": false,
+  "baseline": {
+    "backend": "6315478e4061079ed60841276c01b64999b8277d",
+    "desktop": "bce8df71d1412e5cb4f56a5250234f762e24016d",
+    "mainDocs": "8027416832ce0ac962015311b968b882e3d6df0d",
+    "verification": "supplied_not_independently_verified"
+  },
+  "ownedWrites": [
+    "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-team-repair-controller-226.test.ts",
+    "D:/dev/copypaste/企业agent/analysis/development-226/controller-test-design.md",
+    "D:/dev/copypaste/企业agent/analysis/development-226/controller-test-design.json"
+  ],
+  "actualSourceFilesCreated": 1,
+  "existingSourceOrTestsModified": false,
+  "publicApis": [
+    "prepareTeam",
+    "startTeam",
+    "list",
+    "correct",
+    "permission",
+    "cancelTeam"
+  ],
+  "caseGroups": [
+    {
+      "case": "member_sibling_revision_success",
+      "variants": 1,
+      "ledger": "own begin finish seal + correction repairOf resolvedBy",
+      "assertions": [
+        "same original operation/createKey/task/session",
+        "sibling revision advances without target source change",
+        "one explicit correction turn",
+        "normal coordinator release",
+        "bounded checkpoint/revision/text rejection"
+      ]
+    },
+    {
+      "case": "released_coordinator_success",
+      "variants": 1,
+      "assertions": [
+        "original members succeeded before coordinator start",
+        "own root ledger no workflow parent",
+        "original coordinator startup1",
+        "one correction peer/turn",
+        "no member replay"
+      ]
+    },
+    {
+      "case": "lost_correction_ack",
+      "variants": 2,
+      "variantsNames": [
+        "permit-ack",
+        "turn-ack"
+      ],
+      "assertions": [
+        "fake transition committed before ACK loss",
+        "repeat correct rejected",
+        "no extra correction turn",
+        "no repairOf entry",
+        "target never succeeded"
+      ]
+    },
+    {
+      "case": "withdrawal_or_authority_mutation",
+      "variants": 3,
+      "variantsNames": [
+        "cancel",
+        "grant",
+        "source"
+      ],
+      "assertions": [
+        "root permission broadening rejected",
+        "no continuation admission",
+        "no correction native turn",
+        "cancel revokes old authorize hook"
+      ]
+    }
+  ],
+  "teamSourceKeys": [
+    "group_id",
+    "run_id",
+    "coordinator_task_id",
+    "task_id",
+    "step_key",
+    "definition_sha256",
+    "version",
+    "source_sha256"
+  ],
+  "teamSourceAuthority": "first checkpoint only; expected coordinates from original approved main-process review/run/assignment",
+  "startup": {
+    "attempt": 1,
+    "recovery": false,
+    "taskAttemptReceiptFabricated": false,
+    "teamSourceInStartReceipt": false
+  },
+  "runtimeFactory": "explicit synthetic fake peer; actual controller and native-outcome hooks",
+  "transport": "in-memory LocalAgentIO; no HTTP transport proof",
+  "skills": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "propertyTesting": {
+    "strategy": "finite explicit lifecycle invariant matrix",
+    "newDependency": false,
+    "randomizedCoverage": false
+  },
+  "verification": {
+    "commands": "not_run_by_instruction",
+    "typecheck": "unknown_not_run",
+    "testExecution": "unknown_not_run",
+    "build": "unknown_not_run",
+    "SQL": "unknown_not_run",
+    "HTTP": "unknown_not_run",
+    "application": "unknown_not_run",
+    "productionAcceptance": "unknown"
+  },
+  "sideEffectsExecuted": {
+    "commands": false,
+    "tests": false,
+    "types": false,
+    "build": false,
+    "app": false,
+    "DB": false,
+    "API": false,
+    "process": false,
+    "browser": false,
+    "network": false,
+    "virtualization": false
+  },
+  "leadFollowup": [
+    "review final integrated client/test diff after batch freeze",
+    "typecheck and run this new test file",
+    "run unchanged original 18 client tests",
+    "run native SQL/HTTP coverage",
+    "check heartbeat and terminal cleanup variants"
+  ],
+  "limitations": [
+    "Concurrent client source not executed or typechecked",
+    "Fake server source hash is synthetic and does not establish SQL source derivation",
+    "No native executable integrity/provider/application proof",
+    "Finite variant coverage is not randomized whole-domain proof"
+  ]
+}

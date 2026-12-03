@@ -1,3 +1,9 @@
+<!-- development-round-226 checkpoint -->
+
+226暂停检查点：完整类型、271客户端测试与六端20步构建通过；106项原生回归按用户要求停止于38项通过，团队原生验证未完成。开发已暂停，原缺口和验收条件保留。
+
+[226 checkpoint / 检查点](quality/development-round-226/README.md) · [Current gaps / 当前缺口](quality/development-round-226/current-gaps.md)
+
 <!-- development-round-225 -->
 
 225：普通本机流程子任务在一次确证启动恢复后，仍可沿用原任务、费用预留和期限作一次显式精确修正。SQL172组合恢复来源与父流程证明，保持startup1摘要兼容。246客户端＋89原生＝335个不同测试标题通过，六端20步构建通过；原失败／超时和完整验收边界保留。
