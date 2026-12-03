@@ -1,3 +1,13 @@
+<!-- development-round-226 -->
+
+**226 paused checkpoint:271client regressions and20source-build steps passed; native server team verification remains incomplete.**
+
+## 226 · 0.7.28 · Preserve the original team step while awaiting one correction
+
+Each team member keeps its own durable outcome ledger and original task; the normally released coordinator repairs only its own exact confirmed-not-performed failure. Main-process approved review/run/assignment coordinates bind the first server eight-field source proof. Public correct consumes one original permit and turn, without rebinding on sibling progress. Root permission withdrawal and cancellation stop correction; restart or lost ACK never automatically replays work. Renderer layout is unchanged; no new visual or pinned-Codex qualification is claimed.
+
+[226 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-226/README.md)
+
 <!-- development-round-225 -->
 
 ## 225 · 0.7.27 · Bind recovered workflow startup to its correction

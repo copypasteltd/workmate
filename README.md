@@ -1,3 +1,13 @@
+<!-- development-round-226 -->
+
+**226暂停检查点：271项客户端回归与20步源码构建通过，团队服务端原生回归尚未完成。**
+
+## 226 · 0.7.28 · 团队原步骤等待与一次修正
+
+团队成员保留自身持久调用账本和原任务，正常释放的协调者也只修正自身精确未执行失败。主进程从原批准review／run／assignment构建坐标，首次服务端检查点固定八字段来源；公开correct只消费一次原许可与turn。并行兄弟进度不重绑来源，根权限撤销／取消立即阻止修正；重启与丢ACK不自动重放。renderer布局未变，不冒新视觉或固定Codex实机验收。
+
+[226 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-226/README.md)
+
 <!-- development-round-225 -->
 
 ## 225 · 0.7.27 · 绑定原流程启动恢复与修正来源

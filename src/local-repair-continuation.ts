@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { parseRepairTeamSource, sameRepairTeamSource, canonicalTeam, type DedicatedLocalTeamRepairSource, type DedicatedLocalTeamRepairExpected } from "./local-team.js";
 import type { LocalAgentRuntime } from "./local-agent.js";
 import type { LocalNativeSeal, LocalPermissionGrant, LocalTurnResult, LocalRepairContinuation } from "./local-codex.js";
 import { nativeHash, nativeOutcomePending, nativeWorkflowRepairPending, validateNativeOutcomeLedger, type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeOutcomeKind, type NativeWorkflowParentOutcome } from "./native-tool-outcomes.js";
@@ -24,6 +25,7 @@ export interface LocalRepairPublic {
   /** Absent only on legacy startup1 checkpoints. New server responses always identify their source. */
   source_startup_attempt?: 1 | 2; source_startup_recovery_sha256?: string | null;
   workflow_source?: LocalWorkflowRepairSource | null;
+  team_source?: DedicatedLocalTeamRepairSource | null;
 }
 export interface LocalRepairCandidate {
   seal: LocalNativeSeal; grant: LocalRepairGrant; failures: LocalRepairFailure[]; refsHash: string;
@@ -35,6 +37,8 @@ export interface LocalRepairJournal extends LocalRepairCandidate {
   /** Missing only in journals captured before source startup binding was introduced (startup1). */
   sourceStartupAttempt?: 1 | 2;
   workflowSource?: LocalWorkflowRepairSource;
+  teamExpected?: DedicatedLocalTeamRepairExpected;
+  teamSource?: DedicatedLocalTeamRepairSource;
   sourceFencingToken: string; checkpoint?: LocalRepairPublic; correction?: string;
   admittedRevision?: number; rotatedFencingToken?: string; continuationKey?: string;
   admissionRequested?: boolean; launchConsumed?: boolean; turnConsumed?: boolean; recovered?: boolean;
@@ -124,6 +128,10 @@ export function parseRepairPublic(raw: unknown, saved: LocalRepairJournal, taskI
   const value = raw as LocalRepairPublic;
   const expected = workflowExpected ?? saved.workflowSource ?? saved.checkpoint?.workflow_source;
   const workflowSource = parseRepairWorkflowSource(value?.workflow_source, expected ?? undefined);
+  const teamSource = parseRepairTeamSource(value?.team_source, saved.teamSource ?? saved.teamExpected);
+  if (teamSource && (workflowSource || saved.sourceStartupAttempt !== 1 || saved.workflowSource !== undefined || value?.source_startup_attempt !== 1)
+    || saved.checkpoint && !sameRepairTeamSource(teamSource, saved.checkpoint.team_source ?? null))
+    throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
   if (saved.checkpoint && !sameRepairWorkflowSource(workflowSource, saved.checkpoint.workflow_source ?? null))
     throw new LocalRepairError("LOCAL_REPAIR_RECEIPT_INVALID");
   // Only an old journal may default to startup1. A recovered startup never falls back.
@@ -161,9 +169,16 @@ export function parseRepairPublic(raw: unknown, saved: LocalRepairJournal, taskI
     thread_id: value.thread_id, turn_id: value.turn_id, ledger_sha256: value.ledger_sha256,
     failures: structuredClone(saved.failures), grant: { ...saved.grant }, deadline_at: value.deadline_at,
     remaining_budget_micros: value.remaining_budget_micros, source_startup_attempt: sourceAttempt,
-    source_startup_recovery_sha256: sourceAttempt === 2 ? sourceHash : null, workflow_source: workflowSource };
+    source_startup_recovery_sha256: sourceAttempt === 2 ? sourceHash : null, workflow_source: workflowSource,
+    ...(teamSource ? { team_source: teamSource } : {}) };
 }
-export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, owner: NativeOutcomeOwner, ledger: NativeOutcomeLedger, workflow?: { sessionId: string; parentOutcome: NativeWorkflowParentOutcome }) {
+export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, owner: NativeOutcomeOwner, ledger: NativeOutcomeLedger, workflow?: { sessionId: string; parentOutcome: NativeWorkflowParentOutcome }, teamExpected?: DedicatedLocalTeamRepairExpected) {
+  if (teamExpected ? !saved || workflow || saved.sourceStartupAttempt !== 1 || saved.workflowSource !== undefined
+    || !saved.teamExpected || canonicalTeam(saved.teamExpected) !== canonicalTeam(teamExpected)
+    || saved.checkpoint && !saved.teamSource
+    : saved?.teamExpected !== undefined || saved?.teamSource !== undefined || saved?.checkpoint?.team_source != null)
+    throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+  if (teamExpected && saved.teamSource) parseRepairTeamSource(saved.teamSource, teamExpected);
   if (!saved || typeof saved !== "object" || Array.isArray(saved) || !saved.seal || !saved.grant
     || saved.protocol !== localRepairProtocol || ![saved.checkpointKey,saved.admitKey,saved.turnAdmitKey].every(key => typeof key === "string" && uuid.test(key))
     || saved.sourceStartupAttempt !== undefined && saved.sourceStartupAttempt !== 1 && saved.sourceStartupAttempt !== 2

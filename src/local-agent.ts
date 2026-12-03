@@ -2,7 +2,8 @@ import { randomUUID, createHash } from "node:crypto";
 import { ClientFailure, isConnectionFailure } from "./client-failure.js";
 import { nativeDeliveryRevision, type NativeDeliveryRevision } from "./delivery-revision.js";
 import { parseTeamReview, parseTeamRun, parseTeamAssignments, localTeamTerminal,
-  type LocalTeamState, type LocalTeamAssignment } from "./local-team.js";
+  canonicalTeam, parseRepairTeamSource, type LocalTeamState, type LocalTeamAssignment } from "./local-team.js";
+import { freezeTeamRepair, assertTeamRepairFreeze, localTeamRepairCandidate, assertTeamRepairJournal, type LocalTeamRepairFreeze } from "./local-team-repair.js";
 import { realpath, mkdir } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -77,6 +78,7 @@ interface Operation {
   stopped?: boolean;
   startup?: LocalStartupJournal;
   repair?: LocalRepairJournal;
+  teamRepair?: LocalTeamRepairFreeze;
   workflowRunId?: string;
   workflow?: {
     runId: string;
@@ -289,11 +291,13 @@ export class LocalAgentController {
         r.nativeOutcomes = restoreNativeOutcomeLedger(r.nativeOutcomes);
         if (r.operation?.repair) {
           const op = r.operation;
-          assertRepairJournal(op.repair!, op.taskId!, owner, r.nativeOutcomes);
+          if (r.team || r.teamMember || op.teamRepair) this.assertTeamRepairRecord(r, op, j.sessions);
+          assertRepairJournal(op.repair!, op.taskId!, owner, r.nativeOutcomes, undefined, op.teamRepair?.expected);
           if (op.repair!.originalBudget !== op.budget) throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
           op.repair!.recovered = true;
-          if (op.phase === "repair_pending") r.error = "LOCAL_REPAIR_OWNER_REVIEW_REQUIRED";
-          else if (op.phase === "repair_suspending" || op.phase === "repair_starting") {
+          if (op.phase === "repair_pending" && !op.repair!.admissionRequested && !op.repair!.launchConsumed && !op.repair!.turnConsumed) r.error = "LOCAL_REPAIR_OWNER_REVIEW_REQUIRED";
+          else if (op.phase === "repair_suspending" || op.phase === "repair_starting"
+            || op.phase === "repair_pending" && (op.repair!.admissionRequested || op.repair!.launchConsumed || op.repair!.turnConsumed)) {
             op.report = { status: "unknown", output: "", thread_id: op.repair!.seal.threadId, turn_id: op.repair!.seal.turnId, error_code: "LOCAL_REPAIR_RECONCILIATION_REQUIRED" };
             op.phase = "settling"; r.uncertain = true; r.error = "LOCAL_REPAIR_RECONCILIATION_REQUIRED";
           }
@@ -1325,6 +1329,58 @@ export class LocalAgentController {
     if (!this.busy.has(id)) await this.execute(r, beforeNative);
     return structuredClone(receipt);
   }
+  private repairTeamRoot(r: LocalRecord, sessions = this.journal?.sessions): LocalRecord {
+    const root = r.team ? r : sessions?.find(s => s.id === r.teamMember?.rootId && s.actorId === r.actorId && s.epoch === r.epoch
+      && s.tenant === r.tenant && s.project === r.project);
+    if (!root?.team?.run || r.team && r.teamMember || r.teamMember && root.team.run.id !== r.teamMember.runId)
+      throw new LocalAgentError("LOCAL_TEAM_REPAIR_SOURCE_INVALID");
+    return root;
+  }
+  private teamRepairOwn(r: LocalRecord, op: Operation) {
+    return { sessionId: r.id, taskId: op.taskId!, role: r.role, agentId: r.specialist?.id,
+      agentVersion: r.specialist?.version, prompt: op.prompt, budget: op.budget };
+  }
+  private assertTeamRepairRecord(r: LocalRecord, op: Operation, sessions = this.journal?.sessions) {
+    if (!op.teamRepair || !(r.team || r.teamMember) || r.geo || r.handoff || op.localHandoff || op.deliveryRevision
+      || op.solution || op.geo || op.dispatchId || op.workflow || op.workflowRunId)
+      throw new LocalAgentError("LOCAL_TEAM_REPAIR_SOURCE_INVALID");
+    const root = this.repairTeamRoot(r, sessions), f = op.teamRepair, e = f.expected, team = root.team!;
+    if (f.rootSessionId !== root.id || team.group !== e.group_id || team.run!.id !== e.run_id
+      || team.run!.coordinator_task_id !== e.coordinator_task_id || canonicalTeam(team.review) !== canonicalTeam(f.review)
+      || canonicalTeam(team.binding) !== canonicalTeam(f.binding) || r.workspace !== root.workspace || r.workspaceHash !== root.workspaceHash
+      || (r.teamMember ? e.step_key !== r.teamMember.stepKey || e.step_key === "coordinator"
+        || !team.run!.nodes.some(n => n.step_key === e.step_key && n.task_id === e.task_id)
+        : e.step_key !== "coordinator" || e.task_id !== team.run!.coordinator_task_id))
+      throw new LocalAgentError("LOCAL_TEAM_REPAIR_SOURCE_INVALID");
+    if (op.repair) assertTeamRepairJournal(op.repair, f, this.teamRepairOwn(r, op), op.startup);
+  }
+  private assertRepairTeamLocal(r: LocalRecord, op: Operation) {
+    this.assertTeamRepairRecord(r, op);
+    if (op.stopped || r.uncertain) throw new LocalAgentError("LOCAL_TEAM_REPAIR_SOURCE_INVALID");
+    const root = this.repairTeamRoot(r);
+    assertTeamRepairFreeze(root.team!, op.teamRepair!, this.teamRepairOwn(r, op), repairGrant(this.grant(r)));
+    if (op.repair) assertRepairJournal(op.repair, op.taskId!, this.outcomeOwner(r), this.outcomeLedger(r), undefined, op.teamRepair!.expected);
+  }
+  private async repairTeamPreflight(r: LocalRecord, op: Operation, signal?: AbortSignal) {
+    if (!op.teamRepair) {
+      if (r.team || r.teamMember) throw new LocalAgentError("LOCAL_TEAM_REPAIR_SOURCE_INVALID");
+      return;
+    }
+    const root = this.repairTeamRoot(r), generation = this.generation;
+    const active = async () => {
+      await this.assertReceiptOwner(r, generation); this.grant(r);
+      if (signal?.aborted || this.closed || r.operation !== op || op.stopped) throw new LocalAgentError("LOCAL_EXECUTION_CANCELLED");
+    };
+    await active();
+    let receipt = await this.api(root, this.teamURL(root) + "/" + root.team!.run!.id, "GET", undefined, undefined, signal);
+    await active();
+    if (Number.isSafeInteger(receipt.run?.revision) && receipt.run.revision < root.team!.run!.revision) {
+      receipt = await this.api(root, this.teamURL(root) + "/" + root.team!.run!.id, "GET", undefined, undefined, signal);
+      await active();
+    }
+    root.team!.run = parseTeamRun(receipt.run, root.team!);
+    this.assertRepairTeamLocal(r, op); await this.persist();
+  }
   private repairFields(r: LocalRecord) {
     return { device_id: this.journal!.deviceId, local_session_id: r.id, workspace_hash: r.workspaceHash,
       runtime_version: this.io.runtime.version, runtime_sha256: this.io.runtime.sha256 };
@@ -1339,6 +1395,7 @@ export class LocalAgentController {
         throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
     };
     await active();
+    if (op.teamRepair) await this.repairTeamPreflight(r, op, signal);
     const body = { protocol: localRepairProtocol, ...fields, startup_fencing_token: s.sourceFencingToken,
       contract_sha256: s.contractSha256, thread_id: s.seal.threadId, turn_id: s.seal.turnId, native_status: "completed",
       ledger_sha256: s.seal.ledgerSha256, grant: s.grant, failures: s.failures };
@@ -1357,6 +1414,7 @@ export class LocalAgentController {
     await active();
     const repair = parseRepairPublic(receipt?.repair ?? receipt, s, op.taskId!);
     if (repair.state !== "waiting") throw new LocalRepairError("LOCAL_REPAIR_CHECKPOINT_UNCONFIRMED");
+    if (op.teamRepair) s.teamSource = parseRepairTeamSource(repair.team_source, op.teamRepair.expected)!;
     s.checkpoint = repair; op.phase = "repair_pending"; r.error = "LOCAL_REPAIR_PENDING";
     // Never retain a full start receipt (scoped credentials/skills/tool output).
     r.lastTask = { task_id: op.taskId, state: "repair_pending", status: "needs_input", lease_until: receipt?.lease_until ?? r.lastTask?.lease_until };
@@ -1364,6 +1422,7 @@ export class LocalAgentController {
   }
   private async repairAdmission(r: LocalRecord, op: Operation, fields: Record<string, unknown>, signal: AbortSignal) {
     const s = op.repair!;
+    if (op.teamRepair) await this.repairTeamPreflight(r, op, signal);
     if (!s.checkpoint || s.checkpoint.state !== "waiting" || !s.admissionRequested || !s.correction || s.launchConsumed)
       throw new LocalRepairError("LOCAL_REPAIR_RECONCILIATION_REQUIRED");
     try {
@@ -1393,6 +1452,7 @@ export class LocalAgentController {
         const s = op.repair!;
         if (r.operation !== op || op.phase !== "repair_pending" || s.deadlineAt <= Date.now()
           || !sameRepairGrant(repairGrant(this.grant(r)), s.grant)) throw new LocalRepairError("LOCAL_REPAIR_AUTHORITY_CHANGED");
+        if (op.teamRepair) await this.repairTeamPreflight(r, op, lease.abort.signal);
         const live = await this.renewDesktopLease(r, this.base(r) + "/" + op.taskId, generation, lease.abort.signal, undefined, true);
         if (!lease.stopped && r.operation === op && op.phase === "repair_pending") {
           const repair = parseRepairPublic(live.repair, s, op.taskId!);
@@ -1422,8 +1482,9 @@ export class LocalAgentController {
     try {
       const r = await this.record(id), op = r.operation, generation = this.generation;
       if (!op?.repair || op.phase !== "repair_pending" || this.busy.has(id) || this.permissions.has(id)
-        || op.stopped || r.uncertain || r.team || r.teamMember || r.geo || r.handoff || op.solution || op.geo || op.dispatchId || op.workflow || op.workflowRunId)
+        || op.stopped || r.uncertain || (r.team || r.teamMember) && !op.teamRepair || r.geo || r.handoff || op.localHandoff || op.deliveryRevision || op.solution || op.geo || op.dispatchId || op.workflow || op.workflowRunId)
         throw new LocalAgentError("LOCAL_REPAIR_NOT_AVAILABLE");
+      await this.repairTeamPreflight(r, op);
       const s = op.repair, grant = this.grant(r);
       if (!s.checkpoint || s.checkpoint.id !== input.checkpointId || s.checkpoint.revision !== input.expectedRevision
         || s.checkpoint.state !== "waiting" || s.admissionRequested || s.launchConsumed || s.turnConsumed
@@ -1432,6 +1493,7 @@ export class LocalAgentController {
         throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
       await this.stopRepairLease(id);
       await this.assertReceiptOwner(r, generation);
+      if (op.teamRepair) await this.repairTeamPreflight(r, op);
       const live = await this.api(r, this.base(r) + "/" + op.taskId + "/heartbeat", "POST", {});
       const repair = parseRepairPublic(live.repair, s, op.taskId!);
       await this.assertReceiptOwner(r, generation);
@@ -1624,6 +1686,8 @@ export class LocalAgentController {
     };
     try {
       if (op.phase !== "settling" && !op.stopped) await assertOwner();
+      if (op.phase === "repair_pending") throw new LocalRepairError("LOCAL_REPAIR_OWNER_REVIEW_REQUIRED");
+      if (repairing && op.teamRepair) await this.repairTeamPreflight(r, op, abort.signal);
       if (!op.taskId) {
         if (op.geo) await this.admitGeo(r);
         else if (op.solution) await this.admitSolution(r);
@@ -1684,6 +1748,7 @@ export class LocalAgentController {
         const authorize = async (requestedSignal?: AbortSignal) => {
           const checkSignal = requestedSignal ? AbortSignal.any([abort.signal, requestedSignal]) : abort.signal;
           await this.live(checkSignal, assertOwner);
+          if (repairing && op.teamRepair) await this.repairTeamPreflight(r, op, checkSignal);
           const live = await this.api(r, taskURL + "/heartbeat", "POST", {}, undefined, checkSignal);
           await this.live(checkSignal, assertOwner);
           if (checkSignal.aborted || live.cancel_requested || live.state !== "running" || live.status !== "running")
@@ -1717,6 +1782,7 @@ export class LocalAgentController {
         const repairTurn = repairing ? new LocalRepairTurnCoordinator({ saved: op.repair!, taskId: op.taskId!, fields,
           persist: () => this.persist(), active: async () => {
             await this.live(abort.signal, assertOwner);
+            if (op.teamRepair) await this.repairTeamPreflight(r, op, abort.signal);
             if (r.operation !== op || op.stopped || !sameRepairGrant(repairGrant(this.grant(r)), op.repair!.grant) || op.repair!.deadlineAt <= Date.now())
               throw new LocalAgentError("LOCAL_REPAIR_AUTHORITY_CHANGED");
           },
@@ -1987,15 +2053,24 @@ export class LocalAgentController {
         };
         if (result.outcomeCoverage === "session-only" || this.requireDurableResults && result.outcomeCoverage !== "durable") { op.report.status = "unknown"; op.report.error_code = "LOCAL_NATIVE_COVERAGE_UNCONFIRMED"; r.uncertain = true; }
         this.gateNativeReport(r, op.report, op.taskId!);
-        const candidate = !op.repair && (op.startup!.attempt === 1 || op.startup!.attempt === 2 && op.startup!.recovery?.state === "ready")
-          && localRepairCandidate({ protocol: started.repair_protocol, taskId: op.taskId!, sessionId: r.id,
+        const candidateInput = { protocol: started.repair_protocol, taskId: op.taskId!, sessionId: r.id,
           contractSha256: op.startup!.contractSha256, owner: this.outcomeOwner(r), grant: this.grant(r), ledger: this.outcomeLedger(r), result,
-          standalone: !r.team && !r.teamMember && !r.geo && !r.handoff && !op.localHandoff && !op.solution && !op.geo && !op.dispatchId && !op.workflow && !op.workflowRunId,
-          stopped: !!op.stopped || abort.signal.aborted || !!r.uncertain });
+          stopped: !!op.stopped || abort.signal.aborted || !!r.uncertain };
+        const ordinary = !r.geo && !r.handoff && !op.localHandoff && !op.deliveryRevision && !op.solution && !op.geo && !op.dispatchId && !op.workflow && !op.workflowRunId;
+        let candidate = null;
+        if (!op.repair && (r.team || r.teamMember)) {
+          if (op.teamRepair && ordinary && op.startup!.attempt === 1) {
+            await this.repairTeamPreflight(r, op, abort.signal);
+            candidate = localTeamRepairCandidate({ ...candidateInput, trustedFreeze: op.teamRepair, ordinary, startupAttempt: op.startup!.attempt });
+          }
+        } else if (!op.repair && (op.startup!.attempt === 1 || op.startup!.attempt === 2 && op.startup!.recovery?.state === "ready")) {
+          candidate = localRepairCandidate({ ...candidateInput, standalone: ordinary });
+        }
         if (candidate) {
           op.repair = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, contractSha256: op.startup!.contractSha256,
             sourceStartupAttempt: op.startup!.attempt, sourceFencingToken: started.startup.fencing_token,
             contractSnapshot: repairContractSnapshot(started), deadlineAt: op.startup!.deadlineAt, originalBudget: op.budget };
+          if (op.teamRepair) op.repair.teamExpected = structuredClone(op.teamRepair.expected);
           op.phase = "repair_suspending"; await this.persist();
           await this.prepareRepairCheckpoint(r, op, fields, abort.signal);
           return this.view(r);
@@ -2638,6 +2713,11 @@ export class LocalAgentController {
         throw new LocalAgentError("LOCAL_TEAM_CONTRACT_INVALID");
       if (r.operation && (r.operation.taskId !== a.task_id || r.operation.prompt !== a.prompt || r.operation.budget !== a.budget_micros))
         throw new LocalAgentError("LOCAL_TEAM_CONTRACT_INVALID");
+      if (r.operation?.teamRepair) this.assertTeamRepairRecord(r, r.operation);
+      if (a.state === "repair_pending") {
+        if (!r.operation?.repair || !["repair_pending", "repair_starting", "native_running", "settling"].includes(r.operation.phase)) throw new LocalAgentError("LOCAL_TEAM_JOURNAL_REQUIRED");
+        this.assertRepairTeamLocal(r, r.operation);
+      }
       if (r.operation || r.lastTask?.task_id === a.task_id) return r;
     }
     // A running company task without its durable native journal is unknown.
@@ -2653,7 +2733,8 @@ export class LocalAgentController {
       journal.sessions.push(r);
     }
     r.operation = { createKey: randomUUID(), startKey: randomUUID(), finishKey: randomUUID(), cancelKey: randomUUID(),
-      taskId: a.task_id, prompt: a.prompt, budget: a.budget_micros, phase: "starting" };
+      taskId: a.task_id, prompt: a.prompt, budget: a.budget_micros, phase: "starting",
+      teamRepair: freezeTeamRepair(t, a, root.id, repairGrant(this.grant(r))) };
     r.lastTask = { task_id: a.task_id, state: "prepared", status: "queued", execution_location: "desktop", budget_micros: a.budget_micros };
     r.messages.push({ role: "user", text: a.prompt }); r.error = undefined;
     await this.persist();
@@ -2678,9 +2759,10 @@ export class LocalAgentController {
     t.phase = "running"; t.error = undefined; await this.persist();
     const start = (r: LocalRecord) => {
       const op = r.operation;
-      if (!op || jobs.has(r.id) || this.busy.has(r.id)) return;
+      if (!op || !["starting", "settling"].includes(op.phase) || jobs.has(r.id) || this.busy.has(r.id)) return;
       const p = this.execute(r).then(() => {
-        if (r.operation) memberError ??= new LocalAgentError("LOCAL_TEAM_RECEIPT_PENDING");
+        if (r.operation && !(r.operation.repair && r.operation.teamRepair && ["repair_pending", "repair_starting"].includes(r.operation.phase)))
+          memberError ??= new LocalAgentError("LOCAL_TEAM_RECEIPT_PENDING");
       }).catch(e => { memberError ??= e; }).finally(() => { jobs.delete(r.id); });
       jobs.set(r.id, p);
     };
@@ -2691,9 +2773,16 @@ export class LocalAgentController {
       await Promise.all(jobs.values());
       if (memberError) throw memberError;
       while (true) {
+        if (memberError) throw memberError;
         await this.assertTeam(root, signal, generation);
+        if (memberError) throw memberError;
         let receipt = await this.api(root, this.teamURL(root) + "/" + t.run!.id, "GET", undefined, undefined, signal);
         await this.assertTeam(root, signal, generation);
+        if (Number.isSafeInteger(receipt.run?.revision) && receipt.run.revision < t.run!.revision) {
+          receipt = await this.api(root, this.teamURL(root) + "/" + t.run!.id, "GET", undefined, undefined, signal);
+          await this.assertTeam(root, signal, generation);
+        }
+        if (memberError) throw memberError;
         t.run = parseTeamRun(receipt.run, t);
         if (localTeamTerminal.has(t.run.state)) {
           t.phase = "finished"; t.error = undefined; await this.persist(); return;
@@ -2706,16 +2795,36 @@ export class LocalAgentController {
           throw error;
         }
         await this.assertTeam(root, signal, generation);
+        // An overlapping repair preflight may already have observed a newer revision.
+        // Discard this older assignment response and obtain a fresh complete run.
+        if (Number.isSafeInteger(receipt.run?.revision) && receipt.run.revision < t.run!.revision) continue;
         t.run = parseTeamRun(receipt.run, t); await this.persist();
+        if (memberError) throw memberError;
         if (localTeamTerminal.has(t.run.state)) continue;
-        const assigned = parseTeamAssignments(receipt.assignments ?? [], t);
+        const assigned = parseTeamAssignments(receipt.assignments ?? [], t, a => {
+          const r = this.teamRecords(root).find(r => r.id === a.fields.local_session_id);
+          if (!r?.operation?.repair || !r.operation.teamRepair || !["repair_pending", "repair_starting", "native_running", "settling"].includes(r.operation.phase)
+            || r.operation.taskId !== a.task_id || r.operation.prompt !== a.prompt || r.operation.budget !== a.budget_micros) return false;
+          this.assertRepairTeamLocal(r, r.operation); return true;
+        });
+        // Prepare the whole already-approved batch before starting any member.
+        // Otherwise a fast first member can lose its terminal receipt while an
+        // approved sibling is still being journaled, prematurely interrupting
+        // the graph before that sibling has even reached its original turn.
+        const ready: LocalRecord[] = [];
         for (const a of assigned) {
+          if (memberError) throw memberError;
           await this.assertTeam(root, signal, generation);
+          if (memberError) throw memberError;
           const r = await this.teamRecord(root, a);
           await this.assertTeam(root, signal, generation);
+          if (memberError) throw memberError;
           if (r.uncertain) throw new LocalAgentError("LOCAL_EXECUTION_RECONCILIATION_REQUIRED");
-          start(r);
+          ready.push(r);
         }
+        await this.assertTeam(root, signal, generation);
+        if (memberError) throw memberError;
+        for (const r of ready) start(r);
         if (memberError) throw memberError;
         await new Promise<void>((resolve, reject) => {
           const done = () => { clearTimeout(timer); signal.removeEventListener("abort", cancelled); resolve(); };
@@ -2728,6 +2837,8 @@ export class LocalAgentController {
       // A terminal team or interrupted dispatcher cannot leave member tools
       // running while the owner is no longer supervising this graph.
       for (const r of this.teamRecords(root)) {
+        if (r.operation?.repair) r.operation.stopped = true;
+        await this.stopRepairLease(r.id);
         const active = this.running.get(r.id);
         active?.abort.abort();
         void active?.runtime?.interrupt().catch(() => {});
@@ -2742,7 +2853,10 @@ export class LocalAgentController {
     if (!t) throw new LocalAgentError("LOCAL_TEAM_NOT_FOUND");
     t.cancelled = true; this.teamRuns.get(root.id)?.abort.abort();
     // Withdrawal is immediate and does not depend on credentials or transport.
-    for (const r of this.teamRecords(root)) this.running.get(r.id)?.abort.abort();
+    for (const r of this.teamRecords(root)) {
+      if (r.operation?.repair) r.operation.stopped = true;
+      this.running.get(r.id)?.abort.abort();
+    }
     const stopped = Promise.allSettled(this.teamRecords(root).map(r => this.stopSingle(r.id)));
     await this.persist();
     try {
