@@ -1,3 +1,11 @@
+<!-- development-round-225 -->
+
+## 225 · 0.5.26 · Original-child correction after workflow startup recovery
+
+An ordinary local workflow child may receive one explicit correction after verified startup recovery, using the original task, budget and deadline. SQL172 composes the existing recovery proof and frozen parent workflow source across credential rotation. Startup1 source digests remain compatible; SQL001–171 bytes remain unchanged. Other governed sources, pinned-Codex E2E and original professional/production acceptance stay open.
+
+[225 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-225/README.md)
+
 <!-- development-round-224 -->
 
 ## 224 · 0.5.25 · One exact correction of the original workflow child

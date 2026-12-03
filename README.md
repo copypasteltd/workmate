@@ -1,3 +1,11 @@
+<!-- development-round-225 -->
+
+## 225 · 0.5.26 · 恢复后流程子任务的原任务修正
+
+普通本机流程子步骤在一次已确认的启动恢复后，仍可使用原任务、原预算和原期限完成一次明确修正。SQL172组合已有启动恢复证明与父流程来源，恢复来源在凭据轮换后固定；首次启动的来源摘要保持兼容。SQL001–171原字节不改。其他特殊来源、固定Codex实机与原专业／生产验收继续开放。
+
+[225 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-225/README.md)
+
 <!-- development-round-224 -->
 
 ## 224 · 0.5.25 · 原流程子任务一次精确修正
