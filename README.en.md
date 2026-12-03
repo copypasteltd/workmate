@@ -1,3 +1,11 @@
+<!-- development-round-225 -->
+
+## 225 · 0.7.27 · Bind recovered workflow startup to its correction
+
+Only the actual ready recovery journal enables a source2 workflow correction. Restore cross-checks the original request, consumed startup/turn, source fence, contract and exact deadline; missing metadata and downgrade to startup1 fail closed. The parent call stays pending and corrective launch/turn consumption remains once-only. Renderer layout is unchanged; existing actual screenshots remain historical, with no new visual or pinned-Codex qualification.
+
+[225 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-225/README.md)
+
 <!-- development-round-224 -->
 
 ## 224 · 0.7.26 · Await explicit correction on the same workflow step

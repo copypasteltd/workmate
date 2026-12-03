@@ -1,4 +1,5 @@
 import type { LocalInputAnswers, LocalInputRequest } from "./local-input.js";
+import type { LocalStartupJournal } from "./local-startup.js";
 import type { LocalRepairCandidateInput, LocalRepairJournal, LocalWorkflowRepairExpected, LocalWorkflowRepairSource } from "./local-repair-continuation.js";
 import { LocalRepairError, assertRepairJournal, projectLocalRepairCandidate } from "./local-repair-continuation.js";
 import { nativeHash, nativeWorkflowRepairPending, type NativeOutcomeLedger, type NativeOutcomeOwner, type NativeWorkflowParentOutcome } from "./native-tool-outcomes.js";
@@ -34,9 +35,10 @@ export function assertWorkflowRepairRun(raw: unknown, frozen: LocalWorkflowRepai
 }
 /** This is a separate child admission path; it never claims standalone authority. */
 export function localWorkflowRepairCandidate(input: LocalRepairCandidateInput & { parentOutcome: NativeWorkflowParentOutcome; rootTaskId: string;
-  startupAttempt: number; ordinary: boolean; budget: number; deadlineAt: number }) {
+  startupAttempt: number; startupRecoveryReady?: boolean; ordinary: boolean; budget: number; deadlineAt: number }) {
   const parent = input.parentOutcome;
-  if (!input.ordinary || input.startupAttempt !== 1 || !Number.isSafeInteger(input.budget) || input.budget < 10000
+  if (!input.ordinary || (input.startupAttempt !== 1 && (input.startupAttempt !== 2 || input.startupRecoveryReady !== true))
+    || !Number.isSafeInteger(input.budget) || input.budget < 10000
     || !Number.isSafeInteger(input.deadlineAt) || input.deadlineAt <= Date.now() || !parent
     || parent.binding.taskId !== input.rootTaskId || parent.binding.sessionId !== input.owner.rootSessionId
     || input.sessionId === input.owner.rootSessionId || parent.binding.grantId !== input.grant.id
@@ -44,8 +46,22 @@ export function localWorkflowRepairCandidate(input: LocalRepairCandidateInput & 
   return projectLocalRepairCandidate(input, parent);
 }
 export function assertWorkflowRepairJournal(saved: LocalRepairJournal, taskId: string, sessionId: string, owner: NativeOutcomeOwner,
-  ledger: NativeOutcomeLedger, parent: NativeWorkflowParentOutcome, frozen: LocalWorkflowRepairFreeze): void {
+  ledger: NativeOutcomeLedger, parent: NativeWorkflowParentOutcome, frozen: LocalWorkflowRepairFreeze, startup?: LocalStartupJournal): void {
   assertRepairJournal(saved, taskId, owner, ledger, { sessionId, parentOutcome: parent });
+  // Startup recovery is trusted main-process evidence, independent of repair restart recovery.
+  if (startup && startup.attempt !== saved.sourceStartupAttempt) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+  if (saved.sourceStartupAttempt === 2) {
+    const recovery = startup?.recovery, body = recovery?.body;
+    const requestKey = /^[A-Za-z0-9_:-]{16,128}$/;
+    const fence = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+    if (!startup || startup.attempt !== 2 || startup.launchAttempt !== 2 || !requestKey.test(startup.turnKey ?? "")
+      || recovery?.state !== "ready" || !requestKey.test(recovery.key) || !body || Array.isArray(body)
+      || body.expected_attempt !== 1 || !["initialize","thread/start","thread/resume"].includes(String(body.stage))
+      || body.local_session_id !== sessionId || body.contract_sha256 !== saved.contractSha256
+      || typeof body.startup_fencing_token !== "string" || !fence.test(body.startup_fencing_token) || body.startup_fencing_token === saved.sourceFencingToken
+      || startup.fencingToken !== saved.sourceFencingToken || startup.contractSha256 !== saved.contractSha256
+      || startup.deadlineAt !== saved.deadlineAt) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
+  }
   if (saved.originalBudget !== frozen.budget || parent.binding.taskId !== frozen.root_task_id || parent.binding.sessionId !== owner.rootSessionId
     || frozen.child_task_id !== taskId || !saved.recovered && !nativeWorkflowRepairPending(ledger, parent)) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
   if (saved.recovered) {

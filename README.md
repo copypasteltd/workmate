@@ -1,3 +1,11 @@
+<!-- development-round-225 -->
+
+## 225 · 0.7.27 · 绑定原流程启动恢复与修正来源
+
+只有实际ready恢复记录才能启用第二次启动后的流程修正。journal交叉核对原恢复请求、已消费启动／turn、来源凭据、合同和精确期限；缺元数据或降级为首次启动继续拒绝。父流程调用保持独立等待，原修正许可与turn仍只消费一次。renderer未变，原实际截图保留历史身份，不冒新增视觉或固定Codex实机验收。
+
+[225 evidence and remaining scope / 证据与剩余范围](https://github.com/copypasteltd/workmate/blob/docs/docs/quality/development-round-225/README.md)
+
 <!-- development-round-224 -->
 
 ## 224 · 0.7.26 · 同一步骤等待客户修正

@@ -280,7 +280,7 @@ export class LocalAgentController {
           if (!child.fields || !child.parentOutcome || !child.workflowSource || child.runId !== child.workflowSource.run_id
             || child.cursor !== child.workflowSource.cursor || r.operation?.taskId !== child.workflowSource.root_task_id)
             throw new LocalAgentError("LOCAL_REPAIR_STATE_INVALID");
-          assertWorkflowRepairJournal(child.repair, child.taskId, child.fields.local_session_id, owner, r.nativeOutcomes, child.parentOutcome, child.workflowSource);
+          assertWorkflowRepairJournal(child.repair, child.taskId, child.fields.local_session_id, owner, r.nativeOutcomes, child.parentOutcome, child.workflowSource, child.startup);
           child.repair.recovered = true; child.phase = "settling";
           child.report = { status: "unknown", output: child.report?.output ?? "", thread_id: child.repair.seal.threadId,
             turn_id: child.report?.turn_id ?? child.repair.seal.turnId, error_code: "LOCAL_REPAIR_RECONCILIATION_REQUIRED" };
@@ -2440,12 +2440,14 @@ export class LocalAgentController {
       const candidate = !checkpoint.repair && parentOutcome && frozen && localWorkflowRepairCandidate({ protocol: started.repair_protocol, taskId: child.task_id,
         sessionId: fields.local_session_id, contractSha256: checkpoint.startup!.contractSha256, owner: this.outcomeOwner(r),
         grant: this.grant(r), ledger: this.outcomeLedger(r), result, parentOutcome, rootTaskId: op.taskId!, startupAttempt: checkpoint.startup!.attempt,
+        startupRecoveryReady: checkpoint.startup!.recovery?.state === "ready",
         ordinary: !r.team && !r.teamMember && !r.geo && !r.handoff && !r.specialist && !op.localHandoff && !op.deliveryRevision && !op.solution && !op.geo && !op.dispatchId,
         stopped: !!op.stopped || signal.aborted || !!r.uncertain, budget: frozen.budget, deadlineAt: checkpoint.startup!.deadlineAt });
       if (candidate && parentOutcome && frozen) {
-        const saved: LocalRepairJournal = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, sourceStartupAttempt: 1,
+        const saved: LocalRepairJournal = { ...candidate, ...newRepairKeys(), protocol: localRepairProtocol, sourceStartupAttempt: checkpoint.startup!.attempt,
           sourceFencingToken: started.startup.fencing_token, contractSha256: checkpoint.startup!.contractSha256,
           contractSnapshot: repairContractSnapshot(started), deadlineAt: checkpoint.startup!.deadlineAt, originalBudget: frozen.budget };
+        assertWorkflowRepairJournal(saved, child.task_id, fields.local_session_id, this.outcomeOwner(r), this.outcomeLedger(r), parentOutcome, frozen, checkpoint.startup);
         checkpoint.repair = saved; checkpoint.phase = "repair_suspending"; await this.persist();
         const repairActive = async () => {
           await this.live(signal, assertOwner); await authorizeParent(signal);

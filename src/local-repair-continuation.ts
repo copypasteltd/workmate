@@ -174,7 +174,8 @@ export function assertRepairJournal(saved: LocalRepairJournal, taskId: string, o
     || saved.seal.sessionId !== (workflow?.sessionId ?? owner.rootSessionId)
     || !workflow && saved.workflowSource !== undefined) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
   validateNativeOutcomeLedger(ledger, owner);
-  if (workflow && (workflow.sessionId === owner.rootSessionId || saved.checkpoint && !saved.workflowSource || saved.sourceStartupAttempt !== 1
+  if (workflow && (workflow.sessionId === owner.rootSessionId || saved.checkpoint && !saved.workflowSource
+    || saved.sourceStartupAttempt !== 1 && saved.sourceStartupAttempt !== 2
     || !saved.recovered && !nativeWorkflowRepairPending(ledger, workflow.parentOutcome))) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
   if (saved.checkpoint) parseRepairPublic(saved.checkpoint, saved, taskId);
   if (saved.correction !== undefined && (typeof saved.correction !== "string" || !saved.correction.trim() || saved.correction.length > 8000)) throw new LocalRepairError("LOCAL_REPAIR_STATE_INVALID");
