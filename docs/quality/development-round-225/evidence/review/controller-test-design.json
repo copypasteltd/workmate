@@ -1,0 +1,140 @@
+{
+  "round": 225,
+  "agent": "r225-controller-tests",
+  "mode": "author-only",
+  "status": "actual-new-test-unexecuted",
+  "root": "D:/dev/copypaste/企业agent/",
+  "contract": "analysis/development-225/implementation-contract.json",
+  "contractRead": {
+    "absolute": true,
+    "complete": true,
+    "lines": 61
+  },
+  "skills": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "ownership": {
+    "newTest": "workmate/desktop/tests/local-workflow-recovered-repair-controller-225.test.ts",
+    "reports": [
+      "analysis/development-225/controller-test-design.md",
+      "analysis/development-225/controller-test-design.json"
+    ],
+    "otherFilesModified": []
+  },
+  "actual": {
+    "createdFiles": 3,
+    "newTestFiles": 1,
+    "newTestLines": 509,
+    "topLevelCases": 3,
+    "faultVariantsInThirdCase": [
+      "admission",
+      "turn",
+      "recovery-hash",
+      "workflow-hash"
+    ],
+    "distinctRepositoryFilesRead": 6,
+    "distinctRepositoryFilesReadOrWritten": 9,
+    "repositoryActualFileCap": 10,
+    "minuteCap": 8,
+    "checksExecuted": [],
+    "prohibitedEffectsExecuted": []
+  },
+  "entrypoints": [
+    "LocalAgentController.create",
+    "LocalAgentController.permission",
+    "LocalAgentController.send",
+    "LocalAgentController.answer"
+  ],
+  "realComponents": [
+    "LocalAgentController",
+    "LocalStartupCoordinator",
+    "LocalRepairTurnCoordinator",
+    "native durable outcome port and ledger gates"
+  ],
+  "synthetic": {
+    "companyIO": "in-memory LocalAgentIO.request dispatcher; never HTTP/network",
+    "nativePeer": "injected LocalRuntimeFactory; no binary/real Codex/provider execution",
+    "runtimeIdentity": {
+      "version": "1.2.3",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "executable": "MUST_NEVER_LAUNCH_CODEX.exe"
+    },
+    "sourceHashes": "deterministic synthetic server-owned proof; not SQL proof",
+    "cost": "synthetic accrued30→60 on original child budget; not paid backend evidence",
+    "filesystem": "authored test uses temp workspace on eventual authorized execution; not executed while authoring"
+  },
+  "cases": [
+    {
+      "name": "recovered2 happy path",
+      "design": [
+        "Public create→permission→send→launch answer→typed correction answer",
+        "First child runtime.start throws LocalCodexStartupFailure at initialize after persisted launchAttempt1",
+        "Actual startup coordinator closes failed peer and persists recovery body/key before request",
+        "Recovery rotates A→B exactly once with same task/session/grant/contract/absolute deadline",
+        "Recovered ready2 persisted before runtime factory/start and original turn admission",
+        "First native completed turn returns failed/not_performed/repairable/nonpartial exact call and seals full journal ledger",
+        "Parent workflow_run stays pending through checkpoint/input/correction/child finish/advance until root result",
+        "Checkpoint source_startup_attempt2 and 64lowerhex recovery hash plus exact seven workflow_source keys",
+        "AdmissionRequested, launchConsumed and turnConsumed checked at effect boundaries",
+        "Correction rotates B→C and exact repairOf resolves original failure; child finish→advance→root finish",
+        "Three child starts [failed1,recovered2,correction], two child turns [0,1,1], no new task/hold/step budget/deadline",
+        "Reject wrong requestId, overlong correction, and reused correction answer"
+      ]
+    },
+    {
+      "name": "lost recovery ACK",
+      "design": [
+        "Synthetic server accepts original recovery once then throws ACK loss",
+        "Actual coordinator repeats only the original persisted body/key",
+        "Dispatcher returns stored original receipt; no third startup allocation or second B rotation",
+        "Then same complete correction path succeeds with exactly three child starts/two turns and parent pending before root result"
+      ]
+    },
+    {
+      "name": "lost correction ACK / changed immutable proof",
+      "variants": [
+        "continuation admission ACK lost",
+        "repair turn-admission ACK lost",
+        "source_startup_recovery_sha256 changed",
+        "workflow_source.source_sha256 changed"
+      ],
+      "design": [
+        "Each variant begins from full actual recovered2→sealed first failure→typed correction flow",
+        "No additional corrective child turn after uncertainty/proof mismatch",
+        "No advance/new root/new hold, no exact failure resolution, child and root never marked succeeded",
+        "Admission once and consumed flags checked in pre-effect journal; stale answer rejected without repeated admission"
+      ]
+    }
+  ],
+  "properties": {
+    "approach": "bounded exhaustive protocol fault-domain examples with durable invariants; no dependency/package changes",
+    "invariants": [
+      "pending parent until actual root tool result",
+      "startup recovery intent idempotence",
+      "persist-before-effects once markers",
+      "immutable source hashes/task/session/grant/contract/absolute deadline/original budgets",
+      "exact repair reference only",
+      "unknown never replayed"
+    ],
+    "randomizedPBT": "not authored; no new dependency"
+  },
+  "verification": {
+    "fileWrite": "tool write returned create for actual new test; reports authored in this step",
+    "types": "unknown / not run",
+    "tests": "unknown / not run",
+    "build": "unknown / not run",
+    "runtime": "unknown / not run",
+    "sqlHTTP": "unknown / not run",
+    "realProvider": "unknown / not run",
+    "integration": "unknown; client implementation authored concurrently by another owner; lead owns frozen-batch validation"
+  },
+  "limitations": [
+    "No execution evidence; assertions express intended requirements, not passing behavior",
+    "Source2 candidate/journal integration was still being authored concurrently; no claim of final compatibility",
+    "No source changes or old tests/README/version/package changes",
+    "No process, shell, app, DB/API, browser, network or virtualization calls",
+    "No full-repository glob; bounded fixture/destination discovery only",
+    "Stopped further source reads when lead requested handoff; no additional callee exploration"
+  ]
+}

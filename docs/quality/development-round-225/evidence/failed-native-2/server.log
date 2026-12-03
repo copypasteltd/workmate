@@ -1,0 +1,752 @@
+2026-12-02 23:05:57.772 GMT [40844] LOG:  starting PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit
+2026-12-02 23:05:57.772 GMT [40844] LOG:  listening on IPv4 address "127.0.0.1", port 52881
+2026-12-02 23:06:00.972 GMT [35588] LOG:  database system was shut down at 2026-12-02 23:04:55 GMT
+2026-12-02 23:06:01.257 GMT [40844] LOG:  database system is ready to accept connections
+2026-12-02 23:10:58.822 GMT [29024] LOG:  could not receive data from client: An established connection was aborted by the software in your host machine.
+	
+2026-12-02 23:11:00.966 GMT [38700] LOG:  checkpoint starting: time
+2026-12-02 23:16:48.774 GMT [24100] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:48.774 GMT [24100] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:48.774 GMT [24100] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 23:16:49.045 GMT [27568] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:49.045 GMT [27568] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:49.045 GMT [27568] STATEMENT:  UPDATE desktop_repair_continuations SET ledger_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 23:16:49.108 GMT [40988] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:49.108 GMT [40988] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:49.108 GMT [40988] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 23:16:49.314 GMT [28504] ERROR:  Repair state is monotonic
+2026-12-02 23:16:49.314 GMT [28504] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 36 at RAISE
+2026-12-02 23:16:49.314 GMT [28504] STATEMENT:  UPDATE desktop_repair_continuations SET state='suspending',revision=0 WHERE task_id=$1
+2026-12-02 23:16:49.437 GMT [29312] ERROR:  Immutable local startup authority
+2026-12-02 23:16:49.437 GMT [29312] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:16:49.437 GMT [29312] STATEMENT:  UPDATE desktop_executions SET startup_state='preparing' WHERE task_id=$1
+2026-12-02 23:16:49.446 GMT [25040] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:16:49.446 GMT [25040] STATEMENT:  UPDATE desktop_repair_continuations SET state='closed',revision=2,closed_at=now() WHERE task_id=$1
+2026-12-02 23:16:52.045 GMT [33972] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:16:52.045 GMT [33972] STATEMENT:  UPDATE desktop_repair_continuations SET known_charge_micros=0 WHERE task_id=$1
+2026-12-02 23:16:52.218 GMT [39456] ERROR:  Immutable local startup authority
+2026-12-02 23:16:52.218 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:16:52.218 GMT [39456] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:16:52.221 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:52.221 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:52.221 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:16:54.698 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:54.698 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:54.698 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_attempt=1,source_startup_recovery_sha256=NULL WHERE task_id=$1
+2026-12-02 23:16:54.700 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:54.700 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:54.700 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 23:16:54.702 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:54.702 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:54.702 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET source_fencing_token=gen_random_uuid() WHERE task_id=$1
+2026-12-02 23:16:54.704 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:54.704 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:54.704 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 23:16:54.706 GMT [39456] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:16:54.706 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:16:54.706 GMT [39456] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 23:16:54.708 GMT [39456] ERROR:  Immutable local recovery receipt
+2026-12-02 23:16:54.708 GMT [39456] CONTEXT:  PL/pgSQL function guard_desktop_startup_recovery() line 17 at RAISE
+2026-12-02 23:16:54.708 GMT [39456] STATEMENT:  UPDATE desktop_startup_recoveries SET proof=jsonb_set(proof,'{safe}','false') WHERE task_id=$1
+2026-12-02 23:16:55.694 GMT [31956] ERROR:  duplicate key value violates unique constraint "desktop_one_active_session"
+2026-12-02 23:16:55.694 GMT [31956] STATEMENT:  INSERT INTO desktop_executions(task_id,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version) SELECT $1,tenant_id,project_id,actor_id,device_id,local_session_id,native_family_id,workspace_hash,runtime_sha256,method_tools_version FROM desktop_executions WHERE task_id=$2
+2026-12-02 23:16:56.111 GMT [37444] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 23:16:56.111 GMT [37444] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 23:16:56.111 GMT [37444] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 23:16:56.146 GMT [37444] ERROR:  permission denied for function desktop_repair_scope_223
+2026-12-02 23:16:56.146 GMT [37444] STATEMENT:  SELECT desktop_repair_scope_223($1)
+2026-12-02 23:16:56.148 GMT [37444] ERROR:  permission denied for function desktop_repair_recovery_digest_223
+2026-12-02 23:16:56.148 GMT [37444] STATEMENT:  SELECT desktop_repair_recovery_digest_223($1,$2)
+2026-12-02 23:16:59.621 GMT [37444] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:16:59.621 GMT [37444] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 23:16:59.624 GMT [37444] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:16:59.624 GMT [37444] STATEMENT:  DELETE FROM desktop_repair_continuations WHERE task_id=$1
+2026-12-02 23:17:34.238 GMT [38700] LOG:  checkpoint complete: wrote 2984 buffers (18.2%), wrote 2 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=267.845 s, sync=123.529 s, total=393.272 s; sync files=1945, longest=0.660 s, average=0.064 s; distance=14169 kB, estimate=14169 kB; lsn=0/8A5B8DB0, redo lsn=0/8611E5B8
+2026-12-02 23:17:34.857 GMT [38700] LOG:  checkpoint starting: immediate force wait time
+2026-12-02 23:17:39.922 GMT [38700] LOG:  checkpoint complete: wrote 75 buffers (0.5%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=0.241 s, sync=3.092 s, total=5.065 s; sync files=11, longest=0.928 s, average=0.282 s; distance=70250 kB, estimate=70250 kB; lsn=0/8A5B8E88, redo lsn=0/8A5B8E28
+2026-12-02 23:22:05.771 GMT [28532] ERROR:  Immutable local startup authority
+2026-12-02 23:22:05.771 GMT [28532] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:22:05.771 GMT [28532] STATEMENT:  UPDATE desktop_executions SET startup_state='preparing' WHERE task_id=$1
+2026-12-02 23:22:12.335 GMT [37476] ERROR:  Immutable local startup authority
+2026-12-02 23:22:12.335 GMT [37476] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:22:12.335 GMT [37476] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:22:12.533 GMT [16228] ERROR:  Local startup proof requires its owner
+2026-12-02 23:22:12.533 GMT [16228] CONTEXT:  PL/pgSQL function desktop_startup_admission_proof(uuid) line 10 at RAISE
+	PL/pgSQL function guard_desktop_startup_state() line 31 at assignment
+2026-12-02 23:22:12.533 GMT [16228] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 23:22:12.539 GMT [37160] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 23:22:12.539 GMT [37160] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 23:22:12.539 GMT [37160] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 23:22:12.543 GMT [37160] ERROR:  Local startup proof requires its owner
+2026-12-02 23:22:12.543 GMT [37160] CONTEXT:  PL/pgSQL function desktop_startup_admission_proof(uuid) line 10 at RAISE
+2026-12-02 23:22:12.543 GMT [37160] STATEMENT:  SELECT desktop_startup_admission_proof($1)
+2026-12-02 23:22:12.814 GMT [30600] ERROR:  Immutable local recovery receipt
+2026-12-02 23:22:12.814 GMT [30600] CONTEXT:  PL/pgSQL function guard_desktop_startup_recovery() line 17 at RAISE
+2026-12-02 23:22:12.814 GMT [30600] STATEMENT:  UPDATE desktop_startup_recoveries SET state='fenced',finished_at=NULL WHERE task_id=$1
+2026-12-02 23:22:13.153 GMT [39076] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 23:22:13.153 GMT [39076] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 23:22:13.153 GMT [39076] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 23:22:13.249 GMT [38700] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:22:13.487 GMT [22460] ERROR:  A second local startup requires a fenced zero-admission proof
+2026-12-02 23:22:13.487 GMT [22460] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 38 at RAISE
+2026-12-02 23:22:13.487 GMT [22460] STATEMENT:  UPDATE desktop_executions SET startup_attempt=2 WHERE task_id=$1
+2026-12-02 23:22:56.541 GMT [22460] ERROR:  Native workflow step binding is immutable
+2026-12-02 23:22:56.541 GMT [22460] CONTEXT:  PL/pgSQL function check_native_workflow_step() line 4 at RAISE
+2026-12-02 23:22:56.541 GMT [22460] STATEMENT:  UPDATE tasks SET desktop_workflow_run_id=$2 WHERE id=$1
+2026-12-02 23:22:56.571 GMT [22460] ERROR:  Native workflow step binding is immutable
+2026-12-02 23:22:56.571 GMT [22460] CONTEXT:  PL/pgSQL function check_native_workflow_step() line 4 at RAISE
+2026-12-02 23:22:56.571 GMT [22460] STATEMENT:  UPDATE tasks SET desktop_workflow_cursor=desktop_workflow_cursor+1 WHERE id=$1
+2026-12-02 23:22:56.763 GMT [22460] ERROR:  Immutable desktop execution ownership
+2026-12-02 23:22:56.763 GMT [22460] CONTEXT:  PL/pgSQL function guard_desktop_execution() line 13 at RAISE
+2026-12-02 23:22:56.763 GMT [22460] STATEMENT:  UPDATE desktop_executions SET device_id=$2 WHERE task_id=$1
+2026-12-02 23:22:56.792 GMT [22460] ERROR:  Immutable desktop execution ownership
+2026-12-02 23:22:56.792 GMT [22460] CONTEXT:  PL/pgSQL function guard_desktop_execution() line 13 at RAISE
+2026-12-02 23:22:56.792 GMT [22460] STATEMENT:  UPDATE desktop_executions SET workspace_hash=$2 WHERE task_id=$1
+2026-12-02 23:23:09.395 GMT [40884] ERROR:  Immutable local startup authority
+2026-12-02 23:23:09.395 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:23:09.395 GMT [40884] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:09.397 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:09.397 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:09.397 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:14.409 GMT [40884] ERROR:  Immutable local startup authority
+2026-12-02 23:23:14.409 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:23:14.409 GMT [40884] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:14.413 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:14.413 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:14.413 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:43.005 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.005 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.005 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.007 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.007 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.007 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.010 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.010 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.010 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.013 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.013 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.013 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.016 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.016 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.016 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.019 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.019 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.019 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.022 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.022 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.022 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:43.025 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.025 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.025 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 23:23:43.028 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.028 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.028 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_attempt=1,source_startup_recovery_sha256=NULL WHERE task_id=$1
+2026-12-02 23:23:43.032 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.032 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.032 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 23:23:43.034 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.034 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.034 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET source_fencing_token=gen_random_uuid() WHERE task_id=$1
+2026-12-02 23:23:43.036 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.036 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.036 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 23:23:43.038 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.038 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.038 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 23:23:43.041 GMT [33592] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:43.041 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:43.041 GMT [33592] STATEMENT:  UPDATE desktop_repair_continuations SET deadline_at=deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:43.044 GMT [33592] ERROR:  Immutable local startup authority
+2026-12-02 23:23:43.044 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_startup_state() line 27 at RAISE
+2026-12-02 23:23:43.044 GMT [33592] STATEMENT:  UPDATE desktop_executions SET startup_deadline_at=startup_deadline_at+interval '1 minute' WHERE task_id=$1
+2026-12-02 23:23:43.047 GMT [33592] ERROR:  Immutable local recovery receipt
+2026-12-02 23:23:43.047 GMT [33592] CONTEXT:  PL/pgSQL function guard_desktop_startup_recovery() line 17 at RAISE
+2026-12-02 23:23:43.047 GMT [33592] STATEMENT:  UPDATE desktop_startup_recoveries SET proof=jsonb_set(proof,'{safe}','false') WHERE task_id=$1
+2026-12-02 23:23:43.507 GMT [39076] ERROR:  permission denied for function desktop_repair_workflow_source_core_224
+2026-12-02 23:23:43.507 GMT [39076] STATEMENT:  SELECT desktop_repair_workflow_source_core_224($1,false)
+2026-12-02 23:23:43.510 GMT [39076] ERROR:  permission denied for function desktop_repair_workflow_source_core_225
+2026-12-02 23:23:43.510 GMT [39076] STATEMENT:  SELECT desktop_repair_workflow_source_core_225($1,false)
+2026-12-02 23:23:43.513 GMT [39076] ERROR:  permission denied for function desktop_repair_workflow_source_224
+2026-12-02 23:23:43.513 GMT [39076] STATEMENT:  SELECT desktop_repair_workflow_source_224($1)
+2026-12-02 23:23:43.516 GMT [39076] ERROR:  permission denied for function desktop_repair_workflow_finish_source_224
+2026-12-02 23:23:43.516 GMT [39076] STATEMENT:  SELECT desktop_repair_workflow_finish_source_224($1)
+2026-12-02 23:23:43.518 GMT [39076] ERROR:  permission denied for function desktop_repair_scope_224
+2026-12-02 23:23:43.518 GMT [39076] STATEMENT:  SELECT desktop_repair_scope_224($1)
+2026-12-02 23:23:43.521 GMT [39076] ERROR:  permission denied for function desktop_repair_recovery_digest_223
+2026-12-02 23:23:43.521 GMT [39076] STATEMENT:  SELECT desktop_repair_recovery_digest_223($1,$2)
+2026-12-02 23:23:43.524 GMT [39076] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:23:43.524 GMT [39076] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 23:23:43.528 GMT [39076] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:23:43.528 GMT [39076] STATEMENT:  DELETE FROM desktop_repair_continuations WHERE task_id=$1
+2026-12-02 23:23:49.953 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.953 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.953 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.956 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.956 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.956 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.958 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.958 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.958 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.960 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.960 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.960 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.963 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.963 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.963 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.966 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.966 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.966 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.969 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.969 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.969 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=jsonb_set(workflow_source,ARRAY[$2::text],$3::jsonb) WHERE task_id=$1
+2026-12-02 23:23:49.972 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.972 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.972 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 23:23:49.975 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.975 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.975 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET original_budget_micros=original_budget_micros+1 WHERE task_id=$1
+2026-12-02 23:23:49.978 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.978 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.978 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET source_startup_attempt=2,source_startup_recovery_sha256=repeat('b',64) WHERE task_id=$1
+2026-12-02 23:23:49.981 GMT [40884] ERROR:  Immutable repair identity/hold/proof
+2026-12-02 23:23:49.981 GMT [40884] CONTEXT:  PL/pgSQL function guard_desktop_repair_record_224() line 27 at RAISE
+2026-12-02 23:23:49.981 GMT [40884] STATEMENT:  UPDATE desktop_repair_continuations SET "grant"=jsonb_set("grant",'{revision}','2') WHERE task_id=$1
+2026-12-02 23:23:49.985 GMT [40884] ERROR:  Workflow version is immutable
+2026-12-02 23:23:49.985 GMT [40884] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 23:23:49.985 GMT [40884] STATEMENT:  UPDATE workflow_versions SET definition='{}'::jsonb WHERE workflow_id=$1 AND version=$2
+2026-12-02 23:23:50.989 GMT [36196] ERROR:  permission denied for function desktop_repair_workflow_source_224
+2026-12-02 23:23:50.989 GMT [36196] STATEMENT:  SELECT desktop_repair_workflow_source_224($1)
+2026-12-02 23:23:50.992 GMT [36196] ERROR:  permission denied for function desktop_repair_scope_224
+2026-12-02 23:23:50.992 GMT [36196] STATEMENT:  SELECT desktop_repair_scope_224($1)
+2026-12-02 23:23:50.995 GMT [36196] ERROR:  permission denied for table desktop_repair_continuations
+2026-12-02 23:23:50.995 GMT [36196] STATEMENT:  UPDATE desktop_repair_continuations SET workflow_source=NULL WHERE task_id=$1
+2026-12-02 23:24:15.228 GMT [38700] LOG:  checkpoint complete: wrote 5955 buffers (36.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=4.592 s, sync=116.174 s, total=121.979 s; sync files=2805, longest=3.344 s, average=0.042 s; distance=79292 kB, estimate=79292 kB; lsn=0/8FB22B90, redo lsn=0/8F3280E0
+2026-12-02 23:24:15.576 GMT [38700] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:24:16.906 GMT [38700] LOG:  checkpoint complete: wrote 26 buffers (0.2%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.326 s, sync=0.589 s, total=1.331 s; sync files=6, longest=0.223 s, average=0.099 s; distance=8170 kB, estimate=72180 kB; lsn=0/8FB22CA8, redo lsn=0/8FB22C08
+2026-12-02 23:27:14.533 GMT [38700] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:28:02.741 GMT [31012] ERROR:  Workflow version is immutable
+2026-12-02 23:28:02.741 GMT [31012] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 23:28:02.741 GMT [31012] STATEMENT:  UPDATE workflow_versions SET definition='{}' WHERE workflow_id=$1
+2026-12-02 23:28:03.244 GMT [27544] ERROR:  Workflow version is immutable
+2026-12-02 23:28:03.244 GMT [27544] CONTEXT:  PL/pgSQL function immutable_workflow_version() line 8 at RAISE
+2026-12-02 23:28:03.244 GMT [27544] STATEMENT:  UPDATE workflow_versions SET source_refs='{}' WHERE workflow_id=$1
+2026-12-02 23:28:03.411 GMT [25300] ERROR:  Native workflow run definition is immutable
+2026-12-02 23:28:03.411 GMT [25300] CONTEXT:  PL/pgSQL function check_native_workflow_scope() line 17 at RAISE
+2026-12-02 23:28:03.411 GMT [25300] STATEMENT:  UPDATE workflow_runs SET definition='{}' WHERE id=$1
+2026-12-02 23:28:03.464 GMT [24164] ERROR:  Workflow origin and privacy are immutable
+2026-12-02 23:28:03.464 GMT [24164] CONTEXT:  PL/pgSQL function check_native_workflow_scope() line 4 at RAISE
+2026-12-02 23:28:03.464 GMT [24164] STATEMENT:  UPDATE workflows SET private_owner=NULL,origin_task_id=NULL,execution_location='cloud' WHERE id=$1
+2026-12-02 23:29:57.511 GMT [38700] LOG:  checkpoint complete: wrote 5455 buffers (33.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=0.796 s, sync=160.353 s, total=162.978 s; sync files=2202, longest=3.572 s, average=0.073 s; distance=77922 kB, estimate=77922 kB; lsn=0/94AD2A38, redo lsn=0/9473B788
+2026-12-02 23:29:58.396 GMT [38700] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:30:20.477 GMT [38700] LOG:  checkpoint complete: wrote 631 buffers (3.9%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.725 s, sync=18.219 s, total=22.082 s; sync files=209, longest=3.042 s, average=0.088 s; distance=3686 kB, estimate=70499 kB; lsn=0/94B2E288, redo lsn=0/94AD5180
+2026-12-02 23:31:48.078 GMT [38700] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:31:53.741 GMT [38700] LOG:  checkpoint complete: wrote 72 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.292 s, sync=3.098 s, total=5.664 s; sync files=14, longest=0.739 s, average=0.222 s; distance=1774 kB, estimate=63626 kB; lsn=0/94C90B30, redo lsn=0/94C90AD8
+2026-12-02 23:36:41.080 GMT [27712] LOG:  could not send data to client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-02 23:36:41.080 GMT [27712] FATAL:  connection to client lost
+2026-12-02 23:36:45.145 GMT [40844] LOG:  received fast shutdown request
+2026-12-02 23:36:45.610 GMT [40844] LOG:  aborting any active transactions
+2026-12-02 23:36:45.611 GMT [42064] FATAL:  terminating connection due to administrator command
+2026-12-02 23:36:45.611 GMT [42064] STATEMENT:  CREATE EXTENSION IF NOT EXISTS pgcrypto;
+	CREATE TABLE IF NOT EXISTS schema_migrations(version integer PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
+	CREATE TABLE users (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, name text NOT NULL DEFAULT '',
+	 locale text NOT NULL DEFAULT 'zh-HK' CHECK(locale IN ('zh-HK','en')), status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 auth_version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE admin_principals (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, name text NOT NULL,
+	 totp_secret text NOT NULL, last_totp_step bigint NOT NULL DEFAULT -1, status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 auth_version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE auth_challenges (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL, audience text NOT NULL CHECK(audience IN ('user','admin')),
+	 digest text NOT NULL, attempts integer NOT NULL DEFAULT 0, expires_at timestamptz NOT NULL, consumed_at timestamptz,
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX ON auth_challenges(email,audience,created_at);
+	CREATE TABLE sessions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), token_hash text NOT NULL UNIQUE,
+	 user_id uuid REFERENCES users(id), admin_id uuid REFERENCES admin_principals(id), audience text NOT NULL CHECK(audience IN ('user','admin','native')),
+	 auth_version integer NOT NULL, expires_at timestamptz NOT NULL, mfa_at timestamptz, revoked_at timestamptz,
+	 created_at timestamptz NOT NULL DEFAULT now(), CHECK ((user_id IS NOT NULL) <> (admin_id IS NOT NULL))
+	);
+	CREATE TABLE native_auth_codes (
+	 digest text PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id), challenge text NOT NULL,
+	 client_id text NOT NULL CHECK(client_id IN ('desktop','extension')), redirect_uri text NOT NULL,
+	 expires_at timestamptz NOT NULL, consumed_at timestamptz
+	);
+	CREATE TABLE refresh_tokens (
+	 digest text PRIMARY KEY, family_id uuid NOT NULL, user_id uuid NOT NULL REFERENCES users(id), session_id uuid NOT NULL REFERENCES sessions(id),
+	 client_id text NOT NULL, auth_version integer NOT NULL, expires_at timestamptz NOT NULL, used_at timestamptz, revoked_at timestamptz
+	);
+	CREATE TABLE tenants (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE memberships (
+	 tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid NOT NULL REFERENCES users(id),
+	 role text NOT NULL CHECK(role IN ('owner','admin','member','approver','viewer')), status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','removed')),
+	 version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(tenant_id,user_id)
+	);
+	CREATE TABLE projects (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), name text NOT NULL,
+	 description text NOT NULL DEFAULT '', archived boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE project_members (
+	 tenant_id uuid NOT NULL, project_id uuid NOT NULL, user_id uuid NOT NULL REFERENCES users(id),
+	 role text NOT NULL CHECK(role IN ('editor','approver','viewer')), PRIMARY KEY(project_id,user_id),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), FOREIGN KEY(tenant_id,user_id) REFERENCES memberships(tenant_id,user_id)
+	);
+	CREATE TABLE invites (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), email text NOT NULL,
+	 digest text NOT NULL UNIQUE, role text NOT NULL CHECK(role IN ('admin','member','approver','viewer')),
+	 project_ids uuid[] NOT NULL DEFAULT '{}', expires_at timestamptz NOT NULL, consumed_at timestamptz, revoked_at timestamptz,
+	 created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE brand_profiles (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL,
+	 name text NOT NULL, version integer NOT NULL DEFAULT 1, body jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE assets (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 kind text NOT NULL, state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','quarantined','deleted')),
+	 current_version integer NOT NULL DEFAULT 1, created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE asset_versions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, asset_id uuid NOT NULL, version integer NOT NULL,
+	 storage_key text NOT NULL, mime_type text NOT NULL, bytes bigint NOT NULL CHECK(bytes>=0), sha256 text NOT NULL,
+	 metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,asset_id) REFERENCES assets(tenant_id,id), UNIQUE(asset_id,version)
+	);
+	CREATE TABLE wallets (
+	 tenant_id uuid PRIMARY KEY REFERENCES tenants(id), balance_micros bigint NOT NULL DEFAULT 0,
+	 reserved_micros bigint NOT NULL DEFAULT 0 CHECK(reserved_micros>=0), credit_limit_micros bigint NOT NULL DEFAULT 0 CHECK(credit_limit_micros>=0),
+	 spent_micros bigint NOT NULL DEFAULT 0 CHECK(spent_micros>=0), version integer NOT NULL DEFAULT 1,
+	 CHECK(balance_micros>=-credit_limit_micros), CHECK(reserved_micros<=balance_micros+credit_limit_micros)
+	);
+	CREATE TABLE tasks (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, created_by uuid NOT NULL REFERENCES users(id),
+	 title text NOT NULL, prompt text NOT NULL, role_key text NOT NULL, role_hash text NOT NULL, kernel text NOT NULL DEFAULT 'codex' CHECK(kernel='codex'),
+	 status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','awaiting_approval','succeeded','failed','cancelled','paused','reconciling')),
+	 acceptance text NOT NULL DEFAULT 'pending' CHECK(acceptance IN ('pending','accepted','changes_requested')),
+	 output text, error_code text, budget_micros bigint NOT NULL CHECK(budget_micros>0), charged_micros bigint NOT NULL DEFAULT 0,
+	 input_tokens bigint NOT NULL DEFAULT 0, output_tokens bigint NOT NULL DEFAULT 0, actor_auth_version integer NOT NULL DEFAULT 1, cancel_requested boolean NOT NULL DEFAULT false,
+	 attempt integer NOT NULL DEFAULT 0, fencing_token uuid, lease_until timestamptz, runtime_thread text, runtime_turn text,
+	 parent_id uuid, idempotency_key text NOT NULL, version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id), UNIQUE(tenant_id,created_by,idempotency_key),
+	 FOREIGN KEY(tenant_id,parent_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE task_events (
+	 id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, tenant_id uuid NOT NULL, task_id uuid NOT NULL,
+	 kind text NOT NULL, body jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE tool_operations (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, task_id uuid NOT NULL, call_id text NOT NULL,
+	 action text NOT NULL, state text NOT NULL CHECK(state IN ('prepared','accepted','succeeded','failed','reconciling')),
+	 input_hash text NOT NULL, charge_micros bigint NOT NULL DEFAULT 0 CHECK(charge_micros>=0), result jsonb,
+	 created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id), UNIQUE(task_id,call_id)
+	);
+	CREATE TABLE ledger (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid REFERENCES users(id), task_id uuid,
+	 kind text NOT NULL CHECK(kind IN ('top_up','gift','debit','refund','charge','gift_expiry','adjustment')),
+	 amount_micros bigint NOT NULL CHECK(amount_micros<>0), reference text, source_id uuid REFERENCES ledger(id),
+	 expires_at timestamptz, idempotency_key text NOT NULL, reason text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id), UNIQUE(tenant_id,idempotency_key)
+	);
+	CREATE TABLE funding_lots (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), ledger_id uuid NOT NULL REFERENCES ledger(id),
+	 kind text NOT NULL CHECK(kind IN ('paid','gift')), remaining_micros bigint NOT NULL CHECK(remaining_micros>=0), reserved_micros bigint NOT NULL DEFAULT 0 CHECK(reserved_micros>=0 AND reserved_micros<=remaining_micros),
+	 expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(ledger_id)
+	);
+	CREATE TABLE reservations (
+	 task_id uuid PRIMARY KEY REFERENCES tasks(id), tenant_id uuid NOT NULL REFERENCES tenants(id), amount_micros bigint NOT NULL CHECK(amount_micros>0),
+	 status text NOT NULL DEFAULT 'reserved' CHECK(status IN ('reserved','settled','released','reconciling')), created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE reservation_allocations (
+	 tenant_id uuid NOT NULL REFERENCES tenants(id), task_id uuid NOT NULL REFERENCES tasks(id), lot_id uuid NOT NULL REFERENCES funding_lots(id),
+	 amount_micros bigint NOT NULL CHECK(amount_micros>0), PRIMARY KEY(task_id,lot_id)
+	);
+	CREATE TABLE entitlements (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid REFERENCES tenants(id), user_id uuid REFERENCES users(id),
+	 plan text NOT NULL CHECK(plan IN ('starter','pro','business')), starts_at timestamptz NOT NULL, ends_at timestamptz NOT NULL,
+	 state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','suspended','revoked')), auto_renew boolean NOT NULL DEFAULT false CHECK(auto_renew=false),
+	 reason text NOT NULL, created_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 CHECK((tenant_id IS NOT NULL) <> (user_id IS NOT NULL)), CHECK(ends_at>starts_at)
+	);
+	CREATE TABLE connections (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, provider text NOT NULL,
+	 name text NOT NULL, state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','connected','revoked','error')),
+	 encrypted_secret text, scopes text[] NOT NULL DEFAULT '{}', created_by uuid NOT NULL REFERENCES users(id),
+	 created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE analytics_datasets (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 currency text NOT NULL DEFAULT 'HKD', timezone text NOT NULL DEFAULT 'Asia/Hong_Kong', rows jsonb NOT NULL,
+	 source text NOT NULL, created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE workflows (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 definition jsonb NOT NULL, version integer NOT NULL DEFAULT 1, state text NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','published','paused')),
+	 created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE workflow_runs (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL,project_id uuid NOT NULL,workflow_id uuid NOT NULL REFERENCES workflows(id),
+	 created_by uuid NOT NULL REFERENCES users(id),actor_auth_version integer NOT NULL,definition jsonb NOT NULL,
+	 state text NOT NULL DEFAULT 'running' CHECK(state IN ('running','awaiting_approval','succeeded','failed','cancelled')),
+	 cursor integer NOT NULL DEFAULT 0,results jsonb NOT NULL DEFAULT '[]',active_task uuid REFERENCES tasks(id),error_code text,
+	 created_at timestamptz NOT NULL DEFAULT now(),FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE creative_projects (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL,project_id uuid NOT NULL,name text NOT NULL,
+	 kind text NOT NULL CHECK(kind IN ('poster','video')),body jsonb NOT NULL,version integer NOT NULL DEFAULT 1,
+	 created_by uuid NOT NULL REFERENCES users(id),created_at timestamptz NOT NULL DEFAULT now(),FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE oauth_states (
+	 digest text PRIMARY KEY,user_id uuid NOT NULL REFERENCES users(id),tenant_id uuid NOT NULL,project_id uuid NOT NULL,
+	 provider text NOT NULL,encrypted_verifier text NOT NULL,expires_at timestamptz NOT NULL,consumed_at timestamptz,
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE devices (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid NOT NULL REFERENCES users(id),
+	 name text NOT NULL, client text NOT NULL CHECK(client IN ('desktop','extension')), state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','revoked')),
+	 public_key text NOT NULL, grants jsonb NOT NULL DEFAULT '[]', last_seen_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE device_commands (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, device_id uuid NOT NULL, task_id uuid,
+	 operation text NOT NULL CHECK(operation IN ('file.list','file.read','file.write')), payload jsonb NOT NULL,
+	 state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','claimed','succeeded','failed','cancelled','expired')),
+	 result jsonb, nonce text NOT NULL UNIQUE, expires_at timestamptz NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,device_id) REFERENCES devices(tenant_id,id), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE shares (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, asset_id uuid NOT NULL, digest text NOT NULL UNIQUE,
+	 expires_at timestamptz NOT NULL, revoked_at timestamptz, created_by uuid NOT NULL REFERENCES users(id),
+	 FOREIGN KEY(tenant_id,asset_id) REFERENCES assets(tenant_id,id)
+	);
+	CREATE TABLE outbox (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), topic text NOT NULL, payload jsonb NOT NULL,
+	 dispatched_at timestamptz, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX ON outbox(created_at) WHERE dispatched_at IS NULL;
+	CREATE TABLE admin_roles (key text PRIMARY KEY, name text NOT NULL, permissions jsonb NOT NULL, version integer NOT NULL DEFAULT 1, builtin boolean NOT NULL DEFAULT false);
+	CREATE TABLE admin_bindings (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), role_key text NOT NULL REFERENCES admin_roles(key),
+	 scope_kind text NOT NULL CHECK(scope_kind IN ('global','tenant','project')), scope_id uuid, effect text NOT NULL DEFAULT 'allow' CHECK(effect IN ('allow','deny')),
+	 limits jsonb NOT NULL DEFAULT '{}', expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
+	 CHECK((scope_kind='global' AND scope_id IS NULL) OR (scope_kind<>'global' AND scope_id IS NOT NULL))
+	);
+	CREATE TABLE audit_log (
+	 id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, principal_id uuid, actor_kind text NOT NULL, action text NOT NULL,
+	 tenant_id uuid, target text, outcome text NOT NULL, detail jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE admin_previews (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), action text NOT NULL,
+	 payload jsonb NOT NULL, payload_hash text NOT NULL, expires_at timestamptz NOT NULL, consumed_at timestamptz
+	);
+	CREATE TABLE admin_operations (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id),
+	 action text NOT NULL, tenant_id uuid, payload_hash text NOT NULL, payload jsonb NOT NULL, idempotency_key text NOT NULL,
+	 state text NOT NULL CHECK(state IN ('pending_approval','queued','running','succeeded','partially_succeeded','failed','cancelled','reconciling')),
+	 result jsonb, approved_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(principal_id,idempotency_key)
+	);
+	CREATE TABLE catalog_entries (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), kind text NOT NULL CHECK(kind IN ('role','skill','help','announcement','navigation','plan','policy')),
+	 key text NOT NULL, version integer NOT NULL, state text NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','published','retired')),
+	 body jsonb NOT NULL, created_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(kind,key,version)
+	);
+	CREATE UNIQUE INDEX catalog_one_published ON catalog_entries(kind,key) WHERE state='published';
+	CREATE TABLE support_sessions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), tenant_id uuid NOT NULL REFERENCES tenants(id),
+	 reason text NOT NULL, expires_at timestamptz NOT NULL, revoked_at timestamptz, body_granted boolean NOT NULL DEFAULT false
+	);
+	CREATE TABLE exports (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), source text NOT NULL,
+	 permission text NOT NULL, scope jsonb NOT NULL, state text NOT NULL DEFAULT 'queued', storage_key text, expires_at timestamptz NOT NULL,
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE request_replays (
+	 actor_id uuid NOT NULL, action text NOT NULL, key text NOT NULL, input_hash text NOT NULL, response jsonb NOT NULL,
+	 created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(actor_id,action,key)
+	);
+	
+	DO $$ DECLARE t text; BEGIN
+	 FOREACH t IN ARRAY ARRAY['projects','project_members','invites','brand_profiles','assets','asset_versions','wallets','tasks','task_events','tool_operations','ledger','funding_lots','reservations','reservation_allocations','connections','analytics_datasets','workflows','workflow_runs','creative_projects','oauth_states','devices','device_commands','shares'] LOOP
+	  EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY',t);
+	  EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY',t);
+	  EXECUTE format('CREATE POLICY tenant_isolation ON %I USING (current_user = ''cp_control'' OR tenant_id = nullif(current_setting(''app.tenant_id'',true),'''')::uuid) WITH CHECK (current_user = ''cp_control'' OR tenant_id = nullif(current_setting(''app.tenant_id'',true),'''')::uuid)',t);
+	 END LOOP;
+	END $$;
+	GRANT USAGE ON SCHEMA public TO cp_app,cp_control,cp_queue;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO cp_control;
+	REVOKE UPDATE,DELETE ON audit_log,ledger,asset_versions FROM cp_control;
+	GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO cp_control;
+	GRANT SELECT,INSERT,UPDATE ON users,auth_challenges,sessions,native_auth_codes,refresh_tokens,tenants,memberships TO cp_app;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON projects,project_members,invites,brand_profiles,assets,connections,analytics_datasets,workflows,devices,device_commands,shares TO cp_app;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON workflow_runs,creative_projects,oauth_states TO cp_app;
+	GRANT SELECT,INSERT ON asset_versions,ledger,task_events,audit_log,outbox TO cp_app;
+	GRANT SELECT,INSERT,UPDATE ON wallets,tasks,funding_lots,reservations,reservation_allocations,tool_operations TO cp_app;
+	GRANT SELECT,INSERT ON request_replays TO cp_app;
+	GRANT SELECT ON entitlements,catalog_entries TO cp_app;
+	GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO cp_app;
+	GRANT SELECT,UPDATE ON outbox TO cp_queue;
+	INSERT INTO schema_migrations(version) VALUES(1);
+	
+2026-12-02 23:36:45.611 GMT [42064] LOG:  could not send data to client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-02 23:36:45.611 GMT [42064] STATEMENT:  CREATE EXTENSION IF NOT EXISTS pgcrypto;
+	CREATE TABLE IF NOT EXISTS schema_migrations(version integer PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
+	CREATE TABLE users (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, name text NOT NULL DEFAULT '',
+	 locale text NOT NULL DEFAULT 'zh-HK' CHECK(locale IN ('zh-HK','en')), status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 auth_version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE admin_principals (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, name text NOT NULL,
+	 totp_secret text NOT NULL, last_totp_step bigint NOT NULL DEFAULT -1, status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 auth_version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE auth_challenges (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL, audience text NOT NULL CHECK(audience IN ('user','admin')),
+	 digest text NOT NULL, attempts integer NOT NULL DEFAULT 0, expires_at timestamptz NOT NULL, consumed_at timestamptz,
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX ON auth_challenges(email,audience,created_at);
+	CREATE TABLE sessions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), token_hash text NOT NULL UNIQUE,
+	 user_id uuid REFERENCES users(id), admin_id uuid REFERENCES admin_principals(id), audience text NOT NULL CHECK(audience IN ('user','admin','native')),
+	 auth_version integer NOT NULL, expires_at timestamptz NOT NULL, mfa_at timestamptz, revoked_at timestamptz,
+	 created_at timestamptz NOT NULL DEFAULT now(), CHECK ((user_id IS NOT NULL) <> (admin_id IS NOT NULL))
+	);
+	CREATE TABLE native_auth_codes (
+	 digest text PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id), challenge text NOT NULL,
+	 client_id text NOT NULL CHECK(client_id IN ('desktop','extension')), redirect_uri text NOT NULL,
+	 expires_at timestamptz NOT NULL, consumed_at timestamptz
+	);
+	CREATE TABLE refresh_tokens (
+	 digest text PRIMARY KEY, family_id uuid NOT NULL, user_id uuid NOT NULL REFERENCES users(id), session_id uuid NOT NULL REFERENCES sessions(id),
+	 client_id text NOT NULL, auth_version integer NOT NULL, expires_at timestamptz NOT NULL, used_at timestamptz, revoked_at timestamptz
+	);
+	CREATE TABLE tenants (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE memberships (
+	 tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid NOT NULL REFERENCES users(id),
+	 role text NOT NULL CHECK(role IN ('owner','admin','member','approver','viewer')), status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','removed')),
+	 version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(tenant_id,user_id)
+	);
+	CREATE TABLE projects (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), name text NOT NULL,
+	 description text NOT NULL DEFAULT '', archived boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE project_members (
+	 tenant_id uuid NOT NULL, project_id uuid NOT NULL, user_id uuid NOT NULL REFERENCES users(id),
+	 role text NOT NULL CHECK(role IN ('editor','approver','viewer')), PRIMARY KEY(project_id,user_id),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), FOREIGN KEY(tenant_id,user_id) REFERENCES memberships(tenant_id,user_id)
+	);
+	CREATE TABLE invites (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), email text NOT NULL,
+	 digest text NOT NULL UNIQUE, role text NOT NULL CHECK(role IN ('admin','member','approver','viewer')),
+	 project_ids uuid[] NOT NULL DEFAULT '{}', expires_at timestamptz NOT NULL, consumed_at timestamptz, revoked_at timestamptz,
+	 created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE brand_profiles (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL,
+	 name text NOT NULL, version integer NOT NULL DEFAULT 1, body jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE assets (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 kind text NOT NULL, state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','quarantined','deleted')),
+	 current_version integer NOT NULL DEFAULT 1, created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE asset_versions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, asset_id uuid NOT NULL, version integer NOT NULL,
+	 storage_key text NOT NULL, mime_type text NOT NULL, bytes bigint NOT NULL CHECK(bytes>=0), sha256 text NOT NULL,
+	 metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,asset_id) REFERENCES assets(tenant_id,id), UNIQUE(asset_id,version)
+	);
+	CREATE TABLE wallets (
+	 tenant_id uuid PRIMARY KEY REFERENCES tenants(id), balance_micros bigint NOT NULL DEFAULT 0,
+	 reserved_micros bigint NOT NULL DEFAULT 0 CHECK(reserved_micros>=0), credit_limit_micros bigint NOT NULL DEFAULT 0 CHECK(credit_limit_micros>=0),
+	 spent_micros bigint NOT NULL DEFAULT 0 CHECK(spent_micros>=0), version integer NOT NULL DEFAULT 1,
+	 CHECK(balance_micros>=-credit_limit_micros), CHECK(reserved_micros<=balance_micros+credit_limit_micros)
+	);
+	CREATE TABLE tasks (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, created_by uuid NOT NULL REFERENCES users(id),
+	 title text NOT NULL, prompt text NOT NULL, role_key text NOT NULL, role_hash text NOT NULL, kernel text NOT NULL DEFAULT 'codex' CHECK(kernel='codex'),
+	 status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','awaiting_approval','succeeded','failed','cancelled','paused','reconciling')),
+	 acceptance text NOT NULL DEFAULT 'pending' CHECK(acceptance IN ('pending','accepted','changes_requested')),
+	 output text, error_code text, budget_micros bigint NOT NULL CHECK(budget_micros>0), charged_micros bigint NOT NULL DEFAULT 0,
+	 input_tokens bigint NOT NULL DEFAULT 0, output_tokens bigint NOT NULL DEFAULT 0, actor_auth_version integer NOT NULL DEFAULT 1, cancel_requested boolean NOT NULL DEFAULT false,
+	 attempt integer NOT NULL DEFAULT 0, fencing_token uuid, lease_until timestamptz, runtime_thread text, runtime_turn text,
+	 parent_id uuid, idempotency_key text NOT NULL, version integer NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id), UNIQUE(tenant_id,created_by,idempotency_key),
+	 FOREIGN KEY(tenant_id,parent_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE task_events (
+	 id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, tenant_id uuid NOT NULL, task_id uuid NOT NULL,
+	 kind text NOT NULL, body jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE tool_operations (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, task_id uuid NOT NULL, call_id text NOT NULL,
+	 action text NOT NULL, state text NOT NULL CHECK(state IN ('prepared','accepted','succeeded','failed','reconciling')),
+	 input_hash text NOT NULL, charge_micros bigint NOT NULL DEFAULT 0 CHECK(charge_micros>=0), result jsonb,
+	 created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id), UNIQUE(task_id,call_id)
+	);
+	CREATE TABLE ledger (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid REFERENCES users(id), task_id uuid,
+	 kind text NOT NULL CHECK(kind IN ('top_up','gift','debit','refund','charge','gift_expiry','adjustment')),
+	 amount_micros bigint NOT NULL CHECK(amount_micros<>0), reference text, source_id uuid REFERENCES ledger(id),
+	 expires_at timestamptz, idempotency_key text NOT NULL, reason text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id), UNIQUE(tenant_id,idempotency_key)
+	);
+	CREATE TABLE funding_lots (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), ledger_id uuid NOT NULL REFERENCES ledger(id),
+	 kind text NOT NULL CHECK(kind IN ('paid','gift')), remaining_micros bigint NOT NULL CHECK(remaining_micros>=0), reserved_micros bigint NOT NULL DEFAULT 0 CHECK(reserved_micros>=0 AND reserved_micros<=remaining_micros),
+	 expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(ledger_id)
+	);
+	CREATE TABLE reservations (
+	 task_id uuid PRIMARY KEY REFERENCES tasks(id), tenant_id uuid NOT NULL REFERENCES tenants(id), amount_micros bigint NOT NULL CHECK(amount_micros>0),
+	 status text NOT NULL DEFAULT 'reserved' CHECK(status IN ('reserved','settled','released','reconciling')), created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE reservation_allocations (
+	 tenant_id uuid NOT NULL REFERENCES tenants(id), task_id uuid NOT NULL REFERENCES tasks(id), lot_id uuid NOT NULL REFERENCES funding_lots(id),
+	 amount_micros bigint NOT NULL CHECK(amount_micros>0), PRIMARY KEY(task_id,lot_id)
+	);
+	CREATE TABLE entitlements (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid REFERENCES tenants(id), user_id uuid REFERENCES users(id),
+	 plan text NOT NULL CHECK(plan IN ('starter','pro','business')), starts_at timestamptz NOT NULL, ends_at timestamptz NOT NULL,
+	 state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','suspended','revoked')), auto_renew boolean NOT NULL DEFAULT false CHECK(auto_renew=false),
+	 reason text NOT NULL, created_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 CHECK((tenant_id IS NOT NULL) <> (user_id IS NOT NULL)), CHECK(ends_at>starts_at)
+	);
+	CREATE TABLE connections (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, provider text NOT NULL,
+	 name text NOT NULL, state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','connected','revoked','error')),
+	 encrypted_secret text, scopes text[] NOT NULL DEFAULT '{}', created_by uuid NOT NULL REFERENCES users(id),
+	 created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE analytics_datasets (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 currency text NOT NULL DEFAULT 'HKD', timezone text NOT NULL DEFAULT 'Asia/Hong_Kong', rows jsonb NOT NULL,
+	 source text NOT NULL, created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE workflows (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL, name text NOT NULL,
+	 definition jsonb NOT NULL, version integer NOT NULL DEFAULT 1, state text NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','published','paused')),
+	 created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE workflow_runs (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL,project_id uuid NOT NULL,workflow_id uuid NOT NULL REFERENCES workflows(id),
+	 created_by uuid NOT NULL REFERENCES users(id),actor_auth_version integer NOT NULL,definition jsonb NOT NULL,
+	 state text NOT NULL DEFAULT 'running' CHECK(state IN ('running','awaiting_approval','succeeded','failed','cancelled')),
+	 cursor integer NOT NULL DEFAULT 0,results jsonb NOT NULL DEFAULT '[]',active_task uuid REFERENCES tasks(id),error_code text,
+	 created_at timestamptz NOT NULL DEFAULT now(),FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE creative_projects (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL,project_id uuid NOT NULL,name text NOT NULL,
+	 kind text NOT NULL CHECK(kind IN ('poster','video')),body jsonb NOT NULL,version integer NOT NULL DEFAULT 1,
+	 created_by uuid NOT NULL REFERENCES users(id),created_at timestamptz NOT NULL DEFAULT now(),FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE oauth_states (
+	 digest text PRIMARY KEY,user_id uuid NOT NULL REFERENCES users(id),tenant_id uuid NOT NULL,project_id uuid NOT NULL,
+	 provider text NOT NULL,encrypted_verifier text NOT NULL,expires_at timestamptz NOT NULL,consumed_at timestamptz,
+	 FOREIGN KEY(tenant_id,project_id) REFERENCES projects(tenant_id,id)
+	);
+	CREATE TABLE devices (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), user_id uuid NOT NULL REFERENCES users(id),
+	 name text NOT NULL, client text NOT NULL CHECK(client IN ('desktop','extension')), state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','revoked')),
+	 public_key text NOT NULL, grants jsonb NOT NULL DEFAULT '[]', last_seen_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(tenant_id,id)
+	);
+	CREATE TABLE device_commands (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, device_id uuid NOT NULL, task_id uuid,
+	 operation text NOT NULL CHECK(operation IN ('file.list','file.read','file.write')), payload jsonb NOT NULL,
+	 state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','claimed','succeeded','failed','cancelled','expired')),
+	 result jsonb, nonce text NOT NULL UNIQUE, expires_at timestamptz NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),
+	 FOREIGN KEY(tenant_id,device_id) REFERENCES devices(tenant_id,id), FOREIGN KEY(tenant_id,task_id) REFERENCES tasks(tenant_id,id)
+	);
+	CREATE TABLE shares (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, asset_id uuid NOT NULL, digest text NOT NULL UNIQUE,
+	 expires_at timestamptz NOT NULL, revoked_at timestamptz, created_by uuid NOT NULL REFERENCES users(id),
+	 FOREIGN KEY(tenant_id,asset_id) REFERENCES assets(tenant_id,id)
+	);
+	CREATE TABLE outbox (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL REFERENCES tenants(id), topic text NOT NULL, payload jsonb NOT NULL,
+	 dispatched_at timestamptz, created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX ON outbox(created_at) WHERE dispatched_at IS NULL;
+	CREATE TABLE admin_roles (key text PRIMARY KEY, name text NOT NULL, permissions jsonb NOT NULL, version integer NOT NULL DEFAULT 1, builtin boolean NOT NULL DEFAULT false);
+	CREATE TABLE admin_bindings (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), role_key text NOT NULL REFERENCES admin_roles(key),
+	 scope_kind text NOT NULL CHECK(scope_kind IN ('global','tenant','project')), scope_id uuid, effect text NOT NULL DEFAULT 'allow' CHECK(effect IN ('allow','deny')),
+	 limits jsonb NOT NULL DEFAULT '{}', expires_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
+	 CHECK((scope_kind='global' AND scope_id IS NULL) OR (scope_kind<>'global' AND scope_id IS NOT NULL))
+	);
+	CREATE TABLE audit_log (
+	 id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, principal_id uuid, actor_kind text NOT NULL, action text NOT NULL,
+	 tenant_id uuid, target text, outcome text NOT NULL, detail jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE admin_previews (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), action text NOT NULL,
+	 payload jsonb NOT NULL, payload_hash text NOT NULL, expires_at timestamptz NOT NULL, consumed_at timestamptz
+	);
+	CREATE TABLE admin_operations (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id),
+	 action text NOT NULL, tenant_id uuid, payload_hash text NOT NULL, payload jsonb NOT NULL, idempotency_key text NOT NULL,
+	 state text NOT NULL CHECK(state IN ('pending_approval','queued','running','succeeded','partially_succeeded','failed','cancelled','reconciling')),
+	 result jsonb, approved_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(principal_id,idempotency_key)
+	);
+	CREATE TABLE catalog_entries (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), kind text NOT NULL CHECK(kind IN ('role','skill','help','announcement','navigation','plan','policy')),
+	 key text NOT NULL, version integer NOT NULL, state text NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','published','retired')),
+	 body jsonb NOT NULL, created_by uuid REFERENCES admin_principals(id), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(kind,key,version)
+	);
+	CREATE UNIQUE INDEX catalog_one_published ON catalog_entries(kind,key) WHERE state='published';
+	CREATE TABLE support_sessions (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), tenant_id uuid NOT NULL REFERENCES tenants(id),
+	 reason text NOT NULL, expires_at timestamptz NOT NULL, revoked_at timestamptz, body_granted boolean NOT NULL DEFAULT false
+	);
+	CREATE TABLE exports (
+	 id uuid PRIMARY KEY DEFAULT gen_random_uuid(), principal_id uuid NOT NULL REFERENCES admin_principals(id), source text NOT NULL,
+	 permission text NOT NULL, scope jsonb NOT NULL, state text NOT NULL DEFAULT 'queued', storage_key text, expires_at timestamptz NOT NULL,
+	 created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE TABLE request_replays (
+	 actor_id uuid NOT NULL, action text NOT NULL, key text NOT NULL, input_hash text NOT NULL, response jsonb NOT NULL,
+	 created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(actor_id,action,key)
+	);
+	
+	DO $$ DECLARE t text; BEGIN
+	 FOREACH t IN ARRAY ARRAY['projects','project_members','invites','brand_profiles','assets','asset_versions','wallets','tasks','task_events','tool_operations','ledger','funding_lots','reservations','reservation_allocations','connections','analytics_datasets','workflows','workflow_runs','creative_projects','oauth_states','devices','device_commands','shares'] LOOP
+	  EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY',t);
+	  EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY',t);
+	  EXECUTE format('CREATE POLICY tenant_isolation ON %I USING (current_user = ''cp_control'' OR tenant_id = nullif(current_setting(''app.tenant_id'',true),'''')::uuid) WITH CHECK (current_user = ''cp_control'' OR tenant_id = nullif(current_setting(''app.tenant_id'',true),'''')::uuid)',t);
+	 END LOOP;
+	END $$;
+	GRANT USAGE ON SCHEMA public TO cp_app,cp_control,cp_queue;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO cp_control;
+	REVOKE UPDATE,DELETE ON audit_log,ledger,asset_versions FROM cp_control;
+	GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO cp_control;
+	GRANT SELECT,INSERT,UPDATE ON users,auth_challenges,sessions,native_auth_codes,refresh_tokens,tenants,memberships TO cp_app;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON projects,project_members,invites,brand_profiles,assets,connections,analytics_datasets,workflows,devices,device_commands,shares TO cp_app;
+	GRANT SELECT,INSERT,UPDATE,DELETE ON workflow_runs,creative_projects,oauth_states TO cp_app;
+	GRANT SELECT,INSERT ON asset_versions,ledger,task_events,audit_log,outbox TO cp_app;
+	GRANT SELECT,INSERT,UPDATE ON wallets,tasks,funding_lots,reservations,reservation_allocations,tool_operations TO cp_app;
+	GRANT SELECT,INSERT ON request_replays TO cp_app;
+	GRANT SELECT ON entitlements,catalog_entries TO cp_app;
+	GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO cp_app;
+	GRANT SELECT,UPDATE ON outbox TO cp_queue;
+	INSERT INTO schema_migrations(version) VALUES(1);
+	
+2026-12-02 23:36:45.618 GMT [40844] LOG:  background worker "logical replication launcher" (PID 40640) exited with exit code 1
+2026-12-02 23:36:48.270 GMT [38700] LOG:  shutting down
+2026-12-02 23:36:48.475 GMT [38700] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 23:38:03.680 GMT [38700] LOG:  checkpoint complete: wrote 2217 buffers (13.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=2.928 s, sync=69.481 s, total=75.410 s; sync files=907, longest=2.494 s, average=0.077 s; distance=12138 kB, estimate=58477 kB; lsn=0/9586B6C0, redo lsn=0/9586B6C0
+2026-12-02 23:38:16.801 GMT [40844] LOG:  database system is shut down

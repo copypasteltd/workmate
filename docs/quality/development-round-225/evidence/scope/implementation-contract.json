@@ -1,0 +1,61 @@
+{
+  "round": 225,
+  "baseline": {
+    "backend": "588a3aba8f31f0e61d205d80b266ef7170726359",
+    "desktop": "c67ebe0ac3aaa7d80746012535875ffc6b920cd5",
+    "main_docs": "63d3be05d71ef1742808559a6915e3225716b4c6"
+  },
+  "scope": "Ordinary native workflow Codex child after one verified startup1-to-2 recovery; task attempt1; original completed first turn; exact failed/not_performed/nonpartial calls; one explicit customer correction.",
+  "schema": 172,
+  "invariants": [
+    "same original child task/thread/session/grant",
+    "both original holds/budgets, cumulative cost, contract and absolute deadline",
+    "parent run revision/cursor/active task/results frozen",
+    "exact parent workflow_run remains pending",
+    "unknown/partial never replayed",
+    "no third startup or second correction"
+  ],
+  "backend": {
+    "root_owns": [
+      "migrations/172-desktop-workflow-recovered-repair.sql",
+      "src/schema-compatibility.ts"
+    ],
+    "derivation": "Retain SQL001-171 and old core224 function. Derive core225 with exact unique name and startup anchors; retarget both public224 live/finish wrappers. Source1 hash payload remains exactly the old payload. Source2 additionally requires desktop_repair_startup_source_223 IS TRUE; private hash payload adds recovery digest using immutable repair.source B if present, current B before record. Existing223 recovery helper remains unchanged and independent; no recursion.",
+    "public_contract": "Protocol and DTO unchanged. source_startup_attempt2 and64lowerhex source_startup_recovery_sha256 plus workflow_source exact7keys all required and immutable."
+  },
+  "client": {
+    "owns": [
+      "workmate/desktop/src/local-workflow-repair.ts",
+      "workmate/desktop/src/local-repair-continuation.ts",
+      "workmate/desktop/src/local-agent.ts",
+      "workmate/desktop/tests/local-workflow-recovered-repair-225.test.ts"
+    ],
+    "candidate": "startupAttempt1 or2; source2 requires startupRecoveryReady===true passed only from actual main-process startup.recovery.state ready.",
+    "journal": "Save actual sourceStartupAttempt, never literal1 for2. Preserve existing source2 required64hex hash parsing; workflow journal permits1|2. On restore source2 must match child.startup attempt2/recovery.ready/fenceB/contract/deadline, no fallback1.",
+    "restart": "Startup recovery ready is distinct from repair.recovered restart flag. Existing restart unknown/reconciliation behavior remains; no automatic ask/launch/replay."
+  },
+  "native_tests": {
+    "owns": [
+      "workmate/backend/tests/desktop-workflow-recovered-repair-225.test.ts"
+    ],
+    "flow": "Actual HTTP parent startup+workflow launch+child startup1, real startup-recovery before turn admission, recovered2/B, first turn admission, paid30, checkpoint with recovery and workflow hashes, correction/C, paid60, same child finish and output capture. Retain real authenticated fixture heartbeat."
+  },
+  "controller_tests": {
+    "owns": [
+      "workmate/desktop/tests/local-workflow-recovered-repair-controller-225.test.ts"
+    ],
+    "flow": "Actual public LocalAgentController with explicit synthetic I/O; child first startup fails confirmed initialize, actual coordinator posts recovery and reaches ready2; exact parent ledger pending, child seal, typed correction, same child exact repair, once consumption. Lost recovery/correction ACKs never grant another launch/turn."
+  },
+  "authoring": "No tests/types/build/app/DB/API/process/browser/network/virtual while authoring. Lead freezes complete batch then unified full inherited suites, native SQL/HTTP, six-component builds. Only new test files; no original assertions weakened.",
+  "prohibited": [
+    "new task/hold/deadline",
+    "third startup or second corrective turn",
+    "unknown/partial replay",
+    "team/GEO/solution/handoff/schedule/revision/nestedworkflow scope",
+    "editing publishedSQL001-171",
+    "mismatched Codex executable",
+    "Docker/WSL/virtual/server network changes"
+  ],
+  "original_authority": "Original DEV01 owner/remaining/closecriteria and102/32/89/REQ095 accepted preserved",
+  "full_objective_complete": false
+}

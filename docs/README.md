@@ -1,3 +1,9 @@
+<!-- development-round-225 -->
+
+225：普通本机流程子任务在一次确证启动恢复后，仍可沿用原任务、费用预留和期限作一次显式精确修正。SQL172组合恢复来源与父流程证明，保持startup1摘要兼容。246客户端＋89原生＝335个不同测试标题通过，六端20步构建通过；原失败／超时和完整验收边界保留。
+
+[225 evidence / 证据](quality/development-round-225/README.md) · [Remaining / 未闭合](quality/development-round-225/remaining-work.json)
+
 <!-- development-round-224 -->
 
 224：普通本机流程同一子任务的显式精确修正、父调用独立保留、两阶段成功结算来源复核。客户端233＋原生83＝316个不同测试标题通过；历史失败和原断言保全完整保留，原实机／专业／生产验收继续开放。

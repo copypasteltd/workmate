@@ -1,0 +1,415 @@
+{
+  "status": "FINAL",
+  "complianceDeviation": {"sourceReadCapRespected":true,"fiveMinuteCapMet":false,"firstReportWriteElapsedSeconds":315,"finalPlacementElapsedSeconds":426,"finalPlacementAt":"2026-12-02T22:18:37.802Z","initialReportPath":"D:/dev/copypaste/企业agent/workmate/main/docs/analysis/development-225/","correctedToAuthorizedRootAnalysis":true},
+  "mode": "design-only-static-counterexample-review",
+  "generatedAt": "2026-12-02T22:16:47.377Z",
+  "workspace": "D:/dev/copypaste/企业agent",
+  "reportPaths": [
+    "D:/dev/copypaste/企业agent/analysis/development-225/client-design.md",
+    "D:/dev/copypaste/企业agent/analysis/development-225/client-design.json"
+  ],
+  "providedBaselines": {
+    "backend": "588a3aba",
+    "desktop": "c67ebe0a",
+    "mainDocs": "63d3be05",
+    "pushedCleanClones": 8,
+    "independentlyVerified": false
+  },
+  "skills": [
+    "security-review",
+    "audit-context-building"
+  ],
+  "limits": {
+    "actualSourceFileCap": 6,
+    "actualSourceFilesRead": 6,
+    "timeCapMinutes": 5,
+    "stopReadingAfterCap": true
+  },
+  "actualSourceFiles": [
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-workflow-repair.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/src/local-startup.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-workflow-repair-224.test.ts",
+    "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-repair-recovered-startup-223.test.ts"
+  ],
+  "operations": {
+    "sourceModified": false,
+    "testsModified": false,
+    "typesRun": false,
+    "testsRun": false,
+    "buildRun": false,
+    "dbUsed": false,
+    "apiCalled": false,
+    "processStarted": false,
+    "browserUsed": false,
+    "networkUsed": false,
+    "virtualizationUsed": false,
+    "otherWrites": false,
+    "initialReportPathDeviation": true,
+    "initialWrongPathFilesRemovedByRevisionCheckedMove": true
+  },
+  "conclusion": "Compose 223 root source2 recovery provenance and 224 ordinary workflow exact child repair only with actual-journal-ready gating, actual source capture, explicit workflow source1|2 validation and loader provenance binding. Existing server proof parser and once/replay guards remain.",
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-workflow-repair.ts",
+      "lines": [
+        36,
+        39,
+        44
+      ],
+      "observation": "Workflow candidate is hard-gated to startupAttempt===1 before shared exact-failure projection."
+    },
+    {
+      "id": "E2",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "lines": [
+        2440,
+        2442,
+        2446,
+        2470,
+        2472
+      ],
+      "observation": "Child passes actual startup attempt but persists sourceStartupAttempt:1; first server response is parsed with frozen workflow coordinates then its workflow source is saved."
+    },
+    {
+      "id": "E3",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "lines": [
+        123,
+        129,
+        134,
+        135,
+        137,
+        146,
+        163
+      ],
+      "observation": "Existing parser supports source1|2; explicit source2 requires 64 lowercase hex server recovery hash, freezes it across receipts, and binds source seal thread/turn/ledger."
+    },
+    {
+      "id": "E4",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "lines": [
+        166,
+        177,
+        178
+      ],
+      "observation": "Workflow journal branch separately hard-gates sourceStartupAttempt===1, while generic journal already accepts explicit1|2."
+    },
+    {
+      "id": "E5",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-startup.ts",
+      "lines": [
+        56,
+        70,
+        72,
+        83,
+        85,
+        124,
+        125,
+        140,
+        157,
+        164,
+        178,
+        179,
+        189
+      ],
+      "observation": "Actual recovery ready follows validated source2 admission with rotated fence and immutable contract/deadline; journal persists before launch and ready event. Launch/turn are distinct from repair restart."
+    },
+    {
+      "id": "E6",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "lines": [
+        278,
+        280,
+        283,
+        284,
+        285,
+        289,
+        290,
+        294
+      ],
+      "observation": "Loader validates child repair before ledger restoration then marks repair recovered and settles unknown. Current branch checks run/root/cursor but does not compare actual child startup journal attempt/recovery/fence with repair source."
+    },
+    {
+      "id": "E7",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "lines": [
+        1990,
+        1997,
+        2443,
+        2450,
+        2452,
+        2455
+      ],
+      "observation": "223 root candidate already permits source2 only actual recovery.ready and saves actual attempt. Child ordinary exclusions and live grant/parent/run checks must remain."
+    },
+    {
+      "id": "E8",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "lines": [
+        73,
+        80,
+        81,
+        82,
+        83,
+        195,
+        199,
+        201,
+        219,
+        221,
+        223,
+        235,
+        236,
+        238,
+        241
+      ],
+      "observation": "Shared exact projection rejects uncovered/storage/unknown/partial and foreign-turn outcomes. Continuation checks source attempt and rotated fence; launch and turn flags persist before effects; recovered repair cannot launch."
+    },
+    {
+      "id": "E9",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-workflow-repair-224.test.ts",
+      "lines": [
+        31,
+        38,
+        41,
+        53,
+        60,
+        75,
+        81,
+        89
+      ],
+      "observation": "224 helpers cover exact parent, source coordinate immutability, consumed launch/turn, lost ACK and repeated restart unknown; naked startup2 is rejected."
+    },
+    {
+      "id": "E10",
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/tests/local-repair-recovered-startup-223.test.ts",
+      "lines": [
+        8,
+        50,
+        59,
+        72,
+        79,
+        92,
+        102,
+        113,
+        123,
+        134
+      ],
+      "observation": "223 explicitly labels synthetic unit receipts, covers source2 hash/no fallback, source identity, exact turn, unknown/partial and once flags; it is not actual runtime evidence."
+    }
+  ],
+  "minimalChanges": [
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-workflow-repair.ts",
+      "anchor": 36,
+      "change": "Add startupRecoveryReady?:boolean input; allow attempt2 iff strict true while preserving every other predicate."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "anchor": 2442,
+      "change": "Pass checkpoint.startup.recovery.state===ready from actual child journal; capture saved.sourceStartupAttempt from checkpoint.startup.attempt and verify original accepted fence equals journal fence."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-repair-continuation.ts",
+      "anchor": 177,
+      "change": "Workflow branch permits only explicit source1 or2; no workflow missing-source fallback. Existing parser source2 hash enforcement unchanged."
+    },
+    {
+      "path": "D:/dev/copypaste/企业agent/workmate/desktop/src/local-agent.ts",
+      "anchor": 278,
+      "change": "Before journal assertion/ledger restore bind actual child startup attempt, consumed original launch/turnKey, recovery key/body/ready and fields, original source fence/contract/deadline/budget; preserve exact root/run/cursor/parent binding and fail missing metadata."
+    }
+  ],
+  "unchangedGuardrails": [
+    "task attempt remains1; startup attempt2 is separate",
+    "same original child task/session/thread/turn and ledger seal",
+    "same parent run revision/cursor/version/definition/input/role/budget",
+    "exact unresolved parent workflow_run exception only",
+    "original hold/budget/deadline/grant/owner",
+    "server supplied and frozen source2 recovery hash",
+    "one permit launch and one turn with durable consumption before effects",
+    "unknown/partial and lost ACK require reconciliation, never replay",
+    "all existing special execution exclusions",
+    "startup recovery ready never clears repair.recovered or consumed flags"
+  ],
+  "regressionMatrix": [
+    {
+      "id": "M01",
+      "case": "224 source1 ordinary child, explicit source1 journal",
+      "expect": "Existing exact repair remains eligible; no recovery hash accepted",
+      "anchors": [
+        "E1",
+        "E3",
+        "E9"
+      ]
+    },
+    {
+      "id": "M02",
+      "case": "source2 ordinary codex child after actual startup journal recovery.ready, launchAttempt2 and original startup turn admission, durable exact failure",
+      "expect": "One same-child repair checkpoint may be requested; sourceStartupAttempt2 captured; only server receipt supplies recovery hash",
+      "anchors": [
+        "E2",
+        "E3",
+        "E5"
+      ]
+    },
+    {
+      "id": "M03",
+      "case": "attempt2 with readiness missing/false/string/partial/status-only or factory assertion",
+      "expect": "No candidate, checkpoint, permit or repair turn",
+      "anchors": [
+        "E1",
+        "E5"
+      ]
+    },
+    {
+      "id": "M04",
+      "case": "source2 response missing/null/uppercase/short recovery hash or omitted source attempt",
+      "expect": "LOCAL_REPAIR_RECEIPT_INVALID before saved checkpoint/input/runtime",
+      "anchors": [
+        "E3"
+      ]
+    },
+    {
+      "id": "M05",
+      "case": "saved source2 or actual startup2 downgraded to source1, deleting sourceStartupAttempt, checkpoint attempt/hash or actual recovery metadata",
+      "expect": "Loader/parser reject; no legacy fallback for workflow source2",
+      "anchors": [
+        "E3",
+        "E4",
+        "E6"
+      ]
+    },
+    {
+      "id": "M06",
+      "case": "source2 changes hash between waiting/preparing/turn_admitted/closed",
+      "expect": "Reject and retain prior source hash; no replacement checkpoint",
+      "anchors": [
+        "E3"
+      ]
+    },
+    {
+      "id": "M07",
+      "case": "failure/receipt from different source child/thread/turn/ledger/grant/session",
+      "expect": "Candidate null or receipt/journal invalid",
+      "anchors": [
+        "E3",
+        "E8",
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "id": "M08",
+      "case": "unknown/pending/partial/effect unknown/storageFault/coverage gap/not durable",
+      "expect": "Never candidate; no automatic replay",
+      "anchors": [
+        "E8",
+        "E10"
+      ]
+    },
+    {
+      "id": "M09",
+      "case": "missing/extraneous/changed/resolved parent workflow_run, foreign parent root/session/grant",
+      "expect": "Reject exact parent exception; retain pending/unknown for reconciliation",
+      "anchors": [
+        "E1",
+        "E6",
+        "E9"
+      ]
+    },
+    {
+      "id": "M10",
+      "case": "run revision/version/cursor/definition hash/input hash/active child/role/budget changed",
+      "expect": "Reject admission under existing freeze and live run guards",
+      "anchors": [
+        "E7",
+        "E9"
+      ]
+    },
+    {
+      "id": "M11",
+      "case": "actual startup source fence differs from saved original fence; contract/deadline differ; continuation reuses original fence; ACK fence differs",
+      "expect": "Reject in loader, continuation accept or repair turn ACK; do not overwrite original startup fence",
+      "anchors": [
+        "E5",
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "id": "M12",
+      "case": "startup2 recovery ready with repair.recovered=true after application restart",
+      "expect": "Valid record may reconcile only; never restart repair/clear consumed flags",
+      "anchors": [
+        "E6",
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "id": "M13",
+      "case": "loss of permit ACK / turn admission ACK / durable persist; already consumed launch/turn",
+      "expect": "No second launch/turn; report unknown/reconciliation; no replay",
+      "anchors": [
+        "E8",
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "id": "M14",
+      "case": "stop/revoke/hold/expiry/deadline/exhausted original budget/owner epoch changed",
+      "expect": "Preserve all existing authority and budget guards, no new budget or deadline",
+      "anchors": [
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "id": "M15",
+      "case": "team/member/geo/handoff/specialist/localHandoff/deliveryRevision/solution/dispatch special",
+      "expect": "Ordinary predicate stays false; no expansion",
+      "anchors": [
+        "E7"
+      ]
+    },
+    {
+      "id": "M16",
+      "case": "parent startup1, child startup2 or parent startup2, child startup1",
+      "expect": "Compare child repair with child startup only; exact parent outcome binding independently enforced, no forced equal attempts across tasks",
+      "anchors": [
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "id": "M17",
+      "case": "223 standalone root source2 and legacy source1 journals",
+      "expect": "Existing root behavior preserved; any generic fallback change must be workflow-scoped",
+      "anchors": [
+        "E3",
+        "E7",
+        "E10"
+      ]
+    },
+    {
+      "id": "M18",
+      "case": "drop child fields/parentOutcome/workflowSource/startup/budget or mutate frozen root_task/run/cursor",
+      "expect": "Reject loader before restore and before any source attempt default",
+      "anchors": [
+        "E4",
+        "E6"
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Backend source2 admission proof/hold/task attempt rules are not read or executed here; remain independent verification scope.",
+    "Controller-specific tests not read under six-file cap; only 224 helper and 223 helper inspected.",
+    "Local metadata checks detect omissions/mismatch but cannot cryptographically attest arbitrarily rewritten local history; server proof remains authority.",
+    "Minimal hunks are design proposals, not compiled/applied code."
+  ],
+  "sourceCoverage": "Four production source files and two existing test files read. Scoped glob timeouts and missing guessed paths are not absence evidence."
+}

@@ -1,0 +1,188 @@
+{
+  "review": "development-225-failure-fixture-review",
+  "reviewed_at": "2026-12-02T22:51:15.109Z",
+  "root": "D:/dev/copypaste/企业agent",
+  "source_root": "D:/dev/copypaste/企业agent/workmate/",
+  "mode": "bounded-static-read-only",
+  "skills": [
+    "audit-context-building",
+    "fp-check"
+  ],
+  "source_files_read": 6,
+  "file_cap": 6,
+  "time_cap_minutes": 4,
+  "runtime_pass": false,
+  "commands_run": false,
+  "checks_run": false,
+  "database_operations_run": false,
+  "http_requests_run": false,
+  "product_or_test_changes": false,
+  "counts": {
+    "TP": 0,
+    "FP": 1,
+    "unknown": 1
+  },
+  "sources": {
+    "log": "D:/dev/copypaste/企业agent/analysis/development-225/native-v1-ddccd9c5-9b27-4331-b962-ad3b4724884b/tests.stdout.log",
+    "test": "D:/dev/copypaste/企业agent/workmate/backend/tests/desktop-workflow-recovered-repair-225.test.ts",
+    "budget": "D:/dev/copypaste/企业agent/workmate/backend/src/provider-budgets.ts",
+    "executions": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-executions.ts",
+    "migration": "D:/dev/copypaste/企业agent/workmate/backend/migrations/089-paid-checkpoint-capacity.sql",
+    "heartbeats": "D:/dev/copypaste/企业agent/workmate/backend/tests/native-test-heartbeats-224.ts",
+    "repair": "D:/dev/copypaste/企业agent/workmate/backend/src/desktop-repair-continuation.ts"
+  },
+  "findings": [
+    {
+      "id": "task42",
+      "claim": "Observed DESKTOP_CAPACITY_WAIT/429 proves a product capacity bug",
+      "verdict": "unknown",
+      "fixture_explanation": "Accumulated owned root/child executions may exhaust ordinary admission; current fixture now closes each variant.",
+      "evidence": [
+        {
+          "source": "log",
+          "lines": [
+            1110,
+            1117,
+            1127,
+            1129
+          ]
+        },
+        {
+          "source": "test",
+          "lines": [
+            79,
+            94,
+            216,
+            426,
+            442,
+            456
+          ]
+        },
+        {
+          "source": "repair",
+          "lines": [
+            168,
+            174,
+            176
+          ]
+        },
+        {
+          "source": "migration",
+          "lines": [
+            3,
+            28,
+            36,
+            38
+          ]
+        },
+        {
+          "source": "executions",
+          "lines": [
+            1176,
+            1300
+          ]
+        }
+      ],
+      "global_text_slots_verified": false,
+      "reason": "089 defines claim_execution_capacity, not claim_desktop_capacity, and has no text_slots. Actual desktop policy/counts and leak/release were not observed.",
+      "recommendation": "Keep limits and existing assertions; use actual cancel/finish/recover between variants as root plans.",
+      "limitations": [
+        "No claim_desktop_capacity definition read",
+        "No capacity policy or occupied rows queried",
+        "No historical compiled-test source checked",
+        "No runtime validation of cleanup return codes or slot release"
+      ]
+    },
+    {
+      "id": "task44",
+      "claim": "Observed accrued=30 before source-revoked finish proves final product charge loses the second paid call",
+      "verdict": "FP",
+      "fixture_explanation": "accrued is a materialized snapshot; two-phase finish independently recomputes authoritative provider receipt. Snapshot assertion occurs before the public finish settlement.",
+      "evidence": [
+        {
+          "source": "log",
+          "lines": [
+            1140,
+            1150,
+            1158
+          ]
+        },
+        {
+          "source": "test",
+          "lines": [
+            42,
+            54,
+            253,
+            257,
+            259,
+            502,
+            504,
+            510,
+            511
+          ]
+        },
+        {
+          "source": "budget",
+          "lines": [
+            101,
+            107,
+            109,
+            110
+          ]
+        },
+        {
+          "source": "repair",
+          "lines": [
+            143,
+            145,
+            171,
+            193
+          ]
+        },
+        {
+          "source": "executions",
+          "lines": [
+            1128,
+            1134,
+            1136,
+            1207,
+            1245,
+            1278,
+            1292
+          ]
+        },
+        {
+          "source": "heartbeats",
+          "lines": [
+            8,
+            16,
+            22,
+            26,
+            28
+          ]
+        }
+      ],
+      "arithmetic": "(10 input + 20 output) * 1000000 micros per million = 30 per completed synthetic response; two responses = 60",
+      "authoritative_paid_sum_observed": false,
+      "authoritative_paid_sum_verdict": "unknown",
+      "recommendation": "Retain snapshot=60 and final charged=60 assertions. Await a genuine authenticated HTTP heartbeat after corrective paid response and before entering stopping; current source already does this. Observe actual task receipt in root-owned runtime if needed; do not directly patch accrued or weaken expected amounts.",
+      "limitations": [
+        "No task_ai_budget_receipt SQL definition read",
+        "No actual request/receipt rows queried",
+        "HTTP 200 and paidCalls alone do not prove settled cumulative usage",
+        "Current source contains heartbeat change; historical compiled fixture not checked",
+        "No new runtime pass or source-revoked final settlement observed"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "Only the two supplied failures were assessed",
+    "No callee expansion beyond named six files",
+    "Skill delegation/PoC workflow constrained by direct user scope and subagent depth",
+    "Current source is not authenticated as identical to historical compiled log"
+  ],
+  "outputs": [
+    "analysis/development-225/failure-fixture-review.md",
+    "analysis/development-225/failure-fixture-review.json"
+  ]
+}

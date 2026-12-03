@@ -1,0 +1,217 @@
+{
+  "status": "read_only_plan_not_executed",
+  "objective": "Fresh native Windows PostgreSQL fixture using new owned PGDATA and concurrency 1 without source/assertion/timeout changes",
+  "authorized_root": "D:/dev/copypaste/企业agent",
+  "source_file_limit": 5,
+  "source_files_read": 5,
+  "stop_reason": "Reached source-file limit; no more investigation",
+  "executed": {
+    "shell": false,
+    "tests": false,
+    "typecheck": false,
+    "app": false,
+    "database": false,
+    "network": false,
+    "browser": false,
+    "fixture_env_secret_read": false,
+    "prod_modified": false
+  },
+  "user_reported_context": {
+    "historical_cluster": "f7d...; many old databases; fsync IO suspected slow",
+    "v2": "11 files / full89, same dedicated cluster, parallel3 independent databases, 6min 0 cases, pg_stat_activity timed out",
+    "select1": "unverified"
+  },
+  "reuse": {
+    "primary": "Reuse native-child startup/ownership/role bootstrap design from analysis/development-206/prepare-native-fixture.mjs. Its existing all-in-one invocation is not yet certified suitable for concurrency1/full89.",
+    "schema": "Reuse workmate/backend/scripts/migration-runner.ts via existing tests/native-test-environment.ts; do not hand-write schema, copy historical DB, or skip migrations.",
+    "alternative": "scripts/db-local.ts is a non-production local launcher with owned UUID env override; not a production initializer. Installed embedded-postgres type options allow postgresFlags, but the inspected constructor does not wire them to an environment override. No claim that its current Windows launch route works under the present token."
+  },
+  "roles": [
+    {
+      "name": "cp_owner",
+      "bootstrap": "initdb --username=cp_owner; LOGIN superuser with CREATEDB/CREATEROLE as verified by existing fixture check",
+      "scope": "fresh test cluster only"
+    },
+    {
+      "name": "cp_app",
+      "attributes": "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
+    },
+    {
+      "name": "cp_control",
+      "attributes": "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS"
+    },
+    {
+      "name": "cp_queue",
+      "attributes": "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS; database CONNECT,CREATE"
+    }
+  ],
+  "environment": {
+    "generated_in_memory": [
+      "fresh independent role passwords",
+      "MASTER_KEY (32 random bytes hex)"
+    ],
+    "urls": {
+      "OWNER_DATABASE_URL": "cp_owner",
+      "DATABASE_URL": "cp_app",
+      "CONTROL_DATABASE_URL": "cp_control",
+      "QUEUE_DATABASE_URL": "cp_queue"
+    },
+    "url_policy": "All 4 URLs same verified 127.0.0.1 and new reserved port; base /copypaste, per-test helper rewrites database only; never load historical fixture.env",
+    "core": {
+      "NODE_ENV": "test",
+      "HOST": "127.0.0.1",
+      "PGHOST": "127.0.0.1",
+      "PGPORT": "fresh reserved port",
+      "PGSSLMODE": "disable",
+      "PGCONNECT_TIMEOUT": "5",
+      "COPYPASTE_NATIVE_DATABASE_DIR": ".data/native-qa/<newuuid>",
+      "COPYPASTE_NATIVE_DATABASE_START_ONLY": "true",
+      "COPYPASTE_TEST_RECLAMATION_ID": "<newuuid>",
+      "DATA_DIR": "fresh owned application-data directory"
+    },
+    "existing_isolation": "Keep current clean env allowlist, root-local TEMP/cache/home/CODEX placeholders, external AI/SSO disabled, owned fixture reclamation protocol; selected tests retain their present fixture requirements."
+  },
+  "schema_baseline": {
+    "cluster": "new initdb C locale, UTF8, SCRAM; use default postgres maintenance DB",
+    "base_db": "CREATE DATABASE copypaste OWNER cp_owner; GRANT CONNECT,CREATE to cp_queue; no base schema migration observed in fresh native-child bootstrap",
+    "per_test": "Existing helper creates copypaste_suite_<32hex>, grants cp_queue CONNECT/CREATE, rewrites all four DB URLs and runs unchanged runMigrations(setup, label, options)",
+    "migrations": "Entire same migrations directory by default; preserve explicit test throughVersion. No historical schema/data import, no new seed inferred.",
+    "ledger": "schema_migrations(version, applied_at, source_sha256), existing digest consistency checks, per-migration BEGIN/COMMIT and existing SET CONSTRAINTS ALL IMMEDIATE"
+  },
+  "proposed_execution_only_changes": {
+    "fresh_pgdata": "D:/dev/copypaste/企业agent/workmate/backend/.data/native-qa/<newuuid>/pgdata (206 native-child layout; db-local uses UUID directory itself; choose one and record exact actual -D)",
+    "durability": "fsync=on, full_page_writes=on, synchronous_commit=on explicitly; no -F/no-sync/unsafe PGOPTIONS; verify effective server and connection/session values before tests",
+    "concurrency": 1,
+    "unchanged": [
+      "PostgreSQL18.4 exact existing binaries and compiler identity",
+      "application and test source hashes",
+      "Node/tsx/runtime/compiler options and actual CWD",
+      "full selected tests/assertions",
+      "migration bytes and checkpoints",
+      "existing per-query/per-case/runner/shutdown timeouts",
+      "loopback and ownership guards"
+    ]
+  },
+  "sequence": [
+    "Before later authorized execution, freeze source/migration/binary/compiler identity using already-known evidence or parent inspection; this report did not execute any version/hash commands.",
+    "Use a newly absent UUID under authorized native-qa root, protect credentials and ownership manifest; preserve historical cluster/databases.",
+    "Start exact existing initdb/pg_ctl/postgres binaries using 206 native lifecycle, C/UTF8/SCRAM, loopback and all 3 durability settings on; preserve existing timeout budgets.",
+    "Record exact PGDATA, actual Windows process identity/creation time/exe and port; validate ownership before readiness.",
+    "Check SELECT 1 separately on the fresh cluster before migrations; record elapsed time and actual error if it stalls. Then check version/compiler and effective durability/loopback settings using same existing limits.",
+    "Create only required roles/base DB; let unmodified helper initialize each isolated DB via current migration runner; run selected full scope with verified supported launcher concurrency1 (not yet established).",
+    "Report true case counts, failures/timeouts/skips and teardown independently; no pass if tests did not run or cleanup unconfirmed.",
+    "Gracefully pg_ctl stop only exact fresh-owned PGDATA/process; reclaim only proven fresh-owned test DBs/directories; preserve historical clusters/DBs and uncertain ownership."
+  ],
+  "unresolved": [
+    "Actual current PostgreSQL 18.4 executable digest/compiler version/source snapshot not verified; observed script pin is package 18.4.0-beta.17, which alone does not prove PostgreSQL server18.4 or exact compiler.",
+    "No effective SHOW fsync/full_page_writes/synchronous_commit observed; startup excerpt omits explicit durability flags.",
+    "v2 launcher concurrency1 setting/CLI forwarding not inspected due source limit; prepare script calls v2 with test paths only. Do not inject raw test-concurrency argument into path-only selector without verifying support.",
+    "db-local full tail and separate production init scripts were not analyzed; no claim of production initializer reuse.",
+    "No SELECT1 or pg_stat_activity probe executed; reported disk IO explanation remains hypothesis.",
+    "Full89 file set/count, migration max version/list, all suite-specific environment requirements and schema objects were not enumerated."
+  ],
+  "evidence": [
+    {
+      "path": "analysis/development-206/prepare-native-fixture.mjs",
+      "lines": [
+        18,
+        39,
+        59,
+        207,
+        215,
+        217,
+        292,
+        301,
+        306,
+        308,
+        311,
+        585,
+        745,
+        752,
+        759,
+        786,
+        789,
+        794,
+        796
+      ],
+      "observed": "Native UUID bootstrap; binary package pin and exact native paths; clean environment; pg_ctl Windows restricted-token startup; cp_owner superuser plus 3 unprivileged login roles; copypaste DB; fixed v2 launcher invocation."
+    },
+    {
+      "path": "workmate/backend/tests/native-test-environment.ts",
+      "lines": [
+        14,
+        17,
+        19,
+        24,
+        29,
+        36,
+        92,
+        107,
+        116,
+        119,
+        124,
+        132,
+        140
+      ],
+      "observed": "Per integration file fresh copypaste_suite_32hex DB and .data/test-runs/32hex directory; same loopback host and port; cp_queue CONNECT/CREATE; existing migration runner; owned reclamation."
+    },
+    {
+      "path": "workmate/backend/scripts/db-local.ts",
+      "lines": [
+        8,
+        11,
+        12,
+        14,
+        18,
+        32,
+        51,
+        61,
+        63,
+        69,
+        75,
+        76,
+        97,
+        99
+      ],
+      "observed": "Local-only launcher, production reject; COPYPASTE_NATIVE_DATABASE_DIR accepts .data/native-qa/UUID; NativePostgres owned graceful shutdown; locale C UTF8 and SCRAM. Only visible excerpt through line100 used for conclusions."
+    },
+    {
+      "path": "workmate/backend/scripts/migration-runner.ts",
+      "lines": [
+        4,
+        7,
+        15,
+        17,
+        21,
+        24,
+        26,
+        31,
+        35,
+        46,
+        53,
+        57,
+        64,
+        65,
+        67,
+        70,
+        79
+      ],
+      "observed": "Existing application schema initializer: advisory lock, sorted numeric SQL migrations, source SHA256 ledger, transactional migrations; optional throughVersion kept test-selected."
+    },
+    {
+      "path": "workmate/backend/node_modules/embedded-postgres/dist/types.d.ts",
+      "lines": [
+        4,
+        6,
+        9,
+        11,
+        13,
+        16,
+        19,
+        27,
+        34
+      ],
+      "observed": "Installed interface exposes databaseDir, port, user, password, authMethod, persistent, initdbFlags, postgresFlags; declarations do not prove actual runtime/binary version."
+    }
+  ]
+}

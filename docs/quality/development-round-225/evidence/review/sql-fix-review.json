@@ -1,0 +1,203 @@
+{
+  "round": 225,
+  "reviewer": "r225-sql-fix-review",
+  "status": "bounded_static_review_no_confirmed_defect",
+  "scope": {
+    "root": "D:/dev/copypaste/企业agent",
+    "source_actual_files": 6,
+    "source_cap": 6,
+    "cap_reached": true,
+    "control_file": "analysis/development-225/implementation-contract.json",
+    "files": [
+      "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql",
+      "workmate/backend/migrations/171-desktop-workflow-child-repair.sql",
+      "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql",
+      "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql",
+      "workmate/backend/src/desktop-repair-scope.ts",
+      "workmate/backend/src/desktop-repair-continuation.ts"
+    ],
+    "skills": [
+      "security-review",
+      "audit-context-building"
+    ],
+    "read_only_source": true,
+    "only_report_writes": true
+  },
+  "contract": {
+    "startup2_requires_persisted_ready_proof": {
+      "status": "supported_in_reviewed_sql",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:14",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:17-33",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:65-75"
+      ]
+    },
+    "startup1_hash_identity": {
+      "status": "static_payload_identity_no_hash_execution",
+      "old_payload": "jsonb_build_object('source',source,\n  'role_hash',t.role_hash,'input_context',t.input_context,'results',r.results,'root_fence',root.fencing_token,\n  'root_contract',rd.startup_contract_sha256,'child_contract',d.startup_contract_sha256,'child_startup_turn',d.startup_turn_key,\n  'child_session',d.local_session_id,'root_session',rd.local_session_id,'family',d.native_family_id,'device',d.device_id,\n  'workspace',d.workspace_hash,'runtime',d.runtime_sha256,'child_budget',t.budget_micros,\n  'child_deadline_epoch',extract(epoch FROM d.startup_deadline_at),'root_budget',root.budget_micros)::text",
+      "evidence": [
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:63-70",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:18-23"
+      ]
+    },
+    "outward_keys": [
+      "run_id",
+      "root_task_id",
+      "cursor",
+      "run_revision",
+      "definition_sha256",
+      "input_hash",
+      "source_sha256"
+    ],
+    "source_B_across_C": {
+      "status": "preserved_in_reviewed_code",
+      "evidence": [
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:66",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:72-75",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:21-22",
+        "workmate/backend/src/desktop-repair-continuation.ts:129",
+        "workmate/backend/src/desktop-repair-continuation.ts:170-188"
+      ]
+    },
+    "finish_vs_live": {
+      "status": "separate_private_finalizing_path_no_live_widening_observed",
+      "evidence": [
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:26-28",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:30-41",
+        "workmate/backend/src/desktop-repair-continuation.ts:59-60"
+      ]
+    },
+    "null_safe": {
+      "status": "new_guard_and_reviewed_TS_strict_true",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:14",
+        "workmate/backend/src/desktop-repair-scope.ts:61-63",
+        "workmate/backend/src/desktop-repair-scope.ts:69"
+      ]
+    },
+    "derivation": {
+      "status": "three_exact_count_one_anchors_old_core_retained",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:6-24"
+      ]
+    },
+    "privileges": {
+      "status": "no_new_cp_app_private_function_grant",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:26-41",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:59-79",
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:112-119"
+      ]
+    },
+    "call_cycles": {
+      "status": "no_cycle_in_reviewed_helper_subgraph",
+      "edges": [
+        "matches224 -> scope224 -> source224 -> core225(false)",
+        "finish_source224 -> core225(true)",
+        "core225 -> startup_source223 -> recovery_digest223",
+        "core225 -> recovery_digest223"
+      ],
+      "external_dependencies_unreviewed": true
+    }
+  },
+  "confirmed_findings": [],
+  "strong_candidates": [
+    {
+      "id": "C1",
+      "title": "startup2 attempt/helper bypasses actual recovery proof or broader constraints",
+      "verdict": "refuted_within_reviewed_code",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:14",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:17-33",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:65-75",
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:19-62"
+      ],
+      "refutation": "helper requires persisted ready, finish timestamp, exact proof and source identity; core retains remaining workflow/root/hold checks; actual ready writer and external hooks remain outside coverage"
+    },
+    {
+      "id": "C2",
+      "title": "source223 blocks workflow child through parent_id",
+      "verdict": "refuted",
+      "evidence": [
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:20",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:18",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:65",
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:95",
+        "workmate/backend/migrations/169-desktop-repair-sequential-scope.sql:17-24"
+      ],
+      "refutation": "ordinary workflow child has parent_id NULL; source223/digest do not exclude workflow fields; the sequential-only exclusion is not this predicate"
+    },
+    {
+      "id": "C3",
+      "title": "B to C rotates recovery digest identity",
+      "strongest": true,
+      "verdict": "refuted_within_reviewed_code",
+      "evidence": [
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:66-75",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:21-22",
+        "workmate/backend/src/desktop-repair-continuation.ts:129",
+        "workmate/backend/src/desktop-repair-continuation.ts:170-188"
+      ],
+      "refutation": "both helper and private workflow hash select saved source B after record; target C is validated separately"
+    },
+    {
+      "id": "C4",
+      "title": "startup1 hash or outward seven keys drift",
+      "verdict": "refuted_by_expression_identity",
+      "evidence": [
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:63-70",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:18-23",
+        "workmate/backend/src/desktop-repair-continuation.ts:41-52"
+      ],
+      "refutation": "startup1 CASE returns unchanged source, all remaining hash payload is inherited unchanged; recovery key is private only"
+    },
+    {
+      "id": "C5",
+      "title": "closed finalization widens inference or is impossible",
+      "verdict": "refuted_for_reviewed_state_logic",
+      "evidence": [
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:26-28",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:30-41",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:17-33",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:75",
+        "workmate/backend/src/desktop-repair-continuation.ts:59-60"
+      ],
+      "refutation": "live wrapper stays false; finalizing true requires stopping/closed/completed proof; startup digest does not require running; authority rejects closed; actual finish caller not inspected"
+    },
+    {
+      "id": "C6",
+      "title": "NULL fail-open, private cp_app grant, or helper recursion",
+      "verdict": "no_new_regression_observed_in_reviewed_subgraph",
+      "evidence": [
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:14",
+        "workmate/backend/src/desktop-repair-scope.ts:61-69",
+        "workmate/backend/migrations/172-desktop-workflow-recovered-repair.sql:26-41",
+        "workmate/backend/migrations/170-desktop-recovered-first-turn-repair.sql:59-79",
+        "workmate/backend/migrations/171-desktop-workflow-child-repair.sql:112-119"
+      ],
+      "refutation": "IS NOT TRUE and TS !== true reject indeterminate results; no private execute grant added; startup_source223 calls digest without workflow backedge"
+    }
+  ],
+  "coverage_limits": [
+    "Only six explicitly named implementation files, plus explicit control contract and two skills",
+    "SQL001-168 schema/guards, actual DB function definitions, all inference/company hooks, actual finish route and client main-process ready writer not read",
+    "No assumption that an unreviewed dependency is absent",
+    "No global git/baseline byte verification or concurrent-change claim"
+  ],
+  "validation": {
+    "mode": "static_manual_reasoning",
+    "tests_run": false,
+    "types_run": false,
+    "build_run": false,
+    "db_api_run": false,
+    "process_run": false,
+    "network_run": false,
+    "browser_run": false,
+    "virtualization_run": false,
+    "runtime_pass_claim": false
+  },
+  "outputs": [
+    "analysis/development-225/sql-fix-review.md",
+    "analysis/development-225/sql-fix-review.json"
+  ]
+}

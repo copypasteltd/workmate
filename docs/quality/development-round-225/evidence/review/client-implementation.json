@@ -1,0 +1,101 @@
+{
+  "round": 225,
+  "owner": "r225-client-implementation",
+  "mode": "author-only",
+  "status": "FINAL",
+  "root": "D:/dev/copypaste/企业agent",
+  "contract": "analysis/development-225/implementation-contract.json",
+  "contractRead": {
+    "absolute": true,
+    "complete": true,
+    "lines": 61
+  },
+  "skillsLoaded": [
+    "security-review",
+    "property-based-testing"
+  ],
+  "changedFiles": [
+    "workmate/desktop/src/local-workflow-repair.ts",
+    "workmate/desktop/src/local-repair-continuation.ts",
+    "workmate/desktop/src/local-agent.ts",
+    "workmate/desktop/tests/local-workflow-recovered-repair-225.test.ts",
+    "analysis/development-225/client-implementation.md",
+    "analysis/development-225/client-implementation.json"
+  ],
+  "actualFileCount": 6,
+  "fileCap": 10,
+  "timeCapMinutes": 8,
+  "completeFilesWritten": true,
+  "changes": [
+    {
+      "file": "workmate/desktop/src/local-workflow-repair.ts",
+      "detail": "Candidate accepts startup1 or startup2 only; startup2 additionally requires startupRecoveryReady === true. Optional original LocalStartupJournal added to restore helper. Source2 restore requires attempt2, recovery ready, original source fencing token B, identical contract hash and exact numeric deadline."
+    },
+    {
+      "file": "workmate/desktop/src/local-repair-continuation.ts",
+      "detail": "Workflow assertRepairJournal permits explicit sourceStartupAttempt1|2. Existing parseRepairPublic source2 required 64 lowercase hex recovery hash and no-omission/no-startup1-fallback logic preserved."
+    },
+    {
+      "file": "workmate/desktop/src/local-agent.ts",
+      "detail": "Candidate receives readiness only from checkpoint.startup.recovery.state. Saved sourceStartupAttempt uses checkpoint.startup.attempt. Restored workflow repair passes actual child.startup. repair.recovered remains solely restart/reconciliation state."
+    }
+  ],
+  "newTest": {
+    "file": "workmate/desktop/tests/local-workflow-recovered-repair-225.test.ts",
+    "authoredTestCases": 10,
+    "execution": "not_run",
+    "result": "unknown",
+    "runtimeIdentity": {
+      "pinned_version": "synthetic-runtime-225",
+      "windows_x64_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "coverage": [
+      "Actual LocalStartupCoordinator with injected synthetic I/O: failed initialize1 -> startup recovery -> ready2 -> turn admission -> actual workflow candidate and restore",
+      "Strict source2 readiness and startup1 compatibility; unsupported/coerced attempt rejection",
+      "Valid ledger rebindings for wrong thread/turn/grant and safe rejection of unknown/partial/unrepairable outcomes",
+      "Source attempt/hash omitted, malformed, coerced and unsupported metadata; 64 single-position recovery hash mutations",
+      "Exact seven-key workflow source coordinate omission/change/extra-key rejection and receipt credential exclusion",
+      "Original ready2 startup proof, fenceB, contract and deadline restoration invariants; original1 optional-argument compatibility",
+      "Actual LocalRepairTurnCoordinator positive source2; persistence before single launch and single turn admission; source metadata unchanged",
+      "Changed startup and repair metadata rejected before any launch",
+      "Lost correction turn ACK consumes admission once and forbids another launch or request",
+      "Repeated restart parent unknown/reconciliation, preserving startup-ready proof without repair replay authority"
+    ],
+    "propertyStrategy": "Finite-domain generated mutation invariants over every recovery hash position, all seven workflow source coordinates, source-attempt/proof boundaries and exact restore fields; no new dependency."
+  },
+  "validation": {
+    "sourceReview": "manual static reasoning only",
+    "types": "unknown/not_run",
+    "tests": "unknown/not_run",
+    "build": "unknown/not_run",
+    "nativeSqlHttp": "unknown/not_run",
+    "realProvider": "unknown/not_run",
+    "rootUnifiedVerificationRequired": true
+  },
+  "prohibitedExecution": {
+    "types": 0,
+    "tests": 0,
+    "build": 0,
+    "app": 0,
+    "DB": 0,
+    "API": 0,
+    "process": 0,
+    "browser": 0,
+    "network": 0,
+    "virtual": 0
+  },
+  "scopePreserved": {
+    "oldTestsModified": false,
+    "READMEVersionPackageModified": false,
+    "nativeToolOutcomesModified": false,
+    "localCodexModified": false,
+    "SQLSchemaModified": false,
+    "otherOwnersModified": false
+  },
+  "limitations": [
+    "No claim that authored tests compile or pass; root must freeze and run inherited suites and new tests together.",
+    "No actual Codex executable/provider, app, HTTP, DB or process was run.",
+    "No global diff or repository-wide inventory was run."
+  ],
+  "fullObjectiveComplete": false
+}

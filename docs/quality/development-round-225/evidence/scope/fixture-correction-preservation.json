@@ -1,0 +1,31 @@
+{
+  "round": 225,
+  "file": "tests/desktop-workflow-recovered-repair-225.test.ts",
+  "original_sha256": "b1c27c64728da8194a4a6f671ddf97d84aae5c5f08568fb9595212aaff39ca63",
+  "current_sha256": "b70b9b2fb9b9897374f1c760cbb23c52510e833fb690948cd1783a7659f30b08",
+  "inverse_restores_original_bytes": true,
+  "all_original_assertions_and_test_titles_retained": true,
+  "changes": [
+    {
+      "old": "afterEach(async () => {\n  await heartbeat.stopAll();\n  for (const f of owned.splice(0)) {",
+      "updated": "async function closeOwnedFixtures() {\n  await heartbeat.stopAll();\n  for (const f of owned.splice(0)) {"
+    },
+    {
+      "old": "  await s.desktopExecutions.recover();\n});\n\n// The 223 digest",
+      "updated": "  await s.desktopExecutions.recover();\n}\nafterEach(closeOwnedFixtures);\n\n// The 223 digest"
+    },
+    {
+      "old": "  const response = await inference(prepared.credential.token); assert.equal(response.statusCode, 200, response.body);\n  const report = { status: \"completed\", output: \"Exact accepted recovered workflow report 225\",",
+      "updated": "  const response = await inference(prepared.credential.token); assert.equal(response.statusCode, 200, response.body);\n  // accrued_micros is a heartbeat/checkpoint snapshot, not the authoritative sum.\n  // Refresh it through the same authenticated route the connected Desktop uses.\n  await ok(f, \"POST\", f.child.url + \"/heartbeat\", {});\n  const report = { status: \"completed\", output: \"Exact accepted recovered workflow report 225\","
+    },
+    {
+      "old": "    if (variant === \"permission\") await s.db.control.query(\"UPDATE projects SET archived=false WHERE id=$1\", [f.project]);\n  }\n  for (const owner",
+      "updated": "    if (variant === \"permission\") await s.db.control.query(\"UPDATE projects SET archived=false WHERE id=$1\", [f.project]);\n    await closeOwnedFixtures();\n  }\n  for (const owner"
+    },
+    {
+      "old": "    assert.equal((await repairRow(f.child.id)).continuation_key, saved.continuation_key); assert.equal(paidCalls, before);\n  }\n});",
+      "updated": "    assert.equal((await repairRow(f.child.id)).continuation_key, saved.continuation_key); assert.equal(paidCalls, before);\n    await closeOwnedFixtures();\n  }\n});"
+    }
+  ],
+  "scope": "Only new225 fixture preconditions: real authenticated heartbeat updates accrued snapshot; each completed negative variant settles through original APIs before another consumes global capacity. No product, capacity, charging or published test changes."
+}

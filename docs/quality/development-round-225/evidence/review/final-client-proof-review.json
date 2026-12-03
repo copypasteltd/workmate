@@ -1,0 +1,113 @@
+{
+  "status": "FINAL",
+  "reviewOutcome": "INCOMPLETE_UNKNOWN",
+  "finalization": {"at":"2026-12-02T23:55:42.443Z","elapsedSeconds":240,"budgetExceededAtFinalization":false,"correctSourceRoot":"D:/dev/copypaste/企业agent/workmate/desktop","correctSourceFiles":["src/local-workflow-repair.ts","src/local-agent.ts","src/local-startup.ts","tests/local-workflow-recovered-repair-225.test.ts"],"correctPathReadCoverage":"0/4","lastPermittedTwoFileWindowCoverage":"0/2","pathDeviation":"lead 在双报告初次写成后补充了实际源码根 D:/dev/copypaste/企业agent/workmate/desktop/。此前把 desktop 直接拼到企业agent根造成路径偏差。预算已耗，未再读取源码或 glob：实际正确路径读取覆盖仍为 0/4；最后允许的 repair/startup 两文件窗口也为 0/2。不得把路径更正、246 client pass 或85 native来源算成本轮静态证据。","furtherSourceReads":false},
+  "root": "D:/dev/copypaste/企业agent",
+  "preparedAt": "2026-12-02T23:55:17.938Z",
+  "timeBudget": {
+    "limitSeconds": 240,
+    "referenceStart": "2026-12-03T07:51:42+08:00",
+    "elapsedSecondsAtReportPreparation": 216,
+    "measurement": "根据用户提供的准备时间采样与报告准备时的墙钟计算，非精确工具计时；收到 lead 停读指令后立即输出。",
+    "deviation": "停止时接近4分钟上限；按 lead 指令停止。"
+  },
+  "scope": {
+    "skillsLoaded": [
+      "security-review",
+      "fp-check"
+    ],
+    "sourceFileCap": 4,
+    "successfullyReadSourceFiles": 0,
+    "distinctSourcePathsAttempted": 3,
+    "testFileRead": false,
+    "attemptedSourcePaths": [
+      "desktop/src/local-workflow-repair.ts",
+      "desktop/src/local-agent.ts",
+      "desktop/src/local-startup.ts"
+    ],
+    "requestedButUnread": "tests/local-workflow-recovered-repair-225.test.ts",
+    "sourceCapReached": false,
+    "stopReason": "路径失败/定位工具超时后，lead 明确要求停止新增源码读取并立刻落盘。"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "workspace-metadata",
+      "observation": "working_directory 返回 D:\\dev\\copypaste\\企业agent。"
+    },
+    {
+      "id": "E2",
+      "kind": "file-read-error",
+      "observation": "相对路径 desktop/src/local-workflow-repair.ts 的 read 明确返回 cannot read D:\\dev\\copypaste\\企业agent\\desktop\\src\\local-workflow-repair.ts: not found。绝对路径对三个源码路径的初次读取均为 ToolCallError；只有 repair 的后续错误得到具体消息。"
+    },
+    {
+      "id": "E3",
+      "kind": "path-discovery-limitation",
+      "observation": "一次递归 glob、两次限定层级 glob 均发生30秒工具超时；之后一次 OPS 限定路径查询返回 TIMEOUT，effectState=none。未获取源码内容。"
+    },
+    {
+      "id": "E4",
+      "kind": "unverified-user-context",
+      "observation": "源码 frozen 及 246 client tests 真实 pass 是委托方提供的上下文。本次未查看测试文件、测试输出或执行任何测试，不构成本次 pass 证据。"
+    }
+  ],
+  "counts": {
+    "truePositive": 0,
+    "falsePositive": 0,
+    "unknown": 4
+  },
+  "candidates": [
+    {
+      "id": "225-C1",
+      "claim": "startup 的 fencing B 修正后被 C 覆盖，导致合法恢复误拒",
+      "verdict": "unknown",
+      "reason": "未成功读入 local-startup.ts，无法证明 B/C 赋值顺序、覆盖条件或最终传入断言的值。"
+    },
+    {
+      "id": "225-C2",
+      "claim": "断言要求 launchAttempt=2，但真实 coordinator 未写入 2，导致误拒",
+      "verdict": "unknown",
+      "reason": "未成功读入 local-agent.ts/local-startup.ts，未验证 producer 到 assertion 的完整赋值链；不能从数字约束推定 producer 不兼容。"
+    },
+    {
+      "id": "225-C3",
+      "claim": "recovery body.stage 与 initialize/threadstart/resume 枚举不兼容",
+      "verdict": "unknown",
+      "reason": "未成功读入恢复请求 body producer 和新断言，未证明可到达的 stage 值。"
+    },
+    {
+      "id": "225-C4",
+      "claim": "旧 caller 将 sourceStartupAttempt=1 与 startup 一同传入，新的恢复检查误拒",
+      "verdict": "unknown",
+      "reason": "未成功读入 caller 与断言，无法确认旧 caller 的参数形态、兼容分支和可达性。"
+    }
+  ],
+  "otherRequestedChecks": {
+    "verdict": "unknown",
+    "checks": [
+      "recovery request key",
+      "recovery request body",
+      "turnKey",
+      "original source B",
+      "contract",
+      "deadline"
+    ],
+    "reason": "新的 assertWorkflowRepairJournal 和其调用链均未成功读入，不能验证检查存在、完整性或是否误拒。"
+  },
+  "verification": {
+    "method": "限定静态复核；受路径读取失败限制，无法完成 fp-check 数据流/调用方/反证门。缺证保持 unknown，不按缺证判 FP。",
+    "runtimeExecuted": false,
+    "testsExecuted": false,
+    "shellCommandsExecuted": false,
+    "dbAccessed": false,
+    "browserUsed": false,
+    "networkUsed": false,
+    "oldSqlRead": false,
+    "productOrTestModified": false
+  },
+  "writesAuthorized": [
+    "D:/dev/copypaste/企业agent/analysis/development-225/final-client-proof-review.md",
+    "D:/dev/copypaste/企业agent/analysis/development-225/final-client-proof-review.json"
+  ],
+  "recommendation": "本报告仅能证明证据获取受阻，不能用于认证该集成通过或存在缺陷。四项候选待已有证据补充；本轮按要求不扩读、不重跑。"
+}

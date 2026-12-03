@@ -1,3 +1,9 @@
+<!-- development-round-225 -->
+
+225: one explicit exact correction on the original local workflow child after verified startup recovery, preserving the task, holds and deadline. SQL172 composes recovery and parent-source proofs without changing startup1 digests.246Desktop+89native=335distinct titles and20source-build steps passed; original failures/timeouts and full acceptance boundaries remain.
+
+[225 evidence / 证据](quality/development-round-225/README.md) · [Remaining / 未闭合](quality/development-round-225/remaining-work.json)
+
 <!-- development-round-224 -->
 
 224: one explicit exact correction on the original local workflow child; the parent call remains pending and successful settlement rechecks source authority in both phases.233Desktop+83native=316distinct test titles passed. Original failures/assertions and full native/professional/production boundaries remain.
